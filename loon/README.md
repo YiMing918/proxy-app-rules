@@ -101,7 +101,7 @@
 
 | 叫什么 | 干什么用 | 要装证书吗 | 来源 |
 |---|---|---|---|
-| 秋风去广告（AWAvenue） | App 开屏/内嵌广告拦截（规则型，已预置在配置的 [Plugin] 里，默认开） | 不用 | https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@8965815bf397/Filters/AWAvenue-Ads-Rule-Loon.module |
+| 秋风去广告（AWAvenue） | App 开屏/内嵌广告拦截（规则型，已预置在配置的 [Plugin] 里，默认开） | 不用 | https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@b70d71b65b83/Filters/AWAvenue-Ads-Rule-Loon.module |
 | blackmatrix7 知乎助手（示例） | 知乎去广告 + 阅读净化；同仓库 script 目录还有贴吧、Quora 等分应用插件，装法相同 | 要（重写类必须装证书并信任） | https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/script/zheye/zheye.lnplugin |
 
 装插件的方法：Loon 底部「插件」→ 右上角「+」→ 粘贴插件链接 → 导入后**把开关打开**才生效。

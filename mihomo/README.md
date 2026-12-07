@@ -131,7 +131,7 @@
 | 叫什么 | 干什么用 | 要装证书吗 | 来源 |
 |---|---|---|---|
 | ACL4SSR 规则四件套（UnBan/BanAD/BanProgramAD/BanEasyList） | 白名单防误杀 + 广告拦截 + 应用广告净化，和 FlClash 版同源 | 不用 | https://github.com/ACL4SSR/ACL4SSR |
-| 秋风去广告（AWAvenue）Clash 版规则集 | 在四件套之外再补一层 App 广告拦截 | 不用 | https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@8965815bf397/Filters/AWAvenue-Ads-Rule-Clash-Classical.yaml |
+| 秋风去广告（AWAvenue）Clash 版规则集 | 在四件套之外再补一层 App 广告拦截 | 不用 | https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@b70d71b65b83/Filters/AWAvenue-Ads-Rule-Clash-Classical.yaml |
 
 提醒：规则集是远程引用的公开名单，**只用上面这种长期维护的知名源，别乱加来路不明的规则链接**。
 

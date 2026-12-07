@@ -99,7 +99,7 @@ Surge 里订阅是加在配置里的：主页 →「设置（齿轮）」→「�
 
 | 叫什么 | 干什么用 | 要装证书吗 | 来源 |
 |---|---|---|---|
-| 秋风去广告（AWAvenue）Surge 模块 | App 广告拦截加强（规则为主） | 规则部分不用；带脚本的部分要 | https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@8965815bf397/Filters/AWAvenue-Ads-Rule-Surge-module.sgmodule |
+| 秋风去广告（AWAvenue）Surge 模块 | App 广告拦截加强（规则为主） | 规则部分不用；带脚本的部分要 | https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@b70d71b65b83/Filters/AWAvenue-Ads-Rule-Surge-module.sgmodule |
 | blackmatrix7 知乎助手（示例） | 知乎去广告 + 净化；同仓库 script 目录还有贴吧、Quora 等分应用模块 | 要 | https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/script/zheye/zheye.sgmodule |
 
 装模块的方法：Surge「设置 → 模块」→「安装新模块」→ 粘贴链接 → 导入后确认模块开关是开的。

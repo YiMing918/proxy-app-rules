@@ -102,7 +102,7 @@
 
 | 叫什么 | 干什么用 | 要装证书吗 | 来源 |
 |---|---|---|---|
-| 秋风去广告（AWAvenue）模块版 | 在配置的域名拦截之外再补一层 App 广告拦截（规则型，主要是域名/IP 拦截） | 不用（规则部分不用 MITM） | https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@8965815bf397/Filters/AWAvenue-Ads-Rule-Shadowrocket.module |
+| 秋风去广告（AWAvenue）模块版 | 在配置的域名拦截之外再补一层 App 广告拦截（规则型，主要是域名/IP 拦截） | 不用（规则部分不用 MITM） | https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@b70d71b65b83/Filters/AWAvenue-Ads-Rule-Shadowrocket.module |
 | blackmatrix7 分应用脚本（知乎助手等） | 针对单个 App 的深度去广告/净化，如知乎、微博 | 要（重写类必须装证书并信任） | 仓库 script 目录：https://github.com/blackmatrix7/ios_rule_script （小火箭支持为测试性质，个别功能可能不可用，介意就别装） |
 
 装模块的方法：小火箭「配置」页 →「模块」→ 右上角「+」→ 粘贴模块链接 → 导入后**把开关打开**才生效。
