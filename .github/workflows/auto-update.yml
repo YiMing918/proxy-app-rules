@@ -1,0 +1,120 @@
+name: auto-update-rules
+
+# 规则上游自动同步：每天一轮，把各配置文件里钉住的上游规则引用前移到
+# 登记分支的最新提交。只动引用版本，分组/结构/命名/规则取舍一概不动
+# （口径见 scripts/update_pins.py 与 scripts/check.py）。
+# 自检不过就不发布，并开 issue 留痕；不做自动回退。
+
+on:
+  schedule:
+    - cron: "40 22 * * *" # 每天 06:40（北京时间），与其它管线错开
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: auto-update-rules
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 同步上游钉版
+        id: update
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SUMMARY_OUT: ${{ github.workspace }}/update-summary.json
+        run: |
+          set +e
+          python3 scripts/update_pins.py
+          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
+          set -e
+
+      - name: 发布前自检（逐组对账等）
+        id: check
+        if: steps.update.outputs.exit_code == '0'
+        run: |
+          set +e
+          python3 scripts/check.py
+          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
+          set -e
+
+      - name: 提交并推送
+        if: steps.update.outputs.exit_code == '0' && steps.check.outputs.exit_code == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain -- . ':!update-summary.json')" ]; then
+            echo "无变化，本轮安静结束"
+            # 若有挂着的失败 issue，说明已恢复，关掉留痕
+            num=$(gh issue list --search "规则自动更新失败 in:title state:open" --json number --jq '.[0].number // empty')
+            if [ -n "$num" ]; then
+              gh issue close "$num" --comment "本轮自动同步已恢复正常（无变化轮次），自动关闭。"
+            fi
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          msg=$(python3 - <<'PYEOF'
+          import json
+          s = json.load(open("update-summary.json", encoding="utf-8"))
+          lines = ["chore: 规则上游自动同步", ""]
+          for u in s["upstreams"]:
+              if u["status"] == "latest":
+                  lines.append(f"- {u['repo']}：已是最新 {u['old']}，未动")
+                  continue
+              oe = sum(v["old_entries"] or 0 for v in u["files"].values())
+              ne = sum(v["new_entries"] or 0 for v in u["files"].values())
+              ob = sum(v["old_bytes"] or 0 for v in u["files"].values())
+              nb = sum(v["new_bytes"] or 0 for v in u["files"].values())
+              if oe or ne:
+                  lines.append(f"- {u['repo']}：{u['old']} → {u['new']}（可数条目 {oe} → {ne}，{ne - oe:+d}；体积 {ob} → {nb} 字节）")
+              else:
+                  lines.append(f"- {u['repo']}：{u['old']} → {u['new']}（二进制规则集，体积 {ob} → {nb} 字节）")
+          lines.append("")
+          lines.append("分组集合与上轮逐组对账一致，仅引用版本前移（自检通过）。")
+          print("\n".join(lines))
+          PYEOF
+          )
+          git add -A -- . ':!update-summary.json'
+          git commit -m "$msg"
+          git push
+          num=$(gh issue list --search "规则自动更新失败 in:title state:open" --json number --jq '.[0].number // empty')
+          if [ -n "$num" ]; then
+            gh issue close "$num" --comment "本轮自动同步已恢复并发布，自动关闭。"
+          fi
+
+      - name: 失败留痕（开 issue，不发布）
+        if: steps.update.outputs.exit_code != '0' || steps.check.outputs.exit_code != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "## 本轮规则自动同步失败（未发布）"
+            echo
+            echo "- 时间：$(date -u '+%Y-%m-%d %H:%M UTC')"
+            echo "- 运行：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo
+            echo "失败摘要（update-summary.json）："
+            echo '```json'
+            cat update-summary.json 2>/dev/null || echo '（无摘要，同步脚本异常退出）'
+            echo '```'
+            echo
+            echo "处理口径：分组/结构不动；上游改结构或出现未登记上游时，需要站长确认后再调整登记表（scripts/upstreams.json）。"
+          } > issue-body.md
+          num=$(gh issue list --search "规则自动更新失败 in:title state:open" --json number --jq '.[0].number // empty')
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --body-file issue-body.md
+          else
+            gh issue create --title "⚠️ 规则自动更新失败（待处理）" --body-file issue-body.md
+          fi
+          exit 1

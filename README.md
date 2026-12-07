@@ -132,21 +132,22 @@ FlClash →「覆写」→「通过 URL 导入」粘贴上面这条即可。脚�
 ## 🔄 更新与维护
 
 - 配置里引用的规则集（分流/去广告）都是**远程引用**：APP 会按配置里写的周期（一般每天）自己去来源站拉新，不用你管。
-- 本仓库的文件有更新时：在 APP 里对这份配置点一次「更新 / 重新导入」即可；FlClash 覆写脚本点一次「通过URL重新获取」。
+- 本仓库里**钉住的引用版本会自动跟随上游**：每天 06:40（北京时间）自动检查一轮，把各配置文件里以提交号钉住的上游规则引用（ACL4SSR、秋风去广告、blackmatrix7、SagerNet 等）前移到其登记分支的最新版。自动同步只动引用版本，**分组、结构、命名、规则取舍一律不动**，且发布前要过自检（分组逐组对账、引用文件逐个验活）；自检不过就不发布，并自动开 issue 留痕。上游清单与同步脚本在 `scripts/` 里。
+- 除引用版本外，本仓库的文件有更新时：在 APP 里对这份配置点一次「更新 / 重新导入」即可；FlClash 覆写脚本点一次「通过URL重新获取」。
 - 本仓库的每份配置都经过对应内核或结构校验才发布（mihomo / sing-box / Xray 官方内核实测，其余做分组引用闭环核对）。
 
 ## 📚 规则来源与致谢
 
 规则版权归各原作者，本仓库只是把它们按统一分组编排进各 APP 的配置。
 
-| 来源 | 用在哪 | 最近更新（2026-11-21 核查） |
+| 来源 | 用在哪 | 最近更新 |
 |---|---|---|
-| [ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) | mihomo 家族去广告四件套 | 2026-11（持续更新） |
+| [ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) | mihomo 家族去广告四件套 | 2026-12（持续更新） |
 | [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) | Surge / 小火箭 / Loon / 圈 X 的分流规则与分应用脚本 | 2026-10（持续更新） |
-| [SagerNet sing-geosite / sing-geoip](https://github.com/SagerNet/sing-geosite) | sing-box 官方规则集 | sing-box 官方组织维护 |
-| [TG-Twilight/AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule)（秋风去广告） | 全家族的广告补强层 | 2026-11（持续更新） |
-| [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community) | Xray 家族的 geosite 分类 | 2026-11（持续更新） |
-| [Loyalsoldier/geoip](https://github.com/Loyalsoldier/geoip) | Loon 的 GeoIP 数据库 | 长期维护的社区源 |
+| [SagerNet sing-geosite / sing-geoip](https://github.com/SagerNet/sing-geosite) | sing-box 官方规则集 | 官方持续发布 |
+| [TG-Twilight/AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule)（秋风去广告） | 全家族的广告补强层 | 2026-12（持续更新） |
+| [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community) | Xray 家族的 geosite 分类 | 持续更新 |
+| [Loyalsoldier/geoip](https://github.com/Loyalsoldier/geoip) | Loon 的 GeoIP 数据库 | 2026-12（持续更新） |
 
 ## ⚠️ 安全提醒
 
