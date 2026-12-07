@@ -166,29 +166,57 @@ def check_parseable():
             print("可解析 OK：mihomo/FlClash_override.js（node --check）")
 
 
+def fetch_status(url, tries=3):
+    """返回 (ok, note)。jsDelivr 对短时密集请求会回 403 限流，不能见 403 就判死：
+    重试后仍失败的，用 raw.githubusercontent 兜底判文件是否真实存在
+    （真缺文件两个通道都会 404；只是被限流时 raw 会通）。"""
+    import time
+    last = ""
+    for attempt in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "proxy-app-rules-check"})
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                if resp.status == 200:
+                    return True, ""
+                last = f"HTTP {resp.status}"
+        except Exception as e:  # noqa: BLE001
+            last = str(e)
+        time.sleep(2 * (attempt + 1))
+    m = re.match(r"https://(?:cdn|fastly)\.jsdelivr\.net/gh/([^/]+/[^/]+)@([^/]+)/(.+)", url)
+    if m:
+        raw = f"https://raw.githubusercontent.com/{m.group(1)}/{m.group(2)}/{m.group(3)}"
+        try:
+            req = urllib.request.Request(raw, headers={"User-Agent": "proxy-app-rules-check"})
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                if resp.status == 200:
+                    return True, "（jsDelivr 限流，raw 兜底确认文件存在）"
+        except Exception as e:  # noqa: BLE001
+            last = f"{last}；raw 兜底也失败：{e}"
+    return False, last
+
+
 def check_reachable():
     urls = set()
     for dirpath, dirnames, filenames in os.walk(ROOT):
-        dirnames[:] = [d for d in dirnames if d not in {".git", ".github"}]
+        # scripts/ 与 .github/ 是工具自身（含模板字符串），不是对外发布的配置，不扫
+        dirnames[:] = [d for d in dirnames if d not in {".git", ".github", "scripts"}]
         for name in filenames:
             try:
                 with open(os.path.join(dirpath, name), encoding="utf-8") as fh:
                     urls.update(REF_RE.findall(fh.read()))
             except (UnicodeDecodeError, OSError):
                 continue
-    bad = []
+    bad, noted = [], 0
     for url in sorted(urls):
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": "proxy-app-rules-check"})
-            with urllib.request.urlopen(req, timeout=30) as resp:
-                if resp.status != 200:
-                    bad.append(f"{url} → HTTP {resp.status}")
-        except Exception as e:  # noqa: BLE001
-            bad.append(f"{url} → {e}")
+        ok, note = fetch_status(url)
+        if not ok:
+            bad.append(f"{url} → {note}")
+        elif note:
+            noted += 1
     if bad:
         FAILURES.append("远程引用不可达：\n  - " + "\n  - ".join(bad))
     else:
-        print(f"可达性 OK：全部 {len(urls)} 条远程引用返回 200")
+        print(f"可达性 OK：全部 {len(urls)} 条远程引用返回 200" + (f"（其中 {noted} 条经 raw 兜底确认）" if noted else ""))
 
 
 def main():
