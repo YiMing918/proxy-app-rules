@@ -21,7 +21,7 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PIN_RE = re.compile(r"@[0-9a-f]{12}")
-REF_RE = re.compile(r"https://(?:cdn|fastly)\.jsdelivr\.net/gh/[^\s\"'\)\],\}#]+")
+REF_RE = re.compile(r"https://(?:cdn|fastly)\.jsdelivr\.net/gh/[^\s\"'\)\],\}#`]+")
 FAILURES = []
 
 
