@@ -1,4 +1,4 @@
-// Bettbox 覆写脚本 - 与 FlClash 版 v3.8 同一套规则的 Bettbox 专用版
+// Bettbox 覆写脚本 - 与 FlClash 版 v3.9 同一套规则的 Bettbox 专用版（含 v3.9 兜底口径：漏网之鱼默认压 🚀 节点选择）
 // 内容与 proxy-app-rules 仓 mihomo/FlClash_override.js v3.7 逐字一致:
 // 同样的地区分组与 2026-12-08 新默认口径 + AI/YouTube 等功能分组、同样的去广告与分流规则引用
 // (ACL4SSR/秋风钉版与现行一致)、同样的 DNS 与测速设置;两条硬规矩也在:
@@ -241,7 +241,7 @@ function main(config) {
   });
   groups.push({ name: "🛑 广告拦截", type: "select", proxies: ["REJECT", "DIRECT"] });
   groups.push({ name: "🍃 应用净化", type: "select", proxies: ["REJECT", "DIRECT"] });
-  groups.push({ name: FINAL, type: "select", proxies: mainOptions.slice() });
+  groups.push({ name: FINAL, type: "select", proxies: [MAIN].concat(mainOptions) });
 
   // ---------- 保留链式代理依赖的原始分组 ----------
   // 有些订阅的家宽等节点是链式节点(dialer-proxy 先经前置组再出去),
