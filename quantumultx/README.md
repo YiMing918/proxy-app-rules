@@ -150,3 +150,4 @@
 | 17 测速节奏 | ✓ | url-latency-benchmark 参数对齐（地址/间隔/容差）；alive-checking = false 等价于 lazy 懒测——没在用的自动组不测速 |
 | 18 订阅信息条目过滤 | ✓ | server-tag-regex 前置排除信息条目 |
 | 19 链式前置组保留 | ✗ | 圈 X 没有 dialer-proxy 前置组概念 |
+| 20 兜底口径（国内直连、未被接住的国外走 🚀 节点选择） | ✓ | geoip,cn → direct；final → 🐟 漏网之鱼且默认首位 = 🚀 节点选择（改前首位是 ♻️ 自动选择，已按口径改） |
