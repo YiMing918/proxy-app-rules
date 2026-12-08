@@ -1,4 +1,4 @@
-# Xray 家族包（v2rayNG + V2rayN + FoXray）
+# Xray 家族包（v2rayNG + V2rayN + FoXray + Streisand + Exclave）
 
 ## 这是什么
 
@@ -8,11 +8,17 @@
   - `v2rayNG-V2rayN-routing.json` —— **APP 导入版**（v2rayNG 安卓、V2rayN 电脑通用格式），主要用这个。
   - `v2rayNG-custom-rules.txt` —— 旧版 v2rayNG「自定义规则」三栏粘贴版（代理/直连/拦截分开列）。
   - `xray-routing.json` —— Xray 内核原生路由段，给自己拼完整配置的人用（一般用不上）。拼的时候注意：完整配置的 outbounds 里要有 `proxy` / `direct` / `block` 三个出口（tag 必须一字不差），路由段最后一条兜底规则带了 `network: tcp,udp`——这是内核的硬要求，删了会报「rule has no effective fields」导致整个配置起不来。
-- **能用在哪些 APP**：**v2rayNG**（安卓）、**V2rayN**（电脑 Windows/Mac/Linux）、**FoXray**（苹果，走 Xray 内核，导入方式近似，仅供参考）。
+  - `xray-full-config.json` —— **完整 Xray 配置**（FoXray / Streisand 用）：log、DNS（加密 DNS 分流解析）、入站（socks/http 带嗅探）、出站、路由全套都在，已用官方 Xray 内核校验通过（`xray run -test`）。里面 `proxy` 出站是占位节点，**把它的服务器/端口/UUID 换成你自己的节点**再导入（协议不同就整段换成你节点的 outbound，tag 保持 `proxy`）。
+  - `Exclave-custom-config.json` + `Exclave-rules.txt` —— Exclave 专用（见下面小节）：前者是按它官方 Custom config 规范改好的完整配置（带 DNS 出站、避开保留 tag），后者是 25 条规则的逐条清单（照着在它界面里建）。
+- **能用在哪些 APP**：**v2rayNG**（安卓）、**V2rayN**（电脑 Windows/Mac/Linux）、**FoXray**（苹果，纯 Xray 内核，吃完整 Xray JSON 配置）、**Streisand**（苹果，双内核，吃完整 Xray JSON 或 sing-box JSON）、**Exclave**（安卓，SagerNet 衍生，没有规则文件导入口，单独照顾，见下面小节）。
 - **仓库链接**：
   - `https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/v2rayNG-V2rayN-routing.json`
   - `https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/v2rayNG-custom-rules.txt`
   - `https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/xray-routing.json`
+  - `https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/xray-full-config.json`
+  - `https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/Exclave-custom-config.json`
+  - `https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/Exclave-rules.txt`
+  - （以上链接把 `gcore` 换成 `cdn` 是同文件的备用域名，哪个能打开用哪个）
 - **有什么用**：
   - 分流：AI、YouTube、流媒体、社交等该走代理的走代理；国内、哔哩、苹果、微软、远控、测速直连；广告拦掉。
   - 去广告：用 geosite 的广告分类（category-ads-all）在路由层直接拦，不用装证书。
@@ -38,8 +44,23 @@
 5. 验证同上。
 6. 更新：「帮助/设置」里的「更新 geo 文件」保持 geosite 最新；规则集重新导入。
 
-### FoXray（苹果）
-导入自定义配置时把 `xray-routing.json` 的路由段并入完整配置使用，步骤随版本差异较大，这里只给文件，不保证一键导入。
+### FoXray（苹果）—— 用完整配置
+FoXray 是纯 Xray 内核，吃的就是完整 Xray JSON 配置（它没有 v2rayN 那种单独的规则集导入口，路由必须跟着整份配置进来）。
+1. 先把 `xray-full-config.json` 里的占位 `proxy` 出站换成你自己的节点（改服务器/端口/UUID，或整段换成你节点的 outbound、tag 保持 `proxy`）。
+2. FoXray 里从文件/剪贴板/URL 导入这份配置，点选启用。
+3. 验证：能正常打开网页、ChatGPT 走代理、国内网站直连。
+4. 注意：配置自带的 routing 和 FoXray App 内的 Routing 设置是两层，别同时开两套打架；用本配置时以配置里的 routing 为准。
+
+### Streisand（苹果）—— 用完整配置（或 sing-box JSON）
+1. 同上，先把 `xray-full-config.json` 的占位节点换成你自己的。
+2. Streisand 里「+」→ 从剪贴板/链接导入，点选启用。它也吃 sing-box 家族的 JSON（二选一，别混投）。
+3. 验证同上。
+
+### Exclave（安卓）—— 没有规则导入口，两种给法
+Exclave（SagerNet 衍生）的路由规则是它自己的逐条图形规则，**没有任何「导入规则文件」的入口**（按它的官方 Wiki 核过），所以给它两条路：
+1. **逐条建（稳妥）**：打开 `Exclave-rules.txt`，照着 25 条的顺序在「Route」里逐条新建——域名栏一行一条粘、IP 栏同理、动作选标注的 PROXY/BYPASS/BLOCK。先在「Route - Manage route assets」里备好 geosite.dat / geoip.dat（官方默认源即可）。
+2. **整份 Custom config（省事但官方不保证兼容）**：用 `Exclave-custom-config.json`（已按它官方规范备好 DNS 出站、避开保留 tag、占位节点先换成你自己的），以「Custom config」类型导入。官方原话是这种配置「无兼容性保证」，导入后务必实测一遍；不行就回路线 1。
+3. 注意：千万别把普通 Xray 配置当**订阅**导进 Exclave——它当订阅时只解析节点、routing 会被直接丢弃。
 
 ### 要不要装证书（MITM）
 这一家不用装证书：去广告是路由层按域名分类拦的。
@@ -51,7 +72,7 @@
 - **节点不进组**：这一家没有「组」的概念，不存在这个问题；节点只有「当前选中」一个。
 - **某个网站打不开**：在路由里把它的域名从拦截/代理段挪到直连段试，或临时切全局直连验证是不是被广告分类误拦。
 
-## 分组默认表（目标值 = FlClash v3.4；本家族只能部分实现，出入见表下）
+## 分组默认表（目标值 = FlClash v3.8；本家族只能部分实现，出入见表下）
 
 | 分组 | FlClash v3.4 默认 | 在 Xray 家族里实际是什么样 |
 |---|---|---|
@@ -116,3 +137,29 @@ v2rayNG/V2rayN 里所有走代理的服务共用你当前选中的那一个节�
 | v2fly geosite/geoip 官方分类库 | 全部服务分类（openai、youtube、category-ads-all 广告分类等）和国内外 IP 判断，由 APP 内置/更新 | 不用 | https://github.com/v2fly/domain-list-community 与 https://github.com/v2fly/geoip |
 
 这一家没有插件/重写生态，**没有插件清单**；去广告就靠 geosite 的广告分类，如实说明。规则文件的写法对照的是 v2rayNG 官方仓库自带的预置路由文件格式（2dust/v2rayNG 仓库 assets 里的 custom_routing_white）。
+
+## 与 FlClash 基准版逐项对账（v3.7 功能清单，默认口径为 2026-12-08 新口径）
+
+基准 = `mihomo/FlClash_override.js` 的完整功能清单，共 19 项。✓ = 有；◐ = 部分有 / 等价形式 / 有差距（差距写在说明里）；✗ = 机制上落不了（原因写明）。不许整块含糊——逐项如下：
+
+| # | 基准项 | 本家族 | 说明 |
+|---|---|---|---|
+| 1 主组六件 | ✗ | Xray 路由没有分组体系：全部代理流量只能交给「当前选中的那一个节点」，主组/服务组/地区组都无处落——这是本家族与基准的根本差距，不假装等效 |
+| 2 地区组 | ✗ | 同上；想换地区只能手动换当前节点，所有服务一起换 |
+| 3 属性组 | ✗ | 同上 |
+| 4 服务组 18 个 | ✗ | 同上；规则只能给每个服务定 proxy/direct/block 三种去向，不能各指一个地区 |
+| 5 顺位链 | ✗ | 没有分组、没有顺位链 |
+| 6 默认口径（2026-12-08 新口径） | ✗ | 没有服务组，默认口径无处落 |
+| 7 家宽规矩 | ✗ | 没有自动组，家宽与其他节点一样靠手动选当前节点 |
+| 8 分流规则细目 | ◐ | 25 条路由规则按 geosite 分类承载服务分流（AI/YouTube/流媒体/社交等该走代理的走代理、国内直连、广告拦截），覆盖面对齐；但 AI 的逐条域名清单由分类数据承载，且所有代理服务共用一个出口 |
+| 9 去广告 ACL4SSR 四件套 | ✗ | 没有 Xray 路由形式 |
+| 10 去广告 秋风 AWAvenue | ✗ | 没有 Xray 路由形式 |
+| 11 内置广告分类 + 可切换放行 | ◐ | 内置分类 ✓（geosite category-ads-all 在路由层拦截，不用证书）；没有分组，被误拦不能一键放行，要改规则 |
+| 12 DNS 加密+分流解析 | ◐ | 只有完整配置 xray-full-config.json 带（DoH 分流：国内/国外分开解析）；纯路由包（v2rayNG/V2rayN 导入版）不含 DNS，靠 APP 与系统设置 |
+| 13 fake-ip + 兼容名单 | ✗ | Xray 的 fakedns 本包未启用；兼容名单无对应物 |
+| 14 嗅探 | ◐ | 完整配置的入站 sniffing 已开 ✓；纯路由包靠 v2rayNG/V2rayN 在 APP 设置里开嗅探（README 有指引） |
+| 15 TCP 并发 + unified-delay + 客户端指纹 | ✗ | Mux 连接复用等是 APP 设置项，不在本包内（README 有指引去哪开） |
+| 16 profile 持久化 | ✗ | 无对应物 |
+| 17 测速节奏 | ✗ | 测速是 APP 自身功能，路由包管不了 |
+| 18 订阅信息条目过滤 | ✗ | 无对应物（节点由 APP 的订阅管理负责） |
+| 19 链式前置组保留 | ✗ | 无对应物 |
