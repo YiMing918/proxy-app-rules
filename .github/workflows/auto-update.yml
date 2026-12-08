@@ -28,6 +28,12 @@ jobs:
         with:
           python-version: "3.12"
 
+      # 自检的 YAML 解析子项要用 PyYAML：显式装钉版，不许再靠 runner 环境碰运气
+      # （2026-12-08 缺这个包连败 4 轮）。check.py 本身已做降级兜底，这里装上是
+      # 为了让解析校验全量跑，而不是每轮降级跳过。
+      - name: 安装自检依赖（PyYAML 钉版）
+        run: python3 -m pip install "pyyaml==6.0.2"
+
       - name: 同步上游钉版
         id: update
         env:
