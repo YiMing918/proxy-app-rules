@@ -1,4 +1,8 @@
-// FlClash 覆写脚本 - qi 全功能版 v3.8 (省额度版, 基于 v3.7 改)
+// FlClash 覆写脚本 - qi 全功能版 v3.9 (省额度版, 基于 v3.7 改)
+// v3.9: 只改兜底口径一处 (站长 2026-12-08 追加): 「🐟 漏网之鱼」组默认改压
+//       「🚀 节点选择」打头——没被任何规则接住的国外流量一律走总开关,
+//       不再默认落到「♻️ 自动选择」。国内段 (GEOSITE/GEOIP CN) 仍直连。
+//       分组构成、其余默认、规则、DNS、测速节奏与 v3.8 完全一致。
 // v3.8: 只改各服务组的默认指向(站长 2026-12-08 定, 全家族同步): AI 主用/顺位都=美国;
 //       YouTube/流媒体/社交 主用=🚀 节点选择、顺位头=日本; Google/Telegram/游戏
 //       主用与顺位头都=🚀 节点选择; GitHub/测速 默认=🚀 节点选择; 支付/加密货币
@@ -277,7 +281,7 @@ function main(config) {
   });
   groups.push({ name: "🛑 广告拦截", type: "select", proxies: ["REJECT", "DIRECT"] });
   groups.push({ name: "🍃 应用净化", type: "select", proxies: ["REJECT", "DIRECT"] });
-  groups.push({ name: FINAL, type: "select", proxies: mainOptions.slice() });
+  groups.push({ name: FINAL, type: "select", proxies: [MAIN].concat(mainOptions) });
 
   // ---------- 保留链式代理依赖的原始分组 ----------
   // 有些订阅的家宽等节点是链式节点(dialer-proxy 先经前置组再出去),
