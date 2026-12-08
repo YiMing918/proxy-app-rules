@@ -1,6 +1,6 @@
-// Bettbox 覆写脚本 - 与 FlClash 版 v3.7 同一套规则的 Bettbox 专用版
+// Bettbox 覆写脚本 - 与 FlClash 版 v3.8 同一套规则的 Bettbox 专用版
 // 内容与 proxy-app-rules 仓 mihomo/FlClash_override.js v3.7 逐字一致:
-// 同样的地区分组 + AI/YouTube 等功能分组、同样的去广告与分流规则引用
+// 同样的地区分组与 2026-12-08 新默认口径 + AI/YouTube 等功能分组、同样的去广告与分流规则引用
 // (ACL4SSR/秋风钉版与现行一致)、同样的 DNS 与测速设置;两条硬规矩也在:
 // (1) 精细分流组默认走「·顺位」故障转移链,默认地区没节点自动顺位,
 //     链只是默认不是锁,组里随时可手动改选;
@@ -177,9 +177,10 @@ function main(config) {
   // 默认地区是链首, 没节点自动顺位往下, 链尾压自动选择; 链只是默认不是锁——
   // 组里照旧列全: 默认地区、总开关、自动组、全部地区、附加组、手动选择,
   // 用户随时可改选任何一个。无地区默认的组(FCM/测速/哔哩/苹果/微软/远控等)与 v3.4 一致。
-  function svcOptions(preferred, chainName) {
+  function svcOptions(preferred, chainName, lead) {
     var list = [];
     function push(x) { if (x && list.indexOf(x) < 0) list.push(x); }
+    if (lead) push(lead);
     if (chainName) push(chainName);
     (preferred || []).forEach(function (p) {
       if (p === "DIRECT" || p === MAIN || p === AUTO || p === FALLBACK || p === MANUAL ||
@@ -196,19 +197,19 @@ function main(config) {
   var CHAIN_TAIL = ["🇲🇾 马来西亚", "🇹🇭 泰国", "🇻🇳 越南", "🇮🇩 印尼", "🇵🇭 菲律宾", "🇮🇳 印度", "🇦🇺 澳大利亚", "🇨🇦 加拿大", "🇬🇧 英国", "🇩🇪 德国", "🇫🇷 法国", "🇳🇱 荷兰", "🇷🇺 俄罗斯", "🇹🇷 土耳其", "🇧🇷 巴西"];
   var chainDefs = {
     "🤖 AI服务":   ["🇺🇸 美国", "🇸🇬 新加坡", "🇹🇼 台湾", "🇯🇵 日本", "🇭🇰 香港", "🇰🇷 韩国"],
-    "📺 YouTube":  ["🇭🇰 香港", "🇯🇵 日本", "🇸🇬 新加坡", "🇺🇸 美国", "🇹🇼 台湾", "🇰🇷 韩国"],
-    "🔍 Google服务": ["🇭🇰 香港", "🇸🇬 新加坡", "🇺🇸 美国", "🇹🇼 台湾", "🇯🇵 日本", "🇰🇷 韩国"],
-    "✈️ Telegram": ["🇸🇬 新加坡", "🇺🇸 美国", "🇹🇼 台湾", "🇯🇵 日本", "🇭🇰 香港", "🇰🇷 韩国"],
-    "🎬 流媒体":   ["🇸🇬 新加坡", "🇺🇸 美国", "🇹🇼 台湾", "🇯🇵 日本", "🇭🇰 香港", "🇰🇷 韩国"],
-    "🎮 游戏平台": ["🇯🇵 日本", "🇸🇬 新加坡", "🇺🇸 美国", "🇹🇼 台湾", "🇭🇰 香港", "🇰🇷 韩国"],
-    "📱 社交媒体": ["🇸🇬 新加坡", "🇺🇸 美国", "🇹🇼 台湾", "🇯🇵 日本", "🇭🇰 香港", "🇰🇷 韩国"],
+    "📺 YouTube":  ["🇯🇵 日本", "🇭🇰 香港", "🇸🇬 新加坡", "🇺🇸 美国", "🇹🇼 台湾", "🇰🇷 韩国"],
+    "🔍 Google服务": ["🚀 节点选择", "🇭🇰 香港", "🇸🇬 新加坡", "🇺🇸 美国", "🇹🇼 台湾", "🇯🇵 日本", "🇰🇷 韩国"],
+    "✈️ Telegram": ["🚀 节点选择", "🇸🇬 新加坡", "🇺🇸 美国", "🇹🇼 台湾", "🇯🇵 日本", "🇭🇰 香港", "🇰🇷 韩国"],
+    "🎬 流媒体":   ["🇯🇵 日本", "🇸🇬 新加坡", "🇺🇸 美国", "🇹🇼 台湾", "🇯🇵 日本", "🇭🇰 香港", "🇰🇷 韩国"],
+    "🎮 游戏平台": ["🚀 节点选择", "🇯🇵 日本", "🇸🇬 新加坡", "🇺🇸 美国", "🇹🇼 台湾", "🇭🇰 香港", "🇰🇷 韩国"],
+    "📱 社交媒体": ["🇯🇵 日本", "🇸🇬 新加坡", "🇺🇸 美国", "🇹🇼 台湾", "🇯🇵 日本", "🇭🇰 香港", "🇰🇷 韩国"],
     "💰 支付平台": ["🇺🇸 美国", "🇸🇬 新加坡", "🇹🇼 台湾", "🇯🇵 日本", "🇭🇰 香港", "🇰🇷 韩国"],
-    "₿ 加密货币": ["🇸🇬 新加坡", "🇺🇸 美国", "🇹🇼 台湾", "🇯🇵 日本", "🇭🇰 香港", "🇰🇷 韩国"]
+    "₿ 加密货币": ["🇺🇸 美国", "🇸🇬 新加坡", "🇹🇼 台湾", "🇯🇵 日本", "🇭🇰 香港", "🇰🇷 韩国"]
   };
   function chainGroup(svcName) {
     var members = [];
     chainDefs[svcName].concat(CHAIN_TAIL).forEach(function (r) {
-      if (regionSelectors.indexOf(r) >= 0 && members.indexOf(r) < 0) members.push(r);
+      if ((r === MAIN || regionSelectors.indexOf(r) >= 0) && members.indexOf(r) < 0) members.push(r);
     });
     members.push(AUTO);
     return {
@@ -217,18 +218,18 @@ function main(config) {
     };
   }
   var serviceGroups = [
-    { name: "🤖 AI服务", proxies: svcOptions(["🇺🇸 美国"], "🤖 AI服务·顺位") },
-    { name: "📺 YouTube", proxies: svcOptions(["🇭🇰 香港", "🇯🇵 日本"], "📺 YouTube·顺位") },
-    { name: "🔍 Google服务", proxies: svcOptions(["🇭🇰 香港"], "🔍 Google服务·顺位") },
+    { name: "🤖 AI服务", proxies: svcOptions(["🇺🇸 美国"], "🤖 AI服务·顺位", "🇺🇸 美国") },
+    { name: "📺 YouTube", proxies: svcOptions(["🇯🇵 日本", "🇭🇰 香港"], "📺 YouTube·顺位", MAIN) },
+    { name: "🔍 Google服务", proxies: svcOptions(["🇭🇰 香港"], "🔍 Google服务·顺位", MAIN) },
     { name: "🔔 FCM推送", proxies: svcOptions([FALLBACK]) },
-    { name: "✈️ Telegram", proxies: svcOptions(["🇸🇬 新加坡"], "✈️ Telegram·顺位") },
-    { name: "🎬 流媒体", proxies: svcOptions(["🇸🇬 新加坡", "🇺🇸 美国"], "🎬 流媒体·顺位") },
-    { name: "🎮 游戏平台", proxies: svcOptions(["🇯🇵 日本"], "🎮 游戏平台·顺位") },
-    { name: "🐙 GitHub", proxies: svcOptions([AUTO]) },
-    { name: "📱 社交媒体", proxies: svcOptions(["🇸🇬 新加坡"], "📱 社交媒体·顺位") },
-    { name: "💰 支付平台", proxies: svcOptions(["🇺🇸 美国"], "💰 支付平台·顺位") },
-    { name: "₿ 加密货币", proxies: svcOptions(["🇸🇬 新加坡"], "₿ 加密货币·顺位") },
-    { name: "⏩ 测速", proxies: svcOptions(["DIRECT"]) },
+    { name: "✈️ Telegram", proxies: svcOptions(["🇸🇬 新加坡"], "✈️ Telegram·顺位", MAIN) },
+    { name: "🎬 流媒体", proxies: svcOptions(["🇯🇵 日本", "🇸🇬 新加坡"], "🎬 流媒体·顺位", MAIN) },
+    { name: "🎮 游戏平台", proxies: svcOptions(["🇯🇵 日本"], "🎮 游戏平台·顺位", MAIN) },
+    { name: "🐙 GitHub", proxies: svcOptions([MAIN]) },
+    { name: "📱 社交媒体", proxies: svcOptions(["🇯🇵 日本", "🇸🇬 新加坡"], "📱 社交媒体·顺位", MAIN) },
+    { name: "💰 支付平台", proxies: svcOptions(["🇺🇸 美国"], "💰 支付平台·顺位", "🇺🇸 美国") },
+    { name: "₿ 加密货币", proxies: svcOptions(["🇺🇸 美国"], "₿ 加密货币·顺位", "🇺🇸 美国") },
+    { name: "⏩ 测速", proxies: svcOptions([MAIN, "DIRECT"]) },
     { name: "📺 哔哩哔哩", proxies: svcOptions(["DIRECT"]) },
     { name: "🍎 苹果服务", proxies: svcOptions(["DIRECT"]) },
     { name: "Ⓜ️ 微软服务", proxies: svcOptions(["DIRECT"]) },
