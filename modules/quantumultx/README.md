@@ -1,0 +1,37 @@
+# Quantumult X 重写：YM 净化模块（去广告合集）
+
+## 标注三样
+
+- **原作者**：app2smile（全部脚本与原始单 App 重写）
+- **去哪里拿**：来源仓 https://github.com/app2smile/rules （QX 原版在其 `module/` 目录的 `*-qx.conf`，其余 App 的原版在 `plugin/` 目录）；我们仓的合并版永久链接：
+  - `https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/quantumultx/YM-AdClean.conf`
+  - 备用：`https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/quantumultx/YM-AdClean.conf`
+- **怎么用**：见下面步骤。广告联盟/Bilibili/贴吧/YouTube 用作者的 QX 原版条目；知乎/起点/腾讯新闻/游戏时光作者没出 QX 版，由 YM 按 QX 语法从作者 Loon 版逐条转换，匹配规则与脚本地址一字未改。
+
+## 装（两种任选）
+
+**法一（推荐，自动更新）**：编辑你的 QX 配置，在 `[rewrite_remote]` 段加一行：
+```
+https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/quantumultx/YM-AdClean.conf, tag=YM净化模块, update-interval=86400, opt-parser=false, enabled=true
+```
+文件第一行的 `hostname = …` 会被 QX 当作这组重写的 MitM 名单自动并入（QX 远程重写的既定格式，与作者原版同写法）。
+
+**法二（本地粘贴）**：把本文件里 `hostname =` 那一行贴进你配置的 `[mitm]` 段，其余重写行贴进 `[rewrite_local]` 段。
+
+然后：QX → 设置 → MitM → 生成并信任证书。**不装证书，脚本类去广告一条都不会生效。**
+
+**成功标志**：打开 Bilibili/知乎，冷启动没有开屏广告、信息流里没有广告卡片。
+
+## 里面有什么（10 条脚本）
+
+广告联盟（穿山甲/优量汇/快手联盟）、Bilibili（开屏/推荐/动态/播放页）、贴吧（开屏/列表/详情/悬浮）、知乎（开屏/悬浮框/推荐）、起点（开屏/导读/弹窗）、腾讯新闻（开屏/列表/专题）、YouTube（首页/播放页推荐，非贴片广告）、游戏时光（开屏）。
+
+## hostname 说明
+
+文件开头 `hostname =` 共 13 个域名，即各 App 的接口域名。游戏时光那条是 http 明文接口，不在名单里、也不需要。贴吧/知乎的域名级广告拦截在本仓主配置 `QuantumultX.conf` 的规则集里已有，本文件只补脚本净化，两边别互相删。
+
+## 常见坑
+
+- **起点去广告时好时坏**：原作者提醒，QX 要全程开着代理用起点，中途关过容易失效；真失效了删掉起点重装（原作者原话）。
+- **腾讯新闻/游戏时光开屏还在**：开屏广告有本地缓存，重装一次 App 才清得掉。
+- **某个 App 更新后广告回来了**：脚本在作者仓里实时加载，作者更新后自动跟随。
