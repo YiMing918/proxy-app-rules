@@ -96,6 +96,7 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 | [loon/](loon/README.md) | Loon 完整配置（预置秋风去广告插件） |
 | [quantumultx/](quantumultx/README.md) | 圈 X 完整配置（预置去广告分流 + 重写） |
 | [xray/](xray/README.md) | v2rayNG / V2rayN 路由 + 完整 Xray 配置（FoXray/Streisand）+ Exclave 两件套 |
+| [modules/](modules/README.md) | **YM 模块集（净化层）**：Surge/Loon/Quantumult X/Shadowrocket/Stash 各一份去广告合集模块（8 个 App 的开屏/信息流广告脚本净化，原作者 app2smile，YM 整理标注）；主配置管分流、模块管净化，需开 MITM 证书 |
 
 ## 📏 三条硬规矩（全套统一）
 
