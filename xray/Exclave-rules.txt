@@ -1,0 +1,80 @@
+Exclave 逐条建规则清单（共 25 条，顺序即优先级，从上往下建）
+建法：Exclave → Route → 右上角 + 新建规则；域名栏一行一条粘（带 domain:/geosite:/full: 前缀的原样粘），
+IP 栏同理（geoip: 开头）；动作（outbound）按每条标注选 PROXY / BYPASS（直连）/ BLOCK（拦截）。
+前提：先在 Route - Manage route assets 里备好 geosite.dat / geoip.dat。
+
+1. 去广告（geosite 内置广告分类） → BLOCK（拦截）
+   域名： geosite:category-ads-all
+2. 局域网 IP 直连 → BYPASS（直连）
+   IP： geoip:private
+3. 局域网域名直连 → BYPASS（直连）
+   域名： geosite:private
+4. AI 服务走代理 → PROXY（走代理）
+   域名： domain:openai.com
+   域名： domain:chatgpt.com
+   域名： domain:oaistatic.com
+   域名： domain:anthropic.com
+   域名： domain:claude.ai
+   域名： domain:perplexity.ai
+   域名： domain:x.ai
+   域名： domain:grok.com
+   域名： domain:poe.com
+   域名： domain:deepseek.com
+   域名： geosite:openai
+   域名： geosite:category-ai-!cn
+5. YouTube 走代理 → PROXY（走代理）
+   域名： geosite:youtube
+6. FCM 推送走代理 → PROXY（走代理）
+   域名： full:mtalk.google.com
+   域名： domain:fcm.googleapis.com
+7. Google 走代理 → PROXY（走代理）
+   域名： geosite:google
+8. Telegram 走代理（域名） → PROXY（走代理）
+   域名： geosite:telegram
+9. Telegram 走代理（IP） → PROXY（走代理）
+   IP： geoip:telegram
+10. 流媒体走代理 → PROXY（走代理）
+   域名： geosite:netflix
+   域名： geosite:disney
+   域名： geosite:hbo
+   域名： geosite:spotify
+   域名： keyword:emby
+11. GitHub 走代理 → PROXY（走代理）
+   域名： geosite:github
+12. Steam 下载直连 → BYPASS（直连）
+   域名： domain:steamcontent.com
+   域名： domain:steamstatic.com
+13. 游戏平台走代理 → PROXY（走代理）
+   域名： geosite:steam
+14. 社交媒体走代理 → PROXY（走代理）
+   域名： geosite:twitter
+   域名： geosite:facebook
+   域名： geosite:instagram
+   域名： geosite:tiktok
+15. 支付走代理 → PROXY（走代理）
+   域名： geosite:paypal
+16. 加密货币走代理 → PROXY（走代理）
+   域名： geosite:category-cryptocurrency
+17. 测速直连 → BYPASS（直连）
+   域名： domain:speedtest.net
+   域名： domain:ookla.com
+   域名： keyword:speedtest
+18. 哔哩哔哩直连 → BYPASS（直连）
+   域名： geosite:bilibili
+19. 苹果服务直连 → BYPASS（直连）
+   域名： geosite:apple
+20. 微软服务直连 → BYPASS（直连）
+   域名： geosite:microsoft
+21. 远程控制直连 → BYPASS（直连）
+   域名： domain:teamviewer.com
+   域名： domain:anydesk.com
+   域名： domain:todesk.com
+22. 国内域名直连 → BYPASS（直连）
+   域名： geosite:cn
+23. 国内 IP 直连 → BYPASS（直连）
+   IP： geoip:cn
+24. 国外域名走代理 → PROXY（走代理）
+   域名： geosite:geolocation-!cn
+25. 漏网之鱼（其余全部走代理） → PROXY（走代理）
+   端口： 0-65535
+   网络： tcp,udp
