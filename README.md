@@ -2,7 +2,7 @@
 
 **一套分流规则，全平台代理 APP 通用。** 分组默认、去广告、网速优化全部预置好——按你的 APP 挑一份文件导入，再导入你自己的节点订阅，就能用。不用懂规则语法，不用自己拼配置。
 
-![覆盖 APP](https://img.shields.io/badge/覆盖_APP-18-blue) ![家族](https://img.shields.io/badge/家族-7-green) ![规则来源](https://img.shields.io/badge/规则来源-官方_+_知名维护源-orange)
+![覆盖 APP](https://img.shields.io/badge/覆盖_APP-22-blue) ![家族](https://img.shields.io/badge/家族-9-green) ![规则来源](https://img.shields.io/badge/规则来源-官方_+_知名维护源-orange)
 
 > 本仓库只提供**配置文件**，不提供任何节点、订阅或账号。节点请用你自己的订阅。
 
@@ -13,6 +13,14 @@ https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/FlClash_over
 ```
 
 FlClash →「覆写」→「通过 URL 导入」粘贴上面这条即可。脚本有新版时，在覆写页对它点一次**「通过URL重新获取」**——链接永远不变，不用换。
+
+## ⭐ Bettbox 永久链接
+
+```
+https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/Bettbox_override.js
+```
+
+Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、形式按 Bettbox 约定，已实测可跑）。备用域名：把 `gcore` 换成 `cdn`，同一份文件。导入步骤见 [mihomo/README.md](mihomo/README.md) 的 Bettbox 小节。
 
 ## 🚀 快速开始（三步）
 
@@ -29,12 +37,15 @@ FlClash →「覆写」→「通过 URL 导入」粘贴上面这条即可。脚�
 | APP | 用哪个文件 | 一键链接 | 详细说明 |
 |---|---|---|---|
 | FlClash | mihomo/FlClash_override.js（覆写脚本） | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/FlClash_override.js | [mihomo/README.md](mihomo/README.md) |
+| Bettbox | mihomo/Bettbox_override.js（专用覆写脚本） | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/Bettbox_override.js | [mihomo/README.md](mihomo/README.md) |
 | Clash Meta for Android | mihomo/mihomo-universal.yaml | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/mihomo-universal.yaml | [mihomo/README.md](mihomo/README.md) |
 | Surfboard | surge/Surge.conf | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/surge/Surge.conf | [surge/README.md](surge/README.md) |
-| Karing | sing-box/sing-box-config.json | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/sing-box/sing-box-config.json | [sing-box/README.md](sing-box/README.md) |
-| Hiddify | sing-box/sing-box-config.json | 同上 | [sing-box/README.md](sing-box/README.md) |
-| NekoBox | sing-box/sing-box-config.json | 同上 | [sing-box/README.md](sing-box/README.md) |
+| sing-box 官方端（SFA） | sing-box/sing-box-config.json | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/sing-box/sing-box-config.json | [sing-box/README.md](sing-box/README.md) |
+| NekoBox | sing-box/nekobox-config.json（专用变体，走自定义配置） | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/sing-box/nekobox-config.json | [sing-box/README.md](sing-box/README.md) |
+| Hiddify | sing-box/sing-box-config.json（须开 Enable Full Config） | 同 SFA | [sing-box/README.md](sing-box/README.md) |
+| Karing | 只取节点（完整配置它不执行，分流在 App 内按默认总表建组） | — | [sing-box/README.md](sing-box/README.md) |
 | v2rayNG | xray/v2rayNG-V2rayN-routing.json | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/v2rayNG-V2rayN-routing.json | [xray/README.md](xray/README.md) |
+| Exclave | xray/Exclave-rules.txt（逐条建）或 xray/Exclave-custom-config.json | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/Exclave-rules.txt | [xray/README.md](xray/README.md) |
 
 ### 苹果（iOS / iPadOS）
 
@@ -44,26 +55,31 @@ FlClash →「覆写」→「通过 URL 导入」粘贴上面这条即可。脚�
 | Loon | loon/Loon.conf | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/loon/Loon.conf | [loon/README.md](loon/README.md) |
 | Quantumult X（圈 X） | quantumultx/QuantumultX.conf | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/quantumultx/QuantumultX.conf | [quantumultx/README.md](quantumultx/README.md) |
 | Surge | surge/Surge.conf | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/surge/Surge.conf | [surge/README.md](surge/README.md) |
-| Stash | mihomo/mihomo-universal.yaml | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/mihomo-universal.yaml | [mihomo/README.md](mihomo/README.md) |
-| Streisand | sing-box/sing-box-config.json | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/sing-box/sing-box-config.json | [sing-box/README.md](sing-box/README.md) |
-| FoXray | xray/xray-routing.json（路由段，需拼完整配置） | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/xray-routing.json | [xray/README.md](xray/README.md) |
-| Karing / Hiddify | sing-box/sing-box-config.json | 同 Streisand | [sing-box/README.md](sing-box/README.md) |
+| Stash | stash/Stash.yaml（专用版，勿用 mihomo 通用版） | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/stash/Stash.yaml | [stash/README.md](stash/README.md) |
+| Streisand | xray/xray-full-config.json（完整 Xray 配置） | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/xray-full-config.json | [xray/README.md](xray/README.md) |
+| FoXray | xray/xray-full-config.json（完整 Xray 配置） | 同 Streisand | [xray/README.md](xray/README.md) |
+| sing-box 官方端（SFI） | sing-box/sing-box-config.json | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/sing-box/sing-box-config.json | [sing-box/README.md](sing-box/README.md) |
+| Hiddify | sing-box/sing-box-config.json（须开 Enable Full Config） | 同 SFI | [sing-box/README.md](sing-box/README.md) |
+| Karing | 只取节点（分流在 App 内按默认总表建组） | — | [sing-box/README.md](sing-box/README.md) |
 
 ### 电脑
 
 | APP | 用哪个文件 | 一键链接 | 详细说明 |
 |---|---|---|---|
-| Clash Verge Rev | mihomo/mihomo-universal.yaml | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/mihomo-universal.yaml | [mihomo/README.md](mihomo/README.md) |
-| Mihomo Party | mihomo/mihomo-universal.yaml | 同上 | [mihomo/README.md](mihomo/README.md) |
+| FlClash | mihomo/FlClash_override.js（覆写脚本） | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/FlClash_override.js | [mihomo/README.md](mihomo/README.md) |
+| Clash Verge Rev | mihomo/mihomo-universal.yaml（或 FlClash_override.js 当扩展脚本） | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/mihomo-universal.yaml | [mihomo/README.md](mihomo/README.md) |
+| Mihomo Party | mihomo/mihomo-universal.yaml（或 FlClash_override.js 当 JS 覆写） | 同上 | [mihomo/README.md](mihomo/README.md) |
+| sing-box 官方端 | sing-box/sing-box-config.json | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/sing-box/sing-box-config.json | [sing-box/README.md](sing-box/README.md) |
 | V2rayN | xray/v2rayNG-V2rayN-routing.json | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/v2rayNG-V2rayN-routing.json | [xray/README.md](xray/README.md) |
-| Karing / Hiddify | sing-box/sing-box-config.json | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/sing-box/sing-box-config.json | [sing-box/README.md](sing-box/README.md) |
+| Hiddify | sing-box/sing-box-config.json（须开 Enable Full Config） | 同上 | [sing-box/README.md](sing-box/README.md) |
+| Karing | 只取节点（分流在 App 内按默认总表建组） | — | [sing-box/README.md](sing-box/README.md) |
 | Surge（Mac） | surge/Surge.conf | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/surge/Surge.conf | [surge/README.md](surge/README.md) |
 
 ### 软路由
 
 | APP | 用哪个文件 | 一键链接 | 详细说明 |
 |---|---|---|---|
-| OpenClash | mihomo/mihomo-universal.yaml | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/mihomo-universal.yaml | [mihomo/README.md](mihomo/README.md) |
+| OpenClash | mihomo/mihomo-universal.yaml（整份，推荐）或 openclash/openclash-rules-module.yaml（覆写模块） | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/mihomo-universal.yaml | [openclash/README.md](openclash/README.md) |
 
 老版 v2rayNG 还有一份三栏粘贴版：`xray/v2rayNG-custom-rules.txt`（链接：https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/v2rayNG-custom-rules.txt ）。
 
@@ -71,42 +87,46 @@ FlClash →「覆写」→「通过 URL 导入」粘贴上面这条即可。脚�
 
 | 文件夹 | 是什么 |
 |---|---|
-| [mihomo/](mihomo/README.md) | FlClash 覆写脚本（永久链接）+ mihomo 通用 YAML，Clash 系全家共用 |
-| [sing-box/](sing-box/README.md) | sing-box 一份 JSON 通吃 SFA / Karing / Hiddify / NekoBox / Streisand |
+| [mihomo/](mihomo/README.md) | FlClash 覆写脚本（永久链接）+ Bettbox 专用脚本 + mihomo 通用 YAML，Clash 系全家共用 |
+| [sing-box/](sing-box/README.md) | sing-box 主配置（SFA/SFI/Hiddify）+ NekoBox 专用变体；Karing 只取节点（文件里写明） |
+| [stash/](stash/README.md) | Stash 专用配置（按 Stash 方言裁剪，勿用 mihomo 通用版） |
+| [openclash/](openclash/README.md) | OpenClash 覆写模块（整份 YAML 当配置是推荐路线） |
 | [surge/](surge/README.md) | Surge 配置，Surfboard 可直接导入 |
 | [shadowrocket/](shadowrocket/README.md) | 小火箭完整配置 |
 | [loon/](loon/README.md) | Loon 完整配置（预置秋风去广告插件） |
 | [quantumultx/](quantumultx/README.md) | 圈 X 完整配置（预置去广告分流 + 重写） |
-| [xray/](xray/README.md) | v2rayNG / V2rayN 路由 + Xray 原生路由段 |
+| [xray/](xray/README.md) | v2rayNG / V2rayN 路由 + 完整 Xray 配置（FoXray/Streisand）+ Exclave 两件套 |
 
 ## 📏 两条硬规矩（全套统一）
 
 **规矩一：默认地区没节点，会自动顺位，不会让组空着。**
-每个用途组的第一顺位只是「默认」，不是唯一。比如 YouTube 默认香港，但你的订阅里一个香港节点都没有时，组不会失效——它默认走一条「顺位兜底链」：香港 → 日本 → 新加坡 → 美国 → 台湾 → 韩国 → 其余各地区 → 自动选择（压尾）。链上哪个地区有节点就用哪个，只要订阅里还有任何节点，这个组就有得用。其他用途组同理：先走自己的偏好地区（AI 美国打头、流媒体 新加坡→美国），再按统一顺序补位，最后压自动选择。
+每个用途组的第一顺位只是「默认」，不是唯一。比如某个组默认指向的地区在你的订阅里一个节点都没有时，组不会失效——组里备着一条「顺位兜底链」可以走：链首按各组口径定（见下面默认总表），后面接 日本/香港/新加坡/美国/台湾/韩国 → 其余各地区 → 自动选择（压尾）。链上哪个地区有节点就用哪个，只要订阅里还有任何节点，这个组就有得用。各用途组的默认指向与链首已按 2026-12-08 新口径统一（见下面默认总表）。
 **但这只是默认行为，没有锁死**：点开任何用途组，所有地区组都列全了，随时能自己改选任何地区组或具体节点，改完立即生效。
 
 **规矩二：家宽节点只许手动，绝不自动。**
 名字里带「家宽 / 住宅 / 家庭宽带 / Residential」的节点，只出现在「🏠 家宽节点」这一个组里（纯手动选）。所有自动组——自动选择、故障转移、负载均衡、每一个地区组——都把它们剔干净了。原因：免费家宽上一秒能用、下一秒超时，混进自动组会把测速和自动切换全带乱。需要家宽时自己去家宽组里点开用。
 
-> 两条规矩在各家族的落地程度不一样（有的家族机制上做不到满格），差异如实写在下面「各家族出入」和各家族 README 里，不假装等效。FlClash 覆写脚本已升 v3.7，两条规矩全部对齐（顺位链作默认第一位、家宽只在手动组）；mihomo 通用 YAML 同样已按新规矩落地。
+> 两条规矩在各家族的落地程度不一样（有的家族机制上做不到满格），差异如实写在下面「各家族出入」和各家族 README 里，不假装等效。FlClash 覆写脚本已升 v3.8（默认口径按 2026-12-08 新口径，两条规矩全部对齐：顺位链作兜底、家宽只在手动组）；其余家族逐项对账见各家族 README 末尾。
 
-## 🎛️ 分组默认总表（全套统一，源头是 FlClash v3.7）
+## 🎛️ 分组默认总表（全套统一，2026-12-08 新口径，源头是 FlClash v3.8）
+
+> 2026-12-08 起的新口径：AI 主用与顺位都 = 美国；YouTube / 流媒体 / 社交 主用 = 🚀 节点选择、顺位头 = 日本；Google / Telegram / 游戏 主用与顺位头都 = 🚀 节点选择；GitHub / 测速 默认 = 🚀 节点选择；支付 / 加密货币 默认 = 美国。这些都只是默认值，在客户端手动改选后以你的选择为准，不锁死。每个家族与基准（FlClash 覆写脚本）的逐项对账在各家族 README 末尾的「逐项对账」表里，缺哪项、为什么、差多少都写明了。
 
 | 分组 | 默认走哪条线 | 说明 |
 |---|---|---|
 | 🚀 节点选择 | ♻️ 自动选择 | 总开关，平时不用动 |
 | 🤖 AI服务 | 🇺🇸 美国 | ChatGPT、Claude 等 |
-| 📺 YouTube | 🇭🇰 香港 | |
-| 🔍 Google服务 | 🇭🇰 香港 | |
+| 📺 YouTube | 🚀 节点选择 | |
+| 🔍 Google服务 | 🚀 节点选择 | |
 | 🔔 FCM推送 | 🛡️ 故障转移 | 安卓推送通道，坏了自动换下一个 |
-| ✈️ Telegram | 🇸🇬 新加坡 | |
-| 🎬 流媒体 | 🇸🇬 新加坡 | Netflix、Disney+、HBO、Spotify、Emby |
-| 🎮 游戏平台 | 🇯🇵 日本 | Steam 等（Steam 下载本身直连） |
-| 🐙 GitHub | ♻️ 自动选择 | |
-| 📱 社交媒体 | 🇸🇬 新加坡 | X、Facebook、Instagram、TikTok |
+| ✈️ Telegram | 🚀 节点选择 | |
+| 🎬 流媒体 | 🚀 节点选择 | Netflix、Disney+、HBO、Spotify、Emby |
+| 🎮 游戏平台 | 🚀 节点选择 | Steam 等（Steam 下载本身直连） |
+| 🐙 GitHub | 🚀 节点选择 | |
+| 📱 社交媒体 | 🚀 节点选择 | X、Facebook、Instagram、TikTok |
 | 💰 支付平台 | 🇺🇸 美国 | PayPal 等（以账号注册地为准） |
-| ₿ 加密货币 | 🇸🇬 新加坡 | |
-| ⏩ 测速 | 直连 | 测速网站不走代理，结果才准 |
+| ₿ 加密货币 | 🇺🇸 美国 | |
+| ⏩ 测速 | 🚀 节点选择 | 测速网站不走代理，结果才准 |
 | 📺 哔哩哔哩 | 直连 | |
 | 🍎 苹果服务 | 直连 | |
 | Ⓜ️ 微软服务 | 直连 | |
