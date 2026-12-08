@@ -100,9 +100,29 @@ def groups_conf_qx(text):
     return groups
 
 
+def groups_openclash_module(text):
+    # OpenClash 覆写模块：取 [YAML] 段，去掉键名前的 +，按普通 YAML 解析取组名
+    seg, on = [], False
+    for line in text.splitlines():
+        s = line.strip()
+        if s.startswith("["):
+            on = s == "[YAML]"
+            continue
+        if on:
+            seg.append(line)
+    import yaml
+    doc = yaml.safe_load("\n".join(seg).replace("+proxy-groups:", "proxy-groups:")
+                       .replace("+rule-providers:", "rule-providers:")
+                       .replace("+rules:", "rules:"))
+    return [g.get("name") for g in doc.get("proxy-groups", []) if g.get("name")]
+
+
 GROUP_EXTRACTORS = {
     "mihomo/mihomo-universal.yaml": groups_mihomo_yaml,
+    "stash/Stash.yaml": groups_mihomo_yaml,
+    "openclash/openclash-rules-module.yaml": groups_openclash_module,
     "sing-box/sing-box-config.json": groups_singbox,
+    "sing-box/nekobox-config.json": groups_singbox,
     "surge/Surge.conf": groups_conf_surge_style,
     "loon/Loon.conf": groups_conf_surge_style,
     "shadowrocket/Shadowrocket.conf": groups_conf_surge_style,
@@ -143,27 +163,44 @@ def check_pin_only_diff(files):
 
 
 def check_parseable():
-    try:
-        json.loads(read_work("sing-box/sing-box-config.json"))
-        print("可解析 OK：sing-box/sing-box-config.json")
-    except Exception as e:  # noqa: BLE001
-        FAILURES.append(f"sing-box 配置解析失败：{e}")
+    for path in ("sing-box/sing-box-config.json", "sing-box/nekobox-config.json",
+                 "xray/xray-full-config.json", "xray/Exclave-custom-config.json",
+                 "xray/xray-routing.json", "xray/v2rayNG-V2rayN-routing.json"):
+        try:
+            json.loads(read_work(path))
+            print(f"可解析 OK：{path}")
+        except Exception as e:  # noqa: BLE001
+            FAILURES.append(f"{path} 解析失败：{e}")
     try:
         import yaml  # noqa: F401
-        yaml.safe_load(read_work("mihomo/mihomo-universal.yaml"))
-        print("可解析 OK：mihomo/mihomo-universal.yaml")
+        for path in ("mihomo/mihomo-universal.yaml", "stash/Stash.yaml"):
+            yaml.safe_load(read_work(path))
+            print(f"可解析 OK：{path}")
+        seg, on = [], False
+        for line in read_work("openclash/openclash-rules-module.yaml").splitlines():
+            s = line.strip()
+            if s.startswith("["):
+                on = s == "[YAML]"
+                continue
+            if on:
+                seg.append(line)
+        yaml.safe_load("\n".join(seg).replace("+proxy-groups:", "proxy-groups:")
+                       .replace("+rule-providers:", "rule-providers:")
+                       .replace("+rules:", "rules:"))
+        print("可解析 OK：openclash/openclash-rules-module.yaml（[YAML] 段）")
     except ImportError:
         print("可解析：无 PyYAML，跳过 YAML 解析（钉版外零改动已保证结构不变）")
     except Exception as e:  # noqa: BLE001
-        FAILURES.append(f"mihomo YAML 解析失败：{e}")
+        FAILURES.append(f"YAML 解析失败：{e}")
     node = subprocess.run(["which", "node"], capture_output=True, text=True).stdout.strip()
     if node:
-        r = subprocess.run([node, "--check", os.path.join(ROOT, "mihomo/FlClash_override.js")],
-                           capture_output=True, text=True)
-        if r.returncode != 0:
-            FAILURES.append(f"覆写 JS 语法检查失败：{r.stderr[:300]}")
-        else:
-            print("可解析 OK：mihomo/FlClash_override.js（node --check）")
+        for path in ("mihomo/FlClash_override.js", "mihomo/Bettbox_override.js"):
+            r = subprocess.run([node, "--check", os.path.join(ROOT, path)],
+                               capture_output=True, text=True)
+            if r.returncode != 0:
+                FAILURES.append(f"覆写 JS 语法检查失败（{path}）：{r.stderr[:300]}")
+            else:
+                print(f"可解析 OK：{path}（node --check）")
 
 
 def fetch_status(url, tries=3):
