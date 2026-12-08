@@ -1,0 +1,47 @@
+#!name = YM 净化模块（去广告合集）· Loon 版
+#!desc = 8 个常用 App 去广告/去开屏：广告联盟、Bilibili、贴吧、知乎、起点、腾讯新闻、YouTube、游戏时光。需开启 MitM 并信任证书。
+#!author = YM（整理）；脚本原作者 app2smile
+#!homepage = https://github.com/YiMing918/proxy-app-rules
+# ── 出处与用法（YM 标注规格）──────────────────────────────
+# 原作者：app2smile（全部脚本与原始单 App 插件均出自该作者）
+# 来源仓：https://github.com/app2smile/rules （脚本运行时从该仓 master 分支加载，作者更新自动跟随）
+# 本文件：YM 整理（proxy-app-rules）——把作者的 8 个单 App 插件合并成一份合集，
+#         只做合并与出处标注，未改任何脚本与匹配规则；单 App 原版在来源仓 plugin/ 目录。
+#         唯一取舍：贴吧原版的「推荐页不展示视频贴」可选项未启用（默认关，想要去原版开）。
+# 我们仓永久链接：https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/loon/YM-AdClean.plugin
+# 备用域名：https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/loon/YM-AdClean.plugin
+# 怎么用：Loon → 配置 → 插件 → 右上角＋ → 粘贴上面链接 → 保存并启用；
+#         再到 设置 → MitM 里生成并信任证书（不装证书脚本类去广告不生效）。细步骤见同目录 README.md。
+# 注意：游戏时光一条是 http 明文接口，不需要证书；其余都要 MitM。
+# ────────────────────────────────────────────────────────
+
+[Rule]
+# 贴吧/知乎的广告服务器 IP 直掐（原作者 app2smile 插件原带条目）
+DOMAIN,180.76.76.200,REJECT
+IP-CIDR,180.76.76.200/32,REJECT,no-resolve
+DOMAIN,118.89.204.198,REJECT
+IP-CIDR,118.89.204.198/32,REJECT,no-resolve
+IP-CIDR6,2402:4e00:1200:ed00:0:9089:6dac:96b6/128,REJECT,no-resolve
+
+[Mitm]
+hostname = app.bilibili.com, grpc.biliapi.net, tiebac.baidu.com, api.zhihu.com, www.zhihu.com, appcloud2.zhihu.com, magev6.if.qidian.com, news.ssp.qq.com, r.inews.qq.com, youtubei.googleapis.com, api-access.pangolin-sdk-toutiao.com, mi.gdt.qq.com, open.e.kuaishou.com
+
+[Script]
+# —— 广告联盟去广告（穿山甲/优量汇/快手联盟）｜原作者 app2smile｜脚本 js/adsense.js
+http-response ^https:\\/\\/(api-access\\.pangolin-sdk-toutiao\\.com\\/api\\/ad\\/union\\/sdk\\/get_ads|open\\.e\\.kuaishou\\.com\\/rest\\/e\\/v3\\/open\\/univ$|mi\\.gdt\\.qq\\.com\\/gdt_mview\\.fcg\\?) script-path=https://raw.githubusercontent.com/app2smile/rules/master/js/adsense.js, requires-body=true, timeout=10, tag=广告联盟json
+# —— Bilibili 去广告（开屏/推荐/动态/播放页）｜原作者 app2smile｜脚本 js/bilibili-json.js、js/bilibili-proto.js
+http-response ^https:\\/\\/app\\.bilibili\\.com\\/x\\/(v2\\/(splash\\/(list|show)|feed\\/index\\?)|resource\\/show\\/tab\\/v2) script-path=https://raw.githubusercontent.com/app2smile/rules/master/js/bilibili-json.js, requires-body=true, timeout=10, tag=bili-json
+http-response ^https:\\/\\/(grpc\\.biliapi\\.net|app\\.bilibili\\.com)\\/bilibili\\.app\\.(view\\.v1\\.View\\/View|dynamic\\.v2\\.Dynamic\\/DynAll|playurl\\.v1\\.PlayURL\\/PlayView)$ script-path=https://raw.githubusercontent.com/app2smile/rules/master/js/bilibili-proto.js, requires-body=true, binary-body-mode=true, timeout=10, tag=bili-proto
+# —— 贴吧去广告（开屏/列表/详情/悬浮）｜原作者 app2smile｜脚本 js/tieba-json.js、js/tieba-proto.js
+http-response ^https?:\\/\\/(tiebac|c\\.tieba)\\.baidu\\.com\\/(c\\/(s\\/sync|f\\/(ad\\/getSplashAd|frs\\/(page|threadlist|generalTabList)|pb\\/(pic)?page|excellent\\/personalized))$|tiebaads\\/commonbatch\\?) script-path=https://raw.githubusercontent.com/app2smile/rules/master/js/tieba-json.js, requires-body=true, timeout=10, tag=贴吧json
+http-response ^https?:\\/\\/(tiebac|c\\.tieba)\\.baidu\\.com\\/c\\/(b\\/ad\\/adBid|f\\/(frs\\/(page|threadlist|generalTabList)|ad\\/getFeedAd|pb\\/page|excellent\\/personalized))\\?cmd script-path=https://raw.githubusercontent.com/app2smile/rules/master/js/tieba-proto.js, requires-body=true, binary-body-mode=true, timeout=10, tag=贴吧proto
+# —— 知乎去广告（开屏/悬浮框/推荐/回答列表）｜原作者 app2smile｜脚本 js/zhihu.js
+http-response ^https:\\/\\/(appcloud2\\.zhihu\\.com\\/v3\\/config$|www\\.zhihu\\.com\\/api\\/v4\\/(answers\\/\\d+\\/recommendations|articles\\/\\d+\\/recommendation)|api\\.zhihu\\.com\\/(topstory\\/recommend|commercial_api\\/(real_time_launch_v2|app_float_layer$)|questions\\/\\d+\\/feeds\\?|v4\\/questions\\/\\d+\\/answers\\?)) script-path=https://raw.githubusercontent.com/app2smile/rules/master/js/zhihu.js, requires-body=true, timeout=10, tag=知乎json
+# —— 起点去广告（开屏/导读/弹窗/悬浮图标）｜原作者 app2smile｜脚本 js/qidian.js
+http-response ^https:\\/\\/magev6\\.if\\.qidian\\.com\\/argus\\/api\\/(v4\\/client\\/getsplashscreen|v2\\/(deeplink\\/geturl|dailyrecommend\\/getdailyrecommend)|v1\\/(client\\/getconf$|bookshelf\\/getHoverAdv|adv\\/getadvlistbatch\\?positions=iOS_tab)) script-path=https://raw.githubusercontent.com/app2smile/rules/master/js/qidian.js, requires-body=true, timeout=10, tag=起点json
+# —— 腾讯新闻去广告（开屏/列表/专题）｜原作者 app2smile｜脚本 js/qq-news.js（开屏广告有缓存，需重装 App 才清得掉）
+http-response ^https:\\/\\/(news\\.ssp\\.qq\\.com\\/app|r\\.inews\\.qq\\.com\\/(get(QQNewsUnreadList|TagFeedList)|gw\\/page\\/(channel_feed|event_detail)|news_feed\\/hot_module_list)) script-path=https://raw.githubusercontent.com/app2smile/rules/master/js/qq-news.js, requires-body=true, timeout=10, tag=腾讯新闻json
+# —— YouTube 去广告（首页瀑布流/播放页推荐，非贴片广告）｜原作者 app2smile｜脚本 js/youtube.js
+http-response ^https:\\/\\/youtubei\\.googleapis\\.com\\/youtubei\\/v1\\/(browse|next) script-path=https://raw.githubusercontent.com/app2smile/rules/master/js/youtube.js, requires-body=true, binary-body-mode=true, timeout=10, tag=youtube-proto
+# —— 游戏时光去开屏（http 明文接口，不走 MitM）｜原作者 app2smile｜脚本 js/vgtime.js
+http-response ^http:\\/\\/app02\\.vgtime\\.com:8080\\/vgtime-app\\/api\\/v2\\/init\\/ad\\.json script-path=https://raw.githubusercontent.com/app2smile/rules/master/js/vgtime.js, requires-body=true, timeout=10, tag=vgTime
