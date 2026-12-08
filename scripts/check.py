@@ -7,6 +7,8 @@
    （保证自动同步只动了引用版本，没碰结构、命名、规则取舍）；
 3. 可解析：sing-box JSON 能解析、mihomo YAML 能解析（有 PyYAML 时）、
    覆写 JS 过 node --check（有 node 时）；
+   环境缺可选组件（PyYAML/node）只降级跳过对应子项并在日志写明，绝不判失败
+   ——环境问题不许卡死发布；分组提取本身全部纯文本/JSON 实现，不依赖可选组件；
 4. 可达性：仓内全部钉版远程引用（含 Loyalsoldier @release 分支引用）在
    jsDelivr 上返回 200，覆写脚本引用到的文件一个都不能缺。
 
@@ -101,7 +103,10 @@ def groups_conf_qx(text):
 
 
 def groups_openclash_module(text):
-    # OpenClash 覆写模块：取 [YAML] 段，去掉键名前的 +，按普通 YAML 解析取组名
+    # OpenClash 覆写模块：取 [YAML] 段里 +proxy-groups: 列表的组名。
+    # 纯文本提取，故意不依赖 PyYAML：2026-12-08 runner 没装 PyYAML 时，
+    # 这里 import yaml 直接炸掉自检、连败 4 轮没发布（本地有 PyYAML 没暴露）。
+    # 教训钉死：分组提取这类基础活不许再押在可选组件上。
     seg, on = [], False
     for line in text.splitlines():
         s = line.strip()
@@ -110,11 +115,18 @@ def groups_openclash_module(text):
             continue
         if on:
             seg.append(line)
-    import yaml
-    doc = yaml.safe_load("\n".join(seg).replace("+proxy-groups:", "proxy-groups:")
-                       .replace("+rule-providers:", "rule-providers:")
-                       .replace("+rules:", "rules:"))
-    return [g.get("name") for g in doc.get("proxy-groups", []) if g.get("name")]
+    groups, in_groups = [], False
+    for line in seg:
+        if re.match(r"^\+proxy-groups:\s*$", line):
+            in_groups = True
+            continue
+        if in_groups:
+            if line.startswith("+"):
+                break
+            m = re.match(r"^-\s*\{?\s*name:\s*\"?([^\"',}]+?)\"?\s*(?:[,}]|$)", line)
+            if m:
+                groups.append(m.group(1).strip())
+    return groups
 
 
 GROUP_EXTRACTORS = {
@@ -138,6 +150,12 @@ def check_groups():
             continue
         try:
             old_set, new_set = set(extractor(old)), set(extractor(new))
+        except ImportError as e:
+            # 环境缺可选组件（如 PyYAML）≠ 内容有问题：降级跳过这一份的分组对账，
+            # 把缺什么写进日志，并由「钉版外零改动」校验兜底（结构没变，分组就不可能变）。
+            # 环境问题永远不许再卡死发布（2026-12-08 连败 4 轮的教训）。
+            print(f"分组对账降级跳过：{path}（环境缺少组件：{e}；该文件另有钉版外零改动校验兜底）")
+            continue
         except Exception as e:  # noqa: BLE001
             FAILURES.append(f"{path} 分组提取失败：{e}")
             continue
