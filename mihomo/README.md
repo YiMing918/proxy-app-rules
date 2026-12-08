@@ -4,19 +4,21 @@
 
 这一家都用同一个内核（mihomo，原 Clash.Meta），所以一份文件全家通用：
 
-- **文件 1**：`FlClash_override.js` —— 站长 FlClash 覆写脚本（v3.7，已落实两条硬规矩），**只有 FlClash 能直接用**（别的 APP 不吃 JS 覆写）。
-- **文件 2**：`mihomo-universal.yaml` —— 把 v3.7 的全部分组、规则、DNS、网速设置翻译成的通用配置，**下面这些 APP 都能用**：
+- **文件 1**：`FlClash_override.js` —— FlClash 覆写脚本（v3.8，已落实两条硬规矩与 2026-12-08 新默认口径）。入口约定是 `main(config)`：**FlClash 专用**；另外 **Clash Verge Rev、Mihomo Party 的 JS 扩展脚本吃的是同一套约定，这份脚本在它们里也原样能跑**（已实跑验证，见下面各自的小节）。
+- **文件 1b**：`Bettbox_override.js` —— **Bettbox 专用版**。Bettbox 不认 FlClash 那份脚本的写法，所以单独出了一份：内容（分组/规则/默认口径/两条硬规矩）与 FlClash 版逐项一致，形式按 Bettbox 的约定写，已在 Bettbox 的脚本引擎里实测可跑。**Bettbox 只能用这份，别拿 FlClash 那份去导。**
+- **文件 2**：`mihomo-universal.yaml` —— 把 v3.8 的全部分组、规则、DNS、网速设置翻译成的通用配置，**下面这些 APP 都能用**：
   - **FlClash**（安卓/电脑）：优先用文件 1；也可以用文件 2。
   - **Clash Verge Rev**（电脑 Windows/Mac/Linux）
   - **Mihomo Party**（电脑 Windows/Mac/Linux）
   - **ClashMeta**（安卓，ClashMeta for Android）
-  - **Stash**（苹果，付费）
-  - **OpenClash**（路由器，OpenWrt）
-- **仓库链接**：
-  - `https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/FlClash_override.js`
-  - `https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/mihomo-universal.yaml`
+  - **OpenClash**（路由器，OpenWrt）：整份当配置导入；另有覆写模块版，见 [openclash/](../openclash/README.md)
+  - **Stash**（苹果，付费）：**不要用这份**，用按 Stash 方言裁剪过的专用版，见 [stash/](../stash/README.md)
+- **仓库链接**（每个文件都给了 gcore 与 cdn 两个域名，是同一份文件，哪个能打开用哪个）：
+  - FlClash 脚本：`https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/FlClash_override.js` ／ `https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/FlClash_override.js`
+  - Bettbox 脚本：`https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/Bettbox_override.js` ／ `https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/Bettbox_override.js`
+  - 通用 YAML：`https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/mihomo-universal.yaml` ／ `https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/mihomo-universal.yaml`
 - **有什么用**：
-  - 分流：不同网站/App 自动走不同地区的节点（AI 走美国、YouTube 走香港、国内直连）。
+  - 分流：不同网站/App 自动走不同地区的节点（AI 走美国、YouTube 默认跟 🚀 节点选择、国内直连）。
   - 去广告：ACL4SSR 维护的广告规则集（和 FlClash 版同源）+ 秋风去广告规则集，按域名拦，不用装证书。
   - 网速优化：和 FlClash 版完全同一套（加密 DNS 分流解析、fake-ip、嗅探、TCP 并发等，细目见下面）。
 
@@ -32,12 +34,22 @@
 4. 回到主页打开总开关即可。验证：进「代理组」能看到 🤖 AI服务等分组、默认线路和下表一致。
 5. 更新：订阅在配置页下拉刷新；覆写脚本本身不会自动更新，有新版时重新导入 JS 文件再勾选一次。
 
+### Bettbox（安卓）—— 用专用 JS 覆写
+1. 先导入订阅：主页「配置」→「+」→「从 URL 导入」粘贴你自己的订阅链接。
+2. 导入脚本：进「覆写脚本」页 → 从文件导入 `Bettbox_override.js`（上面链接先下到手机；**不要粘贴 YAML、不要导 FlClash 那份**）。
+3. **指定脚本**：到右上角设置里的「按配置指定脚本」，给你的订阅配置选上这份脚本 —— 不指定不生效。注意别给配置开 Bettbox 自带的「托管模式」，那是它自己的另一套分组系统，和本脚本不是一回事、不要同时开。
+4. 回主页打开开关。验证：进「代理组」能看到 🤖 AI服务等分组、默认线路和下表一致。
+5. 更新：脚本有新版时重新下载文件再导入一次（链接不变）。
+
 ### Clash Verge Rev（电脑）—— 用 YAML
 1. 左侧「订阅」→ 顶部输入框粘贴**你自己的订阅链接**先导入一份订阅（保证有节点），或直接导入 `mihomo-universal.yaml`（已换好订阅链接的话）。
 2. 导入 YAML：「订阅」页 →「新建」→ 类型选 Local（本地）→ 选 `mihomo-universal.yaml` 文件。
 3. **点一下这份配置的卡片把它设为当前配置** —— 不点选不生效。
 4. 左侧「代理」页能看到全部分组；打开「Tun 模式」开关（设置页）可以让全电脑流量都走分流。
 5. 更新：订阅页对卡片点刷新图标；本地文件改了要重新导入。
+
+### Clash Verge Rev（电脑）—— 也可以用 JS 扩展脚本
+不想换整份配置、只想给现有订阅套规则时：用文件 1 的脚本。左侧「订阅」→ 全局扩展脚本（或目标订阅右键的「扩展脚本」）→ 粘贴 `FlClash_override.js` 内容保存即可，入口约定同款、原样能跑（已实跑验证）。注意端口、模式、TUN 这些是 Verge 自己接管的，在它的设置界面里改，脚本/YAML 里写了也会被覆盖。
 
 ### Mihomo Party（电脑）—— 用 YAML
 1. 左侧「订阅」→ 右上角「+」→ 可以粘贴订阅链接先加节点。
@@ -46,6 +58,9 @@
 4. 「代理组」页确认分组和默认线路；需要全局接管时打开 TUN。
 5. 更新：订阅卡片上点更新；本地配置重新导入。
 
+### Mihomo Party（电脑）—— 也可以用 JS 覆写
+左侧「覆写」页新建 JS 覆写、粘贴 `FlClash_override.js`（或用链接导入），再到「订阅管理」里目标订阅的「编辑信息」勾上这个覆写（或在覆写卡上开全局启用）。入口约定与 FlClash 一字不差，原样能跑（已实跑验证）。
+
 ### ClashMeta（安卓）—— 用 YAML
 1. 主页「配置」→ 右下角「+」→「从文件导入」选 `mihomo-universal.yaml`（先换好订阅链接）。
 2. **在配置列表里点选这份配置** —— 不点选不生效。
@@ -53,19 +68,12 @@
 4. 注意：ClashMeta 维护较少，新版 mihomo 的个别字段它可能不认；能导入能用即可，报错时优先换 FlClash。
 5. 更新：配置列表里对这份配置点「更新」（URL 导入时）或重新导入文件。
 
-### Stash（苹果）—— 用 YAML
-1. 主页「设置」→「配置」→「添加配置」→ 选文件/链接导入 `mihomo-universal.yaml`（先换好订阅链接）。
-2. **在配置列表里点选它设为当前配置** —— 不点选不生效。
-3. 回主页打开开关，在「策略组」里确认默认线路。
-4. Stash 对 YAML 的支持最接近 mihomo 本体，本包字段基本都能认。
+### Stash（苹果）—— 用专用版（不在本文件夹）
+Stash 的内核不是 mihomo，通用 YAML 里的系统层字段和 DNS 写法它不认。已单独出按它方言裁剪的专用版：`stash/Stash.yaml`，步骤见 [stash/README.md](../stash/README.md)。
 5. 更新：配置页对它点更新（链接导入时）。
 
-### OpenClash（路由器）—— 用 YAML
-1. 电脑上先把 `mihomo-universal.yaml` 里的订阅链接换好。
-2. 路由器后台进 OpenClash →「配置管理」→ 上传这份 YAML → **在配置列表里点「启用」这份配置** —— 不启用不生效。
-3. 「运行状态」显示运行中后，全家的设备自动走分流，不用每台设备装 APP。
-4. 更新：重新上传覆盖，或在配置管理里对订阅部分单独更新。
-5. 注意：OpenClash 自带的覆写/规则设置不要再叠加，避免和这份配置打架。
+### OpenClash（路由器）—— 整份 YAML 或覆写模块
+整份 `mihomo-universal.yaml` 当配置导入即可（步骤在本文件夹下方常见问题前还有简版）；想叠加到现有订阅上，用覆写模块版。两种路线的完整步骤与坑见 [openclash/README.md](../openclash/README.md)。
 
 ### 要不要装证书（MITM）
 这一家全都不用装证书：分流和去广告都是按域名/规则集拦的，不解密流量。
@@ -81,23 +89,25 @@
 - **一个节点都没有**：订阅链接没换或写错，检查 `proxy-providers` 那一行。
 - **节点不进组（地区组空的）**：分组按节点名地区词认人（香港/🇭🇰/HK 都认）；节点名不带地区信息的，去「👋 手动选择」直接挑。
 
-## 分组默认表（与 FlClash v3.7 策略一致，手动入口安排有差异）
+## 分组默认表（与 FlClash v3.8 策略一致，手动入口安排有差异）
+
+> **2026-12-08 默认口径（站长定，全家族统一）**：AI 主用与顺位头都是 🇺🇸 美国；YouTube / 流媒体 / 社交 主用 = 🚀 节点选择、顺位头 = 🇯🇵 日本；Google / Telegram / 游戏 主用与顺位头都是 🚀 节点选择；GitHub / 测速 默认 = 🚀 节点选择；支付 / 加密货币 默认 = 🇺🇸 美国。这些都只是预置默认，客户端里手动改选后以你的选择为准。
 
 | 分组 | 默认走哪条线 | 说明 |
 |---|---|---|
 | 🚀 节点选择 | ♻️ 自动选择 | 总开关，平时不用动 |
 | 🤖 AI服务 | 🇺🇸 美国 | ChatGPT、Claude 等 |
-| 📺 YouTube | 🇭🇰 香港 | |
-| 🔍 Google服务 | 🇭🇰 香港 | |
+| 📺 YouTube | 🚀 节点选择 | |
+| 🔍 Google服务 | 🚀 节点选择 | |
 | 🔔 FCM推送 | 🛡️ 故障转移 | 坏了自动换下一个 |
-| ✈️ Telegram | 🇸🇬 新加坡 | |
-| 🎬 流媒体 | 🇸🇬 新加坡 | Netflix、Disney+、HBO、Spotify、Emby |
-| 🎮 游戏平台 | 🇯🇵 日本 | Steam 等（Steam 下载本身直连） |
-| 🐙 GitHub | ♻️ 自动选择 | |
-| 📱 社交媒体 | 🇸🇬 新加坡 | X、Facebook、Instagram、TikTok |
+| ✈️ Telegram | 🚀 节点选择 | |
+| 🎬 流媒体 | 🚀 节点选择 | Netflix、Disney+、HBO、Spotify、Emby |
+| 🎮 游戏平台 | 🚀 节点选择 | Steam 等（Steam 下载本身直连） |
+| 🐙 GitHub | 🚀 节点选择 | |
+| 📱 社交媒体 | 🚀 节点选择 | X、Facebook、Instagram、TikTok |
 | 💰 支付平台 | 🇺🇸 美国 | PayPal 等（以账号注册地为准） |
-| ₿ 加密货币 | 🇸🇬 新加坡 | |
-| ⏩ 测速 | 直连 | |
+| ₿ 加密货币 | 🇺🇸 美国 | |
+| ⏩ 测速 | 🚀 节点选择 | |
 | 📺 哔哩哔哩 | 直连 | |
 | 🍎 苹果服务 | 直连 | |
 | Ⓜ️ 微软服务 | 直连 | |
@@ -110,7 +120,7 @@
 ## 两条硬规矩（全套包统一，写在分组表这里）
 
 **规矩一：默认地区没节点，会自动顺位，不会让组空着。**
-每个用途组的第一顺位只是「默认」，不是唯一。比如 YouTube 默认香港，但你的订阅里一个香港节点都没有时，这个组不会失效——YAML 版里它默认选的是「📺 YouTube·顺位」兜底链组（fallback 组），顺序是：香港 → 日本 → 新加坡 → 美国 → 台湾 → 韩国 → 其他各地区 → ♻️ 自动选择（压尾）。链上哪个地区有节点就用哪个，只要订阅里还有任何节点，这个组就有得用。其他用途组同理：先走自己的偏好地区（AI 美国打头、流媒体 新加坡→美国），再按 新加坡/美国/台湾/日本/香港/韩国 补位，最后压自动选择。
+每个用途组的第一顺位只是「默认」，不是唯一。比如 YouTube 现在默认跟「🚀 节点选择」走；组里还备着一条「📺 YouTube·顺位」兜底链组（fallback 组）随时可改选，顺序是：日本 → 香港 → 新加坡 → 美国 → 台湾 → 韩国 → 其他各地区 → ♻️ 自动选择（压尾）。链上哪个地区有节点就用哪个，只要订阅里还有任何节点，这个组就有得用。其他用途组同理：链首按各组新口径定（AI/支付/加密货币=美国，YouTube/流媒体/社交=日本，Google/Telegram/游戏=🚀 节点选择），后面按统一顺序补位，最后压自动选择。
 **但这只是默认行为，没有锁死**：每个用途组仍是手动可选组，所有地区组都列全了，随时能自己改选任何地区组或具体节点——和 v3.7 的形态一样（select 组带默认第一顺位），没有做成不可改的纯自动组。
 
 **规矩二：家宽节点只许手动，绝不自动。**
@@ -139,4 +149,30 @@
 
 - 本家族就是源头，策略一致，手动入口安排有差异；差别只在形式：FlClash 用 JS 覆写（导入订阅后运行时生成），YAML 版是把结果写死成配置文件。（版本号：以实际 JS 覆写脚本 v3.7 为准；YAML 文件头注释写的是“由 v3.6 移植”。）
 - YAML 版里订阅是一个 `proxy-providers` 入口：**多条订阅**的站长把 YAML 里那段按注释再复制几份即可（FlClash JS 版是给每个订阅自动套）。
-- ClashMeta 年久失修，个别新字段可能不认（见上文）；Stash/OpenClash 无此问题。
+- ClashMeta 年久失修，个别新字段可能不认（见上文）；Stash 用 stash/ 专用版，OpenClash 注意 LuCI 接管项（见 openclash/）。
+
+## 与 FlClash 基准版逐项对账（v3.7 功能清单，默认口径为 2026-12-08 新口径）
+
+基准 = `mihomo/FlClash_override.js` 的完整功能清单，共 19 项。✓ = 有；◐ = 部分有 / 等价形式 / 有差距（差距写在说明里）；✗ = 机制上落不了（原因写明）。不许整块含糊——逐项如下：
+
+| # | 基准项 | 本家族 | 说明 |
+|---|---|---|---|
+| 1 主组六件（节点选择/自动选择/故障转移/负载均衡/手动选择/漏网之鱼） | ✓ | JS、YAML、Bettbox 三份全有 |
+| 2 地区组 21+其他（手动组+自动子组两级、按节点名通用识别） | ✓ | 三份全有；识别正则同源（含三字母机场代码边界） |
+| 3 属性组（家宽/低倍率/高倍率/优选IP） | ✓ | 三份全有 |
+| 4 服务组 18 个 | ✓ | 三份全有 |
+| 5 顺位链 9 条（默认地区没节点自动顺位、链尾压自动选择） | ✓ | 三份全有 |
+| 6 默认口径（2026-12-08 新口径） | ✓ | 三份已同步；只是默认值、不锁死 |
+| 7 家宽规矩（自动组全剔除、全家宽订阅有兜底） | ◐ | JS ✓（动态剔除+全家宽压家宽组兜底）；YAML 是静态正则剔除，全家宽订阅时自动组会为空、需手动改选家宽组——静态配置做不到动态兜底 |
+| 8 分流规则 54 条（骨架顺序+服务细目） | ✓ | YAML 与 JS 逐条一致 |
+| 9 去广告 ACL4SSR 四件套（UnBan/BanAD/BanProgramAD/BanEasyList） | ✓ | 三份全有，钉版引用、每日更新 |
+| 10 去广告 秋风 AWAvenue | ✓ | 三份全有 |
+| 11 内置广告分类 category-ads-all + 广告双组可切换放行 | ✓ | 三份全有 |
+| 12 DNS 加密+分流解析（DoH 双套/nameserver-policy/respect-rules） | ✓ | 三份全有 |
+| 13 fake-ip + 兼容名单（时间同步/STUN/游戏联机等豁免） | ✓ | 三份全有 |
+| 14 嗅探 sniffer（HTTP/TLS/QUIC） | ✓ | JS/YAML 有；Bettbox 由其内核同源支持 |
+| 15 TCP 并发 + unified-delay + 客户端指纹 chrome | ✓ | JS/YAML 有 |
+| 16 profile 持久化（记住选择 + fake-ip 映射） | ✓ | JS/YAML 有 |
+| 17 测速节奏（gstatic/600 秒/容差 50/超时 5 秒/失败 3 次/lazy 懒测） | ✓ | 三份全有 |
+| 18 订阅信息条目过滤（剩余流量/到期/官网等不进组） | ◐ | JS ✓（生成前先剔除）；YAML 无前置过滤——信息条目识别不到地区，会落进「🌍 其他」组，地区组不受影响 |
+| 19 链式前置组保留（dialer-proxy 引用的原始组不删） | ◐ | JS ✓；YAML ✗——静态配置没有这个机制，订阅自带的链式前置组不会被保留，链式节点请在订阅原配置上用 JS 覆写 |
