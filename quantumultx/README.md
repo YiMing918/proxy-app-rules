@@ -107,7 +107,7 @@
 | 秋风去广告（AWAvenue）QX 版分流 | App 广告域名拦截，已预置在 [filter_remote] 第一行，走「🍃 应用净化」 | 不用 | https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@b70d71b65b83/Filters/AWAvenue-Ads-Rule-QuantumultX.list |
 | blackmatrix7 AllInOne 重写 | 几十个 App 的去广告/净化大合集重写，已预置在 [rewrite_remote] | 要（必须装证书并信任，不装自动不工作） | https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rewrite/QuantumultX/AllInOne/AllInOne.conf |
 | Orz-3 YouTube 重写 | YouTube 去广告 + 字幕翻译增强（可选，自己加到 [rewrite_remote]） | 要 | https://cdn.jsdelivr.net/gh/Orz-3/QuantumultX@a014cd9f8321/YouTube.conf |
-| KOP-XIAO 资源解析器 | 让各种格式的订阅节点能被圈 X 正确解析，已预置在配置里；每次订阅更新时执行，能看到订阅里全部节点 UUID/密码（见上文提醒） | 不用 | https://cdn.jsdelivr.net/gh/KOP-XIAO/QuantumultX@b4f19868d296/Scripts/resource-parser.js |
+| KOP-XIAO 资源解析器 | 让各种格式的订阅节点能被圈 X 正确解析，已预置在配置里；每次订阅更新时执行，能看到订阅里全部节点 UUID/密码（见上文提醒） | 不用 | https://cdn.jsdelivr.net/gh/KOP-XIAO/QuantumultX@c89e7dc772d1/Scripts/resource-parser.js |
 
 提醒：重写和脚本是别人写的代码，**只从长期维护的知名源拿，别乱装来路不明的**。
 
