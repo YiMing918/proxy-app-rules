@@ -167,7 +167,7 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 | 来源 | 用在哪 | 最近更新 |
 |---|---|---|
 | [ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) | mihomo 家族去广告四件套 | 2026-12（持续更新） |
-| [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) | Surge / 小火箭 / Loon / 圈 X 的分流规则与分应用脚本 | 2026-10（持续更新） |
+| [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) | Surge / 小火箭 / Loon / 圈 X 的分流规则与分应用脚本 | 2026-10（上游已归档，不再更新） |
 | [SagerNet sing-geosite / sing-geoip](https://github.com/SagerNet/sing-geosite) | sing-box 官方规则集 | 官方持续发布 |
 | [TG-Twilight/AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule)（秋风去广告） | 全家族的广告补强层 | 2026-12（持续更新） |
 | [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community) | Xray 家族的 geosite 分类 | 持续更新 |
