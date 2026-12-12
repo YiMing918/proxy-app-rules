@@ -1409,28 +1409,28 @@
     behavior: classical
     format: text
     interval: 86400
-    url: https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@c3df0d4673d8/Clash/UnBan.list
+    url: https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@ecd741b702ad/Clash/UnBan.list
     path: ./ruleset/UnBan.list
   BanAD:
     type: http
     behavior: classical
     format: text
     interval: 86400
-    url: https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@c3df0d4673d8/Clash/BanAD.list
+    url: https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@ecd741b702ad/Clash/BanAD.list
     path: ./ruleset/BanAD.list
   BanProgramAD:
     type: http
     behavior: classical
     format: text
     interval: 86400
-    url: https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@c3df0d4673d8/Clash/BanProgramAD.list
+    url: https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@ecd741b702ad/Clash/BanProgramAD.list
     path: ./ruleset/BanProgramAD.list
   BanEasyList:
     type: http
     behavior: classical
     format: text
     interval: 86400
-    url: https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@c3df0d4673d8/Clash/BanEasyList.list
+    url: https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@ecd741b702ad/Clash/BanEasyList.list
     path: ./ruleset/BanEasyList.list
   AWAvenue:
     type: http

@@ -26,13 +26,13 @@ proxy-providers:
 # ---------- 去广告规则集（ACL4SSR 每日更新 + 秋风去广告） ----------
 rule-providers:
   UnBan:
-    {type: http, behavior: classical, format: text, interval: 86400, url: "https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@c3df0d4673d8/Clash/UnBan.list", path: ./ruleset/UnBan.list}
+    {type: http, behavior: classical, format: text, interval: 86400, url: "https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@ecd741b702ad/Clash/UnBan.list", path: ./ruleset/UnBan.list}
   BanAD:
-    {type: http, behavior: classical, format: text, interval: 86400, url: "https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@c3df0d4673d8/Clash/BanAD.list", path: ./ruleset/BanAD.list}
+    {type: http, behavior: classical, format: text, interval: 86400, url: "https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@ecd741b702ad/Clash/BanAD.list", path: ./ruleset/BanAD.list}
   BanProgramAD:
-    {type: http, behavior: classical, format: text, interval: 86400, url: "https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@c3df0d4673d8/Clash/BanProgramAD.list", path: ./ruleset/BanProgramAD.list}
+    {type: http, behavior: classical, format: text, interval: 86400, url: "https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@ecd741b702ad/Clash/BanProgramAD.list", path: ./ruleset/BanProgramAD.list}
   BanEasyList:
-    {type: http, behavior: classical, format: text, interval: 86400, url: "https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@c3df0d4673d8/Clash/BanEasyList.list", path: ./ruleset/BanEasyList.list}
+    {type: http, behavior: classical, format: text, interval: 86400, url: "https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@ecd741b702ad/Clash/BanEasyList.list", path: ./ruleset/BanEasyList.list}
   AWAvenue:
     {type: http, behavior: classical, format: yaml, interval: 86400, url: "https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@b70d71b65b83/Filters/AWAvenue-Ads-Rule-Clash-Classical.yaml", path: ./ruleset/AWAvenue.yaml}
 
