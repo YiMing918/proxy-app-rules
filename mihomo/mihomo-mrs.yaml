@@ -1,0 +1,306 @@
+# ============================================================
+# mihomo mrs 二进制规则版（2026-12-12 新增）
+# 由 scripts/gen_mrs.py 从 mihomo-universal.yaml 机械生成，勿手改：
+# 分组/默认/顺位/兜底/DNS 与通用版逐项一致，唯一差别是
+# GEOSITE/GEOIP 规则换成 MetaCubeX/meta-rules-dat 的 .mrs
+# 二进制 rule-providers（加载更快、占内存更小，不用下 geodata 库）；
+# 去广告 classical 文本集照旧。钉版每日自动跟随 meta 分支。
+# 用法同通用版：把 proxy-providers 里的订阅链接换成你自己的。
+# ============================================================
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+tcp-concurrent: true
+unified-delay: true
+global-client-fingerprint: chrome
+profile:
+  store-selected: true
+  store-fake-ip: true
+
+sniffer:
+  enable: true
+  force-dns-mapping: true
+  parse-pure-ip: true
+  override-destination: false
+  sniff:
+    HTTP:
+      ports: [80, 8080-8880]
+    TLS:
+      ports: [443, 8443]
+    QUIC:
+      ports: [443, 8443]
+
+# ---------- 订阅：把 url 换成你自己的订阅链接 ----------
+proxy-providers:
+  sub:
+    type: http
+    url: "https://example.com/把这里换成你的订阅链接"
+    interval: 86400
+    path: ./providers/sub.yaml
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 600
+      lazy: true
+
+# ---------- 去广告规则集（ACL4SSR 每日更新 + 秋风去广告） ----------
+rule-providers:
+  UnBan:
+    {type: http, behavior: classical, format: text, interval: 86400, url: "https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@c3df0d4673d8/Clash/UnBan.list", path: ./ruleset/UnBan.list}
+  BanAD:
+    {type: http, behavior: classical, format: text, interval: 86400, url: "https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@c3df0d4673d8/Clash/BanAD.list", path: ./ruleset/BanAD.list}
+  BanProgramAD:
+    {type: http, behavior: classical, format: text, interval: 86400, url: "https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@c3df0d4673d8/Clash/BanProgramAD.list", path: ./ruleset/BanProgramAD.list}
+  BanEasyList:
+    {type: http, behavior: classical, format: text, interval: 86400, url: "https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@c3df0d4673d8/Clash/BanEasyList.list", path: ./ruleset/BanEasyList.list}
+  AWAvenue:
+    {type: http, behavior: classical, format: yaml, interval: 86400, url: "https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@b70d71b65b83/Filters/AWAvenue-Ads-Rule-Clash-Classical.yaml", path: ./ruleset/AWAvenue.yaml}
+
+  # ---- mrs 二进制规则集（MetaCubeX/meta-rules-dat，每日自动跟随 meta 分支） ----
+  geoip-cn:
+    {type: http, behavior: ipcidr, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@8600f4938937/geo/geoip/cn.mrs", path: ./ruleset/geoip-cn.mrs}
+  geoip-private:
+    {type: http, behavior: ipcidr, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@8600f4938937/geo/geoip/private.mrs", path: ./ruleset/geoip-private.mrs}
+  geoip-telegram:
+    {type: http, behavior: ipcidr, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@8600f4938937/geo/geoip/telegram.mrs", path: ./ruleset/geoip-telegram.mrs}
+  geosite-apple:
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@8600f4938937/geo/geosite/apple.mrs", path: ./ruleset/geosite-apple.mrs}
+  geosite-bilibili:
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@8600f4938937/geo/geosite/bilibili.mrs", path: ./ruleset/geosite-bilibili.mrs}
+  geosite-category-ads-all:
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@8600f4938937/geo/geosite/category-ads-all.mrs", path: ./ruleset/geosite-category-ads-all.mrs}
+  geosite-category-ai-not-cn:
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@8600f4938937/geo/geosite/category-ai-!cn.mrs", path: ./ruleset/geosite-category-ai-not-cn.mrs}
+  geosite-category-cryptocurrency:
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@8600f4938937/geo/geosite/category-cryptocurrency.mrs", path: ./ruleset/geosite-category-cryptocurrency.mrs}
+  geosite-cn:
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@8600f4938937/geo/geosite/cn.mrs", path: ./ruleset/geosite-cn.mrs}
+  geosite-disney:
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@8600f4938937/geo/geosite/disney.mrs", path: ./ruleset/geosite-disney.mrs}
+  geosite-facebook:
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@8600f4938937/geo/geosite/facebook.mrs", path: ./ruleset/geosite-facebook.mrs}
+  geosite-geolocation-not-cn:
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@8600f4938937/geo/geosite/geolocation-!cn.mrs", path: ./ruleset/geosite-geolocation-not-cn.mrs}
+  geosite-github:
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@8600f4938937/geo/geosite/github.mrs", path: ./ruleset/geosite-github.mrs}
+  geosite-google:
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@8600f4938937/geo/geosite/google.mrs", path: ./ruleset/geosite-google.mrs}
+  geosite-hbo:
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@8600f4938937/geo/geosite/hbo.mrs", path: ./ruleset/geosite-hbo.mrs}
+  geosite-instagram:
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@8600f4938937/geo/geosite/instagram.mrs", path: ./ruleset/geosite-instagram.mrs}
+  geosite-microsoft:
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@8600f4938937/geo/geosite/microsoft.mrs", path: ./ruleset/geosite-microsoft.mrs}
+  geosite-netflix:
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@8600f4938937/geo/geosite/netflix.mrs", path: ./ruleset/geosite-netflix.mrs}
+  geosite-openai:
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@8600f4938937/geo/geosite/openai.mrs", path: ./ruleset/geosite-openai.mrs}
+  geosite-paypal:
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@8600f4938937/geo/geosite/paypal.mrs", path: ./ruleset/geosite-paypal.mrs}
+  geosite-private:
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@8600f4938937/geo/geosite/private.mrs", path: ./ruleset/geosite-private.mrs}
+  geosite-spotify:
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@8600f4938937/geo/geosite/spotify.mrs", path: ./ruleset/geosite-spotify.mrs}
+  geosite-steam:
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@8600f4938937/geo/geosite/steam.mrs", path: ./ruleset/geosite-steam.mrs}
+  geosite-telegram:
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@8600f4938937/geo/geosite/telegram.mrs", path: ./ruleset/geosite-telegram.mrs}
+  geosite-tiktok:
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@8600f4938937/geo/geosite/tiktok.mrs", path: ./ruleset/geosite-tiktok.mrs}
+  geosite-twitter:
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@8600f4938937/geo/geosite/twitter.mrs", path: ./ruleset/geosite-twitter.mrs}
+  geosite-youtube:
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@8600f4938937/geo/geosite/youtube.mrs", path: ./ruleset/geosite-youtube.mrs}
+
+proxy-groups:
+  - {name: "🚀 节点选择", type: select, proxies: ["♻️ 自动选择", "🛡️ 故障转移", "⚖️ 负载均衡", "🇭🇰 香港", "🇹🇼 台湾", "🇯🇵 日本", "🇰🇷 韩国", "🇸🇬 新加坡", "🇲🇾 马来西亚", "🇹🇭 泰国", "🇻🇳 越南", "🇮🇩 印尼", "🇵🇭 菲律宾", "🇮🇳 印度", "🇦🇺 澳大利亚", "🇺🇸 美国", "🇨🇦 加拿大", "🇬🇧 英国", "🇩🇪 德国", "🇫🇷 法国", "🇳🇱 荷兰", "🇷🇺 俄罗斯", "🇹🇷 土耳其", "🇧🇷 巴西", "🌍 其他", "🏠 家宽节点", "💰 低倍率", "💎 高倍率", "⭐ 优选IP", "👋 手动选择", "DIRECT"]}
+  - {name: "♻️ 自动选择", type: url-test, use: [sub], url: https://www.gstatic.com/generate_204, interval: 600, tolerance: 50, lazy: true, timeout: 5000, max-failed-times: 3, exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "🛡️ 故障转移", type: fallback, use: [sub], url: https://www.gstatic.com/generate_204, interval: 600, lazy: true, timeout: 5000, max-failed-times: 3, exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "⚖️ 负载均衡", type: load-balance, strategy: consistent-hashing, use: [sub], url: https://www.gstatic.com/generate_204, interval: 600, lazy: true, timeout: 5000, exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "👋 手动选择", type: select, use: [sub], exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+
+  # ---------- 地区组（识别方式与 v3.4 相同：旗帜/中文/英文/城市/机场代码） ----------
+  - {name: "🇭🇰 香港自动", type: url-test, use: [sub], url: https://www.gstatic.com/generate_204, interval: 600, tolerance: 50, lazy: true, timeout: 5000, max-failed-times: 3, filter: "(?i)(🇭🇰|(^|[^A-Za-z])HKG([^A-Za-z]|$)|香港|Hong\\s?Kong|(^|[^A-Za-z])HK([^A-Za-z]|$))", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "🇭🇰 香港", type: select, proxies: ["🇭🇰 香港自动"], use: [sub], filter: "(?i)(🇭🇰|(^|[^A-Za-z])HKG([^A-Za-z]|$)|香港|Hong\\s?Kong|(^|[^A-Za-z])HK([^A-Za-z]|$))", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "🇹🇼 台湾自动", type: url-test, use: [sub], url: https://www.gstatic.com/generate_204, interval: 600, tolerance: 50, lazy: true, timeout: 5000, max-failed-times: 3, filter: "(?i)(🇹🇼|(^|[^A-Za-z])TPE([^A-Za-z]|$)|(^|[^A-Za-z])KHH([^A-Za-z]|$)|台湾|臺灣|台北|臺北|高雄|新北|桃园|Taiwan|(^|[^A-Za-z])TW([^A-Za-z]|$))", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "🇹🇼 台湾", type: select, proxies: ["🇹🇼 台湾自动"], use: [sub], filter: "(?i)(🇹🇼|(^|[^A-Za-z])TPE([^A-Za-z]|$)|(^|[^A-Za-z])KHH([^A-Za-z]|$)|台湾|臺灣|台北|臺北|高雄|新北|桃园|Taiwan|(^|[^A-Za-z])TW([^A-Za-z]|$))", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "🇯🇵 日本自动", type: url-test, use: [sub], url: https://www.gstatic.com/generate_204, interval: 600, tolerance: 50, lazy: true, timeout: 5000, max-failed-times: 3, filter: "(?i)(🇯🇵|(^|[^A-Za-z])NRT([^A-Za-z]|$)|(^|[^A-Za-z])HND([^A-Za-z]|$)|(^|[^A-Za-z])KIX([^A-Za-z]|$)|(^|[^A-Za-z])NGO([^A-Za-z]|$)|(^|[^A-Za-z])FUK([^A-Za-z]|$)|日本|东京|東京|大阪|名古屋|福冈|Japan|Tokyo|Osaka|Fukuoka|(^|[^A-Za-z])JP([^A-Za-z]|$))", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "🇯🇵 日本", type: select, proxies: ["🇯🇵 日本自动"], use: [sub], filter: "(?i)(🇯🇵|(^|[^A-Za-z])NRT([^A-Za-z]|$)|(^|[^A-Za-z])HND([^A-Za-z]|$)|(^|[^A-Za-z])KIX([^A-Za-z]|$)|(^|[^A-Za-z])NGO([^A-Za-z]|$)|(^|[^A-Za-z])FUK([^A-Za-z]|$)|日本|东京|東京|大阪|名古屋|福冈|Japan|Tokyo|Osaka|Fukuoka|(^|[^A-Za-z])JP([^A-Za-z]|$))", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "🇰🇷 韩国自动", type: url-test, use: [sub], url: https://www.gstatic.com/generate_204, interval: 600, tolerance: 50, lazy: true, timeout: 5000, max-failed-times: 3, filter: "(?i)(🇰🇷|(^|[^A-Za-z])ICN([^A-Za-z]|$)|(^|[^A-Za-z])GMP([^A-Za-z]|$)|韩国|韓國|首尔|首爾|釜山|Korea|Seoul|(^|[^A-Za-z])KR([^A-Za-z]|$))", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "🇰🇷 韩国", type: select, proxies: ["🇰🇷 韩国自动"], use: [sub], filter: "(?i)(🇰🇷|(^|[^A-Za-z])ICN([^A-Za-z]|$)|(^|[^A-Za-z])GMP([^A-Za-z]|$)|韩国|韓國|首尔|首爾|釜山|Korea|Seoul|(^|[^A-Za-z])KR([^A-Za-z]|$))", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "🇸🇬 新加坡自动", type: url-test, use: [sub], url: https://www.gstatic.com/generate_204, interval: 600, tolerance: 50, lazy: true, timeout: 5000, max-failed-times: 3, filter: "(?i)(🇸🇬|(^|[^A-Za-z])SIN([^A-Za-z]|$)|新加坡|狮城|獅城|Singapore|(^|[^A-Za-z])SG([^A-Za-z]|$))", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "🇸🇬 新加坡", type: select, proxies: ["🇸🇬 新加坡自动"], use: [sub], filter: "(?i)(🇸🇬|(^|[^A-Za-z])SIN([^A-Za-z]|$)|新加坡|狮城|獅城|Singapore|(^|[^A-Za-z])SG([^A-Za-z]|$))", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "🇲🇾 马来西亚自动", type: url-test, use: [sub], url: https://www.gstatic.com/generate_204, interval: 600, tolerance: 50, lazy: true, timeout: 5000, max-failed-times: 3, filter: "(?i)(🇲🇾|(^|[^A-Za-z])KUL([^A-Za-z]|$)|马来西亚|馬來西亞|吉隆坡|Malaysia|Kuala\\s?Lumpur|(^|[^A-Za-z])MY([^A-Za-z]|$))", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "🇲🇾 马来西亚", type: select, proxies: ["🇲🇾 马来西亚自动"], use: [sub], filter: "(?i)(🇲🇾|(^|[^A-Za-z])KUL([^A-Za-z]|$)|马来西亚|馬來西亞|吉隆坡|Malaysia|Kuala\\s?Lumpur|(^|[^A-Za-z])MY([^A-Za-z]|$))", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "🇹🇭 泰国自动", type: url-test, use: [sub], url: https://www.gstatic.com/generate_204, interval: 600, tolerance: 50, lazy: true, timeout: 5000, max-failed-times: 3, filter: "(?i)(🇹🇭|(^|[^A-Za-z])BKK([^A-Za-z]|$)|(^|[^A-Za-z])DMK([^A-Za-z]|$)|泰国|泰國|曼谷|Thailand|Bangkok|(^|[^A-Za-z])TH([^A-Za-z]|$))", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "🇹🇭 泰国", type: select, proxies: ["🇹🇭 泰国自动"], use: [sub], filter: "(?i)(🇹🇭|(^|[^A-Za-z])BKK([^A-Za-z]|$)|(^|[^A-Za-z])DMK([^A-Za-z]|$)|泰国|泰國|曼谷|Thailand|Bangkok|(^|[^A-Za-z])TH([^A-Za-z]|$))", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "🇻🇳 越南自动", type: url-test, use: [sub], url: https://www.gstatic.com/generate_204, interval: 600, tolerance: 50, lazy: true, timeout: 5000, max-failed-times: 3, filter: "(?i)(🇻🇳|(^|[^A-Za-z])SGN([^A-Za-z]|$)|(^|[^A-Za-z])HAN([^A-Za-z]|$)|越南|胡志明|河内|河內|Vietnam|Hanoi|(^|[^A-Za-z])VN([^A-Za-z]|$))", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "🇻🇳 越南", type: select, proxies: ["🇻🇳 越南自动"], use: [sub], filter: "(?i)(🇻🇳|(^|[^A-Za-z])SGN([^A-Za-z]|$)|(^|[^A-Za-z])HAN([^A-Za-z]|$)|越南|胡志明|河内|河內|Vietnam|Hanoi|(^|[^A-Za-z])VN([^A-Za-z]|$))", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "🇮🇩 印尼自动", type: url-test, use: [sub], url: https://www.gstatic.com/generate_204, interval: 600, tolerance: 50, lazy: true, timeout: 5000, max-failed-times: 3, filter: "(?i)(🇮🇩|(^|[^A-Za-z])CGK([^A-Za-z]|$)|印尼|印度尼西亚|雅加达|Indonesia|Jakarta|(^|[^A-Za-z])ID([^A-Za-z]|$))", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "🇮🇩 印尼", type: select, proxies: ["🇮🇩 印尼自动"], use: [sub], filter: "(?i)(🇮🇩|(^|[^A-Za-z])CGK([^A-Za-z]|$)|印尼|印度尼西亚|雅加达|Indonesia|Jakarta|(^|[^A-Za-z])ID([^A-Za-z]|$))", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "🇵🇭 菲律宾自动", type: url-test, use: [sub], url: https://www.gstatic.com/generate_204, interval: 600, tolerance: 50, lazy: true, timeout: 5000, max-failed-times: 3, filter: "(?i)(🇵🇭|(^|[^A-Za-z])MNL([^A-Za-z]|$)|菲律宾|菲律賓|马尼拉|Philippines|Manila|(^|[^A-Za-z])PH([^A-Za-z]|$))", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "🇵🇭 菲律宾", type: select, proxies: ["🇵🇭 菲律宾自动"], use: [sub], filter: "(?i)(🇵🇭|(^|[^A-Za-z])MNL([^A-Za-z]|$)|菲律宾|菲律賓|马尼拉|Philippines|Manila|(^|[^A-Za-z])PH([^A-Za-z]|$))", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "🇮🇳 印度自动", type: url-test, use: [sub], url: https://www.gstatic.com/generate_204, interval: 600, tolerance: 50, lazy: true, timeout: 5000, max-failed-times: 3, filter: "(?i)(🇮🇳|(^|[^A-Za-z])DEL([^A-Za-z]|$)|(^|[^A-Za-z])BOM([^A-Za-z]|$)|印度|孟买|孟買|德里|India|Delhi|Mumbai|(^|[^A-Za-z])IN([^A-Za-z]|$))", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "🇮🇳 印度", type: select, proxies: ["🇮🇳 印度自动"], use: [sub], filter: "(?i)(🇮🇳|(^|[^A-Za-z])DEL([^A-Za-z]|$)|(^|[^A-Za-z])BOM([^A-Za-z]|$)|印度|孟买|孟買|德里|India|Delhi|Mumbai|(^|[^A-Za-z])IN([^A-Za-z]|$))", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "🇦🇺 澳大利亚自动", type: url-test, use: [sub], url: https://www.gstatic.com/generate_204, interval: 600, tolerance: 50, lazy: true, timeout: 5000, max-failed-times: 3, filter: "(?i)(🇦🇺|(^|[^A-Za-z])SYD([^A-Za-z]|$)|(^|[^A-Za-z])MEL([^A-Za-z]|$)|(^|[^A-Za-z])BNE([^A-Za-z]|$)|澳大利亚|澳洲|悉尼|墨尔本|墨爾本|Australia|Sydney|Melbourne|(^|[^A-Za-z])AU([^A-Za-z]|$))", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "🇦🇺 澳大利亚", type: select, proxies: ["🇦🇺 澳大利亚自动"], use: [sub], filter: "(?i)(🇦🇺|(^|[^A-Za-z])SYD([^A-Za-z]|$)|(^|[^A-Za-z])MEL([^A-Za-z]|$)|(^|[^A-Za-z])BNE([^A-Za-z]|$)|澳大利亚|澳洲|悉尼|墨尔本|墨爾本|Australia|Sydney|Melbourne|(^|[^A-Za-z])AU([^A-Za-z]|$))", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "🇺🇸 美国自动", type: url-test, use: [sub], url: https://www.gstatic.com/generate_204, interval: 600, tolerance: 50, lazy: true, timeout: 5000, max-failed-times: 3, filter: "(?i)(🇺🇸|(^|[^A-Za-z])LAX([^A-Za-z]|$)|(^|[^A-Za-z])SFO([^A-Za-z]|$)|(^|[^A-Za-z])SJC([^A-Za-z]|$)|(^|[^A-Za-z])SEA([^A-Za-z]|$)|(^|[^A-Za-z])ORD([^A-Za-z]|$)|(^|[^A-Za-z])DFW([^A-Za-z]|$)|(^|[^A-Za-z])JFK([^A-Za-z]|$)|(^|[^A-Za-z])EWR([^A-Za-z]|$)|(^|[^A-Za-z])IAD([^A-Za-z]|$)|(^|[^A-Za-z])MIA([^A-Za-z]|$)|(^|[^A-Za-z])ATL([^A-Za-z]|$)|美国|美國|旧金山|舊金山|洛杉矶|洛杉磯|纽约|紐約|硅谷|矽谷|圣何塞|聖何塞|西雅图|芝加哥|达拉斯|達拉斯|迈阿密|United\\s?States|America|Francisco|Miami|Atlanta|Washington|Los\\s?Angeles|New\\s?York|San\\s?Jose|San\\s?Francisco|Seattle|Chicago|Dallas|(^|[^A-Za-z])US([^A-Za-z]|$))", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "🇺🇸 美国", type: select, proxies: ["🇺🇸 美国自动"], use: [sub], filter: "(?i)(🇺🇸|(^|[^A-Za-z])LAX([^A-Za-z]|$)|(^|[^A-Za-z])SFO([^A-Za-z]|$)|(^|[^A-Za-z])SJC([^A-Za-z]|$)|(^|[^A-Za-z])SEA([^A-Za-z]|$)|(^|[^A-Za-z])ORD([^A-Za-z]|$)|(^|[^A-Za-z])DFW([^A-Za-z]|$)|(^|[^A-Za-z])JFK([^A-Za-z]|$)|(^|[^A-Za-z])EWR([^A-Za-z]|$)|(^|[^A-Za-z])IAD([^A-Za-z]|$)|(^|[^A-Za-z])MIA([^A-Za-z]|$)|(^|[^A-Za-z])ATL([^A-Za-z]|$)|美国|美國|旧金山|舊金山|洛杉矶|洛杉磯|纽约|紐約|硅谷|矽谷|圣何塞|聖何塞|西雅图|芝加哥|达拉斯|達拉斯|迈阿密|United\\s?States|America|Francisco|Miami|Atlanta|Washington|Los\\s?Angeles|New\\s?York|San\\s?Jose|San\\s?Francisco|Seattle|Chicago|Dallas|(^|[^A-Za-z])US([^A-Za-z]|$))", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "🇨🇦 加拿大自动", type: url-test, use: [sub], url: https://www.gstatic.com/generate_204, interval: 600, tolerance: 50, lazy: true, timeout: 5000, max-failed-times: 3, filter: "(?i)(🇨🇦|(^|[^A-Za-z])YYZ([^A-Za-z]|$)|(^|[^A-Za-z])YVR([^A-Za-z]|$)|加拿大|多伦多|多倫多|温哥华|溫哥華|Canada|Toronto|Vancouver|(^|[^A-Za-z])CA([^A-Za-z]|$))", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "🇨🇦 加拿大", type: select, proxies: ["🇨🇦 加拿大自动"], use: [sub], filter: "(?i)(🇨🇦|(^|[^A-Za-z])YYZ([^A-Za-z]|$)|(^|[^A-Za-z])YVR([^A-Za-z]|$)|加拿大|多伦多|多倫多|温哥华|溫哥華|Canada|Toronto|Vancouver|(^|[^A-Za-z])CA([^A-Za-z]|$))", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "🇬🇧 英国自动", type: url-test, use: [sub], url: https://www.gstatic.com/generate_204, interval: 600, tolerance: 50, lazy: true, timeout: 5000, max-failed-times: 3, filter: "(?i)(🇬🇧|(^|[^A-Za-z])LHR([^A-Za-z]|$)|英国|英國|伦敦|倫敦|London|United\\s?Kingdom|Britain|(^|[^A-Za-z])UK([^A-Za-z]|$)|(^|[^A-Za-z])GB([^A-Za-z]|$))", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "🇬🇧 英国", type: select, proxies: ["🇬🇧 英国自动"], use: [sub], filter: "(?i)(🇬🇧|(^|[^A-Za-z])LHR([^A-Za-z]|$)|英国|英國|伦敦|倫敦|London|United\\s?Kingdom|Britain|(^|[^A-Za-z])UK([^A-Za-z]|$)|(^|[^A-Za-z])GB([^A-Za-z]|$))", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "🇩🇪 德国自动", type: url-test, use: [sub], url: https://www.gstatic.com/generate_204, interval: 600, tolerance: 50, lazy: true, timeout: 5000, max-failed-times: 3, filter: "(?i)(🇩🇪|(^|[^A-Za-z])FRA([^A-Za-z]|$)|(^|[^A-Za-z])MUC([^A-Za-z]|$)|德国|德國|法兰克福|法蘭克福|慕尼黑|Germany|Frankfurt|(^|[^A-Za-z])DE([^A-Za-z]|$))", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "🇩🇪 德国", type: select, proxies: ["🇩🇪 德国自动"], use: [sub], filter: "(?i)(🇩🇪|(^|[^A-Za-z])FRA([^A-Za-z]|$)|(^|[^A-Za-z])MUC([^A-Za-z]|$)|德国|德國|法兰克福|法蘭克福|慕尼黑|Germany|Frankfurt|(^|[^A-Za-z])DE([^A-Za-z]|$))", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "🇫🇷 法国自动", type: url-test, use: [sub], url: https://www.gstatic.com/generate_204, interval: 600, tolerance: 50, lazy: true, timeout: 5000, max-failed-times: 3, filter: "(?i)(🇫🇷|(^|[^A-Za-z])CDG([^A-Za-z]|$)|(^|[^A-Za-z])ORY([^A-Za-z]|$)|法国|法國|巴黎|France|Paris|(^|[^A-Za-z])FR([^A-Za-z]|$))", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "🇫🇷 法国", type: select, proxies: ["🇫🇷 法国自动"], use: [sub], filter: "(?i)(🇫🇷|(^|[^A-Za-z])CDG([^A-Za-z]|$)|(^|[^A-Za-z])ORY([^A-Za-z]|$)|法国|法國|巴黎|France|Paris|(^|[^A-Za-z])FR([^A-Za-z]|$))", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "🇳🇱 荷兰自动", type: url-test, use: [sub], url: https://www.gstatic.com/generate_204, interval: 600, tolerance: 50, lazy: true, timeout: 5000, max-failed-times: 3, filter: "(?i)(🇳🇱|(^|[^A-Za-z])AMS([^A-Za-z]|$)|荷兰|荷蘭|阿姆斯特丹|Netherlands|Amsterdam|(^|[^A-Za-z])NL([^A-Za-z]|$))", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "🇳🇱 荷兰", type: select, proxies: ["🇳🇱 荷兰自动"], use: [sub], filter: "(?i)(🇳🇱|(^|[^A-Za-z])AMS([^A-Za-z]|$)|荷兰|荷蘭|阿姆斯特丹|Netherlands|Amsterdam|(^|[^A-Za-z])NL([^A-Za-z]|$))", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "🇷🇺 俄罗斯自动", type: url-test, use: [sub], url: https://www.gstatic.com/generate_204, interval: 600, tolerance: 50, lazy: true, timeout: 5000, max-failed-times: 3, filter: "(?i)(🇷🇺|(^|[^A-Za-z])SVO([^A-Za-z]|$)|俄罗斯|俄羅斯|莫斯科|Russia|Moscow|(^|[^A-Za-z])RU([^A-Za-z]|$))", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "🇷🇺 俄罗斯", type: select, proxies: ["🇷🇺 俄罗斯自动"], use: [sub], filter: "(?i)(🇷🇺|(^|[^A-Za-z])SVO([^A-Za-z]|$)|俄罗斯|俄羅斯|莫斯科|Russia|Moscow|(^|[^A-Za-z])RU([^A-Za-z]|$))", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "🇹🇷 土耳其自动", type: url-test, use: [sub], url: https://www.gstatic.com/generate_204, interval: 600, tolerance: 50, lazy: true, timeout: 5000, max-failed-times: 3, filter: "(?i)(🇹🇷|(^|[^A-Za-z])IST([^A-Za-z]|$)|土耳其|伊斯坦布尔|Turkey|Istanbul|(^|[^A-Za-z])TR([^A-Za-z]|$))", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "🇹🇷 土耳其", type: select, proxies: ["🇹🇷 土耳其自动"], use: [sub], filter: "(?i)(🇹🇷|(^|[^A-Za-z])IST([^A-Za-z]|$)|土耳其|伊斯坦布尔|Turkey|Istanbul|(^|[^A-Za-z])TR([^A-Za-z]|$))", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "🇧🇷 巴西自动", type: url-test, use: [sub], url: https://www.gstatic.com/generate_204, interval: 600, tolerance: 50, lazy: true, timeout: 5000, max-failed-times: 3, filter: "(?i)(🇧🇷|(^|[^A-Za-z])GRU([^A-Za-z]|$)|巴西|圣保罗|聖保羅|Brazil|Sao\\s?Paulo|(^|[^A-Za-z])BR([^A-Za-z]|$))", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "🇧🇷 巴西", type: select, proxies: ["🇧🇷 巴西自动"], use: [sub], filter: "(?i)(🇧🇷|(^|[^A-Za-z])GRU([^A-Za-z]|$)|巴西|圣保罗|聖保羅|Brazil|Sao\\s?Paulo|(^|[^A-Za-z])BR([^A-Za-z]|$))", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  # 同步点(L11): 下面「🌍 其他自动」/「🌍 其他」两行的 exclude-filter 是手写巨型正则，
+  # 与 FlClash_override.js 里 regions 表 + rest 计算对应(JS 是程序生成、YAML 是手写)；
+  # 地区表改一处，另一处也要同步改，否则两边悄悄漂移。
+  - {name: "🌍 其他自动", type: url-test, use: [sub], url: https://www.gstatic.com/generate_204, interval: 600, tolerance: 50, lazy: true, timeout: 5000, max-failed-times: 3, exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)|((🇭🇰|(^|[^A-Za-z])HKG([^A-Za-z]|$)|香港|Hong\\s?Kong|(^|[^A-Za-z])HK([^A-Za-z]|$))|(🇹🇼|(^|[^A-Za-z])TPE([^A-Za-z]|$)|(^|[^A-Za-z])KHH([^A-Za-z]|$)|台湾|臺灣|台北|臺北|高雄|新北|桃园|Taiwan|(^|[^A-Za-z])TW([^A-Za-z]|$))|(🇯🇵|(^|[^A-Za-z])NRT([^A-Za-z]|$)|(^|[^A-Za-z])HND([^A-Za-z]|$)|(^|[^A-Za-z])KIX([^A-Za-z]|$)|(^|[^A-Za-z])NGO([^A-Za-z]|$)|(^|[^A-Za-z])FUK([^A-Za-z]|$)|日本|东京|東京|大阪|名古屋|福冈|Japan|Tokyo|Osaka|Fukuoka|(^|[^A-Za-z])JP([^A-Za-z]|$))|(🇰🇷|(^|[^A-Za-z])ICN([^A-Za-z]|$)|(^|[^A-Za-z])GMP([^A-Za-z]|$)|韩国|韓國|首尔|首爾|釜山|Korea|Seoul|(^|[^A-Za-z])KR([^A-Za-z]|$))|(🇸🇬|(^|[^A-Za-z])SIN([^A-Za-z]|$)|新加坡|狮城|獅城|Singapore|(^|[^A-Za-z])SG([^A-Za-z]|$))|(🇲🇾|(^|[^A-Za-z])KUL([^A-Za-z]|$)|马来西亚|馬來西亞|吉隆坡|Malaysia|Kuala\\s?Lumpur|(^|[^A-Za-z])MY([^A-Za-z]|$))|(🇹🇭|(^|[^A-Za-z])BKK([^A-Za-z]|$)|(^|[^A-Za-z])DMK([^A-Za-z]|$)|泰国|泰國|曼谷|Thailand|Bangkok|(^|[^A-Za-z])TH([^A-Za-z]|$))|(🇻🇳|(^|[^A-Za-z])SGN([^A-Za-z]|$)|(^|[^A-Za-z])HAN([^A-Za-z]|$)|越南|胡志明|河内|河內|Vietnam|Hanoi|(^|[^A-Za-z])VN([^A-Za-z]|$))|(🇮🇩|(^|[^A-Za-z])CGK([^A-Za-z]|$)|印尼|印度尼西亚|雅加达|Indonesia|Jakarta|(^|[^A-Za-z])ID([^A-Za-z]|$))|(🇵🇭|(^|[^A-Za-z])MNL([^A-Za-z]|$)|菲律宾|菲律賓|马尼拉|Philippines|Manila|(^|[^A-Za-z])PH([^A-Za-z]|$))|(🇮🇳|(^|[^A-Za-z])DEL([^A-Za-z]|$)|(^|[^A-Za-z])BOM([^A-Za-z]|$)|印度|孟买|孟買|德里|India|Delhi|Mumbai|(^|[^A-Za-z])IN([^A-Za-z]|$))|(🇦🇺|(^|[^A-Za-z])SYD([^A-Za-z]|$)|(^|[^A-Za-z])MEL([^A-Za-z]|$)|(^|[^A-Za-z])BNE([^A-Za-z]|$)|澳大利亚|澳洲|悉尼|墨尔本|墨爾本|Australia|Sydney|Melbourne|(^|[^A-Za-z])AU([^A-Za-z]|$))|(🇺🇸|(^|[^A-Za-z])LAX([^A-Za-z]|$)|(^|[^A-Za-z])SFO([^A-Za-z]|$)|(^|[^A-Za-z])SJC([^A-Za-z]|$)|(^|[^A-Za-z])SEA([^A-Za-z]|$)|(^|[^A-Za-z])ORD([^A-Za-z]|$)|(^|[^A-Za-z])DFW([^A-Za-z]|$)|(^|[^A-Za-z])JFK([^A-Za-z]|$)|(^|[^A-Za-z])EWR([^A-Za-z]|$)|(^|[^A-Za-z])IAD([^A-Za-z]|$)|(^|[^A-Za-z])MIA([^A-Za-z]|$)|(^|[^A-Za-z])ATL([^A-Za-z]|$)|美国|美國|旧金山|舊金山|洛杉矶|洛杉磯|纽约|紐約|硅谷|矽谷|圣何塞|聖何塞|西雅图|芝加哥|达拉斯|達拉斯|迈阿密|United\\s?States|America|Francisco|Miami|Atlanta|Washington|Los\\s?Angeles|New\\s?York|San\\s?Jose|San\\s?Francisco|Seattle|Chicago|Dallas|(^|[^A-Za-z])US([^A-Za-z]|$))|(🇨🇦|(^|[^A-Za-z])YYZ([^A-Za-z]|$)|(^|[^A-Za-z])YVR([^A-Za-z]|$)|加拿大|多伦多|多倫多|温哥华|溫哥華|Canada|Toronto|Vancouver|(^|[^A-Za-z])CA([^A-Za-z]|$))|(🇬🇧|(^|[^A-Za-z])LHR([^A-Za-z]|$)|英国|英國|伦敦|倫敦|London|United\\s?Kingdom|Britain|(^|[^A-Za-z])UK([^A-Za-z]|$)|(^|[^A-Za-z])GB([^A-Za-z]|$))|(🇩🇪|(^|[^A-Za-z])FRA([^A-Za-z]|$)|(^|[^A-Za-z])MUC([^A-Za-z]|$)|德国|德國|法兰克福|法蘭克福|慕尼黑|Germany|Frankfurt|(^|[^A-Za-z])DE([^A-Za-z]|$))|(🇫🇷|(^|[^A-Za-z])CDG([^A-Za-z]|$)|(^|[^A-Za-z])ORY([^A-Za-z]|$)|法国|法國|巴黎|France|Paris|(^|[^A-Za-z])FR([^A-Za-z]|$))|(🇳🇱|(^|[^A-Za-z])AMS([^A-Za-z]|$)|荷兰|荷蘭|阿姆斯特丹|Netherlands|Amsterdam|(^|[^A-Za-z])NL([^A-Za-z]|$))|(🇷🇺|(^|[^A-Za-z])SVO([^A-Za-z]|$)|俄罗斯|俄羅斯|莫斯科|Russia|Moscow|(^|[^A-Za-z])RU([^A-Za-z]|$))|(🇹🇷|(^|[^A-Za-z])IST([^A-Za-z]|$)|土耳其|伊斯坦布尔|Turkey|Istanbul|(^|[^A-Za-z])TR([^A-Za-z]|$))|(🇧🇷|(^|[^A-Za-z])GRU([^A-Za-z]|$)|巴西|圣保罗|聖保羅|Brazil|Sao\\s?Paulo|(^|[^A-Za-z])BR([^A-Za-z]|$)))"}
+  - {name: "🌍 其他", type: select, proxies: ["🌍 其他自动"], use: [sub], exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)|((🇭🇰|(^|[^A-Za-z])HKG([^A-Za-z]|$)|香港|Hong\\s?Kong|(^|[^A-Za-z])HK([^A-Za-z]|$))|(🇹🇼|(^|[^A-Za-z])TPE([^A-Za-z]|$)|(^|[^A-Za-z])KHH([^A-Za-z]|$)|台湾|臺灣|台北|臺北|高雄|新北|桃园|Taiwan|(^|[^A-Za-z])TW([^A-Za-z]|$))|(🇯🇵|(^|[^A-Za-z])NRT([^A-Za-z]|$)|(^|[^A-Za-z])HND([^A-Za-z]|$)|(^|[^A-Za-z])KIX([^A-Za-z]|$)|(^|[^A-Za-z])NGO([^A-Za-z]|$)|(^|[^A-Za-z])FUK([^A-Za-z]|$)|日本|东京|東京|大阪|名古屋|福冈|Japan|Tokyo|Osaka|Fukuoka|(^|[^A-Za-z])JP([^A-Za-z]|$))|(🇰🇷|(^|[^A-Za-z])ICN([^A-Za-z]|$)|(^|[^A-Za-z])GMP([^A-Za-z]|$)|韩国|韓國|首尔|首爾|釜山|Korea|Seoul|(^|[^A-Za-z])KR([^A-Za-z]|$))|(🇸🇬|(^|[^A-Za-z])SIN([^A-Za-z]|$)|新加坡|狮城|獅城|Singapore|(^|[^A-Za-z])SG([^A-Za-z]|$))|(🇲🇾|(^|[^A-Za-z])KUL([^A-Za-z]|$)|马来西亚|馬來西亞|吉隆坡|Malaysia|Kuala\\s?Lumpur|(^|[^A-Za-z])MY([^A-Za-z]|$))|(🇹🇭|(^|[^A-Za-z])BKK([^A-Za-z]|$)|(^|[^A-Za-z])DMK([^A-Za-z]|$)|泰国|泰國|曼谷|Thailand|Bangkok|(^|[^A-Za-z])TH([^A-Za-z]|$))|(🇻🇳|(^|[^A-Za-z])SGN([^A-Za-z]|$)|(^|[^A-Za-z])HAN([^A-Za-z]|$)|越南|胡志明|河内|河內|Vietnam|Hanoi|(^|[^A-Za-z])VN([^A-Za-z]|$))|(🇮🇩|(^|[^A-Za-z])CGK([^A-Za-z]|$)|印尼|印度尼西亚|雅加达|Indonesia|Jakarta|(^|[^A-Za-z])ID([^A-Za-z]|$))|(🇵🇭|(^|[^A-Za-z])MNL([^A-Za-z]|$)|菲律宾|菲律賓|马尼拉|Philippines|Manila|(^|[^A-Za-z])PH([^A-Za-z]|$))|(🇮🇳|(^|[^A-Za-z])DEL([^A-Za-z]|$)|(^|[^A-Za-z])BOM([^A-Za-z]|$)|印度|孟买|孟買|德里|India|Delhi|Mumbai|(^|[^A-Za-z])IN([^A-Za-z]|$))|(🇦🇺|(^|[^A-Za-z])SYD([^A-Za-z]|$)|(^|[^A-Za-z])MEL([^A-Za-z]|$)|(^|[^A-Za-z])BNE([^A-Za-z]|$)|澳大利亚|澳洲|悉尼|墨尔本|墨爾本|Australia|Sydney|Melbourne|(^|[^A-Za-z])AU([^A-Za-z]|$))|(🇺🇸|(^|[^A-Za-z])LAX([^A-Za-z]|$)|(^|[^A-Za-z])SFO([^A-Za-z]|$)|(^|[^A-Za-z])SJC([^A-Za-z]|$)|(^|[^A-Za-z])SEA([^A-Za-z]|$)|(^|[^A-Za-z])ORD([^A-Za-z]|$)|(^|[^A-Za-z])DFW([^A-Za-z]|$)|(^|[^A-Za-z])JFK([^A-Za-z]|$)|(^|[^A-Za-z])EWR([^A-Za-z]|$)|(^|[^A-Za-z])IAD([^A-Za-z]|$)|(^|[^A-Za-z])MIA([^A-Za-z]|$)|(^|[^A-Za-z])ATL([^A-Za-z]|$)|美国|美國|旧金山|舊金山|洛杉矶|洛杉磯|纽约|紐約|硅谷|矽谷|圣何塞|聖何塞|西雅图|芝加哥|达拉斯|達拉斯|迈阿密|United\\s?States|America|Francisco|Miami|Atlanta|Washington|Los\\s?Angeles|New\\s?York|San\\s?Jose|San\\s?Francisco|Seattle|Chicago|Dallas|(^|[^A-Za-z])US([^A-Za-z]|$))|(🇨🇦|(^|[^A-Za-z])YYZ([^A-Za-z]|$)|(^|[^A-Za-z])YVR([^A-Za-z]|$)|加拿大|多伦多|多倫多|温哥华|溫哥華|Canada|Toronto|Vancouver|(^|[^A-Za-z])CA([^A-Za-z]|$))|(🇬🇧|(^|[^A-Za-z])LHR([^A-Za-z]|$)|英国|英國|伦敦|倫敦|London|United\\s?Kingdom|Britain|(^|[^A-Za-z])UK([^A-Za-z]|$)|(^|[^A-Za-z])GB([^A-Za-z]|$))|(🇩🇪|(^|[^A-Za-z])FRA([^A-Za-z]|$)|(^|[^A-Za-z])MUC([^A-Za-z]|$)|德国|德國|法兰克福|法蘭克福|慕尼黑|Germany|Frankfurt|(^|[^A-Za-z])DE([^A-Za-z]|$))|(🇫🇷|(^|[^A-Za-z])CDG([^A-Za-z]|$)|(^|[^A-Za-z])ORY([^A-Za-z]|$)|法国|法國|巴黎|France|Paris|(^|[^A-Za-z])FR([^A-Za-z]|$))|(🇳🇱|(^|[^A-Za-z])AMS([^A-Za-z]|$)|荷兰|荷蘭|阿姆斯特丹|Netherlands|Amsterdam|(^|[^A-Za-z])NL([^A-Za-z]|$))|(🇷🇺|(^|[^A-Za-z])SVO([^A-Za-z]|$)|俄罗斯|俄羅斯|莫斯科|Russia|Moscow|(^|[^A-Za-z])RU([^A-Za-z]|$))|(🇹🇷|(^|[^A-Za-z])IST([^A-Za-z]|$)|土耳其|伊斯坦布尔|Turkey|Istanbul|(^|[^A-Za-z])TR([^A-Za-z]|$))|(🇧🇷|(^|[^A-Za-z])GRU([^A-Za-z]|$)|巴西|圣保罗|聖保羅|Brazil|Sao\\s?Paulo|(^|[^A-Za-z])BR([^A-Za-z]|$)))"}
+
+  # ---------- 属性组（家宽 / 倍率 / 优选IP；倍率为正则近似，见 README） ----------
+  - {name: "🏠 家宽节点", type: select, proxies: ["DIRECT"], use: [sub], filter: "(?i)(家宽|住宅|家庭宽带|Residential)", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅)"}  # DIRECT 为占位成员：只在订阅里没有家宽节点时兜底防空组；有家宽节点时请手动选节点（占位思路与 JS 版一致，JS 版全家宽时压家宽组/手动选择，见 FlClash_override.js 的 autoMembers 注释）
+  - {name: "💰 低倍率自动", type: url-test, use: [sub], url: https://www.gstatic.com/generate_204, interval: 600, tolerance: 50, lazy: true, timeout: 5000, max-failed-times: 3, filter: "(?i)(0\\.\\d+\\s*(x|×|倍)|倍率\\s*0\\.\\d+)", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "💰 低倍率", type: select, proxies: ["💰 低倍率自动"], use: [sub], filter: "(?i)(0\\.\\d+\\s*(x|×|倍)|倍率\\s*0\\.\\d+)", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "💎 高倍率", type: select, proxies: ["DIRECT"], use: [sub], filter: "(?i)(([2-9]|[1-9]\\d+)(\\.\\d+)?\\s*(x|×|倍)|倍率\\s*([2-9]|[1-9]\\d+))", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}  # DIRECT 为占位成员：只在订阅里没有高倍率节点时兜底防空组；有高倍率节点时请手动选节点（占位思路与 JS 版一致）
+  - {name: "⭐ 优选IP自动", type: url-test, use: [sub], url: https://www.gstatic.com/generate_204, interval: 600, tolerance: 50, lazy: true, timeout: 5000, max-failed-times: 3, filter: "(?i)(优选IP)", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+  - {name: "⭐ 优选IP", type: select, proxies: ["⭐ 优选IP自动"], use: [sub], filter: "(?i)(优选IP)", exclude-filter: "(?i)(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)"}
+
+  # ---------- 规矩一：顺位兜底链（默认地区没节点时自动往下顺，压尾是自动选择） ----------
+  - {name: "🤖 AI服务·顺位", type: fallback, proxies: ["🇺🇸 美国", "🇸🇬 新加坡", "🇹🇼 台湾", "🇯🇵 日本", "🇭🇰 香港", "🇰🇷 韩国", "🇲🇾 马来西亚", "🇹🇭 泰国", "🇻🇳 越南", "🇮🇩 印尼", "🇵🇭 菲律宾", "🇮🇳 印度", "🇦🇺 澳大利亚", "🇨🇦 加拿大", "🇬🇧 英国", "🇩🇪 德国", "🇫🇷 法国", "🇳🇱 荷兰", "🇷🇺 俄罗斯", "🇹🇷 土耳其", "🇧🇷 巴西", "♻️ 自动选择"], url: https://www.gstatic.com/generate_204, interval: 600, lazy: true, timeout: 5000, max-failed-times: 3}
+  - {name: "📺 YouTube·顺位", type: fallback, proxies: ["🇯🇵 日本", "🇭🇰 香港", "🇸🇬 新加坡", "🇺🇸 美国", "🇹🇼 台湾", "🇰🇷 韩国", "🇲🇾 马来西亚", "🇹🇭 泰国", "🇻🇳 越南", "🇮🇩 印尼", "🇵🇭 菲律宾", "🇮🇳 印度", "🇦🇺 澳大利亚", "🇨🇦 加拿大", "🇬🇧 英国", "🇩🇪 德国", "🇫🇷 法国", "🇳🇱 荷兰", "🇷🇺 俄罗斯", "🇹🇷 土耳其", "🇧🇷 巴西", "♻️ 自动选择"], url: https://www.gstatic.com/generate_204, interval: 600, lazy: true, timeout: 5000, max-failed-times: 3}
+  - {name: "🔍 Google服务·顺位", type: fallback, proxies: ["🚀 节点选择", "🇭🇰 香港", "🇸🇬 新加坡", "🇺🇸 美国", "🇹🇼 台湾", "🇯🇵 日本", "🇰🇷 韩国", "🇲🇾 马来西亚", "🇹🇭 泰国", "🇻🇳 越南", "🇮🇩 印尼", "🇵🇭 菲律宾", "🇮🇳 印度", "🇦🇺 澳大利亚", "🇨🇦 加拿大", "🇬🇧 英国", "🇩🇪 德国", "🇫🇷 法国", "🇳🇱 荷兰", "🇷🇺 俄罗斯", "🇹🇷 土耳其", "🇧🇷 巴西", "♻️ 自动选择"], url: https://www.gstatic.com/generate_204, interval: 600, lazy: true, timeout: 5000, max-failed-times: 3}
+  - {name: "✈️ Telegram·顺位", type: fallback, proxies: ["🚀 节点选择", "🇸🇬 新加坡", "🇺🇸 美国", "🇹🇼 台湾", "🇯🇵 日本", "🇭🇰 香港", "🇰🇷 韩国", "🇲🇾 马来西亚", "🇹🇭 泰国", "🇻🇳 越南", "🇮🇩 印尼", "🇵🇭 菲律宾", "🇮🇳 印度", "🇦🇺 澳大利亚", "🇨🇦 加拿大", "🇬🇧 英国", "🇩🇪 德国", "🇫🇷 法国", "🇳🇱 荷兰", "🇷🇺 俄罗斯", "🇹🇷 土耳其", "🇧🇷 巴西", "♻️ 自动选择"], url: https://www.gstatic.com/generate_204, interval: 600, lazy: true, timeout: 5000, max-failed-times: 3}
+  - {name: "🎬 流媒体·顺位", type: fallback, proxies: ["🇯🇵 日本", "🇸🇬 新加坡", "🇺🇸 美国", "🇹🇼 台湾", "🇭🇰 香港", "🇰🇷 韩国", "🇲🇾 马来西亚", "🇹🇭 泰国", "🇻🇳 越南", "🇮🇩 印尼", "🇵🇭 菲律宾", "🇮🇳 印度", "🇦🇺 澳大利亚", "🇨🇦 加拿大", "🇬🇧 英国", "🇩🇪 德国", "🇫🇷 法国", "🇳🇱 荷兰", "🇷🇺 俄罗斯", "🇹🇷 土耳其", "🇧🇷 巴西", "♻️ 自动选择"], url: https://www.gstatic.com/generate_204, interval: 600, lazy: true, timeout: 5000, max-failed-times: 3}
+  - {name: "🎮 游戏平台·顺位", type: fallback, proxies: ["🚀 节点选择", "🇯🇵 日本", "🇸🇬 新加坡", "🇺🇸 美国", "🇹🇼 台湾", "🇭🇰 香港", "🇰🇷 韩国", "🇲🇾 马来西亚", "🇹🇭 泰国", "🇻🇳 越南", "🇮🇩 印尼", "🇵🇭 菲律宾", "🇮🇳 印度", "🇦🇺 澳大利亚", "🇨🇦 加拿大", "🇬🇧 英国", "🇩🇪 德国", "🇫🇷 法国", "🇳🇱 荷兰", "🇷🇺 俄罗斯", "🇹🇷 土耳其", "🇧🇷 巴西", "♻️ 自动选择"], url: https://www.gstatic.com/generate_204, interval: 600, lazy: true, timeout: 5000, max-failed-times: 3}
+  - {name: "📱 社交媒体·顺位", type: fallback, proxies: ["🇯🇵 日本", "🇸🇬 新加坡", "🇺🇸 美国", "🇹🇼 台湾", "🇭🇰 香港", "🇰🇷 韩国", "🇲🇾 马来西亚", "🇹🇭 泰国", "🇻🇳 越南", "🇮🇩 印尼", "🇵🇭 菲律宾", "🇮🇳 印度", "🇦🇺 澳大利亚", "🇨🇦 加拿大", "🇬🇧 英国", "🇩🇪 德国", "🇫🇷 法国", "🇳🇱 荷兰", "🇷🇺 俄罗斯", "🇹🇷 土耳其", "🇧🇷 巴西", "♻️ 自动选择"], url: https://www.gstatic.com/generate_204, interval: 600, lazy: true, timeout: 5000, max-failed-times: 3}
+  - {name: "💰 支付平台·顺位", type: fallback, proxies: ["🇺🇸 美国", "🇸🇬 新加坡", "🇹🇼 台湾", "🇯🇵 日本", "🇭🇰 香港", "🇰🇷 韩国", "🇲🇾 马来西亚", "🇹🇭 泰国", "🇻🇳 越南", "🇮🇩 印尼", "🇵🇭 菲律宾", "🇮🇳 印度", "🇦🇺 澳大利亚", "🇨🇦 加拿大", "🇬🇧 英国", "🇩🇪 德国", "🇫🇷 法国", "🇳🇱 荷兰", "🇷🇺 俄罗斯", "🇹🇷 土耳其", "🇧🇷 巴西", "♻️ 自动选择"], url: https://www.gstatic.com/generate_204, interval: 600, lazy: true, timeout: 5000, max-failed-times: 3}
+  - {name: "₿ 加密货币·顺位", type: fallback, proxies: ["🇺🇸 美国", "🇸🇬 新加坡", "🇹🇼 台湾", "🇯🇵 日本", "🇭🇰 香港", "🇰🇷 韩国", "🇲🇾 马来西亚", "🇹🇭 泰国", "🇻🇳 越南", "🇮🇩 印尼", "🇵🇭 菲律宾", "🇮🇳 印度", "🇦🇺 澳大利亚", "🇨🇦 加拿大", "🇬🇧 英国", "🇩🇪 德国", "🇫🇷 法国", "🇳🇱 荷兰", "🇷🇺 俄罗斯", "🇹🇷 土耳其", "🇧🇷 巴西", "♻️ 自动选择"], url: https://www.gstatic.com/generate_204, interval: 600, lazy: true, timeout: 5000, max-failed-times: 3}
+
+  # ---------- 精细分流组（第一位 = 顺位链/默认线路；组内可选项列全，随时手动改选） ----------
+  - {name: "🤖 AI服务", type: select, proxies: ["🇺🇸 美国", "🤖 AI服务·顺位", "🚀 节点选择", "♻️ 自动选择", "🛡️ 故障转移", "🇭🇰 香港", "🇹🇼 台湾", "🇯🇵 日本", "🇰🇷 韩国", "🇸🇬 新加坡", "🇲🇾 马来西亚", "🇹🇭 泰国", "🇻🇳 越南", "🇮🇩 印尼", "🇵🇭 菲律宾", "🇮🇳 印度", "🇦🇺 澳大利亚", "🇨🇦 加拿大", "🇬🇧 英国", "🇩🇪 德国", "🇫🇷 法国", "🇳🇱 荷兰", "🇷🇺 俄罗斯", "🇹🇷 土耳其", "🇧🇷 巴西", "🌍 其他", "🏠 家宽节点", "💰 低倍率", "💎 高倍率", "⭐ 优选IP", "👋 手动选择"]}
+  - {name: "📺 YouTube", type: select, proxies: ["🚀 节点选择", "📺 YouTube·顺位", "🇭🇰 香港", "🇯🇵 日本", "♻️ 自动选择", "🛡️ 故障转移", "🇹🇼 台湾", "🇰🇷 韩国", "🇸🇬 新加坡", "🇲🇾 马来西亚", "🇹🇭 泰国", "🇻🇳 越南", "🇮🇩 印尼", "🇵🇭 菲律宾", "🇮🇳 印度", "🇦🇺 澳大利亚", "🇺🇸 美国", "🇨🇦 加拿大", "🇬🇧 英国", "🇩🇪 德国", "🇫🇷 法国", "🇳🇱 荷兰", "🇷🇺 俄罗斯", "🇹🇷 土耳其", "🇧🇷 巴西", "🌍 其他", "🏠 家宽节点", "💰 低倍率", "💎 高倍率", "⭐ 优选IP", "👋 手动选择"]}
+  - {name: "🔍 Google服务", type: select, proxies: ["🚀 节点选择", "🔍 Google服务·顺位", "🇭🇰 香港", "♻️ 自动选择", "🛡️ 故障转移", "🇹🇼 台湾", "🇯🇵 日本", "🇰🇷 韩国", "🇸🇬 新加坡", "🇲🇾 马来西亚", "🇹🇭 泰国", "🇻🇳 越南", "🇮🇩 印尼", "🇵🇭 菲律宾", "🇮🇳 印度", "🇦🇺 澳大利亚", "🇺🇸 美国", "🇨🇦 加拿大", "🇬🇧 英国", "🇩🇪 德国", "🇫🇷 法国", "🇳🇱 荷兰", "🇷🇺 俄罗斯", "🇹🇷 土耳其", "🇧🇷 巴西", "🌍 其他", "🏠 家宽节点", "💰 低倍率", "💎 高倍率", "⭐ 优选IP", "👋 手动选择"]}
+  - {name: "🔔 FCM推送", type: select, proxies: ["🛡️ 故障转移", "🚀 节点选择", "♻️ 自动选择", "🇭🇰 香港", "🇹🇼 台湾", "🇯🇵 日本", "🇰🇷 韩国", "🇸🇬 新加坡", "🇲🇾 马来西亚", "🇹🇭 泰国", "🇻🇳 越南", "🇮🇩 印尼", "🇵🇭 菲律宾", "🇮🇳 印度", "🇦🇺 澳大利亚", "🇺🇸 美国", "🇨🇦 加拿大", "🇬🇧 英国", "🇩🇪 德国", "🇫🇷 法国", "🇳🇱 荷兰", "🇷🇺 俄罗斯", "🇹🇷 土耳其", "🇧🇷 巴西", "🌍 其他", "🏠 家宽节点", "💰 低倍率", "💎 高倍率", "⭐ 优选IP", "👋 手动选择"]}
+  - {name: "✈️ Telegram", type: select, proxies: ["🚀 节点选择", "✈️ Telegram·顺位", "🇸🇬 新加坡", "♻️ 自动选择", "🛡️ 故障转移", "🇭🇰 香港", "🇹🇼 台湾", "🇯🇵 日本", "🇰🇷 韩国", "🇲🇾 马来西亚", "🇹🇭 泰国", "🇻🇳 越南", "🇮🇩 印尼", "🇵🇭 菲律宾", "🇮🇳 印度", "🇦🇺 澳大利亚", "🇺🇸 美国", "🇨🇦 加拿大", "🇬🇧 英国", "🇩🇪 德国", "🇫🇷 法国", "🇳🇱 荷兰", "🇷🇺 俄罗斯", "🇹🇷 土耳其", "🇧🇷 巴西", "🌍 其他", "🏠 家宽节点", "💰 低倍率", "💎 高倍率", "⭐ 优选IP", "👋 手动选择"]}
+  - {name: "🎬 流媒体", type: select, proxies: ["🚀 节点选择", "🎬 流媒体·顺位", "🇸🇬 新加坡", "🇺🇸 美国", "♻️ 自动选择", "🛡️ 故障转移", "🇭🇰 香港", "🇹🇼 台湾", "🇯🇵 日本", "🇰🇷 韩国", "🇲🇾 马来西亚", "🇹🇭 泰国", "🇻🇳 越南", "🇮🇩 印尼", "🇵🇭 菲律宾", "🇮🇳 印度", "🇦🇺 澳大利亚", "🇨🇦 加拿大", "🇬🇧 英国", "🇩🇪 德国", "🇫🇷 法国", "🇳🇱 荷兰", "🇷🇺 俄罗斯", "🇹🇷 土耳其", "🇧🇷 巴西", "🌍 其他", "🏠 家宽节点", "💰 低倍率", "💎 高倍率", "⭐ 优选IP", "👋 手动选择"]}
+  - {name: "🎮 游戏平台", type: select, proxies: ["🚀 节点选择", "🎮 游戏平台·顺位", "🇯🇵 日本", "♻️ 自动选择", "🛡️ 故障转移", "🇭🇰 香港", "🇹🇼 台湾", "🇰🇷 韩国", "🇸🇬 新加坡", "🇲🇾 马来西亚", "🇹🇭 泰国", "🇻🇳 越南", "🇮🇩 印尼", "🇵🇭 菲律宾", "🇮🇳 印度", "🇦🇺 澳大利亚", "🇺🇸 美国", "🇨🇦 加拿大", "🇬🇧 英国", "🇩🇪 德国", "🇫🇷 法国", "🇳🇱 荷兰", "🇷🇺 俄罗斯", "🇹🇷 土耳其", "🇧🇷 巴西", "🌍 其他", "🏠 家宽节点", "💰 低倍率", "💎 高倍率", "⭐ 优选IP", "👋 手动选择"]}
+  - {name: "🐙 GitHub", type: select, proxies: ["🚀 节点选择", "♻️ 自动选择", "🛡️ 故障转移", "🇭🇰 香港", "🇹🇼 台湾", "🇯🇵 日本", "🇰🇷 韩国", "🇸🇬 新加坡", "🇲🇾 马来西亚", "🇹🇭 泰国", "🇻🇳 越南", "🇮🇩 印尼", "🇵🇭 菲律宾", "🇮🇳 印度", "🇦🇺 澳大利亚", "🇺🇸 美国", "🇨🇦 加拿大", "🇬🇧 英国", "🇩🇪 德国", "🇫🇷 法国", "🇳🇱 荷兰", "🇷🇺 俄罗斯", "🇹🇷 土耳其", "🇧🇷 巴西", "🌍 其他", "🏠 家宽节点", "💰 低倍率", "💎 高倍率", "⭐ 优选IP", "👋 手动选择"]}
+  - {name: "📱 社交媒体", type: select, proxies: ["🚀 节点选择", "📱 社交媒体·顺位", "🇸🇬 新加坡", "♻️ 自动选择", "🛡️ 故障转移", "🇭🇰 香港", "🇹🇼 台湾", "🇯🇵 日本", "🇰🇷 韩国", "🇲🇾 马来西亚", "🇹🇭 泰国", "🇻🇳 越南", "🇮🇩 印尼", "🇵🇭 菲律宾", "🇮🇳 印度", "🇦🇺 澳大利亚", "🇺🇸 美国", "🇨🇦 加拿大", "🇬🇧 英国", "🇩🇪 德国", "🇫🇷 法国", "🇳🇱 荷兰", "🇷🇺 俄罗斯", "🇹🇷 土耳其", "🇧🇷 巴西", "🌍 其他", "🏠 家宽节点", "💰 低倍率", "💎 高倍率", "⭐ 优选IP", "👋 手动选择"]}
+  - {name: "💰 支付平台", type: select, proxies: ["🇺🇸 美国", "💰 支付平台·顺位", "🚀 节点选择", "♻️ 自动选择", "🛡️ 故障转移", "🇭🇰 香港", "🇹🇼 台湾", "🇯🇵 日本", "🇰🇷 韩国", "🇸🇬 新加坡", "🇲🇾 马来西亚", "🇹🇭 泰国", "🇻🇳 越南", "🇮🇩 印尼", "🇵🇭 菲律宾", "🇮🇳 印度", "🇦🇺 澳大利亚", "🇨🇦 加拿大", "🇬🇧 英国", "🇩🇪 德国", "🇫🇷 法国", "🇳🇱 荷兰", "🇷🇺 俄罗斯", "🇹🇷 土耳其", "🇧🇷 巴西", "🌍 其他", "🏠 家宽节点", "💰 低倍率", "💎 高倍率", "⭐ 优选IP", "👋 手动选择"]}
+  - {name: "₿ 加密货币", type: select, proxies: ["🇺🇸 美国", "₿ 加密货币·顺位", "🇸🇬 新加坡", "🚀 节点选择", "♻️ 自动选择", "🛡️ 故障转移", "🇭🇰 香港", "🇹🇼 台湾", "🇯🇵 日本", "🇰🇷 韩国", "🇲🇾 马来西亚", "🇹🇭 泰国", "🇻🇳 越南", "🇮🇩 印尼", "🇵🇭 菲律宾", "🇮🇳 印度", "🇦🇺 澳大利亚", "🇨🇦 加拿大", "🇬🇧 英国", "🇩🇪 德国", "🇫🇷 法国", "🇳🇱 荷兰", "🇷🇺 俄罗斯", "🇹🇷 土耳其", "🇧🇷 巴西", "🌍 其他", "🏠 家宽节点", "💰 低倍率", "💎 高倍率", "⭐ 优选IP", "👋 手动选择"]}
+  - {name: "⏩ 测速", type: select, proxies: ["🚀 节点选择", "DIRECT", "♻️ 自动选择", "🛡️ 故障转移", "🇭🇰 香港", "🇹🇼 台湾", "🇯🇵 日本", "🇰🇷 韩国", "🇸🇬 新加坡", "🇲🇾 马来西亚", "🇹🇭 泰国", "🇻🇳 越南", "🇮🇩 印尼", "🇵🇭 菲律宾", "🇮🇳 印度", "🇦🇺 澳大利亚", "🇺🇸 美国", "🇨🇦 加拿大", "🇬🇧 英国", "🇩🇪 德国", "🇫🇷 法国", "🇳🇱 荷兰", "🇷🇺 俄罗斯", "🇹🇷 土耳其", "🇧🇷 巴西", "🌍 其他", "🏠 家宽节点", "💰 低倍率", "💎 高倍率", "⭐ 优选IP", "👋 手动选择"]}
+  - {name: "📺 哔哩哔哩", type: select, proxies: ["DIRECT", "🚀 节点选择", "♻️ 自动选择", "🛡️ 故障转移", "🇭🇰 香港", "🇹🇼 台湾", "🇯🇵 日本", "🇰🇷 韩国", "🇸🇬 新加坡", "🇲🇾 马来西亚", "🇹🇭 泰国", "🇻🇳 越南", "🇮🇩 印尼", "🇵🇭 菲律宾", "🇮🇳 印度", "🇦🇺 澳大利亚", "🇺🇸 美国", "🇨🇦 加拿大", "🇬🇧 英国", "🇩🇪 德国", "🇫🇷 法国", "🇳🇱 荷兰", "🇷🇺 俄罗斯", "🇹🇷 土耳其", "🇧🇷 巴西", "🌍 其他", "🏠 家宽节点", "💰 低倍率", "💎 高倍率", "⭐ 优选IP", "👋 手动选择"]}
+  - {name: "🍎 苹果服务", type: select, proxies: ["DIRECT", "🚀 节点选择", "♻️ 自动选择", "🛡️ 故障转移", "🇭🇰 香港", "🇹🇼 台湾", "🇯🇵 日本", "🇰🇷 韩国", "🇸🇬 新加坡", "🇲🇾 马来西亚", "🇹🇭 泰国", "🇻🇳 越南", "🇮🇩 印尼", "🇵🇭 菲律宾", "🇮🇳 印度", "🇦🇺 澳大利亚", "🇺🇸 美国", "🇨🇦 加拿大", "🇬🇧 英国", "🇩🇪 德国", "🇫🇷 法国", "🇳🇱 荷兰", "🇷🇺 俄罗斯", "🇹🇷 土耳其", "🇧🇷 巴西", "🌍 其他", "🏠 家宽节点", "💰 低倍率", "💎 高倍率", "⭐ 优选IP", "👋 手动选择"]}
+  - {name: "Ⓜ️ 微软服务", type: select, proxies: ["DIRECT", "🚀 节点选择", "♻️ 自动选择", "🛡️ 故障转移", "🇭🇰 香港", "🇹🇼 台湾", "🇯🇵 日本", "🇰🇷 韩国", "🇸🇬 新加坡", "🇲🇾 马来西亚", "🇹🇭 泰国", "🇻🇳 越南", "🇮🇩 印尼", "🇵🇭 菲律宾", "🇮🇳 印度", "🇦🇺 澳大利亚", "🇺🇸 美国", "🇨🇦 加拿大", "🇬🇧 英国", "🇩🇪 德国", "🇫🇷 法国", "🇳🇱 荷兰", "🇷🇺 俄罗斯", "🇹🇷 土耳其", "🇧🇷 巴西", "🌍 其他", "🏠 家宽节点", "💰 低倍率", "💎 高倍率", "⭐ 优选IP", "👋 手动选择"]}
+  - {name: "🖥️ 远控工具", type: select, proxies: ["DIRECT", "🚀 节点选择", "♻️ 自动选择", "🛡️ 故障转移", "🇭🇰 香港", "🇹🇼 台湾", "🇯🇵 日本", "🇰🇷 韩国", "🇸🇬 新加坡", "🇲🇾 马来西亚", "🇹🇭 泰国", "🇻🇳 越南", "🇮🇩 印尼", "🇵🇭 菲律宾", "🇮🇳 印度", "🇦🇺 澳大利亚", "🇺🇸 美国", "🇨🇦 加拿大", "🇬🇧 英国", "🇩🇪 德国", "🇫🇷 法国", "🇳🇱 荷兰", "🇷🇺 俄罗斯", "🇹🇷 土耳其", "🇧🇷 巴西", "🌍 其他", "🏠 家宽节点", "💰 低倍率", "💎 高倍率", "⭐ 优选IP", "👋 手动选择"]}
+  - {name: "🛑 广告拦截", type: select, proxies: ["REJECT", "DIRECT"]}
+  - {name: "🍃 应用净化", type: select, proxies: ["REJECT", "DIRECT"]}
+  - {name: "🐟 漏网之鱼", type: select, proxies: ["🚀 节点选择", "♻️ 自动选择", "🛡️ 故障转移", "⚖️ 负载均衡", "🇭🇰 香港", "🇹🇼 台湾", "🇯🇵 日本", "🇰🇷 韩国", "🇸🇬 新加坡", "🇲🇾 马来西亚", "🇹🇭 泰国", "🇻🇳 越南", "🇮🇩 印尼", "🇵🇭 菲律宾", "🇮🇳 印度", "🇦🇺 澳大利亚", "🇺🇸 美国", "🇨🇦 加拿大", "🇬🇧 英国", "🇩🇪 德国", "🇫🇷 法国", "🇳🇱 荷兰", "🇷🇺 俄罗斯", "🇹🇷 土耳其", "🇧🇷 巴西", "🌍 其他", "🏠 家宽节点", "💰 低倍率", "💎 高倍率", "⭐ 优选IP", "👋 手动选择", "DIRECT"]}
+
+# ---------- 分流规则（顺序即优先级，与 v3.4 相同） ----------
+rules:
+  - RULE-SET,UnBan,DIRECT
+  - RULE-SET,BanProgramAD,🍃 应用净化
+  - RULE-SET,AWAvenue,🍃 应用净化
+  - RULE-SET,BanAD,🛑 广告拦截
+  - RULE-SET,BanEasyList,🛑 广告拦截
+  - RULE-SET,geosite-category-ads-all,🛑 广告拦截
+  - RULE-SET,geoip-private,DIRECT,no-resolve
+  - RULE-SET,geosite-private,DIRECT
+  - DOMAIN-SUFFIX,openai.com,🤖 AI服务
+  - DOMAIN-SUFFIX,chatgpt.com,🤖 AI服务
+  - DOMAIN-SUFFIX,oaistatic.com,🤖 AI服务
+  - DOMAIN-SUFFIX,anthropic.com,🤖 AI服务
+  - DOMAIN-SUFFIX,claude.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,perplexity.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,x.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,grok.com,🤖 AI服务
+  - DOMAIN-SUFFIX,poe.com,🤖 AI服务
+  - DOMAIN-SUFFIX,deepseek.com,🤖 AI服务
+  - RULE-SET,geosite-openai,🤖 AI服务
+  - RULE-SET,geosite-category-ai-not-cn,🤖 AI服务
+  - RULE-SET,geosite-youtube,📺 YouTube
+  - DOMAIN,mtalk.google.com,🔔 FCM推送
+  - DOMAIN-SUFFIX,fcm.googleapis.com,🔔 FCM推送
+  - RULE-SET,geosite-google,🔍 Google服务
+  - RULE-SET,geosite-telegram,✈️ Telegram
+  - RULE-SET,geoip-telegram,✈️ Telegram,no-resolve
+  - RULE-SET,geosite-netflix,🎬 流媒体
+  - RULE-SET,geosite-disney,🎬 流媒体
+  - RULE-SET,geosite-hbo,🎬 流媒体
+  - RULE-SET,geosite-spotify,🎬 流媒体
+  - DOMAIN-KEYWORD,emby,🎬 流媒体
+  - RULE-SET,geosite-github,🐙 GitHub
+  - DOMAIN-SUFFIX,steamcontent.com,DIRECT
+  - DOMAIN-SUFFIX,steamstatic.com,DIRECT
+  - RULE-SET,geosite-steam,🎮 游戏平台
+  - RULE-SET,geosite-twitter,📱 社交媒体
+  - RULE-SET,geosite-facebook,📱 社交媒体
+  - RULE-SET,geosite-instagram,📱 社交媒体
+  - RULE-SET,geosite-tiktok,📱 社交媒体
+  - RULE-SET,geosite-paypal,💰 支付平台
+  - RULE-SET,geosite-category-cryptocurrency,₿ 加密货币
+  - DOMAIN-SUFFIX,speedtest.net,⏩ 测速
+  - DOMAIN-SUFFIX,ookla.com,⏩ 测速
+  - DOMAIN-KEYWORD,speedtest,⏩ 测速
+  - RULE-SET,geosite-bilibili,📺 哔哩哔哩
+  - RULE-SET,geosite-apple,🍎 苹果服务
+  - RULE-SET,geosite-microsoft,Ⓜ️ 微软服务
+  - DOMAIN-SUFFIX,teamviewer.com,🖥️ 远控工具
+  - DOMAIN-SUFFIX,anydesk.com,🖥️ 远控工具
+  - DOMAIN-SUFFIX,todesk.com,🖥️ 远控工具
+  - RULE-SET,geosite-cn,DIRECT
+  - RULE-SET,geoip-cn,DIRECT
+  - RULE-SET,geosite-geolocation-not-cn,🚀 节点选择
+  - MATCH,🐟 漏网之鱼
+
+# ---------- DNS（与 v3.4 相同：国内/国外分开解析防污染 + fake-ip 兼容名单） ----------
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+    - "*.lan"
+    - "*.local"
+    - "localhost"
+    - "localhost.ptlogin2.qq.com"
+    - "time.*.com"
+    - "time.*.gov"
+    - "ntp.*.com"
+    - "ntp.*.org"
+    - "+.stun.*.*"
+    - "+.stun.*.*.*"
+    - "stun.*.*"
+    - "stun.*.*.*"
+    - "*.battlenet.com"
+    - "*.blizzard.com"
+    - "*.srv.nintendo.net"
+    - "*.stun.playstation.net"
+    - "+.sonyentertainmentnetwork.com"
+    - "*.xboxlive.com"
+    - "*.msftconnecttest.com"
+    - "*.msftncsi.com"
+    - "*.music.163.com"
+    - "*.126.net"
+  use-hosts: true
+  respect-rules: true
+  default-nameserver: [223.5.5.5, 119.29.29.29]
+  nameserver: [https://dns.alidns.com/dns-query, https://doh.pub/dns-query]
+  proxy-server-nameserver: [https://dns.alidns.com/dns-query, https://doh.pub/dns-query]
+  nameserver-policy:
+    "rule-set:geosite-cn,geosite-private": [https://dns.alidns.com/dns-query, https://doh.pub/dns-query]
+    "rule-set:geosite-geolocation-not-cn": [https://dns.cloudflare.com/dns-query, https://dns.google/dns-query]
