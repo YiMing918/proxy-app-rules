@@ -129,8 +129,26 @@ def groups_openclash_module(text):
     return groups
 
 
+def groups_egern(text):
+    # Egern policy_groups：每组是 - <type>: 后跟 name:，纯文本提取
+    groups, in_section = [], False
+    for line in text.splitlines():
+        if re.match(r"^policy_groups:\s*$", line):
+            in_section = True
+            continue
+        if in_section:
+            if line and not line.startswith((" ", "-")):
+                break
+            m = re.match(r'^\s+name:\s*"?([^"]+?)"?\s*$', line)
+            if m:
+                groups.append(m.group(1).strip())
+    return groups
+
+
 GROUP_EXTRACTORS = {
     "mihomo/mihomo-universal.yaml": groups_mihomo_yaml,
+    "mihomo/mihomo-mrs.yaml": groups_mihomo_yaml,
+    "egern/Egern.yaml": groups_egern,
     "stash/Stash.yaml": groups_mihomo_yaml,
     "openclash/openclash-rules-module.yaml": groups_openclash_module,
     "sing-box/sing-box-config.json": groups_singbox,
@@ -170,6 +188,8 @@ def check_pin_only_diff(files):
     for path in files:
         if path.startswith(("scripts/", ".github/")) or path == "update-summary.json":
             continue
+        if os.path.isdir(os.path.join(ROOT, path)):
+            continue  # 未跟踪目录（本地新增家族时）不是单文件改动
         old, new = git_show(path), read_work(path)
         if old is None or new is None:
             FAILURES.append(f"{path} 新增或被删（自动同步不许增删文件）")
@@ -191,7 +211,8 @@ def check_parseable():
             FAILURES.append(f"{path} 解析失败：{e}")
     try:
         import yaml  # noqa: F401
-        for path in ("mihomo/mihomo-universal.yaml", "stash/Stash.yaml"):
+        for path in ("mihomo/mihomo-universal.yaml", "mihomo/mihomo-mrs.yaml",
+                     "stash/Stash.yaml", "egern/Egern.yaml"):
             yaml.safe_load(read_work(path))
             print(f"可解析 OK：{path}")
         seg, on = [], False
@@ -274,10 +295,33 @@ def check_reachable():
         print(f"可达性 OK：全部 {len(urls)} 条远程引用返回 200" + (f"（其中 {noted} 条经 raw 兜底确认）" if noted else ""))
 
 
+def check_family_parity():
+    """跨家族分组一致性（2026-12-12）：mrs 版分组须与通用版逐组相同；
+    Egern 分组须与 Surge 逐组相同（多一个订阅入口组是其形态必需）。"""
+    try:
+        uni = set(groups_mihomo_yaml(read_work("mihomo/mihomo-universal.yaml")))
+        mrs = set(groups_mihomo_yaml(read_work("mihomo/mihomo-mrs.yaml")))
+        surge = set(groups_conf_surge_style(read_work("surge/Surge.conf")))
+        egern = set(groups_egern(read_work("egern/Egern.yaml")))
+    except Exception as e:  # noqa: BLE001
+        FAILURES.append(f"跨家族分组提取失败：{e}")
+        return
+    if uni != mrs:
+        FAILURES.append(f"mrs 版与通用版分组不一致：多 {sorted(mrs-uni)} 少 {sorted(uni-mrs)}")
+    else:
+        print(f"跨家族对账 OK：mihomo 通用版 = mrs 版，共 {len(uni)} 组")
+    if egern - {"📥 订阅节点"} != surge:
+        FAILURES.append("Egern 与 Surge 分组不一致："
+                        f"多 {sorted(egern-surge-{'📥 订阅节点'})} 少 {sorted(surge-egern)}")
+    else:
+        print(f"跨家族对账 OK：Egern = Surge {len(surge)} 组 + 订阅入口组")
+
+
 def main():
     files = changed_files()
     print("本轮改动文件：", files if files else "（无）")
     check_groups()
+    check_family_parity()
     check_pin_only_diff(files)
     check_parseable()
     check_reachable()
