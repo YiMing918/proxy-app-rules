@@ -132,3 +132,18 @@ jobs:
             gh issue create --title "⚠️ 规则自动更新失败（待处理）" --body-file issue-body.md
           fi
           exit 1
+
+      # 心跳保活：上游长期无变化时防 GitHub 60 天无活动停用定时任务
+      - name: 心跳保活
+        if: success()
+        run: |
+          last=$(git log -1 --format=%ct)
+          now=$(date +%s)
+          if [ $(( (now - last) / 86400 )) -ge 25 ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            date -u +"%Y-%m-%dT%H:%M:%SZ" > .heartbeat
+            git add .heartbeat
+            git commit -m "heartbeat: 保活定时任务"
+            git push
+          fi
