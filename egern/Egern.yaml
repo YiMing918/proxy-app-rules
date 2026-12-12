@@ -1,0 +1,1373 @@
+# ============================================================
+# Egern 完整配置（iOS / iPadOS，2026-12-12 新增家族）
+# 由 scripts/gen_egern.py 从 surge/Surge.conf 机械生成，勿手改：
+# 分组/默认/顺位链/地区识别/规则顺序/兜底与 Surge 家族逐项一致。
+# 规则集引 Surge 格式 .list（Egern 官方支持），上游与钉版同 Surge，
+# 每日自动更新同轮前移。测速 interval=600 秒是省额度设计，别改小。
+# 用法：把下面「📥 订阅节点」的 url 换成你自己的订阅链接，其余不用动。
+# 导入步骤与各家族出入见本文件夹 README.md。
+# ============================================================
+
+ipv6: false
+vif_only: true
+hijack_dns:
+  - '*:53'
+proxy_latency_test_url: https://www.gstatic.com/generate_204
+direct_latency_test_url: https://www.gstatic.com/generate_204
+real_ip_domains:
+  - "*.lan"
+  - "*.local"
+  - "*.msftconnecttest.com"
+  - "*.msftncsi.com"
+  - "*.srv.nintendo.net"
+  - "*.stun.playstation.net"
+  - "*.xboxlive.com"
+  - "*.battlenet.com"
+  - "*.blizzard.com"
+  - "*.music.163.com"
+  - "*.126.net"
+
+dns:
+  bootstrap:
+    - 223.5.5.5
+    - 119.29.29.29
+  upstreams:
+    国内加密:
+      - https://dns.alidns.com/dns-query
+      - https://doh.pub/dns-query
+    国外加密:
+      - https://dns.cloudflare.com/dns-query
+      - https://dns.google/dns-query
+  forward:
+    - domain_suffix:
+        match: "cn"
+        value: 国内加密
+    - wildcard:
+        match: '*'
+        value: 国外加密
+
+policy_groups:
+  - external:
+      name: "📥 订阅节点"
+      type: select
+      urls:
+        - "https://example.com/把这里换成你的订阅链接"
+      update_interval: 86400
+  - select:
+      name: "🚀 节点选择"
+      policies:
+        - "♻️ 自动选择"
+        - "🛡️ 故障转移"
+        - "⚖️ 负载均衡"
+        - "🇭🇰 香港"
+        - "🇹🇼 台湾"
+        - "🇯🇵 日本"
+        - "🇰🇷 韩国"
+        - "🇸🇬 新加坡"
+        - "🇲🇾 马来西亚"
+        - "🇹🇭 泰国"
+        - "🇻🇳 越南"
+        - "🇮🇩 印尼"
+        - "🇵🇭 菲律宾"
+        - "🇮🇳 印度"
+        - "🇦🇺 澳大利亚"
+        - "🇺🇸 美国"
+        - "🇨🇦 加拿大"
+        - "🇬🇧 英国"
+        - "🇩🇪 德国"
+        - "🇫🇷 法国"
+        - "🇳🇱 荷兰"
+        - "🇷🇺 俄罗斯"
+        - "🇹🇷 土耳其"
+        - "🇧🇷 巴西"
+        - "🌍 其他"
+        - "🏠 家宽节点"
+        - "💰 低倍率"
+        - "💎 高倍率"
+        - "⭐ 优选IP"
+        - "👋 手动选择"
+        - "DIRECT"
+  - auto_test:
+      name: "♻️ 自动选择"
+      policies:
+        - "📥 订阅节点"
+      flatten: true
+      filter: "(?i)^((?!(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)).)*$"
+      interval: 600
+      tolerance: 50
+      timeout: 5
+  - fallback:
+      name: "🛡️ 故障转移"
+      policies:
+        - "📥 订阅节点"
+      flatten: true
+      filter: "(?i)^((?!(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)).)*$"
+      interval: 600
+      timeout: 5
+  - load_balance:
+      name: "⚖️ 负载均衡"
+      policies:
+        - "📥 订阅节点"
+      flatten: true
+      filter: "(?i)^((?!(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)).)*$"
+      interval: 600
+      timeout: 5
+  - select:
+      name: "👋 手动选择"
+      policies:
+        - "📥 订阅节点"
+      flatten: true
+      filter: "(?i)^((?!(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)).)*$"
+  - auto_test:
+      name: "🇭🇰 香港"
+      policies:
+        - "📥 订阅节点"
+      flatten: true
+      filter: "(?i)^(?!.*(家宽|住宅|家庭宽带|Residential))(🇭🇰|(^|[^A-Za-z])HKG([^A-Za-z]|$)|香港|Hong\\s?Kong|(^|[^A-Za-z])HK([^A-Za-z]|$))"
+      interval: 600
+      tolerance: 50
+      timeout: 5
+  - auto_test:
+      name: "🇹🇼 台湾"
+      policies:
+        - "📥 订阅节点"
+      flatten: true
+      filter: "(?i)^(?!.*(家宽|住宅|家庭宽带|Residential))(🇹🇼|(^|[^A-Za-z])TPE([^A-Za-z]|$)|(^|[^A-Za-z])KHH([^A-Za-z]|$)|台湾|臺灣|台北|臺北|高雄|新北|桃园|Taiwan|(^|[^A-Za-z])TW([^A-Za-z]|$))"
+      interval: 600
+      tolerance: 50
+      timeout: 5
+  - auto_test:
+      name: "🇯🇵 日本"
+      policies:
+        - "📥 订阅节点"
+      flatten: true
+      filter: "(?i)^(?!.*(家宽|住宅|家庭宽带|Residential))(🇯🇵|(^|[^A-Za-z])NRT([^A-Za-z]|$)|(^|[^A-Za-z])HND([^A-Za-z]|$)|(^|[^A-Za-z])KIX([^A-Za-z]|$)|(^|[^A-Za-z])NGO([^A-Za-z]|$)|(^|[^A-Za-z])FUK([^A-Za-z]|$)|日本|东京|東京|大阪|名古屋|福冈|Japan|Tokyo|Osaka|Fukuoka|(^|[^A-Za-z])JP([^A-Za-z]|$))"
+      interval: 600
+      tolerance: 50
+      timeout: 5
+  - auto_test:
+      name: "🇰🇷 韩国"
+      policies:
+        - "📥 订阅节点"
+      flatten: true
+      filter: "(?i)^(?!.*(家宽|住宅|家庭宽带|Residential))(🇰🇷|(^|[^A-Za-z])ICN([^A-Za-z]|$)|(^|[^A-Za-z])GMP([^A-Za-z]|$)|韩国|韓國|首尔|首爾|釜山|Korea|Seoul|(^|[^A-Za-z])KR([^A-Za-z]|$))"
+      interval: 600
+      tolerance: 50
+      timeout: 5
+  - auto_test:
+      name: "🇸🇬 新加坡"
+      policies:
+        - "📥 订阅节点"
+      flatten: true
+      filter: "(?i)^(?!.*(家宽|住宅|家庭宽带|Residential))(🇸🇬|(^|[^A-Za-z])SIN([^A-Za-z]|$)|新加坡|狮城|獅城|Singapore|(^|[^A-Za-z])SG([^A-Za-z]|$))"
+      interval: 600
+      tolerance: 50
+      timeout: 5
+  - auto_test:
+      name: "🇲🇾 马来西亚"
+      policies:
+        - "📥 订阅节点"
+      flatten: true
+      filter: "(?i)^(?!.*(家宽|住宅|家庭宽带|Residential))(🇲🇾|(^|[^A-Za-z])KUL([^A-Za-z]|$)|马来西亚|馬來西亞|吉隆坡|Malaysia|Kuala\\s?Lumpur|(^|[^A-Za-z])MY([^A-Za-z]|$))"
+      interval: 600
+      tolerance: 50
+      timeout: 5
+  - auto_test:
+      name: "🇹🇭 泰国"
+      policies:
+        - "📥 订阅节点"
+      flatten: true
+      filter: "(?i)^(?!.*(家宽|住宅|家庭宽带|Residential))(🇹🇭|(^|[^A-Za-z])BKK([^A-Za-z]|$)|(^|[^A-Za-z])DMK([^A-Za-z]|$)|泰国|泰國|曼谷|Thailand|Bangkok|(^|[^A-Za-z])TH([^A-Za-z]|$))"
+      interval: 600
+      tolerance: 50
+      timeout: 5
+  - auto_test:
+      name: "🇻🇳 越南"
+      policies:
+        - "📥 订阅节点"
+      flatten: true
+      filter: "(?i)^(?!.*(家宽|住宅|家庭宽带|Residential))(🇻🇳|(^|[^A-Za-z])SGN([^A-Za-z]|$)|(^|[^A-Za-z])HAN([^A-Za-z]|$)|越南|胡志明|河内|河內|Vietnam|Hanoi|(^|[^A-Za-z])VN([^A-Za-z]|$))"
+      interval: 600
+      tolerance: 50
+      timeout: 5
+  - auto_test:
+      name: "🇮🇩 印尼"
+      policies:
+        - "📥 订阅节点"
+      flatten: true
+      filter: "(?i)^(?!.*(家宽|住宅|家庭宽带|Residential))(🇮🇩|(^|[^A-Za-z])CGK([^A-Za-z]|$)|印尼|印度尼西亚|雅加达|Indonesia|Jakarta|(^|[^A-Za-z])ID([^A-Za-z]|$))"
+      interval: 600
+      tolerance: 50
+      timeout: 5
+  - auto_test:
+      name: "🇵🇭 菲律宾"
+      policies:
+        - "📥 订阅节点"
+      flatten: true
+      filter: "(?i)^(?!.*(家宽|住宅|家庭宽带|Residential))(🇵🇭|(^|[^A-Za-z])MNL([^A-Za-z]|$)|菲律宾|菲律賓|马尼拉|Philippines|Manila|(^|[^A-Za-z])PH([^A-Za-z]|$))"
+      interval: 600
+      tolerance: 50
+      timeout: 5
+  - auto_test:
+      name: "🇮🇳 印度"
+      policies:
+        - "📥 订阅节点"
+      flatten: true
+      filter: "(?i)^(?!.*(家宽|住宅|家庭宽带|Residential))(🇮🇳|(^|[^A-Za-z])DEL([^A-Za-z]|$)|(^|[^A-Za-z])BOM([^A-Za-z]|$)|印度|孟买|孟買|德里|India|Delhi|Mumbai|(^|[^A-Za-z])IN([^A-Za-z]|$))"
+      interval: 600
+      tolerance: 50
+      timeout: 5
+  - auto_test:
+      name: "🇦🇺 澳大利亚"
+      policies:
+        - "📥 订阅节点"
+      flatten: true
+      filter: "(?i)^(?!.*(家宽|住宅|家庭宽带|Residential))(🇦🇺|(^|[^A-Za-z])SYD([^A-Za-z]|$)|(^|[^A-Za-z])MEL([^A-Za-z]|$)|(^|[^A-Za-z])BNE([^A-Za-z]|$)|澳大利亚|澳洲|悉尼|墨尔本|墨爾本|Australia|Sydney|Melbourne|(^|[^A-Za-z])AU([^A-Za-z]|$))"
+      interval: 600
+      tolerance: 50
+      timeout: 5
+  - auto_test:
+      name: "🇺🇸 美国"
+      policies:
+        - "📥 订阅节点"
+      flatten: true
+      filter: "(?i)^(?!.*(家宽|住宅|家庭宽带|Residential))(🇺🇸|(^|[^A-Za-z])LAX([^A-Za-z]|$)|(^|[^A-Za-z])SFO([^A-Za-z]|$)|(^|[^A-Za-z])SJC([^A-Za-z]|$)|(^|[^A-Za-z])SEA([^A-Za-z]|$)|(^|[^A-Za-z])ORD([^A-Za-z]|$)|(^|[^A-Za-z])DFW([^A-Za-z]|$)|(^|[^A-Za-z])JFK([^A-Za-z]|$)|(^|[^A-Za-z])EWR([^A-Za-z]|$)|(^|[^A-Za-z])IAD([^A-Za-z]|$)|(^|[^A-Za-z])MIA([^A-Za-z]|$)|(^|[^A-Za-z])ATL([^A-Za-z]|$)|美国|美國|旧金山|舊金山|洛杉矶|洛杉磯|纽约|紐約|硅谷|矽谷|圣何塞|聖何塞|西雅图|芝加哥|达拉斯|達拉斯|迈阿密|United\\s?States|America|Francisco|Miami|Atlanta|Washington|Los\\s?Angeles|New\\s?York|San\\s?Jose|San\\s?Francisco|Seattle|Chicago|Dallas|(^|[^A-Za-z])US([^A-Za-z]|$))"
+      interval: 600
+      tolerance: 50
+      timeout: 5
+  - auto_test:
+      name: "🇨🇦 加拿大"
+      policies:
+        - "📥 订阅节点"
+      flatten: true
+      filter: "(?i)^(?!.*(家宽|住宅|家庭宽带|Residential))(🇨🇦|(^|[^A-Za-z])YYZ([^A-Za-z]|$)|(^|[^A-Za-z])YVR([^A-Za-z]|$)|加拿大|多伦多|多倫多|温哥华|溫哥華|Canada|Toronto|Vancouver|(^|[^A-Za-z])CA([^A-Za-z]|$))"
+      interval: 600
+      tolerance: 50
+      timeout: 5
+  - auto_test:
+      name: "🇬🇧 英国"
+      policies:
+        - "📥 订阅节点"
+      flatten: true
+      filter: "(?i)^(?!.*(家宽|住宅|家庭宽带|Residential))(🇬🇧|(^|[^A-Za-z])LHR([^A-Za-z]|$)|英国|英國|伦敦|倫敦|London|United\\s?Kingdom|Britain|(^|[^A-Za-z])UK([^A-Za-z]|$)|(^|[^A-Za-z])GB([^A-Za-z]|$))"
+      interval: 600
+      tolerance: 50
+      timeout: 5
+  - auto_test:
+      name: "🇩🇪 德国"
+      policies:
+        - "📥 订阅节点"
+      flatten: true
+      filter: "(?i)^(?!.*(家宽|住宅|家庭宽带|Residential))(🇩🇪|(^|[^A-Za-z])FRA([^A-Za-z]|$)|(^|[^A-Za-z])MUC([^A-Za-z]|$)|德国|德國|法兰克福|法蘭克福|慕尼黑|Germany|Frankfurt|(^|[^A-Za-z])DE([^A-Za-z]|$))"
+      interval: 600
+      tolerance: 50
+      timeout: 5
+  - auto_test:
+      name: "🇫🇷 法国"
+      policies:
+        - "📥 订阅节点"
+      flatten: true
+      filter: "(?i)^(?!.*(家宽|住宅|家庭宽带|Residential))(🇫🇷|(^|[^A-Za-z])CDG([^A-Za-z]|$)|(^|[^A-Za-z])ORY([^A-Za-z]|$)|法国|法國|巴黎|France|Paris|(^|[^A-Za-z])FR([^A-Za-z]|$))"
+      interval: 600
+      tolerance: 50
+      timeout: 5
+  - auto_test:
+      name: "🇳🇱 荷兰"
+      policies:
+        - "📥 订阅节点"
+      flatten: true
+      filter: "(?i)^(?!.*(家宽|住宅|家庭宽带|Residential))(🇳🇱|(^|[^A-Za-z])AMS([^A-Za-z]|$)|荷兰|荷蘭|阿姆斯特丹|Netherlands|Amsterdam|(^|[^A-Za-z])NL([^A-Za-z]|$))"
+      interval: 600
+      tolerance: 50
+      timeout: 5
+  - auto_test:
+      name: "🇷🇺 俄罗斯"
+      policies:
+        - "📥 订阅节点"
+      flatten: true
+      filter: "(?i)^(?!.*(家宽|住宅|家庭宽带|Residential))(🇷🇺|(^|[^A-Za-z])SVO([^A-Za-z]|$)|俄罗斯|俄羅斯|莫斯科|Russia|Moscow|(^|[^A-Za-z])RU([^A-Za-z]|$))"
+      interval: 600
+      tolerance: 50
+      timeout: 5
+  - auto_test:
+      name: "🇹🇷 土耳其"
+      policies:
+        - "📥 订阅节点"
+      flatten: true
+      filter: "(?i)^(?!.*(家宽|住宅|家庭宽带|Residential))(🇹🇷|(^|[^A-Za-z])IST([^A-Za-z]|$)|土耳其|伊斯坦布尔|Turkey|Istanbul|(^|[^A-Za-z])TR([^A-Za-z]|$))"
+      interval: 600
+      tolerance: 50
+      timeout: 5
+  - auto_test:
+      name: "🇧🇷 巴西"
+      policies:
+        - "📥 订阅节点"
+      flatten: true
+      filter: "(?i)^(?!.*(家宽|住宅|家庭宽带|Residential))(🇧🇷|(^|[^A-Za-z])GRU([^A-Za-z]|$)|巴西|圣保罗|聖保羅|Brazil|Sao\\s?Paulo|(^|[^A-Za-z])BR([^A-Za-z]|$))"
+      interval: 600
+      tolerance: 50
+      timeout: 5
+  - auto_test:
+      name: "🌍 其他"
+      policies:
+        - "📥 订阅节点"
+      flatten: true
+      filter: "(?i)^((?!(🇭🇰|🇹🇼|🇯🇵|🇰🇷|🇸🇬|🇲🇾|🇹🇭|🇻🇳|🇮🇩|🇵🇭|🇮🇳|🇦🇺|🇺🇸|🇨🇦|🇬🇧|🇩🇪|🇫🇷|🇳🇱|🇷🇺|🇹🇷|🇧🇷|香港|台湾|臺灣|日本|韩国|韓國|新加坡|狮城|獅城|马来西亚|馬來西亞|泰国|泰國|越南|印尼|菲律宾|菲律賓|印度|澳大利亚|澳洲|美国|美國|旧金山|舊金山|加拿大|英国|英國|德国|德國|法国|法國|荷兰|荷蘭|俄罗斯|俄羅斯|土耳其|巴西|Hong|Taiwan|Japan|Fukuoka|Korea|Singapore|Malaysia|Thailand|Vietnam|Hanoi|Indonesia|Philippines|India|Delhi|Australia|America|Francisco|Miami|Atlanta|Washington|Canada|London|Germany|France|Netherlands|Russia|Turkey|Brazil|(^|[^A-Za-z])HKG([^A-Za-z]|$)|(^|[^A-Za-z])TPE([^A-Za-z]|$)|(^|[^A-Za-z])KHH([^A-Za-z]|$)|(^|[^A-Za-z])NRT([^A-Za-z]|$)|(^|[^A-Za-z])HND([^A-Za-z]|$)|(^|[^A-Za-z])KIX([^A-Za-z]|$)|(^|[^A-Za-z])ICN([^A-Za-z]|$)|(^|[^A-Za-z])GMP([^A-Za-z]|$)|(^|[^A-Za-z])SIN([^A-Za-z]|$)|(^|[^A-Za-z])KUL([^A-Za-z]|$)|(^|[^A-Za-z])BKK([^A-Za-z]|$)|(^|[^A-Za-z])SGN([^A-Za-z]|$)|(^|[^A-Za-z])HAN([^A-Za-z]|$)|(^|[^A-Za-z])CGK([^A-Za-z]|$)|(^|[^A-Za-z])MNL([^A-Za-z]|$)|(^|[^A-Za-z])DEL([^A-Za-z]|$)|(^|[^A-Za-z])BOM([^A-Za-z]|$)|(^|[^A-Za-z])SYD([^A-Za-z]|$)|(^|[^A-Za-z])MEL([^A-Za-z]|$)|(^|[^A-Za-z])LAX([^A-Za-z]|$)|(^|[^A-Za-z])SFO([^A-Za-z]|$)|(^|[^A-Za-z])SJC([^A-Za-z]|$)|(^|[^A-Za-z])SEA([^A-Za-z]|$)|(^|[^A-Za-z])ORD([^A-Za-z]|$)|(^|[^A-Za-z])DFW([^A-Za-z]|$)|(^|[^A-Za-z])JFK([^A-Za-z]|$)|(^|[^A-Za-z])EWR([^A-Za-z]|$)|(^|[^A-Za-z])IAD([^A-Za-z]|$)|(^|[^A-Za-z])MIA([^A-Za-z]|$)|(^|[^A-Za-z])ATL([^A-Za-z]|$)|(^|[^A-Za-z])YYZ([^A-Za-z]|$)|(^|[^A-Za-z])YVR([^A-Za-z]|$)|(^|[^A-Za-z])LHR([^A-Za-z]|$)|(^|[^A-Za-z])FRA([^A-Za-z]|$)|(^|[^A-Za-z])MUC([^A-Za-z]|$)|(^|[^A-Za-z])CDG([^A-Za-z]|$)|(^|[^A-Za-z])ORY([^A-Za-z]|$)|(^|[^A-Za-z])AMS([^A-Za-z]|$)|(^|[^A-Za-z])SVO([^A-Za-z]|$)|(^|[^A-Za-z])IST([^A-Za-z]|$)|(^|[^A-Za-z])GRU([^A-Za-z]|$)|剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅|家宽|住宅|家庭宽带|Residential)).)*$"
+      interval: 600
+      tolerance: 50
+      timeout: 5
+  - select:
+      name: "🏠 家宽节点"
+      policies:
+        - "📥 订阅节点"
+      flatten: true
+      filter: "(?i)(家宽|住宅|家庭宽带|Residential)"
+  - auto_test:
+      name: "💰 低倍率"
+      policies:
+        - "📥 订阅节点"
+      flatten: true
+      filter: "(?i)^(?!.*(家宽|住宅|家庭宽带|Residential))(0\\.\\d+\\s*(x|×|倍)|倍率\\s*0\\.\\d+)"
+      interval: 600
+      tolerance: 50
+      timeout: 5
+  - select:
+      name: "💎 高倍率"
+      policies:
+        - "📥 订阅节点"
+      flatten: true
+      filter: "(?i)^(?!.*(家宽|住宅|家庭宽带|Residential))(([2-9]|[1-9]\\d+)(\\.\\d+)?\\s*(x|×|倍)|倍率\\s*([2-9]|[1-9]\\d+))"
+  - auto_test:
+      name: "⭐ 优选IP"
+      policies:
+        - "📥 订阅节点"
+      flatten: true
+      filter: "(?i)^(?!.*(家宽|住宅|家庭宽带|Residential))(优选IP)"
+      interval: 600
+      tolerance: 50
+      timeout: 5
+  - fallback:
+      name: "🤖 AI服务·顺位"
+      policies:
+        - "🇺🇸 美国"
+        - "🇸🇬 新加坡"
+        - "🇹🇼 台湾"
+        - "🇯🇵 日本"
+        - "🇭🇰 香港"
+        - "🇰🇷 韩国"
+        - "🇲🇾 马来西亚"
+        - "🇹🇭 泰国"
+        - "🇻🇳 越南"
+        - "🇮🇩 印尼"
+        - "🇵🇭 菲律宾"
+        - "🇮🇳 印度"
+        - "🇦🇺 澳大利亚"
+        - "🇨🇦 加拿大"
+        - "🇬🇧 英国"
+        - "🇩🇪 德国"
+        - "🇫🇷 法国"
+        - "🇳🇱 荷兰"
+        - "🇷🇺 俄罗斯"
+        - "🇹🇷 土耳其"
+        - "🇧🇷 巴西"
+        - "♻️ 自动选择"
+      interval: 600
+      timeout: 5
+  - fallback:
+      name: "📺 YouTube·顺位"
+      policies:
+        - "🇯🇵 日本"
+        - "🇭🇰 香港"
+        - "🇸🇬 新加坡"
+        - "🇺🇸 美国"
+        - "🇹🇼 台湾"
+        - "🇰🇷 韩国"
+        - "🇲🇾 马来西亚"
+        - "🇹🇭 泰国"
+        - "🇻🇳 越南"
+        - "🇮🇩 印尼"
+        - "🇵🇭 菲律宾"
+        - "🇮🇳 印度"
+        - "🇦🇺 澳大利亚"
+        - "🇨🇦 加拿大"
+        - "🇬🇧 英国"
+        - "🇩🇪 德国"
+        - "🇫🇷 法国"
+        - "🇳🇱 荷兰"
+        - "🇷🇺 俄罗斯"
+        - "🇹🇷 土耳其"
+        - "🇧🇷 巴西"
+        - "♻️ 自动选择"
+      interval: 600
+      timeout: 5
+  - fallback:
+      name: "🔍 Google服务·顺位"
+      policies:
+        - "🚀 节点选择"
+        - "🇭🇰 香港"
+        - "🇸🇬 新加坡"
+        - "🇺🇸 美国"
+        - "🇹🇼 台湾"
+        - "🇯🇵 日本"
+        - "🇰🇷 韩国"
+        - "🇲🇾 马来西亚"
+        - "🇹🇭 泰国"
+        - "🇻🇳 越南"
+        - "🇮🇩 印尼"
+        - "🇵🇭 菲律宾"
+        - "🇮🇳 印度"
+        - "🇦🇺 澳大利亚"
+        - "🇨🇦 加拿大"
+        - "🇬🇧 英国"
+        - "🇩🇪 德国"
+        - "🇫🇷 法国"
+        - "🇳🇱 荷兰"
+        - "🇷🇺 俄罗斯"
+        - "🇹🇷 土耳其"
+        - "🇧🇷 巴西"
+      interval: 600
+      timeout: 5
+  - fallback:
+      name: "✈️ Telegram·顺位"
+      policies:
+        - "🚀 节点选择"
+        - "🇸🇬 新加坡"
+        - "🇺🇸 美国"
+        - "🇹🇼 台湾"
+        - "🇯🇵 日本"
+        - "🇭🇰 香港"
+        - "🇰🇷 韩国"
+        - "🇲🇾 马来西亚"
+        - "🇹🇭 泰国"
+        - "🇻🇳 越南"
+        - "🇮🇩 印尼"
+        - "🇵🇭 菲律宾"
+        - "🇮🇳 印度"
+        - "🇦🇺 澳大利亚"
+        - "🇨🇦 加拿大"
+        - "🇬🇧 英国"
+        - "🇩🇪 德国"
+        - "🇫🇷 法国"
+        - "🇳🇱 荷兰"
+        - "🇷🇺 俄罗斯"
+        - "🇹🇷 土耳其"
+        - "🇧🇷 巴西"
+      interval: 600
+      timeout: 5
+  - fallback:
+      name: "🎬 流媒体·顺位"
+      policies:
+        - "🇯🇵 日本"
+        - "🇸🇬 新加坡"
+        - "🇺🇸 美国"
+        - "🇹🇼 台湾"
+        - "🇭🇰 香港"
+        - "🇰🇷 韩国"
+        - "🇲🇾 马来西亚"
+        - "🇹🇭 泰国"
+        - "🇻🇳 越南"
+        - "🇮🇩 印尼"
+        - "🇵🇭 菲律宾"
+        - "🇮🇳 印度"
+        - "🇦🇺 澳大利亚"
+        - "🇨🇦 加拿大"
+        - "🇬🇧 英国"
+        - "🇩🇪 德国"
+        - "🇫🇷 法国"
+        - "🇳🇱 荷兰"
+        - "🇷🇺 俄罗斯"
+        - "🇹🇷 土耳其"
+        - "🇧🇷 巴西"
+        - "♻️ 自动选择"
+      interval: 600
+      timeout: 5
+  - fallback:
+      name: "🎮 游戏平台·顺位"
+      policies:
+        - "🚀 节点选择"
+        - "🇯🇵 日本"
+        - "🇸🇬 新加坡"
+        - "🇺🇸 美国"
+        - "🇹🇼 台湾"
+        - "🇭🇰 香港"
+        - "🇰🇷 韩国"
+        - "🇲🇾 马来西亚"
+        - "🇹🇭 泰国"
+        - "🇻🇳 越南"
+        - "🇮🇩 印尼"
+        - "🇵🇭 菲律宾"
+        - "🇮🇳 印度"
+        - "🇦🇺 澳大利亚"
+        - "🇨🇦 加拿大"
+        - "🇬🇧 英国"
+        - "🇩🇪 德国"
+        - "🇫🇷 法国"
+        - "🇳🇱 荷兰"
+        - "🇷🇺 俄罗斯"
+        - "🇹🇷 土耳其"
+        - "🇧🇷 巴西"
+      interval: 600
+      timeout: 5
+  - fallback:
+      name: "📱 社交媒体·顺位"
+      policies:
+        - "🇯🇵 日本"
+        - "🇸🇬 新加坡"
+        - "🇺🇸 美国"
+        - "🇹🇼 台湾"
+        - "🇭🇰 香港"
+        - "🇰🇷 韩国"
+        - "🇲🇾 马来西亚"
+        - "🇹🇭 泰国"
+        - "🇻🇳 越南"
+        - "🇮🇩 印尼"
+        - "🇵🇭 菲律宾"
+        - "🇮🇳 印度"
+        - "🇦🇺 澳大利亚"
+        - "🇨🇦 加拿大"
+        - "🇬🇧 英国"
+        - "🇩🇪 德国"
+        - "🇫🇷 法国"
+        - "🇳🇱 荷兰"
+        - "🇷🇺 俄罗斯"
+        - "🇹🇷 土耳其"
+        - "🇧🇷 巴西"
+        - "♻️ 自动选择"
+      interval: 600
+      timeout: 5
+  - fallback:
+      name: "💰 支付平台·顺位"
+      policies:
+        - "🇺🇸 美国"
+        - "🇸🇬 新加坡"
+        - "🇹🇼 台湾"
+        - "🇯🇵 日本"
+        - "🇭🇰 香港"
+        - "🇰🇷 韩国"
+        - "🇲🇾 马来西亚"
+        - "🇹🇭 泰国"
+        - "🇻🇳 越南"
+        - "🇮🇩 印尼"
+        - "🇵🇭 菲律宾"
+        - "🇮🇳 印度"
+        - "🇦🇺 澳大利亚"
+        - "🇨🇦 加拿大"
+        - "🇬🇧 英国"
+        - "🇩🇪 德国"
+        - "🇫🇷 法国"
+        - "🇳🇱 荷兰"
+        - "🇷🇺 俄罗斯"
+        - "🇹🇷 土耳其"
+        - "🇧🇷 巴西"
+        - "♻️ 自动选择"
+      interval: 600
+      timeout: 5
+  - fallback:
+      name: "₿ 加密货币·顺位"
+      policies:
+        - "🇺🇸 美国"
+        - "🇸🇬 新加坡"
+        - "🇹🇼 台湾"
+        - "🇯🇵 日本"
+        - "🇭🇰 香港"
+        - "🇰🇷 韩国"
+        - "🇲🇾 马来西亚"
+        - "🇹🇭 泰国"
+        - "🇻🇳 越南"
+        - "🇮🇩 印尼"
+        - "🇵🇭 菲律宾"
+        - "🇮🇳 印度"
+        - "🇦🇺 澳大利亚"
+        - "🇨🇦 加拿大"
+        - "🇬🇧 英国"
+        - "🇩🇪 德国"
+        - "🇫🇷 法国"
+        - "🇳🇱 荷兰"
+        - "🇷🇺 俄罗斯"
+        - "🇹🇷 土耳其"
+        - "🇧🇷 巴西"
+        - "♻️ 自动选择"
+      interval: 600
+      timeout: 5
+  - select:
+      name: "🤖 AI服务"
+      policies:
+        - "🇺🇸 美国"
+        - "🤖 AI服务·顺位"
+        - "🚀 节点选择"
+        - "♻️ 自动选择"
+        - "🛡️ 故障转移"
+        - "🇭🇰 香港"
+        - "🇹🇼 台湾"
+        - "🇯🇵 日本"
+        - "🇰🇷 韩国"
+        - "🇸🇬 新加坡"
+        - "🇲🇾 马来西亚"
+        - "🇹🇭 泰国"
+        - "🇻🇳 越南"
+        - "🇮🇩 印尼"
+        - "🇵🇭 菲律宾"
+        - "🇮🇳 印度"
+        - "🇦🇺 澳大利亚"
+        - "🇨🇦 加拿大"
+        - "🇬🇧 英国"
+        - "🇩🇪 德国"
+        - "🇫🇷 法国"
+        - "🇳🇱 荷兰"
+        - "🇷🇺 俄罗斯"
+        - "🇹🇷 土耳其"
+        - "🇧🇷 巴西"
+        - "🌍 其他"
+        - "🏠 家宽节点"
+        - "💰 低倍率"
+        - "💎 高倍率"
+        - "⭐ 优选IP"
+        - "👋 手动选择"
+  - select:
+      name: "📺 YouTube"
+      policies:
+        - "🚀 节点选择"
+        - "📺 YouTube·顺位"
+        - "🇭🇰 香港"
+        - "🇯🇵 日本"
+        - "♻️ 自动选择"
+        - "🛡️ 故障转移"
+        - "🇹🇼 台湾"
+        - "🇰🇷 韩国"
+        - "🇸🇬 新加坡"
+        - "🇲🇾 马来西亚"
+        - "🇹🇭 泰国"
+        - "🇻🇳 越南"
+        - "🇮🇩 印尼"
+        - "🇵🇭 菲律宾"
+        - "🇮🇳 印度"
+        - "🇦🇺 澳大利亚"
+        - "🇺🇸 美国"
+        - "🇨🇦 加拿大"
+        - "🇬🇧 英国"
+        - "🇩🇪 德国"
+        - "🇫🇷 法国"
+        - "🇳🇱 荷兰"
+        - "🇷🇺 俄罗斯"
+        - "🇹🇷 土耳其"
+        - "🇧🇷 巴西"
+        - "🌍 其他"
+        - "🏠 家宽节点"
+        - "💰 低倍率"
+        - "💎 高倍率"
+        - "⭐ 优选IP"
+        - "👋 手动选择"
+  - select:
+      name: "🔍 Google服务"
+      policies:
+        - "🚀 节点选择"
+        - "🔍 Google服务·顺位"
+        - "🇭🇰 香港"
+        - "♻️ 自动选择"
+        - "🛡️ 故障转移"
+        - "🇹🇼 台湾"
+        - "🇯🇵 日本"
+        - "🇰🇷 韩国"
+        - "🇸🇬 新加坡"
+        - "🇲🇾 马来西亚"
+        - "🇹🇭 泰国"
+        - "🇻🇳 越南"
+        - "🇮🇩 印尼"
+        - "🇵🇭 菲律宾"
+        - "🇮🇳 印度"
+        - "🇦🇺 澳大利亚"
+        - "🇺🇸 美国"
+        - "🇨🇦 加拿大"
+        - "🇬🇧 英国"
+        - "🇩🇪 德国"
+        - "🇫🇷 法国"
+        - "🇳🇱 荷兰"
+        - "🇷🇺 俄罗斯"
+        - "🇹🇷 土耳其"
+        - "🇧🇷 巴西"
+        - "🌍 其他"
+        - "🏠 家宽节点"
+        - "💰 低倍率"
+        - "💎 高倍率"
+        - "⭐ 优选IP"
+        - "👋 手动选择"
+  - select:
+      name: "🔔 FCM推送"
+      policies:
+        - "🛡️ 故障转移"
+        - "🚀 节点选择"
+        - "♻️ 自动选择"
+        - "🇭🇰 香港"
+        - "🇹🇼 台湾"
+        - "🇯🇵 日本"
+        - "🇰🇷 韩国"
+        - "🇸🇬 新加坡"
+        - "🇲🇾 马来西亚"
+        - "🇹🇭 泰国"
+        - "🇻🇳 越南"
+        - "🇮🇩 印尼"
+        - "🇵🇭 菲律宾"
+        - "🇮🇳 印度"
+        - "🇦🇺 澳大利亚"
+        - "🇺🇸 美国"
+        - "🇨🇦 加拿大"
+        - "🇬🇧 英国"
+        - "🇩🇪 德国"
+        - "🇫🇷 法国"
+        - "🇳🇱 荷兰"
+        - "🇷🇺 俄罗斯"
+        - "🇹🇷 土耳其"
+        - "🇧🇷 巴西"
+        - "🌍 其他"
+        - "🏠 家宽节点"
+        - "💰 低倍率"
+        - "💎 高倍率"
+        - "⭐ 优选IP"
+        - "👋 手动选择"
+  - select:
+      name: "✈️ Telegram"
+      policies:
+        - "🚀 节点选择"
+        - "✈️ Telegram·顺位"
+        - "🇸🇬 新加坡"
+        - "♻️ 自动选择"
+        - "🛡️ 故障转移"
+        - "🇭🇰 香港"
+        - "🇹🇼 台湾"
+        - "🇯🇵 日本"
+        - "🇰🇷 韩国"
+        - "🇲🇾 马来西亚"
+        - "🇹🇭 泰国"
+        - "🇻🇳 越南"
+        - "🇮🇩 印尼"
+        - "🇵🇭 菲律宾"
+        - "🇮🇳 印度"
+        - "🇦🇺 澳大利亚"
+        - "🇺🇸 美国"
+        - "🇨🇦 加拿大"
+        - "🇬🇧 英国"
+        - "🇩🇪 德国"
+        - "🇫🇷 法国"
+        - "🇳🇱 荷兰"
+        - "🇷🇺 俄罗斯"
+        - "🇹🇷 土耳其"
+        - "🇧🇷 巴西"
+        - "🌍 其他"
+        - "🏠 家宽节点"
+        - "💰 低倍率"
+        - "💎 高倍率"
+        - "⭐ 优选IP"
+        - "👋 手动选择"
+  - select:
+      name: "🎬 流媒体"
+      policies:
+        - "🚀 节点选择"
+        - "🎬 流媒体·顺位"
+        - "🇸🇬 新加坡"
+        - "🇺🇸 美国"
+        - "♻️ 自动选择"
+        - "🛡️ 故障转移"
+        - "🇭🇰 香港"
+        - "🇹🇼 台湾"
+        - "🇯🇵 日本"
+        - "🇰🇷 韩国"
+        - "🇲🇾 马来西亚"
+        - "🇹🇭 泰国"
+        - "🇻🇳 越南"
+        - "🇮🇩 印尼"
+        - "🇵🇭 菲律宾"
+        - "🇮🇳 印度"
+        - "🇦🇺 澳大利亚"
+        - "🇨🇦 加拿大"
+        - "🇬🇧 英国"
+        - "🇩🇪 德国"
+        - "🇫🇷 法国"
+        - "🇳🇱 荷兰"
+        - "🇷🇺 俄罗斯"
+        - "🇹🇷 土耳其"
+        - "🇧🇷 巴西"
+        - "🌍 其他"
+        - "🏠 家宽节点"
+        - "💰 低倍率"
+        - "💎 高倍率"
+        - "⭐ 优选IP"
+        - "👋 手动选择"
+  - select:
+      name: "🎮 游戏平台"
+      policies:
+        - "🚀 节点选择"
+        - "🎮 游戏平台·顺位"
+        - "🇯🇵 日本"
+        - "♻️ 自动选择"
+        - "🛡️ 故障转移"
+        - "🇭🇰 香港"
+        - "🇹🇼 台湾"
+        - "🇰🇷 韩国"
+        - "🇸🇬 新加坡"
+        - "🇲🇾 马来西亚"
+        - "🇹🇭 泰国"
+        - "🇻🇳 越南"
+        - "🇮🇩 印尼"
+        - "🇵🇭 菲律宾"
+        - "🇮🇳 印度"
+        - "🇦🇺 澳大利亚"
+        - "🇺🇸 美国"
+        - "🇨🇦 加拿大"
+        - "🇬🇧 英国"
+        - "🇩🇪 德国"
+        - "🇫🇷 法国"
+        - "🇳🇱 荷兰"
+        - "🇷🇺 俄罗斯"
+        - "🇹🇷 土耳其"
+        - "🇧🇷 巴西"
+        - "🌍 其他"
+        - "🏠 家宽节点"
+        - "💰 低倍率"
+        - "💎 高倍率"
+        - "⭐ 优选IP"
+        - "👋 手动选择"
+  - select:
+      name: "🐙 GitHub"
+      policies:
+        - "🚀 节点选择"
+        - "♻️ 自动选择"
+        - "🛡️ 故障转移"
+        - "🇭🇰 香港"
+        - "🇹🇼 台湾"
+        - "🇯🇵 日本"
+        - "🇰🇷 韩国"
+        - "🇸🇬 新加坡"
+        - "🇲🇾 马来西亚"
+        - "🇹🇭 泰国"
+        - "🇻🇳 越南"
+        - "🇮🇩 印尼"
+        - "🇵🇭 菲律宾"
+        - "🇮🇳 印度"
+        - "🇦🇺 澳大利亚"
+        - "🇺🇸 美国"
+        - "🇨🇦 加拿大"
+        - "🇬🇧 英国"
+        - "🇩🇪 德国"
+        - "🇫🇷 法国"
+        - "🇳🇱 荷兰"
+        - "🇷🇺 俄罗斯"
+        - "🇹🇷 土耳其"
+        - "🇧🇷 巴西"
+        - "🌍 其他"
+        - "🏠 家宽节点"
+        - "💰 低倍率"
+        - "💎 高倍率"
+        - "⭐ 优选IP"
+        - "👋 手动选择"
+  - select:
+      name: "📱 社交媒体"
+      policies:
+        - "🚀 节点选择"
+        - "📱 社交媒体·顺位"
+        - "🇸🇬 新加坡"
+        - "♻️ 自动选择"
+        - "🛡️ 故障转移"
+        - "🇭🇰 香港"
+        - "🇹🇼 台湾"
+        - "🇯🇵 日本"
+        - "🇰🇷 韩国"
+        - "🇲🇾 马来西亚"
+        - "🇹🇭 泰国"
+        - "🇻🇳 越南"
+        - "🇮🇩 印尼"
+        - "🇵🇭 菲律宾"
+        - "🇮🇳 印度"
+        - "🇦🇺 澳大利亚"
+        - "🇺🇸 美国"
+        - "🇨🇦 加拿大"
+        - "🇬🇧 英国"
+        - "🇩🇪 德国"
+        - "🇫🇷 法国"
+        - "🇳🇱 荷兰"
+        - "🇷🇺 俄罗斯"
+        - "🇹🇷 土耳其"
+        - "🇧🇷 巴西"
+        - "🌍 其他"
+        - "🏠 家宽节点"
+        - "💰 低倍率"
+        - "💎 高倍率"
+        - "⭐ 优选IP"
+        - "👋 手动选择"
+  - select:
+      name: "💰 支付平台"
+      policies:
+        - "🇺🇸 美国"
+        - "💰 支付平台·顺位"
+        - "🚀 节点选择"
+        - "♻️ 自动选择"
+        - "🛡️ 故障转移"
+        - "🇭🇰 香港"
+        - "🇹🇼 台湾"
+        - "🇯🇵 日本"
+        - "🇰🇷 韩国"
+        - "🇸🇬 新加坡"
+        - "🇲🇾 马来西亚"
+        - "🇹🇭 泰国"
+        - "🇻🇳 越南"
+        - "🇮🇩 印尼"
+        - "🇵🇭 菲律宾"
+        - "🇮🇳 印度"
+        - "🇦🇺 澳大利亚"
+        - "🇨🇦 加拿大"
+        - "🇬🇧 英国"
+        - "🇩🇪 德国"
+        - "🇫🇷 法国"
+        - "🇳🇱 荷兰"
+        - "🇷🇺 俄罗斯"
+        - "🇹🇷 土耳其"
+        - "🇧🇷 巴西"
+        - "🌍 其他"
+        - "🏠 家宽节点"
+        - "💰 低倍率"
+        - "💎 高倍率"
+        - "⭐ 优选IP"
+        - "👋 手动选择"
+  - select:
+      name: "₿ 加密货币"
+      policies:
+        - "🇺🇸 美国"
+        - "₿ 加密货币·顺位"
+        - "🇸🇬 新加坡"
+        - "🚀 节点选择"
+        - "♻️ 自动选择"
+        - "🛡️ 故障转移"
+        - "🇭🇰 香港"
+        - "🇹🇼 台湾"
+        - "🇯🇵 日本"
+        - "🇰🇷 韩国"
+        - "🇲🇾 马来西亚"
+        - "🇹🇭 泰国"
+        - "🇻🇳 越南"
+        - "🇮🇩 印尼"
+        - "🇵🇭 菲律宾"
+        - "🇮🇳 印度"
+        - "🇦🇺 澳大利亚"
+        - "🇨🇦 加拿大"
+        - "🇬🇧 英国"
+        - "🇩🇪 德国"
+        - "🇫🇷 法国"
+        - "🇳🇱 荷兰"
+        - "🇷🇺 俄罗斯"
+        - "🇹🇷 土耳其"
+        - "🇧🇷 巴西"
+        - "🌍 其他"
+        - "🏠 家宽节点"
+        - "💰 低倍率"
+        - "💎 高倍率"
+        - "⭐ 优选IP"
+        - "👋 手动选择"
+  - select:
+      name: "⏩ 测速"
+      policies:
+        - "🚀 节点选择"
+        - "DIRECT"
+        - "♻️ 自动选择"
+        - "🛡️ 故障转移"
+        - "🇭🇰 香港"
+        - "🇹🇼 台湾"
+        - "🇯🇵 日本"
+        - "🇰🇷 韩国"
+        - "🇸🇬 新加坡"
+        - "🇲🇾 马来西亚"
+        - "🇹🇭 泰国"
+        - "🇻🇳 越南"
+        - "🇮🇩 印尼"
+        - "🇵🇭 菲律宾"
+        - "🇮🇳 印度"
+        - "🇦🇺 澳大利亚"
+        - "🇺🇸 美国"
+        - "🇨🇦 加拿大"
+        - "🇬🇧 英国"
+        - "🇩🇪 德国"
+        - "🇫🇷 法国"
+        - "🇳🇱 荷兰"
+        - "🇷🇺 俄罗斯"
+        - "🇹🇷 土耳其"
+        - "🇧🇷 巴西"
+        - "🌍 其他"
+        - "🏠 家宽节点"
+        - "💰 低倍率"
+        - "💎 高倍率"
+        - "⭐ 优选IP"
+        - "👋 手动选择"
+  - select:
+      name: "📺 哔哩哔哩"
+      policies:
+        - "DIRECT"
+        - "🚀 节点选择"
+        - "♻️ 自动选择"
+        - "🛡️ 故障转移"
+        - "🇭🇰 香港"
+        - "🇹🇼 台湾"
+        - "🇯🇵 日本"
+        - "🇰🇷 韩国"
+        - "🇸🇬 新加坡"
+        - "🇲🇾 马来西亚"
+        - "🇹🇭 泰国"
+        - "🇻🇳 越南"
+        - "🇮🇩 印尼"
+        - "🇵🇭 菲律宾"
+        - "🇮🇳 印度"
+        - "🇦🇺 澳大利亚"
+        - "🇺🇸 美国"
+        - "🇨🇦 加拿大"
+        - "🇬🇧 英国"
+        - "🇩🇪 德国"
+        - "🇫🇷 法国"
+        - "🇳🇱 荷兰"
+        - "🇷🇺 俄罗斯"
+        - "🇹🇷 土耳其"
+        - "🇧🇷 巴西"
+        - "🌍 其他"
+        - "🏠 家宽节点"
+        - "💰 低倍率"
+        - "💎 高倍率"
+        - "⭐ 优选IP"
+        - "👋 手动选择"
+  - select:
+      name: "🍎 苹果服务"
+      policies:
+        - "DIRECT"
+        - "🚀 节点选择"
+        - "♻️ 自动选择"
+        - "🛡️ 故障转移"
+        - "🇭🇰 香港"
+        - "🇹🇼 台湾"
+        - "🇯🇵 日本"
+        - "🇰🇷 韩国"
+        - "🇸🇬 新加坡"
+        - "🇲🇾 马来西亚"
+        - "🇹🇭 泰国"
+        - "🇻🇳 越南"
+        - "🇮🇩 印尼"
+        - "🇵🇭 菲律宾"
+        - "🇮🇳 印度"
+        - "🇦🇺 澳大利亚"
+        - "🇺🇸 美国"
+        - "🇨🇦 加拿大"
+        - "🇬🇧 英国"
+        - "🇩🇪 德国"
+        - "🇫🇷 法国"
+        - "🇳🇱 荷兰"
+        - "🇷🇺 俄罗斯"
+        - "🇹🇷 土耳其"
+        - "🇧🇷 巴西"
+        - "🌍 其他"
+        - "🏠 家宽节点"
+        - "💰 低倍率"
+        - "💎 高倍率"
+        - "⭐ 优选IP"
+        - "👋 手动选择"
+  - select:
+      name: "Ⓜ️ 微软服务"
+      policies:
+        - "DIRECT"
+        - "🚀 节点选择"
+        - "♻️ 自动选择"
+        - "🛡️ 故障转移"
+        - "🇭🇰 香港"
+        - "🇹🇼 台湾"
+        - "🇯🇵 日本"
+        - "🇰🇷 韩国"
+        - "🇸🇬 新加坡"
+        - "🇲🇾 马来西亚"
+        - "🇹🇭 泰国"
+        - "🇻🇳 越南"
+        - "🇮🇩 印尼"
+        - "🇵🇭 菲律宾"
+        - "🇮🇳 印度"
+        - "🇦🇺 澳大利亚"
+        - "🇺🇸 美国"
+        - "🇨🇦 加拿大"
+        - "🇬🇧 英国"
+        - "🇩🇪 德国"
+        - "🇫🇷 法国"
+        - "🇳🇱 荷兰"
+        - "🇷🇺 俄罗斯"
+        - "🇹🇷 土耳其"
+        - "🇧🇷 巴西"
+        - "🌍 其他"
+        - "🏠 家宽节点"
+        - "💰 低倍率"
+        - "💎 高倍率"
+        - "⭐ 优选IP"
+        - "👋 手动选择"
+  - select:
+      name: "🖥️ 远控工具"
+      policies:
+        - "DIRECT"
+        - "🚀 节点选择"
+        - "♻️ 自动选择"
+        - "🛡️ 故障转移"
+        - "🇭🇰 香港"
+        - "🇹🇼 台湾"
+        - "🇯🇵 日本"
+        - "🇰🇷 韩国"
+        - "🇸🇬 新加坡"
+        - "🇲🇾 马来西亚"
+        - "🇹🇭 泰国"
+        - "🇻🇳 越南"
+        - "🇮🇩 印尼"
+        - "🇵🇭 菲律宾"
+        - "🇮🇳 印度"
+        - "🇦🇺 澳大利亚"
+        - "🇺🇸 美国"
+        - "🇨🇦 加拿大"
+        - "🇬🇧 英国"
+        - "🇩🇪 德国"
+        - "🇫🇷 法国"
+        - "🇳🇱 荷兰"
+        - "🇷🇺 俄罗斯"
+        - "🇹🇷 土耳其"
+        - "🇧🇷 巴西"
+        - "🌍 其他"
+        - "🏠 家宽节点"
+        - "💰 低倍率"
+        - "💎 高倍率"
+        - "⭐ 优选IP"
+        - "👋 手动选择"
+  - select:
+      name: "🛑 广告拦截"
+      policies:
+        - "REJECT"
+        - "DIRECT"
+  - select:
+      name: "🍃 应用净化"
+      policies:
+        - "REJECT"
+        - "DIRECT"
+  - select:
+      name: "🐟 漏网之鱼"
+      policies:
+        - "🚀 节点选择"
+        - "♻️ 自动选择"
+        - "🛡️ 故障转移"
+        - "⚖️ 负载均衡"
+        - "🇭🇰 香港"
+        - "🇹🇼 台湾"
+        - "🇯🇵 日本"
+        - "🇰🇷 韩国"
+        - "🇸🇬 新加坡"
+        - "🇲🇾 马来西亚"
+        - "🇹🇭 泰国"
+        - "🇻🇳 越南"
+        - "🇮🇩 印尼"
+        - "🇵🇭 菲律宾"
+        - "🇮🇳 印度"
+        - "🇦🇺 澳大利亚"
+        - "🇺🇸 美国"
+        - "🇨🇦 加拿大"
+        - "🇬🇧 英国"
+        - "🇩🇪 德国"
+        - "🇫🇷 法国"
+        - "🇳🇱 荷兰"
+        - "🇷🇺 俄罗斯"
+        - "🇹🇷 土耳其"
+        - "🇧🇷 巴西"
+        - "🌍 其他"
+        - "🏠 家宽节点"
+        - "💰 低倍率"
+        - "💎 高倍率"
+        - "⭐ 优选IP"
+        - "👋 手动选择"
+        - "DIRECT"
+
+rules:
+  - ip_cidr:
+      match: 192.168.0.0/16
+      policy: DIRECT
+      no_resolve: true
+  - ip_cidr:
+      match: 10.0.0.0/8
+      policy: DIRECT
+      no_resolve: true
+  - ip_cidr:
+      match: 172.16.0.0/12
+      policy: DIRECT
+      no_resolve: true
+  - ip_cidr:
+      match: 127.0.0.0/8
+      policy: DIRECT
+      no_resolve: true
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/Advertising/Advertising.list"
+      policy: "🛑 广告拦截"
+      update_interval: 86400
+  - domain_suffix:
+      match: "openai.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "chatgpt.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "oaistatic.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "anthropic.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "claude.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "perplexity.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "x.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "grok.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "poe.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "deepseek.com"
+      policy: "🤖 AI服务"
+  - domain:
+      match: "mtalk.google.com"
+      policy: "🔔 FCM推送"
+  - domain_suffix:
+      match: "fcm.googleapis.com"
+      policy: "🔔 FCM推送"
+  - domain_keyword:
+      match: "emby"
+      policy: "🎬 流媒体"
+  - domain_suffix:
+      match: "steamcontent.com"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "steamstatic.com"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "speedtest.net"
+      policy: "⏩ 测速"
+  - domain_suffix:
+      match: "ookla.com"
+      policy: "⏩ 测速"
+  - domain_keyword:
+      match: "speedtest"
+      policy: "⏩ 测速"
+  - domain_suffix:
+      match: "teamviewer.com"
+      policy: "🖥️ 远控工具"
+  - domain_suffix:
+      match: "anydesk.com"
+      policy: "🖥️ 远控工具"
+  - domain_suffix:
+      match: "todesk.com"
+      policy: "🖥️ 远控工具"
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/OpenAI/OpenAI.list"
+      policy: "🤖 AI服务"
+      update_interval: 86400
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/Claude/Claude.list"
+      policy: "🤖 AI服务"
+      update_interval: 86400
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/YouTube/YouTube.list"
+      policy: "📺 YouTube"
+      update_interval: 86400
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/Google/Google.list"
+      policy: "🔍 Google服务"
+      update_interval: 86400
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/GoogleFCM/GoogleFCM.list"
+      policy: "🔔 FCM推送"
+      update_interval: 86400
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/Telegram/Telegram.list"
+      policy: "✈️ Telegram"
+      update_interval: 86400
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/Netflix/Netflix.list"
+      policy: "🎬 流媒体"
+      update_interval: 86400
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/Disney/Disney.list"
+      policy: "🎬 流媒体"
+      update_interval: 86400
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/HBO/HBO.list"
+      policy: "🎬 流媒体"
+      update_interval: 86400
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/Spotify/Spotify.list"
+      policy: "🎬 流媒体"
+      update_interval: 86400
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/Emby/Emby.list"
+      policy: "🎬 流媒体"
+      update_interval: 86400
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/GitHub/GitHub.list"
+      policy: "🐙 GitHub"
+      update_interval: 86400
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/Steam/Steam.list"
+      policy: "🎮 游戏平台"
+      update_interval: 86400
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/Twitter/Twitter.list"
+      policy: "📱 社交媒体"
+      update_interval: 86400
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/Facebook/Facebook.list"
+      policy: "📱 社交媒体"
+      update_interval: 86400
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/Instagram/Instagram.list"
+      policy: "📱 社交媒体"
+      update_interval: 86400
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/TikTok/TikTok.list"
+      policy: "📱 社交媒体"
+      update_interval: 86400
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/PayPal/PayPal.list"
+      policy: "💰 支付平台"
+      update_interval: 86400
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/Cryptocurrency/Cryptocurrency.list"
+      policy: "₿ 加密货币"
+      update_interval: 86400
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/Speedtest/Speedtest.list"
+      policy: "⏩ 测速"
+      update_interval: 86400
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/BiliBili/BiliBili.list"
+      policy: "📺 哔哩哔哩"
+      update_interval: 86400
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/Apple/Apple.list"
+      policy: "🍎 苹果服务"
+      update_interval: 86400
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/Microsoft/Microsoft.list"
+      policy: "Ⓜ️ 微软服务"
+      update_interval: 86400
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/TeamViewer/TeamViewer.list"
+      policy: "🖥️ 远控工具"
+      update_interval: 86400
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/China/China.list"
+      policy: "DIRECT"
+      update_interval: 86400
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/Global/Global.list"
+      policy: "🚀 节点选择"
+      update_interval: 86400
+  - geoip:
+      match: CN
+      policy: "DIRECT"
+      no_resolve: true
+  - default:
+      policy: "🐟 漏网之鱼"
