@@ -45,6 +45,14 @@ jobs:
           echo "exit_code=$?" >> "$GITHUB_OUTPUT"
           set -e
 
+      # Egern / mrs 两份是机械生成件：钉版前移后同轮重生成，
+      # 保证它们跟 Surge / 通用版结构一致、钉版跟上游，不漂移
+      - name: 重生成 Egern 与 mrs 版
+        if: steps.update.outputs.exit_code == '0'
+        run: |
+          python3 scripts/gen_egern.py
+          python3 scripts/gen_mrs.py
+
       - name: 发布前自检（逐组对账等）
         id: check
         if: steps.update.outputs.exit_code == '0'
