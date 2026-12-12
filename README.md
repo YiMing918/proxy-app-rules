@@ -2,7 +2,7 @@
 
 **一套分流规则，全平台代理 APP 通用。** 分组默认、去广告、网速优化全部预置好——按你的 APP 挑一份文件导入，再导入你自己的节点订阅，就能用。不用懂规则语法，不用自己拼配置。
 
-![覆盖 APP](https://img.shields.io/badge/覆盖_APP-22-blue) ![家族](https://img.shields.io/badge/家族-9-green) ![规则来源](https://img.shields.io/badge/规则来源-官方_+_知名维护源-orange)
+![覆盖 APP](https://img.shields.io/badge/覆盖_APP-23-blue) ![家族](https://img.shields.io/badge/家族-10-green) ![规则来源](https://img.shields.io/badge/规则来源-官方_+_知名维护源-orange)
 
 > 本仓库只提供**配置文件**，不提供任何节点、订阅或账号。节点请用你自己的订阅。
 
@@ -61,6 +61,7 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 | sing-box 官方端（SFI） | sing-box/sing-box-config.json | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/sing-box/sing-box-config.json | [sing-box/README.md](sing-box/README.md) |
 | Hiddify | sing-box/sing-box-config.json（须开 Enable Full Config） | 同 SFI | [sing-box/README.md](sing-box/README.md) |
 | Karing | 只取节点（分流在 App 内按默认总表建组） | — | [sing-box/README.md](sing-box/README.md) |
+| Egern | egern/Egern.yaml | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/egern/Egern.yaml | [egern/README.md](egern/README.md) |
 
 ### 电脑
 
@@ -87,7 +88,7 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 
 | 文件夹 | 是什么 |
 |---|---|
-| [mihomo/](mihomo/README.md) | FlClash 覆写脚本（永久链接）+ Bettbox 专用脚本 + mihomo 通用 YAML，Clash 系全家共用 |
+| [mihomo/](mihomo/README.md) | FlClash 覆写脚本（永久链接）+ Bettbox 专用脚本 + mihomo 通用 YAML + mrs 二进制规则版 YAML，Clash 系全家共用 |
 | [sing-box/](sing-box/README.md) | sing-box 主配置（SFA/SFI/Hiddify）+ NekoBox 专用变体；Karing 只取节点（文件里写明） |
 | [stash/](stash/README.md) | Stash 专用配置（按 Stash 方言裁剪，勿用 mihomo 通用版） |
 | [openclash/](openclash/README.md) | OpenClash 覆写模块（整份 YAML 当配置是推荐路线） |
@@ -96,6 +97,7 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 | [loon/](loon/README.md) | Loon 完整配置（预置秋风去广告插件） |
 | [quantumultx/](quantumultx/README.md) | 圈 X 完整配置（预置去广告分流 + 重写） |
 | [xray/](xray/README.md) | v2rayNG / V2rayN 路由 + 完整 Xray 配置（FoXray/Streisand）+ Exclave 两件套 |
+| [egern/](egern/README.md) | Egern 完整配置（2026-12-12 新增家族）：分组/规则与 Surge 逐项一致，规则集引 Surge 格式 .list，每日自动更新同轮机械重生成 |
 | [modules/](modules/README.md) | **YM 模块集（净化层）**：Surge/Loon/Quantumult X/Shadowrocket/Stash 各一份去广告合集模块（8 个 App 的开屏/信息流广告脚本净化，原作者 app2smile，YM 整理标注）；主配置管分流、模块管净化，需开 MITM 证书 |
 
 ## 📏 三条硬规矩（全套统一）
@@ -172,6 +174,23 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 | [TG-Twilight/AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule)（秋风去广告） | 全家族的广告补强层 | 2026-12（持续更新） |
 | [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community) | Xray 家族的 geosite 分类 | 持续更新 |
 | [Loyalsoldier/geoip](https://github.com/Loyalsoldier/geoip) | Loon 的 GeoIP 数据库 | 2026-12（持续更新） |
+| [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) | mihomo mrs 版的二进制分类规则集（27 个 .mrs） | 官方每日构建（2026-12-12 登记跟随） |
+| [KOP-XIAO/QuantumultX](https://github.com/KOP-XIAO/QuantumultX) | 圈 X 的分流规则 | 持续更新 |
+| [app2smile/rules](https://github.com/app2smile/rules) | modules/ 净化模块的全部脚本（运行时直连作者仓 master，作者更新自动跟随） | 持续更新（2026-12-12 补登记） |
+| [Orz-3/QuantumultX](https://github.com/Orz-3/QuantumultX) | 圈 X README 里的可选重写推荐链接 | 持续更新 |
+
+### 每类规则的上游（逐类登记，自动跟随清单在 scripts/upstreams.json）
+
+| 规则类 | 上游 | 用在哪些家族 |
+|---|---|---|
+| 去广告（域名层） | ACL4SSR 四件套 + 秋风 AWAvenue | mihomo（含 mrs 版） |
+| 去广告（域名层） | blackmatrix7 Advertising | Surge / Egern / 小火箭 / Loon / 圈 X |
+| AI / YouTube / Google / Telegram / 流媒体 / 社交 / 支付 / 加密货币 / 游戏 / GitHub | blackmatrix7 对应分类 .list | Surge / Egern / 小火箭 / Loon / 圈 X |
+| 同上分类（域名+IP） | SagerNet sing-geosite / sing-geoip（.srs 二进制） | sing-box |
+| 同上分类（域名+IP） | MetaCubeX meta-rules-dat（.mrs 二进制） | mihomo mrs 版 |
+| 同上分类 | v2fly domain-list-community（geosite 分类） | Xray |
+| 国内直连 | blackmatrix7 China / SagerNet geosite-cn+geoip-cn / MetaCubeX cn.mrs / Loyalsoldier GeoIP | 各家族对应形态 |
+| 应用净化脚本 | app2smile（原作者仓直连） | modules/ 五平台 |
 
 ## ⚠️ 安全提醒
 
