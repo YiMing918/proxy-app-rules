@@ -6,6 +6,14 @@
 
 > 本仓库只提供**配置文件**，不提供任何节点、订阅或账号。节点请用你自己的订阅。
 
+## 直接用（打开就能用）
+
+**按你用的 APP 找链接，复制后在 APP 里「从 URL 导入」即可**（本仓库只给规则配置、不含节点，节点用你自己的订阅，先导入节点订阅、再把本配置点选启用）：
+
+- **FlClash**：用下面「⭐ FlClash 永久链接」那条，填到 FlClash → 覆写 → 通过 URL 导入。
+- **Bettbox**：用下面「⭐ Bettbox 永久链接」那条（专用版，别和 FlClash 的混用），导入步骤见 mihomo/README.md 的 Bettbox 小节。
+- **其他 APP**（Clash Meta、sing-box、Surge、Shadowrocket、Loon、Quantumult X 等共 23 个）：在下面「📦 全家总表」里按 APP 名找它的一键链接，每个家族文件夹的 README 里有点击级导入步骤。
+
 ## ⭐ FlClash 永久链接（站长主入口）
 
 ```
