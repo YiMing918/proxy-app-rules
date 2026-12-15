@@ -26,11 +26,13 @@ import os
 import re
 import subprocess
 import sys
+import urllib.parse
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PIN_RE = re.compile(r"@[0-9a-f]{12}")
-REF_RE = re.compile(r"https://(?:cdn|fastly)\.jsdelivr\.net/gh/[^\s\"'\)\],\}#`]+")
+REF_RE = re.compile(r"https://(?:cdn|fastly)\.jsdelivr\.net/gh/"
+                    r"[^\s\"'\)\],\}#`\u0080-\uffff]+")  # 中文标点/汉字紧贴链接时不吞进 URL（2026-12-16 误判不可达）
 FAILURES = []
 
 
@@ -265,7 +267,7 @@ def fetch_status(url, tries=3):
     last = ""
     for attempt in range(tries):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "proxy-app-rules-check"})
+            req = urllib.request.Request(urllib.parse.quote(url, safe=":/?#[]@!$&'()*+,;=%-._~"), headers={"User-Agent": "proxy-app-rules-check"})
             with urllib.request.urlopen(req, timeout=30) as resp:
                 if resp.status == 200:
                     return True, ""
@@ -294,7 +296,7 @@ def check_reachable():
         for name in filenames:
             try:
                 with open(os.path.join(dirpath, name), encoding="utf-8") as fh:
-                    urls.update(REF_RE.findall(fh.read()))
+                    urls.update(u.rstrip(".,;:") for u in REF_RE.findall(fh.read()))
             except (UnicodeDecodeError, OSError):
                 continue
     bad, noted = [], 0
@@ -373,7 +375,8 @@ def check_content_parity():
                "zhihu": "https://api.zhihu.com/topstory/recommend"}
     import glob as _glob
     for path in _glob.glob(os.path.join(ROOT, "modules", "*", "*")):
-        if path.endswith("README.md"):
+        # modules/scripts/ 是自有脚本本体（无 hostname 段），不是模块文件，不查 hostname
+        if path.endswith("README.md") or os.path.basename(os.path.dirname(path)) == "scripts":
             continue
         text = open(path, encoding="utf-8").read()
         if "\\\\/" in text or "\\\\." in text:
