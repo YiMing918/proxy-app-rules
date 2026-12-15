@@ -21,7 +21,7 @@ function main(config) {
   var allNames = config.proxies.map(function (p) { return p && p.name; }).filter(Boolean);
 
   // 只过滤明显不是节点的信息条目, 其余全保留(包括家宽/住宅)
-  var excludeRe = /(剩余流量|流量剩余|距离下次重置|到期|过期|官网|请更新订阅|更新订阅)/i;
+  var excludeRe = /(剩余流量|流量剩余|距离下次重置|下次重置|流量重置|重置时间|到期|过期|有效期|官网|官方网站|请更新订阅|更新订阅|订阅信息|账户信息|套餐[:：]|续费|倍率提示|剩余天数|剩余[:：]|已用流量|总流量|余额[:：]|expire|remaining traffic|traffic reset|subscription info)/i;
   var usable = allNames.filter(function (n) { return !excludeRe.test(n); });
   var pool = usable.length > 0 ? usable : allNames;
 
@@ -29,7 +29,7 @@ function main(config) {
   // autoPool 是剔除家宽后的池子: 一切自动组(自动选择/故障转移/负载均衡/
   // 各地区自动组/倍率与优选IP的自动组)只准用它; 家宽节点只进
   // 「🏠 家宽节点」和「👋 手动选择」两个纯手动组。
-  var homeRe = /(家宽|住宅|家庭宽带|residential)/i;
+  var homeRe = /(家宽|住宅|家庭宽带|家用宽带|家庭网络|residential|home broadband|home ip)/i;
   function isHome(n) { return homeRe.test(n); }
   var autoPool = pool.filter(function (n) { return !isHome(n); });
   // 全部节点都是家宽时 autoPool 为空: 自动组成员改压「🏠 家宽节点」组
@@ -53,27 +53,27 @@ function main(config) {
 
   // ---------- 地区分组(通用识别: 国旗/中文/英文/城市/机场代码/缩写) ----------
   var regions = [
-    { label: "🇭🇰 香港",   re: /(🇭🇰|(^|[^A-Za-z])HKG([^A-Za-z]|$)|香港|Hong\s?Kong|(^|[^A-Za-z])HK([^A-Za-z]|$))/i },
-    { label: "🇹🇼 台湾",   re: /(🇹🇼|(^|[^A-Za-z])TPE([^A-Za-z]|$)|(^|[^A-Za-z])KHH([^A-Za-z]|$)|(^|[^A-Za-z])RMQ([^A-Za-z]|$)|(^|[^A-Za-z])TSA([^A-Za-z]|$)|Taichung|台中|台湾|臺灣|台北|臺北|高雄|新北|桃园|Taiwan|(^|[^A-Za-z])TW([^A-Za-z]|$))/i },
-    { label: "🇯🇵 日本",   re: /(🇯🇵|(^|[^A-Za-z])NRT([^A-Za-z]|$)|(^|[^A-Za-z])HND([^A-Za-z]|$)|(^|[^A-Za-z])KIX([^A-Za-z]|$)|(^|[^A-Za-z])NGO([^A-Za-z]|$)|(^|[^A-Za-z])FUK([^A-Za-z]|$)|(^|[^A-Za-z])CTS([^A-Za-z]|$)|(^|[^A-Za-z])OKA([^A-Za-z]|$)|(^|[^A-Za-z])SDJ([^A-Za-z]|$)|Sapporo|Okinawa|Sendai|札幌|冲绳|仙台|日本|东京|東京|大阪|名古屋|福冈|Japan|Tokyo|Osaka|Fukuoka|(^|[^A-Za-z])JP([^A-Za-z]|$))/i },
-    { label: "🇰🇷 韩国",   re: /(🇰🇷|(^|[^A-Za-z])ICN([^A-Za-z]|$)|(^|[^A-Za-z])GMP([^A-Za-z]|$)|(^|[^A-Za-z])PUS([^A-Za-z]|$)|(^|[^A-Za-z])CJU([^A-Za-z]|$)|Busan|Jeju|济州|韩国|韓國|首尔|首爾|釜山|Korea|Seoul|(^|[^A-Za-z])KR([^A-Za-z]|$))/i },
-    { label: "🇸🇬 新加坡", re: /(🇸🇬|(^|[^A-Za-z])SIN([^A-Za-z]|$)|新加坡|狮城|獅城|Singapore|(^|[^A-Za-z])SG([^A-Za-z]|$))/i },
-    { label: "🇲🇾 马来西亚", re: /(🇲🇾|(^|[^A-Za-z])KUL([^A-Za-z]|$)|(^|[^A-Za-z])PEN([^A-Za-z]|$)|(^|[^A-Za-z])JHB([^A-Za-z]|$)|(^|[^A-Za-z])BKI([^A-Za-z]|$)|Penang|Johor\s?Bahru|槟城|新山|马来西亚|馬來西亞|吉隆坡|Malaysia|Kuala\s?Lumpur|(^|[^A-Za-z])MY([^A-Za-z]|$))/i },
-    { label: "🇹🇭 泰国",   re: /(🇹🇭|(^|[^A-Za-z])BKK([^A-Za-z]|$)|(^|[^A-Za-z])DMK([^A-Za-z]|$)|(^|[^A-Za-z])CNX([^A-Za-z]|$)|(^|[^A-Za-z])HKT([^A-Za-z]|$)|Chiang\s?Mai|Phuket|清迈|普吉|泰国|泰國|曼谷|Thailand|Bangkok|(^|[^A-Za-z])TH([^A-Za-z]|$))/i },
-    { label: "🇻🇳 越南",   re: /(🇻🇳|(^|[^A-Za-z])SGN([^A-Za-z]|$)|(^|[^A-Za-z])HAN([^A-Za-z]|$)|(^|[^A-Za-z])DAD([^A-Za-z]|$)|(^|[^A-Za-z])CXR([^A-Za-z]|$)|Da\s?Nang|岘港|越南|胡志明|河内|河內|Vietnam|Hanoi|(^|[^A-Za-z])VN([^A-Za-z]|$))/i },
-    { label: "🇮🇩 印尼",   re: /(🇮🇩|(^|[^A-Za-z])CGK([^A-Za-z]|$)|(^|[^A-Za-z])DPS([^A-Za-z]|$)|Bali|巴厘岛|印尼|印度尼西亚|雅加达|Indonesia|Jakarta|(^|[^A-Za-z])ID([^A-Za-z]|$))/i },
-    { label: "🇵🇭 菲律宾", re: /(🇵🇭|(^|[^A-Za-z])MNL([^A-Za-z]|$)|(^|[^A-Za-z])CEB([^A-Za-z]|$)|(^|[^A-Za-z])CRK([^A-Za-z]|$)|Cebu|宿务|菲律宾|菲律賓|马尼拉|Philippines|Manila|(^|[^A-Za-z])PH([^A-Za-z]|$))/i },
-    { label: "🇮🇳 印度",   re: /(🇮🇳|(^|[^A-Za-z])DEL([^A-Za-z]|$)|(^|[^A-Za-z])BOM([^A-Za-z]|$)|(^|[^A-Za-z])BLR([^A-Za-z]|$)|(^|[^A-Za-z])HYD([^A-Za-z]|$)|(^|[^A-Za-z])MAA([^A-Za-z]|$)|(^|[^A-Za-z])CCU([^A-Za-z]|$)|Bangalore|Bengaluru|Hyderabad|Chennai|Kolkata|班加罗尔|海得拉巴|金奈|加尔各答|印度|孟买|孟買|德里|India|Delhi|Mumbai|(^|[^A-Za-z])IN([^A-Za-z]|$))/i },
-    { label: "🇦🇺 澳大利亚", re: /(🇦🇺|(^|[^A-Za-z])SYD([^A-Za-z]|$)|(^|[^A-Za-z])MEL([^A-Za-z]|$)|(^|[^A-Za-z])BNE([^A-Za-z]|$)|(^|[^A-Za-z])PER([^A-Za-z]|$)|(^|[^A-Za-z])ADL([^A-Za-z]|$)|(^|[^A-Za-z])CBR([^A-Za-z]|$)|Perth|Adelaide|Canberra|Brisbane|珀斯|阿德莱德|堪培拉|布里斯班|澳大利亚|澳洲|悉尼|墨尔本|墨爾本|Australia|Sydney|Melbourne|(^|[^A-Za-z])AU([^A-Za-z]|$))/i },
-    { label: "🇺🇸 美国",   re: /(🇺🇸|(^|[^A-Za-z])LAX([^A-Za-z]|$)|(^|[^A-Za-z])SFO([^A-Za-z]|$)|(^|[^A-Za-z])SJC([^A-Za-z]|$)|(^|[^A-Za-z])SEA([^A-Za-z]|$)|(^|[^A-Za-z])ORD([^A-Za-z]|$)|(^|[^A-Za-z])DFW([^A-Za-z]|$)|(^|[^A-Za-z])JFK([^A-Za-z]|$)|(^|[^A-Za-z])EWR([^A-Za-z]|$)|(^|[^A-Za-z])IAD([^A-Za-z]|$)|(^|[^A-Za-z])MIA([^A-Za-z]|$)|(^|[^A-Za-z])ATL([^A-Za-z]|$)|(^|[^A-Za-z])PHX([^A-Za-z]|$)|(^|[^A-Za-z])IAH([^A-Za-z]|$)|(^|[^A-Za-z])BOS([^A-Za-z]|$)|(^|[^A-Za-z])DEN([^A-Za-z]|$)|(^|[^A-Za-z])PDX([^A-Za-z]|$)|(^|[^A-Za-z])SLC([^A-Za-z]|$)|(^|[^A-Za-z])LAS([^A-Za-z]|$)|(^|[^A-Za-z])SAN([^A-Za-z]|$)|(^|[^A-Za-z])DTW([^A-Za-z]|$)|(^|[^A-Za-z])MSP([^A-Za-z]|$)|(^|[^A-Za-z])CLT([^A-Za-z]|$)|(^|[^A-Za-z])BNA([^A-Za-z]|$)|(^|[^A-Za-z])AUS([^A-Za-z]|$)|(^|[^A-Za-z])DAL([^A-Za-z]|$)|(^|[^A-Za-z])HOU([^A-Za-z]|$)|(^|[^A-Za-z])PHL([^A-Za-z]|$)|(^|[^A-Za-z])BWI([^A-Za-z]|$)|(^|[^A-Za-z])DCA([^A-Za-z]|$)|(^|[^A-Za-z])MDW([^A-Za-z]|$)|(^|[^A-Za-z])HNL([^A-Za-z]|$)|(^|[^A-Za-z])ANC([^A-Za-z]|$)|Austin|Denver|Boston|Phoenix|Houston|Las\s?Vegas|San\s?Diego|Detroit|Minneapolis|Charlotte|Nashville|Philadelphia|Baltimore|Honolulu|Sacramento|Portland|Salt\s?Lake\s?City|美国|美國|旧金山|舊金山|洛杉矶|洛杉磯|纽约|紐約|硅谷|矽谷|圣何塞|聖何塞|西雅图|芝加哥|达拉斯|達拉斯|迈阿密|United\s?States|Miami|Atlanta|Washington|Los\s?Angeles|New\s?York|San\s?Jose|San\s?Francisco|Seattle|Chicago|Dallas|(^|[^A-Za-z])US([^A-Za-z]|$))/i },
-    { label: "🇨🇦 加拿大", re: /(🇨🇦|(^|[^A-Za-z])YYZ([^A-Za-z]|$)|(^|[^A-Za-z])YVR([^A-Za-z]|$)|(^|[^A-Za-z])YUL([^A-Za-z]|$)|(^|[^A-Za-z])YYC([^A-Za-z]|$)|(^|[^A-Za-z])YOW([^A-Za-z]|$)|(^|[^A-Za-z])YEG([^A-Za-z]|$)|Montreal|Calgary|Ottawa|Edmonton|蒙特利尔|卡尔加里|渥太华|加拿大|多伦多|多倫多|温哥华|溫哥華|Canada|Toronto|Vancouver|(^|[^A-Za-z])CA([^A-Za-z]|$))/i },
-    { label: "🇬🇧 英国",   re: /(🇬🇧|(^|[^A-Za-z])LHR([^A-Za-z]|$)|(^|[^A-Za-z])EDI([^A-Za-z]|$)|(^|[^A-Za-z])GLA([^A-Za-z]|$)|(^|[^A-Za-z])BHX([^A-Za-z]|$)|Manchester|Edinburgh|Glasgow|曼彻斯特|爱丁堡|格拉斯哥|英国|英國|伦敦|倫敦|London|United\s?Kingdom|Britain|(^|[^A-Za-z])UK([^A-Za-z]|$)|(^|[^A-Za-z])GB([^A-Za-z]|$))/i },
-    { label: "🇩🇪 德国",   re: /(🇩🇪|(^|[^A-Za-z])FRA([^A-Za-z]|$)|(^|[^A-Za-z])MUC([^A-Za-z]|$)|(^|[^A-Za-z])BER([^A-Za-z]|$)|(^|[^A-Za-z])HAM([^A-Za-z]|$)|(^|[^A-Za-z])DUS([^A-Za-z]|$)|(^|[^A-Za-z])STR([^A-Za-z]|$)|Berlin|Munich|Hamburg|Stuttgart|Cologne|柏林|汉堡|斯图加特|科隆|德国|德國|法兰克福|法蘭克福|慕尼黑|Germany|Frankfurt|(^|[^A-Za-z])DE([^A-Za-z]|$))/i },
-    { label: "🇫🇷 法国",   re: /(🇫🇷|(^|[^A-Za-z])CDG([^A-Za-z]|$)|(^|[^A-Za-z])ORY([^A-Za-z]|$)|(^|[^A-Za-z])NCE([^A-Za-z]|$)|(^|[^A-Za-z])LYS([^A-Za-z]|$)|(^|[^A-Za-z])MRS([^A-Za-z]|$)|Nice|Lyon|Marseille|尼斯|里昂|马赛|法国|法國|巴黎|France|Paris|(^|[^A-Za-z])FR([^A-Za-z]|$))/i },
-    { label: "🇳🇱 荷兰",   re: /(🇳🇱|(^|[^A-Za-z])AMS([^A-Za-z]|$)|(^|[^A-Za-z])RTM([^A-Za-z]|$)|(^|[^A-Za-z])EIN([^A-Za-z]|$)|Rotterdam|Eindhoven|鹿特丹|荷兰|荷蘭|阿姆斯特丹|Netherlands|Amsterdam|(^|[^A-Za-z])NL([^A-Za-z]|$))/i },
-    { label: "🇷🇺 俄罗斯", re: /(🇷🇺|(^|[^A-Za-z])SVO([^A-Za-z]|$)|(^|[^A-Za-z])LED([^A-Za-z]|$)|(^|[^A-Za-z])KZN([^A-Za-z]|$)|Saint\s?Petersburg|Kazan|圣彼得堡|喀山|俄罗斯|俄羅斯|莫斯科|Russia|Moscow|(^|[^A-Za-z])RU([^A-Za-z]|$))/i },
-    { label: "🇹🇷 土耳其", re: /(🇹🇷|(^|[^A-Za-z])IST([^A-Za-z]|$)|(^|[^A-Za-z])SAW([^A-Za-z]|$)|(^|[^A-Za-z])AYT([^A-Za-z]|$)|(^|[^A-Za-z])ADB([^A-Za-z]|$)|Antalya|Izmir|安塔利亚|伊兹密尔|土耳其|伊斯坦布尔|Turkey|Istanbul|(^|[^A-Za-z])TR([^A-Za-z]|$))/i },
-    { label: "🇧🇷 巴西",   re: /(🇧🇷|(^|[^A-Za-z])GRU([^A-Za-z]|$)|(^|[^A-Za-z])GIG([^A-Za-z]|$)|(^|[^A-Za-z])BSB([^A-Za-z]|$)|Rio\s?de\s?Janeiro|Brasilia|里约热内卢|巴西利亚|巴西|圣保罗|聖保羅|Brazil|Sao\s?Paulo|(^|[^A-Za-z])BR([^A-Za-z]|$))/i }
+    { label: "🇭🇰 香港",   re: /(🇭🇰|(^|[^A-Za-z0-9])HKG([^A-Za-z]|$)|香港|港线|(^|[^A-Za-z0-9])HKCN([^A-Za-z]|$)|港线|(^|[^A-Za-z0-9])HKCN([^A-Za-z]|$)|Hong\s?Kong|(^|[^A-Za-z0-9])HK([^A-Za-z]|$))/i },
+    { label: "🇹🇼 台湾",   re: /(🇹🇼|(^|[^A-Za-z0-9])TPE([^A-Za-z]|$)|(^|[^A-Za-z0-9])KHH([^A-Za-z]|$)|(^|[^A-Za-z0-9])RMQ([^A-Za-z]|$)|(^|[^A-Za-z0-9])TSA([^A-Za-z]|$)|(^|[^A-Za-z0-9])Taichung([^A-Za-z]|$)|台中|台湾|(^|[^A-Za-z0-9])TWCN([^A-Za-z]|$)|(^|[^A-Za-z0-9])TWCN([^A-Za-z]|$)|臺灣|台北|臺北|高雄|新北|桃园|(^|[^A-Za-z])Taiwan([^A-Za-z]|$)|(^|[^A-Za-z0-9])TW([^A-Za-z]|$))/i },
+    { label: "🇯🇵 日本",   re: /(🇯🇵|(^|[^A-Za-z0-9])NRT([^A-Za-z]|$)|(^|[^A-Za-z0-9])HND([^A-Za-z]|$)|(^|[^A-Za-z0-9])KIX([^A-Za-z]|$)|(^|[^A-Za-z0-9])NGO([^A-Za-z]|$)|(^|[^A-Za-z0-9])FUK([^A-Za-z]|$)|(^|[^A-Za-z0-9])CTS([^A-Za-z]|$)|(^|[^A-Za-z0-9])OKA([^A-Za-z]|$)|(^|[^A-Za-z0-9])SDJ([^A-Za-z]|$)|(^|[^A-Za-z0-9])Sapporo([^A-Za-z]|$)|(^|[^A-Za-z0-9])Okinawa([^A-Za-z]|$)|(^|[^A-Za-z0-9])Sendai([^A-Za-z]|$)|札幌|冲绳|仙台|日本|(^|[^A-Za-z0-9])JPCN([^A-Za-z]|$)|(^|[^A-Za-z0-9])JPCN([^A-Za-z]|$)|东京|東京|大阪|名古屋|福冈|(^|[^A-Za-z0-9])Japan([^A-Za-z]|$)|(^|[^A-Za-z0-9])Tokyo([^A-Za-z]|$)|(^|[^A-Za-z0-9])Osaka([^A-Za-z]|$)|(^|[^A-Za-z0-9])Fukuoka([^A-Za-z]|$)|(^|[^A-Za-z])Nagoya([^A-Za-z]|$)|(^|[^A-Za-z0-9])Nagoya([^A-Za-z]|$)|(^|[^A-Za-z0-9])JP([^A-Za-z]|$))/i },
+    { label: "🇰🇷 韩国",   re: /(🇰🇷|(^|[^A-Za-z0-9])ICN([^A-Za-z]|$)|(^|[^A-Za-z0-9])GMP([^A-Za-z]|$)|(^|[^A-Za-z0-9])PUS([^A-Za-z]|$)|(^|[^A-Za-z0-9])CJU([^A-Za-z]|$)|(^|[^A-Za-z0-9])Busan([^A-Za-z]|$)|(^|[^A-Za-z0-9])Jeju([^A-Za-z]|$)|济州|韩国|(^|[^A-Za-z0-9])KRCN([^A-Za-z]|$)|(^|[^A-Za-z0-9])KRCN([^A-Za-z]|$)|韓國|首尔|首爾|釜山|(^|[^A-Za-z0-9])Korea([^A-Za-z]|$)|(^|[^A-Za-z0-9])Seoul([^A-Za-z]|$)|(^|[^A-Za-z0-9])KR([^A-Za-z]|$))/i },
+    { label: "🇸🇬 新加坡", re: /(🇸🇬|(^|[^A-Za-z0-9])SIN([^A-Za-z]|$)|新加坡|(^|[^A-Za-z0-9])SGCN([^A-Za-z]|$)|(^|[^A-Za-z0-9])SGCN([^A-Za-z]|$)|狮城|獅城|(^|[^A-Za-z0-9])Singapore([^A-Za-z]|$)|(^|[^A-Za-z0-9])SG([^A-Za-z]|$))/i },
+    { label: "🇲🇾 马来西亚", re: /(🇲🇾|(^|[^A-Za-z0-9])KUL([^A-Za-z]|$)|(^|[^A-Za-z0-9])PEN([^A-Za-z]|$)|(^|[^A-Za-z0-9])JHB([^A-Za-z]|$)|(^|[^A-Za-z0-9])BKI([^A-Za-z]|$)|(^|[^A-Za-z0-9])Penang([^A-Za-z]|$)|Johor\s?Bahru|槟城|新山|马来西亚|大马|大马|馬來西亞|吉隆坡|(^|[^A-Za-z0-9])Malaysia([^A-Za-z]|$)|Kuala\s?Lumpur|(^|[^A-Za-z0-9])MY([^A-Za-z]|$))/i },
+    { label: "🇹🇭 泰国",   re: /(🇹🇭|(^|[^A-Za-z0-9])BKK([^A-Za-z]|$)|(^|[^A-Za-z0-9])DMK([^A-Za-z]|$)|(^|[^A-Za-z0-9])CNX([^A-Za-z]|$)|(^|[^A-Za-z0-9])HKT([^A-Za-z]|$)|Chiang\s?Mai|(^|[^A-Za-z])Phuket([^A-Za-z]|$)|清迈|普吉|泰国|泰國|曼谷|(^|[^A-Za-z0-9])Thailand([^A-Za-z]|$)|(^|[^A-Za-z0-9])Bangkok([^A-Za-z]|$)|(^|[^A-Za-z0-9])TH([^A-Za-z]|$))/i },
+    { label: "🇻🇳 越南",   re: /(🇻🇳|(^|[^A-Za-z0-9])SGN([^A-Za-z]|$)|(^|[^A-Za-z0-9])HAN([^A-Za-z]|$)|(^|[^A-Za-z0-9])DAD([^A-Za-z]|$)|(^|[^A-Za-z0-9])CXR([^A-Za-z]|$)|Da\s?Nang|岘港|越南|胡志明|河内|河內|(^|[^A-Za-z0-9])Vietnam([^A-Za-z]|$)|(^|[^A-Za-z0-9])Hanoi([^A-Za-z]|$)|(^|[^A-Za-z0-9])VN([^A-Za-z]|$))/i },
+    { label: "🇮🇩 印尼",   re: /(🇮🇩|(^|[^A-Za-z0-9])CGK([^A-Za-z]|$)|(^|[^A-Za-z0-9])DPS([^A-Za-z]|$)|(^|[^A-Za-z0-9])Bali([^A-Za-z]|$)|巴厘岛|印尼|印度尼西亚|雅加达|(^|[^A-Za-z0-9])Indonesia([^A-Za-z]|$)|(^|[^A-Za-z0-9])Jakarta([^A-Za-z]|$)|(^|[^A-Za-z0-9])ID([^A-Za-z]|$))/i },
+    { label: "🇵🇭 菲律宾", re: /(🇵🇭|(^|[^A-Za-z0-9])MNL([^A-Za-z]|$)|(^|[^A-Za-z0-9])CEB([^A-Za-z]|$)|(^|[^A-Za-z0-9])CRK([^A-Za-z]|$)|(^|[^A-Za-z0-9])Cebu([^A-Za-z]|$)|宿务|菲律宾|菲律賓|马尼拉|(^|[^A-Za-z0-9])Philippines([^A-Za-z]|$)|(^|[^A-Za-z0-9])Manila([^A-Za-z]|$)|(^|[^A-Za-z0-9])PH([^A-Za-z]|$))/i },
+    { label: "🇮🇳 印度",   re: /(🇮🇳|(^|[^A-Za-z0-9])DEL([^A-Za-z]|$)|(^|[^A-Za-z0-9])BOM([^A-Za-z]|$)|(^|[^A-Za-z0-9])BLR([^A-Za-z]|$)|(^|[^A-Za-z0-9])HYD([^A-Za-z]|$)|(^|[^A-Za-z0-9])MAA([^A-Za-z]|$)|(^|[^A-Za-z0-9])CCU([^A-Za-z]|$)|(^|[^A-Za-z0-9])Bangalore([^A-Za-z]|$)|(^|[^A-Za-z0-9])Bengaluru([^A-Za-z]|$)|(^|[^A-Za-z0-9])Hyderabad([^A-Za-z]|$)|(^|[^A-Za-z0-9])Chennai([^A-Za-z]|$)|(^|[^A-Za-z0-9])Kolkata([^A-Za-z]|$)|班加罗尔|海得拉巴|金奈|加尔各答|印度(?!尼西亚)|孟买|孟買|德里|(^|[^A-Za-z0-9])India([^A-Za-z]|$)|(^|[^A-Za-z0-9])Delhi([^A-Za-z]|$)|(^|[^A-Za-z0-9])Mumbai([^A-Za-z]|$)|(^|[^A-Za-z0-9])IN([^A-Za-z]|$))/i },
+    { label: "🇦🇺 澳大利亚", re: /(🇦🇺|(^|[^A-Za-z0-9])SYD([^A-Za-z]|$)|(^|[^A-Za-z0-9])MEL([^A-Za-z]|$)|(^|[^A-Za-z0-9])BNE([^A-Za-z]|$)|(^|[^A-Za-z0-9])PER([^A-Za-z]|$)|(^|[^A-Za-z0-9])ADL([^A-Za-z]|$)|(^|[^A-Za-z0-9])CBR([^A-Za-z]|$)|(^|[^A-Za-z0-9])Perth([^A-Za-z]|$)|(^|[^A-Za-z0-9])Adelaide([^A-Za-z]|$)|(^|[^A-Za-z0-9])Canberra([^A-Za-z]|$)|(^|[^A-Za-z0-9])Brisbane([^A-Za-z]|$)|珀斯|阿德莱德|堪培拉|布里斯班|澳大利亚|澳洲|悉尼|墨尔本|墨爾本|(^|[^A-Za-z0-9])Australia([^A-Za-z]|$)|(^|[^A-Za-z0-9])Sydney([^A-Za-z]|$)|(^|[^A-Za-z0-9])Melbourne([^A-Za-z]|$)|(^|[^A-Za-z0-9])AU([^A-Za-z]|$))/i },
+    { label: "🇺🇸 美国",   re: /(🇺🇸|(^|[^A-Za-z0-9])LAX([^A-Za-z]|$)|(^|[^A-Za-z0-9])SFO([^A-Za-z]|$)|(^|[^A-Za-z0-9])SJC([^A-Za-z]|$)|(^|[^A-Za-z0-9])SEA([^A-Za-z]|$)|(^|[^A-Za-z0-9])ORD([^A-Za-z]|$)|(^|[^A-Za-z0-9])DFW([^A-Za-z]|$)|(^|[^A-Za-z0-9])JFK([^A-Za-z]|$)|(^|[^A-Za-z0-9])EWR([^A-Za-z]|$)|(^|[^A-Za-z0-9])IAD([^A-Za-z]|$)|(^|[^A-Za-z0-9])MIA([^A-Za-z]|$)|(^|[^A-Za-z0-9])ATL([^A-Za-z]|$)|(^|[^A-Za-z0-9])PHX([^A-Za-z]|$)|(^|[^A-Za-z0-9])IAH([^A-Za-z]|$)|(^|[^A-Za-z0-9])BOS([^A-Za-z]|$)|(^|[^A-Za-z0-9])DEN([^A-Za-z]|$)|(^|[^A-Za-z0-9])PDX([^A-Za-z]|$)|(^|[^A-Za-z0-9])SLC([^A-Za-z]|$)|(^|[^A-Za-z0-9])LAS([^A-Za-z]|$)|(^|[^A-Za-z0-9])SAN([^A-Za-z]|$)|(^|[^A-Za-z0-9])DTW([^A-Za-z]|$)|(^|[^A-Za-z0-9])MSP([^A-Za-z]|$)|(^|[^A-Za-z0-9])CLT([^A-Za-z]|$)|(^|[^A-Za-z0-9])BNA([^A-Za-z]|$)|(^|[^A-Za-z0-9])AUS([^A-Za-z]|$)|(^|[^A-Za-z0-9])DAL([^A-Za-z]|$)|(^|[^A-Za-z0-9])HOU([^A-Za-z]|$)|(^|[^A-Za-z0-9])PHL([^A-Za-z]|$)|(^|[^A-Za-z0-9])BWI([^A-Za-z]|$)|(^|[^A-Za-z0-9])DCA([^A-Za-z]|$)|(^|[^A-Za-z0-9])MDW([^A-Za-z]|$)|(^|[^A-Za-z0-9])HNL([^A-Za-z]|$)|(^|[^A-Za-z0-9])ANC([^A-Za-z]|$)|(^|[^A-Za-z0-9])Austin([^A-Za-z]|$)|(^|[^A-Za-z0-9])Denver([^A-Za-z]|$)|(^|[^A-Za-z0-9])Boston([^A-Za-z]|$)|(^|[^A-Za-z0-9])Phoenix([^A-Za-z]|$)|(^|[^A-Za-z0-9])Houston([^A-Za-z]|$)|Las\s?Vegas|San\s?Diego|(^|[^A-Za-z0-9])Detroit([^A-Za-z]|$)|(^|[^A-Za-z0-9])Minneapolis([^A-Za-z]|$)|(^|[^A-Za-z0-9])Charlotte([^A-Za-z]|$)|(^|[^A-Za-z0-9])Nashville([^A-Za-z]|$)|(^|[^A-Za-z0-9])Philadelphia([^A-Za-z]|$)|(^|[^A-Za-z0-9])Baltimore([^A-Za-z]|$)|(^|[^A-Za-z0-9])Honolulu([^A-Za-z]|$)|(^|[^A-Za-z0-9])Sacramento([^A-Za-z]|$)|(^|[^A-Za-z0-9])Portland([^A-Za-z]|$)|Salt\s?Lake\s?City|美国|(^|[^A-Za-z0-9])USCN([^A-Za-z]|$)|(^|[^A-Za-z0-9])USCN([^A-Za-z]|$)|美國|旧金山|舊金山|洛杉矶|洛杉磯|纽约|紐約|硅谷|矽谷|圣何塞|聖何塞|西雅图|芝加哥|达拉斯|達拉斯|迈阿密|United\s?States|(^|[^A-Za-z0-9])Miami([^A-Za-z]|$)|(^|[^A-Za-z0-9])Atlanta([^A-Za-z]|$)|(^|[^A-Za-z0-9])Washington([^A-Za-z]|$)|Los\s?Angeles|New\s?York|San\s?Jose|San\s?Francisco|(^|[^A-Za-z0-9])Seattle([^A-Za-z]|$)|(^|[^A-Za-z0-9])Chicago([^A-Za-z]|$)|(^|[^A-Za-z0-9])Dallas([^A-Za-z]|$)|(^|[^A-Za-z0-9])US([^A-Za-z]|$))/i },
+    { label: "🇨🇦 加拿大", re: /(🇨🇦|(^|[^A-Za-z0-9])YYZ([^A-Za-z]|$)|(^|[^A-Za-z0-9])YVR([^A-Za-z]|$)|(^|[^A-Za-z0-9])YUL([^A-Za-z]|$)|(^|[^A-Za-z0-9])YYC([^A-Za-z]|$)|(^|[^A-Za-z0-9])YOW([^A-Za-z]|$)|(^|[^A-Za-z0-9])YEG([^A-Za-z]|$)|(^|[^A-Za-z0-9])Montreal([^A-Za-z]|$)|(^|[^A-Za-z0-9])Calgary([^A-Za-z]|$)|(^|[^A-Za-z0-9])Ottawa([^A-Za-z]|$)|(^|[^A-Za-z0-9])Edmonton([^A-Za-z]|$)|蒙特利尔|卡尔加里|渥太华|加拿大|多伦多|多倫多|温哥华|溫哥華|(^|[^A-Za-z0-9])Canada([^A-Za-z]|$)|(^|[^A-Za-z])Canadian([^A-Za-z]|$)|(^|[^A-Za-z0-9])Canadian([^A-Za-z]|$)|(^|[^A-Za-z0-9])Toronto([^A-Za-z]|$)|(^|[^A-Za-z0-9])Vancouver([^A-Za-z]|$)|(^|[^A-Za-z0-9])CA([^A-Za-z]|$))/i },
+    { label: "🇬🇧 英国",   re: /(🇬🇧|(^|[^A-Za-z0-9])LHR([^A-Za-z]|$)|(^|[^A-Za-z0-9])EDI([^A-Za-z]|$)|(^|[^A-Za-z0-9])GLA([^A-Za-z]|$)|(^|[^A-Za-z0-9])BHX([^A-Za-z]|$)|(^|[^A-Za-z0-9])Manchester([^A-Za-z]|$)|(^|[^A-Za-z0-9])Edinburgh([^A-Za-z]|$)|(^|[^A-Za-z0-9])Glasgow([^A-Za-z]|$)|曼彻斯特|爱丁堡|格拉斯哥|英国|英國|伦敦|倫敦|(^|[^A-Za-z0-9])London([^A-Za-z]|$)|United\s?Kingdom|(^|[^A-Za-z0-9])Britain([^A-Za-z]|$)|(^|[^A-Za-z])British([^A-Za-z]|$)|(^|[^A-Za-z0-9])British([^A-Za-z]|$)|(^|[^A-Za-z0-9])UK([^A-Za-z]|$)|(^|[^A-Za-z0-9])GB([^A-Za-z]|$))/i },
+    { label: "🇩🇪 德国",   re: /(🇩🇪|(^|[^A-Za-z0-9])FRA([^A-Za-z]|$)|(^|[^A-Za-z0-9])MUC([^A-Za-z]|$)|(^|[^A-Za-z0-9])BER([^A-Za-z]|$)|(^|[^A-Za-z0-9])HAM([^A-Za-z]|$)|(^|[^A-Za-z0-9])DUS([^A-Za-z]|$)|(^|[^A-Za-z0-9])STR([^A-Za-z]|$)|(^|[^A-Za-z0-9])Berlin([^A-Za-z]|$)|(^|[^A-Za-z0-9])Munich([^A-Za-z]|$)|(^|[^A-Za-z0-9])Hamburg([^A-Za-z]|$)|(^|[^A-Za-z0-9])Stuttgart([^A-Za-z]|$)|(^|[^A-Za-z0-9])Cologne([^A-Za-z]|$)|柏林|汉堡|斯图加特|科隆|德国|德國|法兰克福|法蘭克福|慕尼黑|(^|[^A-Za-z0-9])Germany([^A-Za-z]|$)|(^|[^A-Za-z])German([^A-Za-z]|$)|(^|[^A-Za-z0-9])German([^A-Za-z]|$)|(^|[^A-Za-z0-9])Frankfurt([^A-Za-z]|$)|(^|[^A-Za-z0-9])DE([^A-Za-z]|$))/i },
+    { label: "🇫🇷 法国",   re: /(🇫🇷|(^|[^A-Za-z0-9])CDG([^A-Za-z]|$)|(^|[^A-Za-z0-9])ORY([^A-Za-z]|$)|(^|[^A-Za-z0-9])NCE([^A-Za-z]|$)|(^|[^A-Za-z0-9])LYS([^A-Za-z]|$)|(^|[^A-Za-z0-9])MRS([^A-Za-z]|$)|(^|[^A-Za-z0-9])Nice([^A-Za-z]|$)|(^|[^A-Za-z0-9])Lyon([^A-Za-z]|$)|(^|[^A-Za-z0-9])Marseille([^A-Za-z]|$)|尼斯|里昂|马赛|法国|法國|巴黎|(^|[^A-Za-z0-9])France([^A-Za-z]|$)|(^|[^A-Za-z])French([^A-Za-z]|$)|(^|[^A-Za-z0-9])French([^A-Za-z]|$)|(^|[^A-Za-z0-9])Paris([^A-Za-z]|$)|(^|[^A-Za-z0-9])FR([^A-Za-z]|$))/i },
+    { label: "🇳🇱 荷兰",   re: /(🇳🇱|(^|[^A-Za-z0-9])AMS([^A-Za-z]|$)|(^|[^A-Za-z0-9])RTM([^A-Za-z]|$)|(^|[^A-Za-z0-9])EIN([^A-Za-z]|$)|(^|[^A-Za-z0-9])Rotterdam([^A-Za-z]|$)|(^|[^A-Za-z0-9])Eindhoven([^A-Za-z]|$)|鹿特丹|荷兰|荷蘭|阿姆斯特丹|(^|[^A-Za-z0-9])Netherlands([^A-Za-z]|$)|(^|[^A-Za-z])Dutch([^A-Za-z]|$)|(^|[^A-Za-z0-9])Dutch([^A-Za-z]|$)|(^|[^A-Za-z0-9])Amsterdam([^A-Za-z]|$)|(^|[^A-Za-z0-9])NL([^A-Za-z]|$))/i },
+    { label: "🇷🇺 俄罗斯", re: /(🇷🇺|(^|[^A-Za-z0-9])SVO([^A-Za-z]|$)|(^|[^A-Za-z0-9])LED([^A-Za-z]|$)|(^|[^A-Za-z0-9])KZN([^A-Za-z]|$)|Saint\s?Petersburg|(^|[^A-Za-z0-9])Kazan([^A-Za-z]|$)|圣彼得堡|喀山|俄罗斯|俄羅斯|莫斯科|(^|[^A-Za-z0-9])Russia([^A-Za-z]|$)|(^|[^A-Za-z0-9])Moscow([^A-Za-z]|$)|(^|[^A-Za-z0-9])RU([^A-Za-z]|$))/i },
+    { label: "🇹🇷 土耳其", re: /(🇹🇷|(^|[^A-Za-z0-9])IST([^A-Za-z]|$)|(^|[^A-Za-z0-9])SAW([^A-Za-z]|$)|(^|[^A-Za-z0-9])AYT([^A-Za-z]|$)|(^|[^A-Za-z0-9])ADB([^A-Za-z]|$)|(^|[^A-Za-z0-9])Antalya([^A-Za-z]|$)|(^|[^A-Za-z0-9])Izmir([^A-Za-z]|$)|安塔利亚|伊兹密尔|土耳其|伊斯坦布尔|(^|[^A-Za-z0-9])Turkey([^A-Za-z]|$)|(^|[^A-Za-z])Turkish([^A-Za-z]|$)|(^|[^A-Za-z0-9])Turkish([^A-Za-z]|$)|(^|[^A-Za-z0-9])Istanbul([^A-Za-z]|$)|(^|[^A-Za-z0-9])TR([^A-Za-z]|$))/i },
+    { label: "🇧🇷 巴西",   re: /(🇧🇷|(^|[^A-Za-z0-9])GRU([^A-Za-z]|$)|(^|[^A-Za-z0-9])GIG([^A-Za-z]|$)|(^|[^A-Za-z0-9])BSB([^A-Za-z]|$)|Rio\s?de\s?Janeiro|(^|[^A-Za-z0-9])Brasilia([^A-Za-z]|$)|里约热内卢|巴西利亚|巴西|圣保罗|聖保羅|(^|[^A-Za-z0-9])Brazil([^A-Za-z]|$)|Sao\s?Paulo|(^|[^A-Za-z0-9])BR([^A-Za-z]|$))/i }
   ];
 
   var assigned = {};
@@ -82,7 +82,7 @@ function main(config) {
   regions.forEach(function (r) {
     var members = autoPool.filter(function (n) {
       if (assigned[n]) return false;
-      if (r.re.test(n)) { assigned[n] = true; return true; }
+      if (!(/north\s?korea|朝鲜|北韩/i.test(n) && r.label.indexOf("韩国") >= 0) && r.re.test(n.replace(/\b(in|id|us|my|au|br|th|ph)\b/g, ""))) { assigned[n] = true; return true; }
       return false;
     });
     if (members.length === 0) return;
@@ -115,7 +115,7 @@ function main(config) {
   }
 
   function rateOf(name) {
-    var m = name.match(/(?:倍率\s*)?(\d+(?:\.\d+)?)\s*(?:x|倍)/i) || name.match(/[x×]\s*(\d+(?:\.\d+)?)/i);
+    var m = name.match(/倍率\s*[:：]?\s*(\d+(?:\.\d+)?)/) || name.match(/(?:^|[^0-9.])(\d+(?:\.\d+)?)\s*(?:x|×|倍)/i);
     return m ? parseFloat(m[1]) : null;
   }
   var lowRate = pool.filter(function (n) { var r = rateOf(n); return r !== null && r < 1; });
@@ -138,7 +138,7 @@ function main(config) {
 
   // 优选IP单独成组: 这类节点名字里没有地区词, 进不了地区组,
   // 单独拢成一组(自带自动测速), 方便在各分流组里一键选到这一整组。
-  var prefNodes = pool.filter(function (n) { return /优选IP/i.test(n); });
+  var prefNodes = pool.filter(function (n) { return /优选\s*IP/i.test(n); });
   if (prefNodes.length > 0) {
     var prefAuto = prefNodes.filter(function (n) { return !isHome(n); });
     if (prefAuto.length > 0) {
@@ -300,6 +300,7 @@ function main(config) {
     "RULE-SET,UnBan,DIRECT",
     // 去广告: 程序广告(APP开屏/内嵌) + 秋风去广告补强 + 广告域名 + EasyList + 内置广告分类
     "RULE-SET,BanProgramAD,🍃 应用净化",
+    "DOMAIN-SUFFIX,squareup.com,💰 支付平台",
     "RULE-SET,AWAvenue,🍃 应用净化",
     "RULE-SET,BanAD,🛑 广告拦截",
     "RULE-SET,BanEasyList,🛑 广告拦截",
@@ -354,6 +355,21 @@ function main(config) {
     "DOMAIN-SUFFIX,ideogram.ai,🤖 AI服务",
     "DOMAIN-SUFFIX,blackforestlabs.ai,🤖 AI服务",
     "DOMAIN-SUFFIX,sora.com,🤖 AI服务",
+    "DOMAIN-SUFFIX,pplx.ai,🤖 AI服务",
+    "DOMAIN-SUFFIX,hf.co,🤖 AI服务",
+    "DOMAIN-SUFFIX,cursor.sh,🤖 AI服务",
+    "DOMAIN-SUFFIX,manus.im,🤖 AI服务",
+    "DOMAIN-SUFFIX,devin.ai,🤖 AI服务",
+    "DOMAIN-SUFFIX,genspark.ai,🤖 AI服务",
+    "DOMAIN-SUFFIX,kagi.com,🤖 AI服务",
+    "DOMAIN-SUFFIX,cohere.ai,🤖 AI服务",
+    "DOMAIN-SUFFIX,llama.com,🤖 AI服务",
+    "DOMAIN-SUFFIX,muse.ai,🤖 AI服务",
+    "DOMAIN-SUFFIX,copilot.com,🤖 AI服务",
+    "DOMAIN-SUFFIX,ai.google.dev,🤖 AI服务",
+    "DOMAIN-SUFFIX,deepmind.google,🤖 AI服务",
+    "DOMAIN-SUFFIX,labs.google,🤖 AI服务",
+    "DOMAIN-SUFFIX,cerebras.ai,🤖 AI服务",
     "DOMAIN-SUFFIX,deepseek.com,DIRECT",
     "DOMAIN-SUFFIX,doubao.com,DIRECT",
     "DOMAIN-SUFFIX,kimi.com,DIRECT",
@@ -368,6 +384,25 @@ function main(config) {
     "DOMAIN-SUFFIX,baichuan-ai.com,DIRECT",
     "DOMAIN-SUFFIX,hunyuan.tencent.com,DIRECT",
     "DOMAIN-SUFFIX,xinghuo.xfyun.cn,DIRECT",
+    "DOMAIN-SUFFIX,qwen.ai,DIRECT",
+    "DOMAIN-SUFFIX,kimi.ai,DIRECT",
+    "DOMAIN-SUFFIX,minimax.io,DIRECT",
+    "DOMAIN-SUFFIX,glm.ai,DIRECT",
+    "DOMAIN-SUFFIX,z.ai,DIRECT",
+    "DOMAIN-SUFFIX,bigmodel.cn,DIRECT",
+    "DOMAIN-SUFFIX,tongyi.com,DIRECT",
+    "DOMAIN-SUFFIX,qianwenai.com,DIRECT",
+    "DOMAIN-SUFFIX,yuanbao.tencent.com,DIRECT",
+    "DOMAIN-SUFFIX,hailuoai.com,DIRECT",
+    "DOMAIN-SUFFIX,klingai.com,DIRECT",
+    "DOMAIN-SUFFIX,volcengine.com,DIRECT",
+    "DOMAIN-SUFFIX,volces.com,DIRECT",
+    "DOMAIN-SUFFIX,coze.cn,DIRECT",
+    "DOMAIN-SUFFIX,siliconflow.cn,DIRECT",
+    "DOMAIN-SUFFIX,doubaocdn.com,DIRECT",
+    "DOMAIN-SUFFIX,snssdk.com,DIRECT",
+    "DOMAIN-SUFFIX,isnssdk.com,DIRECT",
+    "DOMAIN-SUFFIX,stepfun.ai,DIRECT",
     "GEOSITE,openai,🤖 AI服务",
     "GEOSITE,category-ai-!cn,🤖 AI服务",
     // 常用国外服务
@@ -381,10 +416,58 @@ function main(config) {
     "GEOSITE,disney,🎬 流媒体",
     "GEOSITE,hbo,🎬 流媒体",
     "GEOSITE,spotify,🎬 流媒体",
-    "DOMAIN-KEYWORD,emby,🎬 流媒体",
     "GEOSITE,github,🐙 GitHub",
     "DOMAIN-SUFFIX,steamcontent.com,DIRECT",
     "DOMAIN-SUFFIX,steamstatic.com,DIRECT",
+    "DOMAIN-SUFFIX,steamchina.com,DIRECT",
+    "DOMAIN-SUFFIX,dl.steam.clngaa.com,DIRECT",
+    "DOMAIN-SUFFIX,dl.steam.ksyna.com,DIRECT",
+    "DOMAIN-SUFFIX,bscstorage.net,DIRECT",
+    "DOMAIN-SUFFIX,eccdnx.com,DIRECT",
+    "DOMAIN-SUFFIX,pinyuncloud.com,DIRECT",
+    "DOMAIN-SUFFIX,wmsj.cn,DIRECT",
+    "DOMAIN-SUFFIX,steamusercontent.com,DIRECT",
+    "DOMAIN-SUFFIX,discord.com,📱 社交媒体",
+    "DOMAIN-SUFFIX,reddit.com,📱 社交媒体",
+    "DOMAIN-SUFFIX,linkedin.com,📱 社交媒体",
+    "DOMAIN-SUFFIX,snapchat.com,📱 社交媒体",
+    "DOMAIN-SUFFIX,threads.net,📱 社交媒体",
+    "DOMAIN-SUFFIX,primevideo.com,🎬 流媒体",
+    "DOMAIN-SUFFIX,hulu.com,🎬 流媒体",
+    "DOMAIN-SUFFIX,twitch.tv,🎬 流媒体",
+    "DOMAIN-SUFFIX,vimeo.com,🎬 流媒体",
+    "DOMAIN-SUFFIX,tidal.com,🎬 流媒体",
+    "DOMAIN-SUFFIX,deezer.com,🎬 流媒体",
+    "DOMAIN-SUFFIX,soundcloud.com,🎬 流媒体",
+    "DOMAIN-SUFFIX,emby.media,🎬 流媒体",
+    "DOMAIN-SUFFIX,epicgames.com,🎮 游戏平台",
+    "DOMAIN-SUFFIX,riotgames.com,🎮 游戏平台",
+    "DOMAIN-SUFFIX,battle.net,🎮 游戏平台",
+    "DOMAIN-SUFFIX,playstation.com,🎮 游戏平台",
+    "DOMAIN-SUFFIX,nintendo.com,🎮 游戏平台",
+    "DOMAIN-SUFFIX,roblox.com,🎮 游戏平台",
+    "DOMAIN-SUFFIX,wise.com,💰 支付平台",
+    "DOMAIN-SUFFIX,revolut.com,💰 支付平台",
+    "DOMAIN-SUFFIX,adyen.com,💰 支付平台",
+    "DOMAIN-SUFFIX,checkout.com,💰 支付平台",
+    "DOMAIN-SUFFIX,payoneer.com,💰 支付平台",
+    "DOMAIN-SUFFIX,skrill.com,💰 支付平台",
+    "DOMAIN-SUFFIX,cash.app,💰 支付平台",
+    "DOMAIN-SUFFIX,stripe.com,💰 支付平台",
+    "DOMAIN-SUFFIX,bitget.com,₿ 加密货币",
+    "DOMAIN-SUFFIX,mexc.com,₿ 加密货币",
+    "DOMAIN-SUFFIX,htx.com,₿ 加密货币",
+    "DOMAIN-SUFFIX,upbit.com,₿ 加密货币",
+    "DOMAIN-SUFFIX,metamask.io,₿ 加密货币",
+    "DOMAIN-SUFFIX,phantom.app,₿ 加密货币",
+    "DOMAIN-SUFFIX,trustwallet.com,₿ 加密货币",
+    "DOMAIN-SUFFIX,ledger.com,₿ 加密货币",
+    "DOMAIN-SUFFIX,crypto.com,₿ 加密货币",
+    "DOMAIN-SUFFIX,hyperliquid.xyz,₿ 加密货币",
+    "DOMAIN-SUFFIX,polymarket.com,₿ 加密货币",
+    "DOMAIN-SUFFIX,fast.com,⏩ 测速",
+    "DOMAIN-SUFFIX,ooklaserver.net,⏩ 测速",
+    "DOMAIN-SUFFIX,speed.cloudflare.com,⏩ 测速",
     "GEOSITE,steam,🎮 游戏平台",
     "GEOSITE,twitter,📱 社交媒体",
     "GEOSITE,facebook,📱 社交媒体",
@@ -394,7 +477,6 @@ function main(config) {
     "GEOSITE,category-cryptocurrency,₿ 加密货币",
     "DOMAIN-SUFFIX,speedtest.net,⏩ 测速",
     "DOMAIN-SUFFIX,ookla.com,⏩ 测速",
-    "DOMAIN-KEYWORD,speedtest,⏩ 测速",
     // 国内服务(默认直连, 组里可改)
     "GEOSITE,bilibili,📺 哔哩哔哩",
     "GEOSITE,apple,🍎 苹果服务",
@@ -427,6 +509,7 @@ function main(config) {
   };
 
   // ---------- DNS: 国内/国外分开解析防污染, fake-ip 兼容名单 ----------
+  config.ipv6 = false;
   config.dns = {
     enable: true,
     ipv6: false,

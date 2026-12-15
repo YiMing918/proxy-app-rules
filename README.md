@@ -30,6 +30,8 @@ https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/Bettbox_over
 
 Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、形式按 Bettbox 约定，已实测可跑）。备用域名：把 `gcore` 换成 `cdn`，同一份文件。导入步骤见 [mihomo/README.md](mihomo/README.md) 的 Bettbox 小节。
 
+> **CDN 缓存提醒**：永久链接走 jsDelivr `@main`，刚更新的版本最长可能滞后约 12 小时才在 CDN 上生效。急用最新版时，把链接里的 `gcore.jsdelivr.net/gh/` 换成 `raw.githubusercontent.com/`、去掉 `@main` 改成 `/main/` 重新导入；日常用永久链接即可，不用换。
+
 ## 🚀 快速开始（三步）
 
 1. 在下面**全家总表**里找到你用的 APP，复制它的一键链接。

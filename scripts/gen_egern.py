@@ -149,11 +149,11 @@ def main():
     for r in rules:
         parts = r.split(",")
         kind = parts[0].strip().upper()
-        if kind == "RULE-SET":
+        if kind in ("RULE-SET", "DOMAIN-SET"):
             url, policy = parts[1].strip(), parts[2].strip()
             if url == "LAN":
                 continue
-            out.append("  - rule_set:")
+            out.append("  - rule_set:" if kind == "RULE-SET" else "  - domain_set:")
             out.append(f"      match: {q(url)}")
             out.append(f"      policy: {q(policy)}")
             out.append("      update_interval: 86400")

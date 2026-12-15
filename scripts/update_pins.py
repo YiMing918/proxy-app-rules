@@ -143,6 +143,14 @@ def main():
         meta = manifest[repo]
         if meta.get("mode") != "pin":
             continue
+        if meta.get("freeze_pin"):
+            # 应急冻结：坏上游先在 upstreams.json 给该仓加 freeze_pin（上一好版），
+            # 配置 pin 回退到该值后自动同步不再把它推回坏版；上游修好删掉字段解冻。
+            summary["upstreams"].append({"repo": repo, "branch": meta["branch"],
+                                          "old": info["pin"], "new": meta["freeze_pin"],
+                                          "status": "frozen"})
+            summary["notes"].append(f"{repo} 已冻结在 {meta['freeze_pin']}，本轮不跟随分支头")
+            continue
         try:
             _, data = http_get(f"https://api.github.com/repos/{repo}/branches/{meta['branch']}", token=token)
             head = json.loads(data)["commit"]["sha"][:12]
@@ -177,6 +185,11 @@ def main():
                     continue
                 oe = count_entries(upath, o_data) if o_status == 200 else None
                 ne = count_entries(upath, n_data)
+                if o_status == 200 and o_data and len(o_data) > 1024 and n_data is not None and (len(o_data) - len(n_data)) / len(o_data) > DROP_LIMIT:
+                    summary["failed"] = True
+                    summary["notes"].append(
+                        f"{repo} {upath} 体积骤降 {len(o_data)} → {len(n_data)} 字节（降幅超过 30%），疑似上游改版式/二进制损坏，不发布")
+                    continue
                 if oe is not None and ne is not None and oe > 0 and (oe - ne) / oe > DROP_LIMIT:
                     summary["failed"] = True
                     summary["notes"].append(

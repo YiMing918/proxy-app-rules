@@ -21,6 +21,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
 
@@ -101,14 +102,14 @@ jobs:
           )
           git add -A -- . ':!update-summary.json'
           git commit -m "$msg"
-          git push
+          git push || { git pull --rebase origin main && git push; }
           num=$(gh issue list --search "规则自动更新失败 in:title state:open" --json number --jq '.[0].number // empty')
           if [ -n "$num" ]; then
             gh issue close "$num" --comment "本轮自动同步已恢复并发布，自动关闭。"
           fi
 
       - name: 失败留痕（开 issue，不发布）
-        if: steps.update.outputs.exit_code != '0' || steps.check.outputs.exit_code != '0'
+        if: failure() || steps.update.outputs.exit_code != '0' || steps.check.outputs.exit_code != '0'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

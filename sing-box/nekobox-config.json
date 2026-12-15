@@ -17,12 +17,6 @@
         "domain_resolver": "bootstrap"
       },
       {
-        "tag": "doh-cn2",
-        "type": "https",
-        "server": "doh.pub",
-        "domain_resolver": "bootstrap"
-      },
-      {
         "tag": "doh-remote",
         "type": "https",
         "server": "cloudflare-dns.com",
@@ -771,6 +765,52 @@
       },
       {
         "domain_suffix": [
+          "deepseek.com",
+          "doubao.com",
+          "kimi.com",
+          "moonshot.cn",
+          "tongyi.aliyun.com",
+          "qianwen.com",
+          "yiyan.baidu.com",
+          "chatglm.cn",
+          "zhipuai.cn",
+          "minimaxi.com",
+          "stepfun.com",
+          "baichuan-ai.com",
+          "hunyuan.tencent.com",
+          "xinghuo.xfyun.cn",
+          "qwen.ai",
+          "kimi.ai",
+          "minimax.io",
+          "glm.ai",
+          "z.ai",
+          "bigmodel.cn",
+          "tongyi.com",
+          "qianwenai.com",
+          "yuanbao.tencent.com",
+          "hailuoai.com",
+          "klingai.com",
+          "volcengine.com",
+          "volces.com",
+          "coze.cn",
+          "siliconflow.cn",
+          "doubaocdn.com",
+          "snssdk.com",
+          "isnssdk.com",
+          "stepfun.ai",
+          "steamchina.com",
+          "dl.steam.clngaa.com",
+          "dl.steam.ksyna.com",
+          "bscstorage.net",
+          "eccdnx.com",
+          "pinyuncloud.com",
+          "wmsj.cn",
+          "steamusercontent.com"
+        ],
+        "outbound": "direct"
+      },
+      {
+        "domain_suffix": [
           "openai.com",
           "chatgpt.com",
           "oaistatic.com",
@@ -816,7 +856,22 @@
           "leonardo.ai",
           "ideogram.ai",
           "blackforestlabs.ai",
-          "sora.com"
+          "sora.com",
+          "pplx.ai",
+          "hf.co",
+          "cursor.sh",
+          "manus.im",
+          "devin.ai",
+          "genspark.ai",
+          "kagi.com",
+          "cohere.ai",
+          "llama.com",
+          "muse.ai",
+          "copilot.com",
+          "ai.google.dev",
+          "deepmind.google",
+          "labs.google",
+          "cerebras.ai"
         ],
         "outbound": "🤖 AI服务"
       },
@@ -834,6 +889,77 @@
           "steamstatic.com"
         ],
         "outbound": "bypass"
+      },
+      {
+        "domain_suffix": [
+          "discord.com",
+          "reddit.com",
+          "linkedin.com",
+          "snapchat.com",
+          "threads.net"
+        ],
+        "outbound": "📱 社交媒体"
+      },
+      {
+        "domain_suffix": [
+          "primevideo.com",
+          "hulu.com",
+          "twitch.tv",
+          "vimeo.com",
+          "tidal.com",
+          "deezer.com",
+          "soundcloud.com",
+          "emby.media"
+        ],
+        "outbound": "🎬 流媒体"
+      },
+      {
+        "domain_suffix": [
+          "epicgames.com",
+          "riotgames.com",
+          "battle.net",
+          "playstation.com",
+          "nintendo.com",
+          "roblox.com"
+        ],
+        "outbound": "🎮 游戏平台"
+      },
+      {
+        "domain_suffix": [
+          "wise.com",
+          "revolut.com",
+          "adyen.com",
+          "checkout.com",
+          "payoneer.com",
+          "skrill.com",
+          "cash.app",
+          "stripe.com"
+        ],
+        "outbound": "💰 支付平台"
+      },
+      {
+        "domain_suffix": [
+          "bitget.com",
+          "mexc.com",
+          "htx.com",
+          "upbit.com",
+          "metamask.io",
+          "phantom.app",
+          "trustwallet.com",
+          "ledger.com",
+          "crypto.com",
+          "hyperliquid.xyz",
+          "polymarket.com"
+        ],
+        "outbound": "₿ 加密货币"
+      },
+      {
+        "domain_suffix": [
+          "fast.com",
+          "ooklaserver.net",
+          "speed.cloudflare.com"
+        ],
+        "outbound": "⏩ 测速"
       },
       {
         "rule_set": [
@@ -868,12 +994,6 @@
           "geosite-disney",
           "geosite-hbo",
           "geosite-spotify"
-        ],
-        "outbound": "🎬 流媒体"
-      },
-      {
-        "domain_keyword": [
-          "emby"
         ],
         "outbound": "🎬 流媒体"
       },

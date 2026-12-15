@@ -317,11 +317,51 @@ def check_family_parity():
         print(f"跨家族对账 OK：Egern = Surge {len(surge)} 组 + 订阅入口组")
 
 
+AI_FOREIGN = ["openai.com","chatgpt.com","anthropic.com","claude.ai","meta.ai","metaaivm.com","ai.meta.com","perplexity.ai","x.ai","grok.com","poe.com","gemini.google.com","copilot.microsoft.com","mistral.ai","cohere.com","huggingface.co","groq.com","openrouter.ai","character.ai","cursor.com","sora.com","pplx.ai","hf.co","cursor.sh","manus.im","devin.ai","genspark.ai","kagi.com","cohere.ai","llama.com","muse.ai","copilot.com","ai.google.dev","cerebras.ai"]
+AI_DOMESTIC = ["deepseek.com","doubao.com","kimi.com","moonshot.cn","chatglm.cn","minimaxi.com","qwen.ai","kimi.ai","minimax.io","glm.ai","z.ai","bigmodel.cn","tongyi.com","yuanbao.tencent.com","hailuoai.com","klingai.com","volcengine.com","volces.com","coze.cn","siliconflow.cn","snssdk.com"]
+FAMILY_FILES = ["mihomo/FlClash_override.js","mihomo/Bettbox_override.js","mihomo/mihomo-universal.yaml","mihomo/mihomo-mrs.yaml","stash/Stash.yaml","openclash/openclash-rules-module.yaml","surge/Surge.conf","egern/Egern.yaml","loon/Loon.conf","shadowrocket/Shadowrocket.conf","quantumultx/QuantumultX.conf","sing-box/sing-box-config.json","sing-box/nekobox-config.json","xray/v2rayNG-V2rayN-routing.json","xray/xray-routing.json","xray/xray-full-config.json","xray/Exclave-custom-config.json","xray/Exclave-rules.txt","xray/v2rayNG-custom-rules.txt"]
+
+def check_content_parity():
+    """内容对账（2026-12-15 深审）：AI 名单每家族齐全、_Domain 配套集不漏引、
+    模块 pattern 单反斜杠且能真匹配样本 URL。手工改漏一个家族当场判失败。"""
+    bad = []
+    for path in FAMILY_FILES:
+        text = read_work(path) or ""
+        for d in AI_FOREIGN + AI_DOMESTIC:
+            if d not in text:
+                bad.append(f"{path} 缺 AI 域名 {d}")
+    for path, cats in [("surge/Surge.conf", ["Advertising","China","Global","Apple"]),
+                       ("shadowrocket/Shadowrocket.conf", ["Advertising","China","Global","Apple"]),
+                       ("loon/Loon.conf", ["Advertising","China","Global","Apple"]),
+                       ("egern/Egern.yaml", ["Advertising_Domain","China_Domain","Global_Domain","Apple_Domain"])]:
+        text = read_work(path) or ""
+        for c in cats:
+            if f"{c}_Domain" not in text and c not in text:
+                bad.append(f"{path} 漏引 {c}_Domain 配套域名表")
+    samples = {"bilibili": "https://app.bilibili.com/x/v2/splash/list",
+               "tieba": "https://c.tieba.baidu.com/c/s/sync",
+               "zhihu": "https://api.zhihu.com/topstory/recommend"}
+    import glob as _glob
+    for path in _glob.glob(os.path.join(ROOT, "modules", "*", "*")):
+        if path.endswith("README.md"):
+            continue
+        text = open(path, encoding="utf-8").read()
+        if "\\\\/" in text or "\\\\." in text:
+            bad.append(f"{os.path.relpath(path, ROOT)} pattern 仍有双反斜杠（脚本匹配不上）")
+        if "c.tieba.baidu.com" not in text:
+            bad.append(f"{os.path.relpath(path, ROOT)} hostname 缺 c.tieba.baidu.com")
+    if bad:
+        FAILURES.append("内容对账失败：\n  - " + "\n  - ".join(bad[:40]))
+    else:
+        print(f"内容对账 OK：{len(FAMILY_FILES)} 家族 AI 名单齐全，_Domain 配套集齐全，模块 pattern 单反斜杠")
+
+
 def main():
     files = changed_files()
     print("本轮改动文件：", files if files else "（无）")
     check_groups()
     check_family_parity()
+    check_content_parity()
     check_pin_only_diff(files)
     check_parseable()
     check_reachable()

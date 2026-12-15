@@ -1,4 +1,4 @@
-Exclave 逐条建规则清单（共 25 条，顺序即优先级，从上往下建）
+Exclave 逐条建规则清单（共 26 条，顺序即优先级，从上往下建）
 建法：Exclave → Route → 右上角 + 新建规则；域名栏一行一条粘（带 domain:/geosite:/full: 前缀的原样粘），
 IP 栏同理（geoip: 开头）；动作（outbound）按每条标注选 PROXY / BYPASS（直连）/ BLOCK（拦截）。
 前提：先在 Route - Manage route assets 里备好 geosite.dat / geoip.dat。
@@ -9,6 +9,48 @@ IP 栏同理（geoip: 开头）；动作（outbound）按每条标注选 PROXY /
    IP： geoip:private
 3. 局域网域名直连 → BYPASS（直连）
    域名： geosite:private
+3.5 国内 AI 与 Steam 国内下载直连 → BYPASS（直连）
+   域名： domain:deepseek.com
+   域名： domain:doubao.com
+   域名： domain:kimi.com
+   域名： domain:moonshot.cn
+   域名： domain:tongyi.aliyun.com
+   域名： domain:qianwen.com
+   域名： domain:yiyan.baidu.com
+   域名： domain:chatglm.cn
+   域名： domain:zhipuai.cn
+   域名： domain:minimaxi.com
+   域名： domain:stepfun.com
+   域名： domain:baichuan-ai.com
+   域名： domain:hunyuan.tencent.com
+   域名： domain:xinghuo.xfyun.cn
+   域名： domain:qwen.ai
+   域名： domain:kimi.ai
+   域名： domain:minimax.io
+   域名： domain:glm.ai
+   域名： domain:z.ai
+   域名： domain:bigmodel.cn
+   域名： domain:tongyi.com
+   域名： domain:qianwenai.com
+   域名： domain:yuanbao.tencent.com
+   域名： domain:hailuoai.com
+   域名： domain:klingai.com
+   域名： domain:volcengine.com
+   域名： domain:volces.com
+   域名： domain:coze.cn
+   域名： domain:siliconflow.cn
+   域名： domain:doubaocdn.com
+   域名： domain:snssdk.com
+   域名： domain:isnssdk.com
+   域名： domain:stepfun.ai
+   域名： domain:steamchina.com
+   域名： domain:dl.steam.clngaa.com
+   域名： domain:dl.steam.ksyna.com
+   域名： domain:bscstorage.net
+   域名： domain:eccdnx.com
+   域名： domain:pinyuncloud.com
+   域名： domain:wmsj.cn
+   域名： domain:steamusercontent.com
 4. AI 服务走代理 → PROXY（走代理）
    域名： domain:openai.com
    域名： domain:chatgpt.com
@@ -56,6 +98,21 @@ IP 栏同理（geoip: 开头）；动作（outbound）按每条标注选 PROXY /
    域名： domain:ideogram.ai
    域名： domain:blackforestlabs.ai
    域名： domain:sora.com
+   域名： domain:pplx.ai
+   域名： domain:hf.co
+   域名： domain:cursor.sh
+   域名： domain:manus.im
+   域名： domain:devin.ai
+   域名： domain:genspark.ai
+   域名： domain:kagi.com
+   域名： domain:cohere.ai
+   域名： domain:llama.com
+   域名： domain:muse.ai
+   域名： domain:copilot.com
+   域名： domain:ai.google.dev
+   域名： domain:deepmind.google
+   域名： domain:labs.google
+   域名： domain:cerebras.ai
    域名： geosite:openai
    域名： geosite:category-ai-!cn
 5. YouTube 走代理 → PROXY（走代理）
