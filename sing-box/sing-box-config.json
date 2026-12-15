@@ -1100,7 +1100,7 @@
         "type": "remote",
         "tag": "ads-all",
         "format": "binary",
-        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@a1acd56b4c56/geosite-category-ads-all.srs",
+        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@29e228229b5f/geosite-category-ads-all.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -1116,7 +1116,7 @@
         "type": "remote",
         "tag": "geosite-cn",
         "format": "binary",
-        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@a1acd56b4c56/geosite-cn.srs",
+        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@29e228229b5f/geosite-cn.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -1132,7 +1132,7 @@
         "type": "remote",
         "tag": "geosite-openai",
         "format": "binary",
-        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@a1acd56b4c56/geosite-openai.srs",
+        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@29e228229b5f/geosite-openai.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -1140,7 +1140,7 @@
         "type": "remote",
         "tag": "geosite-anthropic",
         "format": "binary",
-        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@a1acd56b4c56/geosite-anthropic.srs",
+        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@29e228229b5f/geosite-anthropic.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -1148,7 +1148,7 @@
         "type": "remote",
         "tag": "geosite-category-ai-not-cn",
         "format": "binary",
-        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@a1acd56b4c56/geosite-category-ai-!cn.srs",
+        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@29e228229b5f/geosite-category-ai-!cn.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -1156,7 +1156,7 @@
         "type": "remote",
         "tag": "geosite-youtube",
         "format": "binary",
-        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@a1acd56b4c56/geosite-youtube.srs",
+        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@29e228229b5f/geosite-youtube.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -1164,7 +1164,7 @@
         "type": "remote",
         "tag": "geosite-google",
         "format": "binary",
-        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@a1acd56b4c56/geosite-google.srs",
+        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@29e228229b5f/geosite-google.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -1172,7 +1172,7 @@
         "type": "remote",
         "tag": "geosite-telegram",
         "format": "binary",
-        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@a1acd56b4c56/geosite-telegram.srs",
+        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@29e228229b5f/geosite-telegram.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -1180,7 +1180,7 @@
         "type": "remote",
         "tag": "geosite-netflix",
         "format": "binary",
-        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@a1acd56b4c56/geosite-netflix.srs",
+        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@29e228229b5f/geosite-netflix.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -1188,7 +1188,7 @@
         "type": "remote",
         "tag": "geosite-disney",
         "format": "binary",
-        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@a1acd56b4c56/geosite-disney.srs",
+        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@29e228229b5f/geosite-disney.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -1196,7 +1196,7 @@
         "type": "remote",
         "tag": "geosite-hbo",
         "format": "binary",
-        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@a1acd56b4c56/geosite-hbo.srs",
+        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@29e228229b5f/geosite-hbo.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -1204,7 +1204,7 @@
         "type": "remote",
         "tag": "geosite-spotify",
         "format": "binary",
-        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@a1acd56b4c56/geosite-spotify.srs",
+        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@29e228229b5f/geosite-spotify.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -1212,7 +1212,7 @@
         "type": "remote",
         "tag": "geosite-github",
         "format": "binary",
-        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@a1acd56b4c56/geosite-github.srs",
+        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@29e228229b5f/geosite-github.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -1220,7 +1220,7 @@
         "type": "remote",
         "tag": "geosite-steam",
         "format": "binary",
-        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@a1acd56b4c56/geosite-steam.srs",
+        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@29e228229b5f/geosite-steam.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -1228,7 +1228,7 @@
         "type": "remote",
         "tag": "geosite-twitter",
         "format": "binary",
-        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@a1acd56b4c56/geosite-twitter.srs",
+        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@29e228229b5f/geosite-twitter.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -1236,7 +1236,7 @@
         "type": "remote",
         "tag": "geosite-facebook",
         "format": "binary",
-        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@a1acd56b4c56/geosite-facebook.srs",
+        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@29e228229b5f/geosite-facebook.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -1244,7 +1244,7 @@
         "type": "remote",
         "tag": "geosite-instagram",
         "format": "binary",
-        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@a1acd56b4c56/geosite-instagram.srs",
+        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@29e228229b5f/geosite-instagram.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -1252,7 +1252,7 @@
         "type": "remote",
         "tag": "geosite-tiktok",
         "format": "binary",
-        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@a1acd56b4c56/geosite-tiktok.srs",
+        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@29e228229b5f/geosite-tiktok.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -1260,7 +1260,7 @@
         "type": "remote",
         "tag": "geosite-paypal",
         "format": "binary",
-        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@a1acd56b4c56/geosite-paypal.srs",
+        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@29e228229b5f/geosite-paypal.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -1268,7 +1268,7 @@
         "type": "remote",
         "tag": "geosite-crypto",
         "format": "binary",
-        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@a1acd56b4c56/geosite-category-cryptocurrency.srs",
+        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@29e228229b5f/geosite-category-cryptocurrency.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -1276,7 +1276,7 @@
         "type": "remote",
         "tag": "geosite-bilibili",
         "format": "binary",
-        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@a1acd56b4c56/geosite-bilibili.srs",
+        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@29e228229b5f/geosite-bilibili.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -1284,7 +1284,7 @@
         "type": "remote",
         "tag": "geosite-apple",
         "format": "binary",
-        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@a1acd56b4c56/geosite-apple.srs",
+        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@29e228229b5f/geosite-apple.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -1292,7 +1292,7 @@
         "type": "remote",
         "tag": "geosite-microsoft",
         "format": "binary",
-        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@a1acd56b4c56/geosite-microsoft.srs",
+        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@29e228229b5f/geosite-microsoft.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       },
@@ -1300,7 +1300,7 @@
         "type": "remote",
         "tag": "geosite-geolocation-not-cn",
         "format": "binary",
-        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@a1acd56b4c56/geosite-geolocation-!cn.srs",
+        "url": "https://cdn.jsdelivr.net/gh/SagerNet/sing-geosite@29e228229b5f/geosite-geolocation-!cn.srs",
         "download_detour": "direct",
         "update_interval": "24h"
       }

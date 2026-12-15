@@ -1241,9 +1241,6 @@ rules:
       match: "deepmind.com"
       policy: "🤖 AI服务"
   - domain_suffix:
-      match: "chat.com"
-      policy: "🤖 AI服务"
-  - domain_suffix:
       match: "smoot.apple.com"
       policy: "🤖 AI服务"
   - domain_suffix:
