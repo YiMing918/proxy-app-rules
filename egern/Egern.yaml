@@ -1214,6 +1214,15 @@ rules:
       match: "claude.ai"
       policy: "🤖 AI服务"
   - domain_suffix:
+      match: "meta.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "metaaivm.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "ai.meta.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
       match: "perplexity.ai"
       policy: "🤖 AI服务"
   - domain_suffix:
