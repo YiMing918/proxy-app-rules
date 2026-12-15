@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "domain_suffix": [
+        "bitget.com",
+        "mexc.com",
+        "htx.com",
+        "upbit.com",
+        "metamask.io",
+        "phantom.app",
+        "trustwallet.com",
+        "ledger.com",
+        "crypto.com",
+        "hyperliquid.xyz",
+        "polymarket.com"
+      ]
+    }
+  ]
+}
