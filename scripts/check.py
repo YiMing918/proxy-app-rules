@@ -14,7 +14,10 @@
 5. 调优与登记对账（2026-12-15）：empty-fallback / expected-status /
    远区 tolerance / 故障转移与 iOS 顺位 interval / Bettbox GUI 开关声明 /
    Surfboard 专用版形态 / upstreams.json watch 登记与防误跟随，逐项数清，
-   手工改漏一个家族当场判失败。
+   手工改漏一个家族当场判失败；
+6. 净化模块对账（2026-12-15 扩容 41 App）：五平台 App 清单齐全、desc 计数一致、
+   pattern 条目数同量级、hostname 数对齐、合规剔除（网易云伪 VIP 脚本/小红书
+   去水印触发行）不回潮、占位符不残留、Surge 脚本名不重名。
 
 任一项失败：退出码 3，工作流不提交、开 issue 留痕。
 """
@@ -387,7 +390,11 @@ FAR_REGIONS = ["印度", "澳大利亚", "美国", "加拿大", "英国", "德�
                "荷兰", "俄罗斯", "土耳其", "巴西", "其他"]
 WATCH_REPOS = ["DustinWin/ruleset_geodata",
                "Cats-Team/AdRules", "fmz200/wool_scripts", "Maasea/sgmodule",
-               "kokoryh/Sparkle",
+               "kokoryh/Sparkle", "kokoryh/Script", "ishowshu/qx",
+               "Hey-sayiwanna/Surge-Modules",
+               "xingjiu29/Taobao", "xingjiu29/Tmall", "xingjiu29/Dianping",
+               "xingjiu29/SamsClub", "xingjiu29/Damai", "xingjiu29/Freshippo",
+               "xingjiu29/Fliggy",
                "limbopro/Adblock4limbo", "SukkaW/Surge",
                "sub-store-org/Sub-Store", "Script-Hub-Org/Script-Hub"]
 
@@ -525,6 +532,86 @@ def check_registry():
         print(f"登记表对账 OK：{len(manifest)} 个上游，watch {len(WATCH_REPOS)} 源齐全且未被误跟随")
 
 
+MODULE_FILES = {
+    "surge": "modules/surge/YM-AdClean.sgmodule",
+    "shadowrocket": "modules/shadowrocket/YM-AdClean.sgmodule",
+    "loon": "modules/loon/YM-AdClean.plugin",
+    "quantumultx": "modules/quantumultx/YM-AdClean.conf",
+    "stash": "modules/stash/YM-AdClean.stoverride",
+}
+# 41 App + 广告联盟（2026-12-15 扩容）：每平台文件头 desc 与段落标注都必须齐全
+MODULE_APPS = ["广告联盟", "Bilibili", "贴吧", "知乎", "起点", "腾讯新闻", "YouTube",
+               "游戏时光", "快手", "淘宝", "天猫", "美团", "美团外卖", "淘宝闪购",
+               "京东", "京东外卖", "拼多多", "闲鱼", "大众点评", "山姆", "盒马",
+               "大麦", "飞猪", "高德", "百度", "百度地图", "滴滴", "12306", "菜鸟",
+               "顺丰", "微博", "小红书", "微信公众号", "微信读书", "腾讯视频",
+               "爱奇艺", "优酷", "芒果TV", "湖南卫视", "QQ音乐", "网易云"]
+
+
+def check_modules_parity():
+    """净化模块五平台对账（2026-12-15 扩容）：App 数/条目对齐，手工改漏一平台当场失败。"""
+    bad = []
+    texts = {}
+    for plat, path in MODULE_FILES.items():
+        text = read_work(path)
+        if text is None:
+            bad.append(f"{path} 缺失")
+            continue
+        texts[plat] = text
+        if "41 个 App" not in text:
+            bad.append(f"{path} desc 未标 41 个 App（扩容计数对不上）")
+        for app in MODULE_APPS:
+            if app not in text:
+                bad.append(f"{path} 缺 App 条目 {app}")
+        if "\\\\/" in text or "\\\\." in text:
+            bad.append(f"{path} pattern 仍有双反斜杠")
+        if plat in ("shadowrocket", "quantumultx", "stash") and "{{{" in text:
+            bad.append(f"{path} 残留 Surge 参数占位 {{{{{{（该平台无参数机制）")
+        # 合规剔除不回潮：网易云伪 VIP 脚本、小红书去水印触发接口
+        if "wyy.js" in text:
+            bad.append(f"{path} 网易云脚本 wyy.js 回潮（伪 VIP 在脚本内，只许规则）")
+        for ln in text.splitlines():
+            if ln.strip().startswith("#"):
+                continue
+            if "xiaohongshu" in ln and any(t in ln for t in
+                    ("imagefeed", "live_photo", "videofeed", "comment\\/list")):
+                bad.append(f"{path} 小红书去水印/下载触发行回潮：{ln.strip()[:80]}")
+                break
+    # pattern 条目数同量级（五平台格式不同不强求相等，差太多=漏转一整段）
+    counts = {}
+    for plat, text in texts.items():
+        counts[plat] = len(re.findall(
+            r"(?:^\s*-?\s*\^https?|pattern=\^https?|~=\s*/\^https?|"
+            r"match:\s*\^https?|^http-(?:request|response)\s+\^https?)",
+            text, re.M))
+    if counts and max(counts.values()) - min(counts.values()) > 80:
+        bad.append(f"模块 pattern 条目数五平台差太多：{counts}")
+    # hostname 数对齐（QX 含规则域名登记，允许多；其余四平台必须相等）
+    hosts = {}
+    for plat, text in texts.items():
+        m = re.search(r"^hostname = (?:%APPEND% )?(.+)$", text, re.M)
+        if m:
+            hosts[plat] = len([h for h in m.group(1).split(",") if h.strip()])
+    if "stash" in texts:
+        hosts["stash"] = len(re.findall(r"^\s+- '[^']+'$", texts["stash"], re.M))
+    core = [hosts.get(p) for p in ("surge", "shadowrocket", "loon", "stash")]
+    if len(set(core)) != 1:
+        bad.append(f"模块 hostname 数四平台不一致：{hosts}")
+    if hosts.get("quantumultx", 0) < (core[0] or 0):
+        bad.append(f"QX hostname 数少于其余平台：{hosts}")
+    # Surge/小火箭脚本名不重名（重名会互相覆盖）
+    for plat in ("surge", "shadowrocket"):
+        names = re.findall(r"^([^=\n#]+)=\s*type=http-", texts.get(plat, ""), re.M)
+        dup = sorted({n.strip() for n in names if names.count(n) > 1})
+        if dup:
+            bad.append(f"{plat} 脚本重名：{dup}")
+    if bad:
+        FAILURES.append("净化模块对账失败：\n  - " + "\n  - ".join(bad[:40]))
+    else:
+        print(f"净化模块对账 OK：41 App 五平台齐全，pattern 条目 {counts}，"
+              f"hostname {hosts}，合规剔除未回潮")
+
+
 def main():
     files = changed_files()
     print("本轮改动文件：", files if files else "（无）")
@@ -533,6 +620,7 @@ def main():
     check_content_parity()
     check_tuning_parity()
     check_registry()
+    check_modules_parity()
     check_pin_only_diff(files)
     check_parseable()
     check_reachable()

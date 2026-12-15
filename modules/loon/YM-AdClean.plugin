@@ -1,16 +1,27 @@
 #!name = YM 净化模块（去广告合集）· Loon 版
-#!desc = 8 个常用 App 去广告/去开屏：广告联盟、Bilibili、贴吧、知乎、起点、腾讯新闻、YouTube、游戏时光。需开启 MITM 并信任证书。
+#!desc = 41 个 App + 广告联盟去广告/去开屏：广告联盟、Bilibili、贴吧、知乎、起点、腾讯新闻、YouTube、游戏时光、快手、淘宝、天猫、美团、美团外卖、淘宝闪购（饿了么）、京东、京东外卖、拼多多、闲鱼、大众点评、山姆、盒马、大麦、飞猪、高德地图、百度、百度地图、滴滴出行、12306、菜鸟裹裹、顺丰、微博/轻享版、小红书、微信公众号、微信读书、腾讯视频、爱奇艺、优酷、芒果TV、湖南卫视、QQ音乐、网易云音乐。需开启 MITM 并信任证书。
 # ── 出处与用法（YM 标注规格）──────────────────────────────
-# 原作者（2026-12-15 换源后分 App 标注，脚本运行时从各作者仓加载、作者更新自动跟随）：
+# 原作者（分 App 标注，脚本运行时从各作者仓加载、作者更新自动跟随）：
 #   Bilibili＝kokoryh（Sparkle，https://github.com/kokoryh/Sparkle ）；
-#   知乎/起点/广告联盟（腾讯广告+快手）＝奶思/fmz200（wool_scripts，https://github.com/fmz200/wool_scripts ）；
-#   YouTube＝Maasea（sgmodule，https://github.com/Maasea/sgmodule ）；
-#   贴吧/腾讯新闻/游戏时光＝app2smile（https://github.com/app2smile/rules ）——该仓 2026-03-04 后
-#     未再更新、全网无活跃替代，暂保留原脚本：现在还能用，App 接口一改可能失效且没人修，风险明写在此。
-# 本文件：YM 整理合并（proxy-app-rules）。取各作者净化核心条目合并，未整包收功能增强项；
-#   B站未收伪造大会员的条目（account/mine、myinfo 的 vip 改写一律剔除，json 脚本匹配范围已避开
-#   这两个接口）、未开空降助手（不向第三方 bsb.prts.cc 发请求）、未开 CDN 改写；
-#   知乎补了原模块漏写的 page-info/zhstatic 两个 MITM 域名，重复规则已去重，脚本条目改唯一名防覆盖。
+#   知乎/起点/广告联盟/快手/美团/美团外卖/百度/百度地图/QQ音乐/爱奇艺/优酷/芒果TV/
+#     湖南卫视/小红书/闲鱼（信息流脚本 ishowshu）/12306（脚本 kokoryh）/菜鸟/顺丰/
+#     滴滴/微信公众号/网易云（仅规则）＝奶思/fmz200（https://github.com/fmz200/wool_scripts ）；
+#   微博/京东（含京东外卖）/拼多多/腾讯视频/淘宝闪购/高德＝Hey-sayiwanna
+#     （https://github.com/Hey-sayiwanna/Surge-Modules ）；
+#   淘宝/天猫/大众点评/山姆/大麦/盒马/飞猪＝杏九 xingjiu29（https://github.com/xingjiu29 ）；
+#   YouTube/微信读书＝Maasea（https://github.com/Maasea/sgmodule ）；
+#   贴吧/腾讯新闻/游戏时光＝app2smile（https://github.com/app2smile/rules ）——该仓
+#     2026-03-04 后未再更新、全网无活跃替代，暂保留原脚本，接口一改可能失效。
+# 合规取舍：破解会员/伪 VIP/去水印/下载解锁一律不收——网易云脚本（伪 VIP 在脚本内）
+#   整段剔除只留规则与本地响应；小红书去水印/下载触发接口剔除（脚本本体含该逻辑，
+#   触发行已删、不会执行到）；B站伪造大会员接口剔除、空降助手关、CDN 改写关；
+#   QQ音乐原文件 2 行畸形域名已修；百度整域静态 CDN 规则已剔防误杀。
+# 平台差异：Hey/杏九缺原生格式的平台由 YM 转写（参数取作者默认值，文件内逐条标注）；
+#   QX/Stash 的本地空响应多为 reject-dict 近似、Header 改写在 Stash 未转，
+#   个别 App 在这两平台效果可能弱于 Surge/Loon/小火箭，未真机验。
+# 注意：京东/微博/淘宝闪购/拼多多等条目带 DOMAIN-SUFFIX … DIRECT 规则（作者设计，
+#   保证接口直连可解密、防节点 IP 风控），会覆盖你对这些域名的分流选择；
+#   MITM 名单 180 个域名全开耗电与风控风险自担，不用的 App 可在模块里删对应段。
 # 我们仓永久链接：https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/loon/YM-AdClean.plugin
 # 备用域名：https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/loon/YM-AdClean.plugin
 # 怎么用：Loon → 配置 → 插件 → 右上角＋ → 粘贴上面链接 → 保存并启用；
@@ -19,6 +30,78 @@
 # ────────────────────────────────────────────────────────
 #!author = YM（整理）；脚本原作者见上
 #!homepage = https://github.com/YiMing918/proxy-app-rules
+
+[Argument]
+hide_home_icon_bar = switch,true,tag=首页隐藏金刚区图标栏,desc=开启后移除首页「新人特惠 / 淘宝秒杀 / 领淘金币 / 阿里拍卖」图标栏
+tab_hide_shangou = switch,true,tag=隐藏顶栏「闪购」,desc=开启后移除首页顶栏「闪购」频道
+tab_hide_guobu = switch,true,tag=隐藏顶栏「国补」,desc=开启后移除首页顶栏「国补」频道
+tab_hide_double12 = switch,true,tag=隐藏顶栏「双12」,desc=开启后移除首页顶栏「双12 / 大促」频道
+tab_hide_fliggy = switch,true,tag=隐藏顶栏「飞猪」,desc=开启后移除首页顶栏「飞猪」频道
+tab_hide_chuanda = switch,true,tag=隐藏顶栏「穿搭」,desc=开启后移除首页顶栏「穿搭」频道
+tab_hide_jujia = switch,true,tag=隐藏顶栏「居家」,desc=开启后移除首页顶栏「居家」频道
+tab_hide_meishi = switch,true,tag=隐藏顶栏「美食」,desc=开启后移除首页顶栏「美食」频道
+tab_hide_shuma = switch,true,tag=隐藏顶栏「数码」,desc=开启后移除首页顶栏「数码」频道
+tab_hide_xinpin = switch,true,tag=隐藏顶栏「新品」,desc=开启后移除首页顶栏「新品」频道
+tab_hide_yundong = switch,true,tag=隐藏顶栏「运动」,desc=开启后移除首页顶栏「运动」频道
+tab_hide_meizhuang = switch,true,tag=隐藏顶栏「美妆」,desc=开启后移除首页顶栏「美妆」频道
+tab_hide_huwai = switch,true,tag=隐藏顶栏「户外」,desc=开启后移除首页顶栏「户外」频道
+tab_hide_muying = switch,true,tag=隐藏顶栏「母婴」,desc=开启后移除首页顶栏「母婴」频道
+tab_hide_qiche = switch,true,tag=隐藏顶栏「汽车」,desc=开启后移除首页顶栏「汽车」频道
+tab_hide_yuanchandi = switch,true,tag=隐藏顶栏「原产地」,desc=开启后移除首页顶栏「原产地」频道
+tab_hide_shepin = switch,true,tag=隐藏顶栏「奢品」,desc=开启后移除首页顶栏「奢品」频道
+tab_hide_chaowan = switch,true,tag=隐藏顶栏「潮玩」,desc=开启后移除首页顶栏「潮玩」频道
+mine_hide_coupon_card = switch,true,tag=我的淘宝隐藏「领券中心」,desc=开启后移除我的淘宝「领券中心」卡片，关闭即可恢复显示
+bdduditu_enable = switch,true,false,tag=百度地图-脚本开关
+aiqiyi_enable = switch,true,false,tag=爱奇艺-脚本开关
+yzku_enable = switch,true,false,tag=优酷-脚本开关
+mhgotv_enable = switch,true,false,tag=芒果TV-脚本开关
+xhs_enable = switch,true,false,tag=小红书-脚本开关
+12306_enable = switch,true,false,tag=12306-脚本开关
+cdnngogo_enable = switch,true,false,tag=菜鸟裹裹-脚本开关
+didiiuxk_enable = switch,true,false,tag=滴滴出行-脚本开关
+hide_home_hot = switch,false,tag=隐藏顶栏推荐,desc=开启后主版首页顶栏彻底隐藏「推荐」仅留「关注」
+lock_hot_channels = input,"0",tag=锁定推荐频道,desc=填 0 不锁定个人频道（自动推迟刷新60年并剔除微博大赏·精选等官方活动栏）；也可填 热门/实时/同城 强制固定
+block_vote = switch,true,tag=屏蔽投票微博,desc=在双端关注、推荐、探索、搜索、超话与视频流中自动过滤带「微博投票」卡片的水帖
+single_col_hot = switch,false,tag=热搜改单列,desc=开启后将原版双列热搜改为单列显示完整长标题
+clean_comment = switch,true,tag=精简评论区,desc=主版评论区对齐轻享版极简样式，去掉首评角标与全部会员皇冠/等级挂件
+profile_grid = select,"保留两排8个图标","仅留首排4个图标",tag=我的页宫格,desc=控制主版「我」页面常用图标保留完整两排8个还是仅留首排4个（相册·赞收藏·浏览记录·草稿箱）
+clean_profile = switch,true,tag=精简我的页,desc=去除 VIP 横幅与每日签到排等不可关推广，完整保留你在「更多功能」里开启的模块
+clean_message = switch,true,tag=精简消息页,desc=去掉消息页左上角「发现群」并隐藏钱包·活动·微博小秘书等营销通知夹
+clean_ai = switch,true,tag=去除AI智搜,desc=移除帖子详情、视频半屏评论区左下角与搜索里的微博智搜/罗伯特 AI 图标及预载
+intl_msg_trends = switch,true,tag=轻享消息动态,desc=轻享版初始默认开启消息动态模式（后续在轻享版「我 → 设置 → 极简模式」里拨动任意开关均由 Loon 本地持久化接管）
+top_keep_tejia = switch,true,tag=首页顶栏保留「特价」,desc=关闭后移除首页顶栏「特价」标签页（京东「我的 → 设置 → 去广告设置」里保存的设置优先）
+top_keep_new = switch,false,tag=首页顶栏保留「新品」,desc=开启后在首页顶栏加上「新品」标签页
+keep_wallet = switch,false,tag=「我的」页保留钱包,desc=开启后保留京东与京东外卖「我的」页钱包栏（白条 / 金条 / 银行卡 / 钱包）
+MY = switch,true,tag=[隐藏底部]漫游标签,desc=
+DT = switch,false,tag=[隐藏底部]笔记标签,desc=
+FX = switch,true,tag=[隐藏底部]发现标签,desc=
+PRGG = switch,true,tag=[隐藏首页]问候语,desc=
+PRRK = switch,false,tag=[隐藏首页]排行榜,desc=
+PRDRD = switch,false,tag=[隐藏首页]每日推荐,desc=
+PRSCVPT = switch,false,tag=[隐藏首页]推荐歌单,desc=
+PRST = switch,false,tag=[隐藏首页]最近常听,desc=
+PRRR = switch,true,tag=[隐藏首页]雷达歌单,desc=
+HMPR = switch,false,tag=[隐藏首页]音乐合伙人,desc=
+PRMST = switch,true,tag=[隐藏首页]推荐专属歌单,desc=
+PRCN = switch,true,tag=[隐藏首页]你的专属歌单,desc=
+home_hide_cash_icon = switch,true,tag=首页隐藏「领现金」,desc=开启后移除首页右上角「领现金」图标
+home_hide_hot_words = switch,true,tag=首页隐藏搜索框下方热词,desc=开启后移除首页搜索框下方热门搜索词条
+home_hide_icon_bar = switch,true,tag=首页隐藏金刚区图标栏,desc=开启后移除首页「免单 / 淘宝秒杀 / 天猫超市 / 猫猫币 / 福气红包」图标栏
+home_hide_promo_cards = switch,true,tag=首页隐藏促销/直播红包卡片,desc=开启后移除首页信息流中的消费券宫格、直播抢红包、活动 Banner 与推广广告卡
+tab_hide_alihealth = switch,true,tag=隐藏顶栏「阿里健康」,desc=开启后移除首页顶栏「阿里健康」频道
+tab_hide_baibu = switch,true,tag=隐藏顶栏「百补」,desc=开启后移除首页顶栏「百补」频道
+mine_hide_icon_bar = switch,true,tag=我的天猫隐藏功能图标栏,desc=开启后移除我的天猫「猫猫币 / 免单 / 免费兑鸡蛋 / 多买多返」图标栏
+home_hide_feed = switch,true,tag=隐藏首页信息流,desc=开启后隐藏首页信息流瀑布；关闭则恢复原信息流
+hide_tab_city = switch,false,tag=隐藏城市频道,desc=默认保留城市频道；四个频道全开时会自动保留
+hide_tab_hottopic = switch,true,tag=隐藏热点频道,desc=默认隐藏首页顶部「热点」频道
+hide_tab_nearby = switch,true,tag=隐藏附近频道,desc=默认隐藏首页顶部「附近」频道
+hide_tab_follow = switch,true,tag=隐藏关注频道,desc=默认隐藏首页顶部「关注」频道
+my_hide_wallet_row = switch,true,tag=我的页隐藏「卡券/钱包」行,desc=隐藏卡券、钱包、免费试、大众评审等
+hide_home_hotitem = switch,true,tag=首页隐藏「必看演出」,desc=关闭后恢复首页必看演出模块
+hide_home_hotshow = switch,true,tag=首页隐藏「热映电影」,desc=关闭后恢复首页热映电影模块
+hide_home_movie_coming = switch,true,tag=首页隐藏「待映电影」,desc=关闭后恢复首页待映电影模块
+mine_hide_member_card = switch,true,tag=我的页隐藏「会员卡」,desc=默认移除我的页会员相关卡片，关闭后恢复显示
+mine_hide_toolbar = switch,true,tag=我的页隐藏「工具栏」,desc=默认移除客服小蜜/发票中心等，关闭后恢复显示
 
 [Rule]
 # B站 PCDN 拦截（借鉴 Tartarus2014/Loon-Script 的 Bilibili_Anti_PCDN，无脚本不需证书；不整域拦 bilivideo/biliapi 免断正常播放）
@@ -46,6 +129,666 @@ DOMAIN-SUFFIX,cm.kwad.com,REJECT
 # 贴吧广告服务器 IP 直掐（原作者 app2smile 插件原带条目）
 DOMAIN,180.76.76.200,REJECT
 IP-CIDR,180.76.76.200/32,REJECT,no-resolve
+# —— 淘宝｜原作者 杏九 xingjiu29
+AND,((DOMAIN,guide-acs.m.taobao.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,guide-acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,trade-acs.m.taobao.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,trade-acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,waimai-guide.ele.me),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,waimai-guide.ele.me),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,guide-acs.m.taobao.com.gds.alibabadns.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,guide-acs.m.taobao.com.gds.alibabadns.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,trade-acs.m.taobao.com.gds.alibabadns.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,trade-acs.m.taobao.com.gds.alibabadns.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,acs.m.taobao.com.gds.alibabadns.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,acs.m.taobao.com.gds.alibabadns.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+DOMAIN,atoken.m.taobao.com,DIRECT
+DOMAIN,ossgw.alicdn.com,DIRECT
+DOMAIN,hudong.alicdn.com,DIRECT
+DOMAIN-SUFFIX,tanx.com,REJECT
+DOMAIN,adashx.m.taobao.com,REJECT
+DOMAIN,h-adashx.ut.taobao.com,REJECT
+DOMAIN,adashbc.ut.taobao.com,REJECT
+DOMAIN,adashxgc.ut.taobao.com,REJECT
+DOMAIN,mtl.alibaba-inc.com,REJECT
+# —— 美团｜原作者 奶思/fmz200
+DOMAIN-SUFFIX,meituan.xn, REJECT
+DOMAIN-SUFFIX,meituan.yoga, REJECT
+DOMAIN-SUFFIX,meituangov.cn, REJECT
+DOMAIN-SUFFIX,report.meituan.com, REJECT
+DOMAIN-SUFFIX,analytics.meituan.net, REJECT
+DOMAIN-SUFFIX,wmlog.meituan.com, REJECT
+DOMAIN-SUFFIX,ad.e.waimai.sankuai.com, REJECT
+DOMAIN-SUFFIX,mads.meituan.com, REJECT
+DOMAIN-SUFFIX,dreport.meituan.net, REJECT
+DOMAIN-SUFFIX,d.meituan.net, REJECT
+# —— 高德地图｜原作者 Hey-sayiwanna
+# 启动提速：阿里内网地址（3D 小模型），外网永远连不上，每次启动挂两次、每次干等 10 秒 → 立刻拒绝
+DOMAIN,lnds.ossproxy.alibaba-inc.com,REJECT-NO-DROP
+# 阿里 HTTPDNS 调度（启动 12 秒内请求 20 多次）：Hey淘宝闪购！里也有同一条，这里再写一遍，不装淘宝闪购模块时高德也一样立刻拒绝（拒绝后 App 用系统 DNS，正常）
+DOMAIN,amdc.m.taobao.com,REJECT-NO-DROP
+# —— 百度｜原作者 奶思/fmz200
+DOMAIN-SUFFIX,duapps.com, REJECT
+DOMAIN-SUFFIX,cpro.baidu.com, REJECT
+DOMAIN-SUFFIX,pos.baidu.com, REJECT
+DOMAIN, afd.baidu.com, REJECT
+DOMAIN, als.baidu.com, REJECT
+DOMAIN, duclick.baidu.com, REJECT
+DOMAIN, mobads.baidu.com, REJECT
+DOMAIN, mobads-logs.baidu.com, REJECT
+DOMAIN, nadvideo2.baidu.com, REJECT
+DOMAIN, nsclick.baidu.com, REJECT
+DOMAIN-SUFFIX,bce.baidu.com, REJECT
+DOMAIN-SUFFIX,bar.baidu.com, REJECT
+DOMAIN-SUFFIX,baiduyubaidu.com, REJECT
+DOMAIN-SUFFIX,baidutv.baidu.com, REJECT
+DOMAIN-SUFFIX,baichuan.baidu.com, REJECT
+DOMAIN-SUFFIX,appc.baidu.com, REJECT
+DOMAIN-SUFFIX,anquan.baidu.com, REJECT
+DOMAIN-SUFFIX,adscdn.baidu.com, REJECT
+DOMAIN-SUFFIX,adm.baidu.com, REJECT
+DOMAIN-SUFFIX,ad.player.baidu.com, REJECT
+DOMAIN-SUFFIX,a.baidu.com, REJECT
+DOMAIN-SUFFIX,antivirus.baidu.com, REJECT
+DOMAIN-SUFFIX,baifen.music.baidu.com, REJECT
+DOMAIN-SUFFIX,banlv.baidu.com, REJECT
+DOMAIN-SUFFIX,cm.baidu.com, REJECT
+DOMAIN-SUFFIX,cpro.zhidao.baidu.com, REJECT
+DOMAIN-SUFFIX,cleaner.baidu.com, REJECT
+DOMAIN-SUFFIX,cjhq.baidu.com, REJECT
+DOMAIN-SUFFIX,cb.baidu.com, REJECT
+DOMAIN-SUFFIX,c.baidu.com, REJECT
+DOMAIN-SUFFIX,btlaunch.baidu.com, REJECT
+DOMAIN-SUFFIX,bdplus.baidu.com, REJECT
+DOMAIN-SUFFIX,cbjs.baidu.com, REJECT
+DOMAIN-SUFFIX,cpro2.baidu.com, REJECT
+DOMAIN-SUFFIX,cpu-admin.baidu.com, REJECT
+DOMAIN-SUFFIX,10086.cn.baidu.cdn.yiwk.com, REJECT
+DOMAIN-SUFFIX,360baidus.com, REJECT
+DOMAIN-SUFFIX,app.ibaiducdn.com, REJECT
+DOMAIN-SUFFIX,baidu.cybcyw.com, REJECT
+DOMAIN-SUFFIX,baidu.dsp.tansuotv.com, REJECT
+DOMAIN-SUFFIX,baidu.greenxf.cn, REJECT
+DOMAIN-SUFFIX,baidu.jz5u.net, REJECT
+DOMAIN-SUFFIX,baiduace.com, REJECT
+DOMAIN-SUFFIX,baidujs.cnys.com, REJECT
+DOMAIN-SUFFIX,baidulao.com, REJECT
+DOMAIN-SUFFIX,baidut.github.io, REJECT
+DOMAIN-SUFFIX,baidu-union-js.xiachufang.com, REJECT
+DOMAIN-SUFFIX,baidu-union-pos.xiachufang.com, REJECT
+DOMAIN-SUFFIX,baiduzhidahao.cc, REJECT
+DOMAIN-SUFFIX,cpro.baidu.cn, REJECT
+DOMAIN-SUFFIX,crs.baidu.com, REJECT
+DOMAIN-SUFFIX,datax.baidu.com, REJECT
+DOMAIN-SUFFIX,dl.client.baidu.com, REJECT
+DOMAIN-SUFFIX,dl.ops.baidu.com, REJECT
+DOMAIN-SUFFIX,dl1sw.baidu.com, REJECT
+DOMAIN-SUFFIX,dl2.bav.baidu.com, REJECT
+DOMAIN-SUFFIX,dlsw.baidu.com, REJECT
+DOMAIN-SUFFIX,dlsw.br.baidu.com, REJECT
+DOMAIN-SUFFIX,dl-vip.bav.baidu.com, REJECT
+DOMAIN-SUFFIX,dl-vip.pcfaster.baidu.co.th, REJECT
+DOMAIN-SUFFIX,download.bav.baidu.com, REJECT
+DOMAIN-SUFFIX,download.sd.baidu.com, REJECT
+DOMAIN-SUFFIX,drmcmm.baidu.com, REJECT
+DOMAIN-SUFFIX,duiwai.baidu.com, REJECT
+DOMAIN-SUFFIX,dxp.baidu.com, REJECT
+DOMAIN-SUFFIX,dzl.baidu.com, REJECT
+DOMAIN-SUFFIX,e.baidu.com, REJECT
+DOMAIN-SUFFIX,eclick.baidu.com, REJECT
+DOMAIN-SUFFIX,eiv.baidu.com, REJECT
+DOMAIN-SUFFIX,em.baidu.com, REJECT
+DOMAIN-SUFFIX,entry.baidu.com, REJECT
+DOMAIN-SUFFIX,ers.baidu.com, REJECT
+DOMAIN-SUFFIX,fclick.baidu.com, REJECT
+DOMAIN-SUFFIX,feed.baidu.com, REJECT
+DOMAIN-SUFFIX,fexclick.baidu.com, REJECT
+DOMAIN-SUFFIX,g.baidu.com, REJECT
+DOMAIN-SUFFIX,gimg.baidu.com, REJECT
+DOMAIN-SUFFIX,guanjia.baidu.com, REJECT
+DOMAIN-SUFFIX,hc.baidu.com, REJECT
+DOMAIN-SUFFIX,hdj.baidu.com, REJECT
+DOMAIN-SUFFIX,hpd.baidu.com, REJECT
+DOMAIN-SUFFIX,idm-su.baidu.com, REJECT
+DOMAIN-SUFFIX,iebar.baidu.com, REJECT
+DOMAIN-SUFFIX,ikcode.baidu.com, REJECT
+DOMAIN-SUFFIX,iwanad.baidu.com, REJECT
+DOMAIN-SUFFIX,j.br.baidu.com, REJECT
+DOMAIN-SUFFIX,jb.mbaidu.top, REJECT
+DOMAIN-SUFFIX,js.mbaidu.top, REJECT
+DOMAIN-SUFFIX,kstj.baidu.com, REJECT
+DOMAIN-SUFFIX,m.baidu.com.yiqisee.cn, REJECT
+DOMAIN-SUFFIX,m.baidu.com.zhiduo.org, REJECT
+DOMAIN-SUFFIX,m1.baidu.com, REJECT
+DOMAIN-SUFFIX,ma.baidu.com, REJECT
+DOMAIN-SUFFIX,mpro.baidu.com, REJECT
+DOMAIN-SUFFIX,msite.baidu.com, REJECT
+DOMAIN-SUFFIX,mssp.baidu.com, REJECT
+DOMAIN-SUFFIX,mtj.baidu.com, REJECT
+DOMAIN-SUFFIX,neirong.baidu.com, REJECT
+DOMAIN-SUFFIX,nlog.baidu.com, REJECT
+DOMAIN-SUFFIX,nsclickvideo.baidu.com, REJECT
+DOMAIN-SUFFIX,openrcv.baidu.com, REJECT
+DOMAIN-SUFFIX,paimgcdn.baidu.com, REJECT
+DOMAIN-SUFFIX,pc.videoclick.baidu.com, REJECT
+DOMAIN-SUFFIX,push.zhanzhang.baidu.com, REJECT
+DOMAIN-SUFFIX,qianclick.baidu.com, REJECT
+DOMAIN-SUFFIX,release.baidu.com, REJECT
+DOMAIN-SUFFIX,river.zhidao.baidu.com, REJECT
+DOMAIN-SUFFIX,rj.baidu.com, REJECT
+DOMAIN-SUFFIX,rplog.baidu.com, REJECT
+DOMAIN-SUFFIX,s.baidu.com, REJECT
+DOMAIN-SUFFIX,sclick.baidu.com, REJECT
+DOMAIN-SUFFIX,sestat.baidu.com, REJECT
+DOMAIN-SUFFIX,shadu.baidu.com, REJECT
+DOMAIN-SUFFIX,sobar.baidu.com, REJECT
+DOMAIN-SUFFIX,sobartop.baidu.com, REJECT
+DOMAIN-SUFFIX,spcode.baidu.com, REJECT
+DOMAIN-SUFFIX,tk.baidu.com, REJECT
+DOMAIN-SUFFIX,tkweb.baidu.com, REJECT
+DOMAIN-SUFFIX,toolbar.baidu.com, REJECT
+DOMAIN-SUFFIX,tuijian.baidu.com, REJECT
+DOMAIN-SUFFIX,tuisong.baidu.com, REJECT
+DOMAIN-SUFFIX,ucstat.baidu.com, REJECT
+DOMAIN-SUFFIX,ulic.baidu.com, REJECT
+DOMAIN-SUFFIX,ulog.imap.baidu.com, REJECT
+DOMAIN-SUFFIX,union.baidu.com, REJECT
+DOMAIN-SUFFIX,union.baidustatic.guannin.com, REJECT
+DOMAIN-SUFFIX,unionimage.baidu.com, REJECT
+DOMAIN-SUFFIX,utility.baidu.com, REJECT
+DOMAIN-SUFFIX,utk.baidu.com, REJECT
+DOMAIN-SUFFIX,videopush.baidu.com, REJECT
+DOMAIN-SUFFIX,w.gdown.baidu.com, REJECT
+DOMAIN-SUFFIX,w.x.baidu.com, REJECT
+DOMAIN-SUFFIX,wangmeng.baidu.com, REJECT
+DOMAIN-SUFFIX,weishi.baidu.com, REJECT
+DOMAIN-SUFFIX,wisepush.video.baidu.com, REJECT
+DOMAIN-SUFFIX,wm.baidu.com, REJECT
+DOMAIN-SUFFIX,yingxiao.baidu.com, REJECT
+DOMAIN-SUFFIX,znsv.baidu.com, REJECT
+DOMAIN-SUFFIX,als.baidu.com, REJECT
+DOMAIN-SUFFIX,duclick.baidu.com, REJECT
+DOMAIN-SUFFIX,hm.baidu.com, REJECT
+DOMAIN-SUFFIX,hmma.baidu.com, REJECT
+DOMAIN-SUFFIX,mobads.baidu.com, REJECT
+DOMAIN-SUFFIX,mobads-logs.baidu.com, REJECT
+DOMAIN-SUFFIX,nsclick.baidu.com, REJECT
+DOMAIN, hm.baidu.com, REJECT
+DOMAIN, hmma.baidu.com, REJECT
+# —— 百度地图｜原作者 奶思/fmz200
+DOMAIN, afdconf.baidu.com, REJECT
+DOMAIN, httpdns.baidubce.com, REJECT
+DOMAIN, lc.map.baidu.com, REJECT
+# —— QQ音乐｜原作者 奶思/fmz200
+DOMAIN, adstats.tencentmusic.com, REJECT
+DOMAIN, ad.tencentmusic.com, REJECT
+DOMAIN, adcdn.tencentmusic.com, REJECT
+DOMAIN, adcdn6.tencentmusic.com, REJECT
+DOMAIN, adexpo.tencentmusic.com, REJECT
+DOMAIN, adclick.tencentmusic.com, REJECT
+DOMAIN, otheve.beacon.qq.com, REJECT
+DOMAIN, monitor.music.qq.com, REJECT
+DOMAIN, stat.y.qq.com, REJECT
+DOMAIN, tmead.y.qq.com, REJECT
+DOMAIN, oth.str.mdt.qq.com, REJECT
+DOMAIN, h.trace.qq.com, REJECT
+DOMAIN, sdk.e.qq.com, REJECT
+DOMAIN, p.l.qq.com, REJECT
+DOMAIN, us.l.qq.com, REJECT
+DOMAIN, tangram.e.qq.com, REJECT
+DOMAIN, tmeadbak.y.qq.com, REJECT
+DOMAIN-SUFFIX, imtmp.net, REJECT
+DOMAIN, tmeadcomm.y.qq.com, REJECT
+DOMAIN-SUFFIX, rqd.qq.com, REJECT
+DOMAIN-SUFFIX, wup.imtt.qq.com, REJECT
+DOMAIN-SUFFIX, gdt.qq.com, REJECT
+DOMAIN-SUFFIX, android.rqd.qq.com, REJECT
+DOMAIN-SUFFIX, e.qq.com, REJECT
+DOMAIN-SUFFIX, v.gdt.qq.com, REJECT
+DOMAIN, amsweb-cdn-gz-1258344696.file.myqcloud.com, REJECT
+DOMAIN, wallpaper-1258344696.file.myqcloud.com, REJECT
+DOMAIN, xs.gdt.qq.com, REJECT
+IP-CIDR, 120.222.240.171/32, REJECT, no-resolve
+# —— 爱奇艺｜原作者 奶思/fmz200
+DOMAIN, api.iqiyi.com, REJECT
+DOMAIN, cr-status.iqiyi.com, REJECT
+DOMAIN, f74f7f7765f8a2f6.ngaa.net.cn, REJECT
+DOMAIN, ef-dongfeng.tanx.com, REJECT
+DOMAIN, iqiyim.adtrack.enlightent.cn, REJECT
+DOMAIN, dig.bdurl.net, REJECT
+DOMAIN, t7z.cupid.iqiyi.com, REJECT
+DOMAIN, t7z.cupid.ptqy.gitv.tv, REJECT
+DOMAIN-SUFFIX,cupid.iqiyi.com, REJECT
+DOMAIN-SUFFIX,t7z.cupid.iqiyi.com, REJECT
+DOMAIN-SUFFIX,static-s.iqiyi.com, REJECT
+DOMAIN-SUFFIX,a.ckm.iqiyi.com, REJECT
+DOMAIN-SUFFIX,ad.m.iqiyi.com, REJECT
+DOMAIN-SUFFIX,afp.iqiyi.com, REJECT
+DOMAIN-SUFFIX,api.cupid.iqiyi.com, REJECT
+DOMAIN-SUFFIX,api.cupid.qiyi.com, REJECT
+DOMAIN-SUFFIX,c.uaa.iqiyi.com, REJECT
+DOMAIN-SUFFIX,cloudpush.iqiyi.com, REJECT
+DOMAIN-SUFFIX,cm.passport.iqiyi.com, REJECT
+DOMAIN-SUFFIX,count.game.pps.tv, REJECT
+DOMAIN-SUFFIX,emoticon.sns.iqiyi.com, REJECT
+DOMAIN-SUFFIX,gamecenter.iqiyi.com, REJECT
+DOMAIN-SUFFIX,mbdlog.iqiyi.com, REJECT
+DOMAIN-SUFFIX,msg.iqiyi.com, REJECT
+DOMAIN-SUFFIX,msg.video.qiyi.com, REJECT
+DOMAIN-SUFFIX,msg2.video.qiyi.com, REJECT
+DOMAIN-SUFFIX,static.g.iqiyi.com, REJECT
+DOMAIN-SUFFIX,static.g.ppstream.com, REJECT
+DOMAIN-SUFFIX,store.iqiyi.com, REJECT
+DOMAIN-SUFFIX,tracker.sns.iqiyi.com, REJECT
+DOMAIN-SUFFIX,yuedu.iqiyi.com, REJECT
+DOMAIN-SUFFIX,msga.cupid.iqiyi.com, REJECT
+DOMAIN-SUFFIX,nl.notice.iqiyi.com, REJECT
+DOMAIN-SUFFIX,nl.rcd.iqiyi.com, REJECT
+DOMAIN-SUFFIX,notice.iqiyi.com, REJECT
+DOMAIN-SUFFIX,noxagile.duapp.com, REJECT
+DOMAIN-SUFFIX,paopao.iqiyi.com, REJECT
+DOMAIN-SUFFIX,policy.video.iqiyi.com, REJECT
+DOMAIN-SUFFIX,ifacelog.iqiyi.com, REJECT
+IP-CIDR, 203.107.63.154/32, REJECT, no-resolve
+IP-CIDR, 101.227.97.240/32, REJECT, no-resolve
+IP-CIDR, 101.227.200.11/32, REJECT, no-resolve
+IP-CIDR, 101.227.200.28/32, REJECT, no-resolve
+IP-CIDR, 124.192.153.42/32, REJECT, no-resolve
+# —— 优酷｜原作者 奶思/fmz200
+DOMAIN-SUFFIX, partner.uc.cn, REJECT
+DOMAIN-SUFFIX, ubixioe.com, REJECT
+DOMAIN-SUFFIX, uczzd.cn, REJECT
+DOMAIN-SUFFIX, ranfenghd.com, REJECT
+DOMAIN-SUFFIX, zconfig.alibabausercontent.com, REJECT
+DOMAIN-SUFFIX, bgg.baidu.com, REJECT
+# DOMAIN-SUFFIX, gdt.qq.com, REJECT
+# DOMAIN-SUFFIX, sdk.e.qq.com, REJECT
+# DOMAIN-SUFFIX, mazu.m.qq.com, REJECT
+# DOMAIN-SUFFIX, snowflake.qq.com, REJECT
+# DOMAIN-SUFFIX, acz.youku.com, REJECT
+DOMAIN-SUFFIX, adx-core.youku.com, REJECT
+DOMAIN-SUFFIX, adx-open-service.youku.com, REJECT
+DOMAIN-SUFFIX, rhdc-acs.youku.com, REJECT
+# DOMAIN-SUFFIX, cad.youku.com, REJECT
+# DOMAIN-SUFFIX, sjarvis.taobao.com, REJECT
+DOMAIN, httpdns.alicdn.com, REJECT
+DOMAIN, adsmind.ugdtimg.com, REJECT
+DOMAIN, amdc.m.youku.com, REJECT
+DOMAIN, apiv4-iyes.youku.com, REJECT
+# DOMAIN, iyes.youku.com, REJECT
+# DOMAIN, mc.atm.youku.com, REJECT
+DOMAIN, yk-ssp.ad.youku.com, REJECT
+DOMAIN, ykad-data.youku.com, REJECT
+DOMAIN, ad.mobile.youku.com, REJECT
+DOMAIN-SUFFIX, ad.api.3g.tudou.com, REJECT
+DOMAIN-SUFFIX, ad.api.3g.youku.com, REJECT
+DOMAIN-SUFFIX, ad.api.mobile.youku.com, REJECT
+DOMAIN-SUFFIX, gamex.mobile.youku.com, REJECT
+# DOMAIN-SUFFIX, actives.youku.com, REJECT
+# DOMAIN-SUFFIX, store.tv.api.3g.youku.com, REJECT
+# DOMAIN-SUFFIX, store.xl.api.3g.youku.com, REJECT
+# DOMAIN-SUFFIX, a-dxk.play.api.3g.youku.com, REJECT
+# DOMAIN-SUFFIX, b.smartvideo.youku.com, REJECT
+# DOMAIN-SUFFIX, c.yes.youku.com, REJECT
+# DOMAIN-SUFFIX, das.api.youku.com, REJECT
+# DOMAIN-SUFFIX, das.mobile.youku.com, REJECT
+# DOMAIN-SUFFIX, dev-push.m.youku.com, REJECT
+# DOMAIN-SUFFIX, push.m.youku.com, REJECT
+# DOMAIN-SUFFIX, sdk.m.youku.com, REJECT
+# DOMAIN-SUFFIX, dl.g.youku.com, REJECT
+# DOMAIN-SUFFIX, dmapp.youku.com, REJECT
+# DOMAIN-SUFFIX, hudong.pl.youku.com, REJECT
+# DOMAIN-SUFFIX, huodong.pl.youku.com, REJECT
+# DOMAIN-SUFFIX, huodong.vip.youku.com, REJECT
+# DOMAIN-SUFFIX, hz.youku.com, REJECT
+# DOMAIN-SUFFIX, lstat.youku.com, REJECT
+# DOMAIN-SUFFIX, m.yes.youku.com, REJECT
+# DOMAIN-SUFFIX ,mobilemsg.youku.com, REJECT
+# DOMAIN-SUFFIX, msg.youku.com, REJECT
+# DOMAIN-SUFFIX, myes.youku.com, REJECT
+DOMAIN-SUFFIX, p.l.youku.com, REJECT
+DOMAIN-SUFFIX, r.l.youku.com, REJECT
+DOMAIN-SUFFIX, v.l.youku.com, REJECT
+DOMAIN-SUFFIX, l.ykimg.com, REJECT
+DOMAIN-SUFFIX, p-log.ykimg.com, REJECT
+DOMAIN-SUFFIX, s.p.youku.com, REJECT
+DOMAIN-SUFFIX, tdrec.youku.com, REJECT
+DOMAIN-SUFFIX, test.ott.youku.com, REJECT
+# DOMAIN-SUFFIX, stat.youku.com, REJECT
+# DOMAIN-SUFFIX, urchin.lstat.youku.com, REJECT
+# DOMAIN-SUFFIX, val.api.youku.com, REJECT
+# DOMAIN-SUFFIX, wan.youku.com, REJECT
+# DOMAIN-SUFFIX, ykatr.youku.com, REJECT
+# DOMAIN-SUFFIX, ykrec.youku.com, REJECT
+# —— 芒果TV｜原作者 奶思/fmz200
+DOMAIN, dflow.bz.mgtv.com, REJECT
+DOMAIN, encounter.bz.mgtv.com, REJECT
+DOMAIN, floor.bz.mgtv.com, REJECT
+DOMAIN, img.da.mgtv.com, REJECT
+DOMAIN, layer.bz.mgtv.com, REJECT
+DOMAIN, mob.bz.mgtv.com, REJECT
+DOMAIN, mobile.da.mgtv.com, REJECT
+DOMAIN, rc-topic-api.bz.mgtv.com, REJECT
+DOMAIN, v2.da.mgtv.com, REJECT
+DOMAIN, video.da.mgtv.com, REJECT
+DOMAIN, vip.bz.mgtv.com, REJECT
+DOMAIN, ys.da.mgtv.com, REJECT
+DOMAIN-SUFFIX,mobile2.da.mgtv.com, REJECT
+DOMAIN-SUFFIX,cdn.cmop.mgtv.com, REJECT
+DOMAIN-SUFFIX,cmop.mgtv.com, REJECT
+DOMAIN-SUFFIX,imgaliyun.da.mgtv.com, REJECT
+DOMAIN-SUFFIX,imgaliyun.res.mgtv.com, REJECT
+DOMAIN-SUFFIX,m2.da.mgtv.com, REJECT
+DOMAIN-SUFFIX,mobaliyun.res.mgtv.com, REJECT
+DOMAIN-SUFFIX,pc.da.mgtv.com, REJECT
+DOMAIN-SUFFIX,pc1.da.mgtv.com, REJECT
+DOMAIN-SUFFIX,pcvideoaliyun.titan.mgtv.com, REJECT
+DOMAIN-SUFFIX,pcvideoyd.titan.mgtv.com, REJECT
+DOMAIN-SUFFIX,pcweb.v1.mgtv.com, REJECT
+DOMAIN-SUFFIX,py.da.mgtv.com, REJECT
+DOMAIN-SUFFIX,web.da.mgtv.com, REJECT
+DOMAIN-SUFFIX,x.da.mgtv.com, REJECT
+DOMAIN-SUFFIX,y.da.mgtv.com, REJECT
+DOMAIN-SUFFIX,da.mgtv.com, REJECT
+# —— 湖南卫视｜原作者 奶思/fmz200
+DOMAIN-SUFFIX,da.hunantv.com, REJECT
+DOMAIN-SUFFIX,log.hunantv.com, REJECT
+DOMAIN-SUFFIX,v2.hunantv.com, REJECT
+DOMAIN-SUFFIX,click.hunantv.com, REJECT
+DOMAIN-SUFFIX,mp4.res.hunantv.com, REJECT
+DOMAIN-SUFFIX,res.hunantv.com, REJECT
+DOMAIN-SUFFIX,x.da.hunantv.com, REJECT
+DOMAIN-SUFFIX,x1.da.hunantv.com, REJECT
+DOMAIN-SUFFIX,y.da.hunantv.com, REJECT
+DOMAIN-SUFFIX,log.v2.hunantv.com, REJECT
+DOMAIN-SUFFIX,v2.log.hunantv.com, REJECT
+# —— 小红书｜原作者 奶思/fmz200
+DOMAIN, ads-img-qc.xhscdn.com, REJECT
+DOMAIN, ads-video-al.xhscdn.com, REJECT
+DOMAIN, ads-video-qc.xhscdn.com, REJECT
+DOMAIN, t-ads.xiaohongshu.com, REJECT
+AND, ((PROTOCOL, QUIC), (DOMAIN-SUFFIX, xiaohongshu.com)), REJECT
+# —— 闲鱼｜原作者 奶思/fmz200（信息流脚本原作者 ishowshu）
+AND,((URL-REGEX,"^http:\/\/.+\/amdc\/mobileDispatch"),(USER-AGENT,"%E9%97%B2%E9%B1%BC*")),REJECT
+DOMAIN-KEYWORD,iyes.youku.com,REJECT
+# —— 微博/轻享版｜原作者 Hey-sayiwanna
+# v27：点赞 / 评论 / 关注后弹「领钱 / 10积分」奖励弹窗走消息推送网关长连接（gw.im 被拒后 App 继续回退带编号备用网关 gw1.im.weibo.cn:8080，动作后 0.39 秒明文下发 rewardType:1 弹窗），连同 im.weibo.cn 下除私信（api / quicapi）外的全部 8080/8070 推送网关及全国三网推送网关 IP 整条断掉（不用 NO-DROP 防长连接高频重连）；私信走 api.im.weibo.cn / quicapi.im.weibo.cn，不受影响
+DOMAIN,gateway.im.weibo.cn,REJECT
+DOMAIN,gw.im.weibo.cn,REJECT
+DOMAIN,gw1.im.weibo.cn,REJECT
+DOMAIN,gw2.im.weibo.cn,REJECT
+DOMAIN,gw3.im.weibo.cn,REJECT
+DOMAIN,kylin.im.weibo.cn,REJECT
+DOMAIN,quicgateway.im.weibo.cn,REJECT
+DOMAIN,quic.im.weibo.cn,REJECT
+AND,((DOMAIN-SUFFIX,im.weibo.cn),(OR,((DEST-PORT,8080),(DEST-PORT,8070))),(NOT,((DOMAIN,api.im.weibo.cn))),(NOT,((DOMAIN,quicapi.im.weibo.cn)))),REJECT
+AND,((IP-CIDR,116.133.8.132/32,no-resolve),(OR,((DEST-PORT,8080),(DEST-PORT,8070)))),REJECT
+AND,((IP-CIDR,111.13.225.45/32,no-resolve),(OR,((DEST-PORT,8080),(DEST-PORT,8070)))),REJECT
+AND,((IP-CIDR,49.7.37.32/32,no-resolve),(OR,((DEST-PORT,8080),(DEST-PORT,8070)))),REJECT
+AND,((IP-CIDR,125.94.246.102/32,no-resolve),(OR,((DEST-PORT,8080),(DEST-PORT,8070)))),REJECT
+AND,((IP-CIDR,36.51.224.17/32,no-resolve),(OR,((DEST-PORT,8080),(DEST-PORT,8070)))),REJECT
+AND,((IP-CIDR,202.108.0.32/32,no-resolve),(OR,((DEST-PORT,8080),(DEST-PORT,8070)))),REJECT
+AND,((IP-CIDR,36.51.224.90/32,no-resolve),(OR,((DEST-PORT,8080),(DEST-PORT,8070)))),REJECT
+AND,((IP-CIDR,111.13.89.162/32,no-resolve),(OR,((DEST-PORT,8080),(DEST-PORT,8070)))),REJECT
+
+# 阻断微博 API 域名的 QUIC，防止 HTTP/3 绕过 MitM 解密
+AND,((DOMAIN-SUFFIX,weibo.cn),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,weibo.com),(PROTOCOL,QUIC)),REJECT
+
+# 微博私有 HTTPDNS 与 Spotlight 词包拦截（仅按域名与明文 appkey 路径拦截，绝不封禁共用网关 IP 以免误伤 m.weibo.cn / WBox 小程序）
+DOMAIN,dns.weibo.cn,REJECT
+DOMAIN,spotlight.sinaimg.cn,REJECT
+URL-REGEX,^http:\/\/(?:[0-9]+\.){3}[0-9]+(?:\/v?\d+)?\/(?:sign_)?(?:(?:d|ss)[46]?|resolve)\?appkey=,REJECT
+
+# 纯广告图片、曝光监播与第三方开屏 SDK 域名拦截
+DOMAIN-SUFFIX,api.touch-moblie.com,REJECT
+DOMAIN,huodong.weibo.cn,REJECT
+DOMAIN,adstrategy.biz.weibo.com,REJECT
+DOMAIN,kadmimage.biz.weibo.com,REJECT
+DOMAIN,brandvideo.biz.weibo.com,REJECT
+DOMAIN,adimg.uve.weibo.com,REJECT
+DOMAIN,adimg.vue.weibo.com,REJECT
+DOMAIN,fastimage.uve.weibo.com,REJECT
+DOMAIN,click.uve.weibo.com,REJECT
+DOMAIN,datacollection.uve.weibo.com,REJECT
+DOMAIN,preload-click.uve.weibo.com,REJECT
+DOMAIN,preload-impression.uve.weibo.com,REJECT
+DOMAIN,zymo.mps.weibo.com,REJECT
+DOMAIN,alitui.weibo.com,REJECT
+DOMAIN,alitui.weibo.com.cn,REJECT
+DOMAIN,wax.weibo.com,REJECT
+DOMAIN,wax.weibo.com.cn,REJECT
+DOMAIN,tui.weibo.com,REJECT
+DOMAIN,adpinpai.video.weibocdn.com,REJECT
+DOMAIN,game.weibo.com,REJECT
+DOMAIN,game.weibo.cn,REJECT
+DOMAIN,sbeacon.sina.com.cn,REJECT
+
+# 双端 API、WBox H5、图片视频 CDN 与互联 SDK 直连快速通道
+DOMAIN-SUFFIX,uve.weibo.com,DIRECT
+DOMAIN-SUFFIX,weibo.com,DIRECT
+DOMAIN-SUFFIX,weibocdn.com,DIRECT
+DOMAIN-SUFFIX,weibo.cn,DIRECT
+DOMAIN-SUFFIX,sinaimg.cn,DIRECT
+DOMAIN-SUFFIX,sina.cn,DIRECT
+DOMAIN-SUFFIX,sinajs.cn,DIRECT
+DOMAIN-SUFFIX,xdrun.com,DIRECT
+DOMAIN-SUFFIX,connect.qq.com,DIRECT
+# —— 京东/京东外卖｜原作者 Hey-sayiwanna
+# v20：拒绝一律用 REJECT-NO-DROP（Loon 官方文档已写明）：普通 REJECT 30 秒内被打 10 次会自动升级成 REJECT-DROP，京东拿不到回应只能干等超时，页面就转圈
+# 仅在已纳入 MitM 的核心 API 网关上阻断 443 私有非 TLS 长连接（不扩大到整个 jd.com，避免误伤 h5.m / item.m 等正常子域）
+AND,((DOMAIN,api.m.jd.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+AND,((DOMAIN,beta-api.m.jd.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT-NO-DROP
+
+# 阻断 QUIC 与京东全系双栈 / 京东云 HTTPDNS，防止核心网关绕过 MitM
+AND,((DOMAIN-SUFFIX,jd.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,jddj.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,360buyimg.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,360buy.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,3.cn),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,jdcloud.com),(PROTOCOL,QUIC)),REJECT-NO-DROP
+DOMAIN,dns.jd.com,REJECT-NO-DROP
+DOMAIN,httpdns.jdcloud.com,REJECT-NO-DROP
+IP-CIDR,101.124.19.122/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,103.224.222.208/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,106.39.206.21/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,106.39.206.25/32,REJECT-NO-DROP,no-resolve
+IP-CIDR,106.39.206.70/32,REJECT-NO-DROP,no-resolve
+IP-CIDR6,2402:db40:5100:1011::5/128,REJECT-NO-DROP,no-resolve
+URL-REGEX,^https?:\/\/dns\.jd\.com\/,REJECT-NO-DROP
+
+# 纯广告 DSP 投放、商业曝光追踪与诊断域名拦截（保留 kepler / du.jd.com / mapi.m.jd.com 确保外部口令与落地页正常）
+DOMAIN-SUFFIX,jddebug.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,jzt.jd.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,img-x.jd.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,c-nfa.jd.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,cm.jd.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,ad.3.cn,REJECT-NO-DROP
+DOMAIN-SUFFIX,bdsp.x.jd.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,bdsp-x.jd.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,dsp-x.jd.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,jd.c-ptsp.com.cn,REJECT-NO-DROP
+DOMAIN-SUFFIX,janapi.jd.com,REJECT-NO-DROP
+
+# 核心业务、外链跳转与图片 CDN 直连
+DOMAIN-SUFFIX,jd.com,DIRECT
+DOMAIN-SUFFIX,jddj.com,DIRECT
+DOMAIN-SUFFIX,360buyimg.com,DIRECT
+DOMAIN-SUFFIX,360buy.com,DIRECT
+DOMAIN-SUFFIX,3.cn,DIRECT
+DOMAIN-SUFFIX,jdpay.com,DIRECT
+DOMAIN-SUFFIX,300hu.com,DIRECT
+DOMAIN-SUFFIX,healthjd.com,DIRECT
+DOMAIN-SUFFIX,jkcsjd.com,DIRECT
+DOMAIN-SUFFIX,jingxi.com,DIRECT
+# —— 拼多多｜原作者 Hey-sayiwanna
+# 阻断 QUIC 与 Titan 私有长连接 / WebSocket 隧道，强制核心接口回退标准 HTTPS
+AND,((DOMAIN-SUFFIX,pinduoduo.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,yangkeduo.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,pinduoduo.net),(PROTOCOL,QUIC)),REJECT
+DOMAIN,titan.pinduoduo.com,REJECT
+DOMAIN,titan-mt.pinduoduo.com,REJECT
+DOMAIN,titan.yangkeduo.com,REJECT
+DOMAIN,titan-a.pinduoduo.com,REJECT
+DOMAIN,titan-b.pinduoduo.com,REJECT
+DOMAIN,titan-c.pinduoduo.com,REJECT
+DOMAIN,titan-d.pinduoduo.com,REJECT
+DOMAIN,titan-im.pinduoduo.com,REJECT
+DOMAIN,titan-v2.pinduoduo.com,REJECT
+DOMAIN,titan-ws.pinduoduo.com,REJECT
+DOMAIN,titan-im.yangkeduo.com,REJECT
+DOMAIN,titan-mt.yangkeduo.com,REJECT
+DOMAIN,longlink.pinduoduo.com,REJECT
+DOMAIN,longlink.yangkeduo.com,REJECT
+DOMAIN,quic.pinduoduo.com,REJECT
+DOMAIN,api-ipv6.pinduoduo.com,REJECT
+DOMAIN,api-ipv6.yangkeduo.com,REJECT
+DOMAIN,xg.pinduoduo.com,REJECT
+DOMAIN,xg.yangkeduo.com,REJECT
+URL-REGEX,^http:\/\/(?:[0-9]+\.){3}[0-9]+(?::[0-9]+)?\/ngrtt\/,REJECT
+URL-REGEX,^http:\/\/\[[0-9a-fA-F:]+\](?::[0-9]+)?\/ngrtt\/,REJECT
+
+# 拼多多私有 HTTPDNS 与裸 IP 加密调度通道（http://IP/d5，titan-gslb）拦截
+IP-CIDR,114.110.96.0/23,REJECT,no-resolve
+IP-CIDR,101.35.204.35/32,REJECT,no-resolve
+IP-CIDR,101.35.212.35/32,REJECT,no-resolve
+IP-CIDR,81.69.130.131/32,REJECT,no-resolve
+IP-CIDR,81.69.130.121/32,REJECT,no-resolve
+IP-CIDR,121.5.84.85/32,REJECT,no-resolve
+AND,((URL-REGEX,^http:\/\/(?:[0-9]+\.){3}[0-9]+(?:\/v?\d+)?\/d\d?\?),(USER-AGENT,*pinduoduo*)),REJECT
+AND,((URL-REGEX,^http:\/\/\[[0-9a-fA-F:]+\](?:\/v?\d+)?\/d\d?\?),(USER-AGENT,*pinduoduo*)),REJECT
+URL-REGEX,^http:\/\/(?:[0-9]+\.){3}[0-9]+(?::[0-9]+)?\/d[0-9]+(?:\?|$),REJECT
+URL-REGEX,^http:\/\/\[[0-9a-fA-F:]+\](?::[0-9]+)?\/d[0-9]+(?:\?|$),REJECT
+
+# 阻断老用户缓存的裸 IP Titan 私有协议（裸 TCP 连网关网段 80/443 端口，无 SNI 域名，非 HTTP/HTTPS），携带 .com/.net/.cn SNI 的正常 TLS 连接一律豁免放行
+AND,((IP-CIDR,36.152.46.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn)))),REJECT
+AND,((IP-CIDR,117.185.242.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn)))),REJECT
+AND,((IP-CIDR,117.185.244.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn)))),REJECT
+AND,((IP-CIDR,183.194.214.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn)))),REJECT
+AND,((IP-CIDR,114.110.98.0/23,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn)))),REJECT
+AND,((IP-CIDR,49.235.102.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn)))),REJECT
+# v9：titan.pinduoduo.com 解析出的腾讯云长连接服务器（拼多多先用加密 HTTPDNS 查到 IP 再直连，域名规则拦不到；逐个 IP，不拦整段）
+AND,((IP-CIDR,81.69.104.17/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn)))),REJECT
+AND,((IP-CIDR,81.69.104.33/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn)))),REJECT
+AND,((IP-CIDR,81.69.105.47/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn)))),REJECT
+AND,((IP-CIDR,81.69.105.56/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn)))),REJECT
+AND,((IP-CIDR,81.69.116.33/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn)))),REJECT
+AND,((IP-CIDR,81.69.204.21/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn)))),REJECT
+AND,((IP-CIDR,111.231.95.17/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn)))),REJECT
+AND,((IP-CIDR,111.231.130.223/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn)))),REJECT
+AND,((IP-CIDR,212.129.232.162/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn)))),REJECT
+AND,((IP-CIDR,81.69.208.23/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn)))),REJECT
+# v16：移动宽带（Wi-Fi）下刷新首页又出广告时连的长连接服务器（用户反馈，加上后不再失效；逐个 IP）
+AND,((IP-CIDR,49.234.252.81/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn)))),REJECT
+AND,((IP-CIDR,175.24.144.100/32,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn)))),REJECT
+# v9：电信网络下的拼多多接入网关（与 api / meta / m.pinduoduo 同一批机器）
+AND,((IP-CIDR,101.226.73.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn)))),REJECT
+AND,((IP-CIDR,101.226.147.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn)))),REJECT
+AND,((IP-CIDR,101.226.152.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn)))),REJECT
+AND,((IP-CIDR,180.163.214.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn)))),REJECT
+AND,((IP-CIDR,58.217.134.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn)))),REJECT
+# v9：联通网络下的拼多多接入网关
+AND,((IP-CIDR,116.128.184.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn)))),REJECT
+AND,((IP-CIDR,220.196.137.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn)))),REJECT
+AND,((IP-CIDR,223.167.252.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn)))),REJECT
+AND,((IP-CIDR,58.240.182.0/24,no-resolve),(OR,((DEST-PORT,80),(DEST-PORT,443))),(NOT,((PROTOCOL,HTTP))),(NOT,((PROTOCOL,HTTPS))),(NOT,((DOMAIN-SUFFIX,com))),(NOT,((DOMAIN-SUFFIX,net))),(NOT,((DOMAIN-SUFFIX,cn)))),REJECT
+
+# 埋点与 APM 性能日志拦截（放行 cdl-1 / cdl-p2 页面组件包 CDN）
+DOMAIN,th.pinduoduo.com,REJECT
+DOMAIN,th-a.pinduoduo.com,REJECT
+DOMAIN,th-b.pinduoduo.com,REJECT
+DOMAIN,th.yangkeduo.com,REJECT
+DOMAIN,ta.pinduoduo.com,REJECT
+DOMAIN,ta-a.pinduoduo.com,REJECT
+DOMAIN,ta.yangkeduo.com,REJECT
+DOMAIN,abtk.pinduoduo.com,REJECT
+DOMAIN,apm.pinduoduo.com,REJECT
+DOMAIN,apm-a.pinduoduo.com,REJECT
+
+# 核心接口与静态资源直连
+DOMAIN-SUFFIX,pinduoduo.com,DIRECT
+DOMAIN-SUFFIX,pinduoduo.net,DIRECT
+DOMAIN-SUFFIX,yangkeduo.com,DIRECT
+DOMAIN-SUFFIX,pddpic.com,DIRECT
+DOMAIN-SUFFIX,pddugc.com,DIRECT
+# —— 网易云音乐（仅规则/本地响应，脚本已剔）｜原作者 奶思/fmz200
+DOMAIN,iadmusicmat.music.126.net,REJECT
+DOMAIN,iadmat.nosdn.127.net,REJECT
+DOMAIN,iadmatapk.nosdn.127.net,REJECT
+DOMAIN,httpdns.n.netease.com,REJECT
+DOMAIN,httpdns.music.163.com,REJECT
+# —— 腾讯视频｜原作者 Hey-sayiwanna（协议参考 ZenmoFeiShi）
+# 阻断需解密接口的 QUIC，防止 HTTP/3 绕过 MitM
+AND,((DOMAIN,i.video.qq.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,iacc.qq.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,config.ab.qq.com),(PROTOCOL,QUIC)),REJECT
+
+# 私有旁路调度域名（和 Surge 版相同）
+DOMAIN,iacc.stgw.qq.com,REJECT
+DOMAIN,tacc.video.qq.com,REJECT
+DOMAIN,v6-accvideo.wns.qq.com,REJECT
+DOMAIN,accvideo.wns.qq.com,REJECT
+DOMAIN,disp-qryapi.3g.qq.com,REJECT
+# —— 淘宝闪购（饿了么）｜原作者 Hey-sayiwanna
+# 私有长连接与 QUIC：逼核心网关走 HTTPS
+AND,((DOMAIN-SUFFIX,ele.me),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,elemecdn.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,taobao.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,alicdn.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,aliyuncs.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,mtop.ele.me),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,shopping.ele.me),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,alsc-buy2.ele.me),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,trade.ele.me),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,rsc-api.ele.me),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,alsc-config.ele.me),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,acs.m.taobao.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,openacs.m.taobao.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+# 阿里 HTTPDNS（AMDC）、广告图 CDN、监控埋点
+DOMAIN,o2oad.elemecdn.com,REJECT
+DOMAIN,amdc.m.ele.me,REJECT
+DOMAIN,amdc.m.taobao.com,REJECT
+DOMAIN,amdc.alibabachengdun.com,REJECT
+DOMAIN,httpdns.alicdn.com,REJECT
+DOMAIN,ossgw.alicdn.com,REJECT
+DOMAIN,ems.youku.com,REJECT
+DOMAIN,hudong.alicdn.com,REJECT
+DOMAIN,tunion-api.m.taobao.com,REJECT
+DOMAIN-SUFFIX,client-api.ele.me,REJECT
+DOMAIN-SUFFIX,grand.ele.me,REJECT
+DOMAIN-SUFFIX,mobile-pubt.ele.me,REJECT
+DOMAIN-SUFFIX,newton-api.ele.me,REJECT
+DOMAIN-SUFFIX,ut.ele.me,REJECT
+DOMAIN,wgo.mmstat.com,REJECT
+DOMAIN,log.mmstat.com,REJECT
+DOMAIN,loggw-ex.alipay.com,REJECT
+DOMAIN,m-adash.m.taobao.com,REJECT
+# 业务与风控域名直连
+DOMAIN-SUFFIX,ele.me,DIRECT
+DOMAIN-SUFFIX,elemecdn.com,DIRECT
+DOMAIN-SUFFIX,taobao.com,DIRECT
+DOMAIN-SUFFIX,alicdn.com,DIRECT
+DOMAIN-SUFFIX,aliyuncs.com,DIRECT
+DOMAIN-SUFFIX,aliapp.org,DIRECT
+DOMAIN-SUFFIX,alibabachengdun.com,DIRECT
+DOMAIN-SUFFIX,alipay.com,DIRECT
+DOMAIN-SUFFIX,alipayobjects.com,DIRECT
+# —— 天猫｜原作者 杏九 xingjiu29
+AND,((DOMAIN,acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT
+# —— 大众点评｜原作者 杏九 xingjiu29
+AND,((DOMAIN,mapi.dianping.com),(PROTOCOL,QUIC)),REJECT
+# —— 山姆｜原作者 杏九 xingjiu29
+AND,((DOMAIN,api-sams.walmartmobile.cn),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,api-sams.walmartmobile.cn),(PROTOCOL,QUIC)),REJECT
+# —— 大麦｜原作者 杏九 xingjiu29
+# —— 盒马｜原作者 杏九 xingjiu29
+AND,((DOMAIN,acs-m.freshippo.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,acs-m.freshippo.com),(PROTOCOL,QUIC)),REJECT
+# —— 飞猪｜原作者 杏九 xingjiu29
+DOMAIN-SUFFIX,h-adashx.ut.fliggy.com,REJECT
+DOMAIN-SUFFIX,wgo.mmstat.com,REJECT
+DOMAIN-SUFFIX,log.mmstat.com,REJECT
+DOMAIN-SUFFIX,s-gm.mmstat.com,REJECT
 
 [Rewrite]
 # —— 广告联盟去广告（穿山甲/快手联盟接口＋腾讯广告，规则型无脚本）｜原作者 奶思/fmz200（腾讯广告清单取其 QX 版活跃条目转写；其 Loon 版条目全被注释）
@@ -136,6 +879,269 @@ request if ${url} ~= /^https:\/\/az2-api\.ksapisrv\.com\/rest\/n\/taskCenter\/ta
 request if ${url} ~= /^https:\/\/az2-api\.ksapisrv\.com\/rest\/n\/ad\//i then reject_dict(200)
 response if ${url} ~= /^https:\/\/az4-api(-idc)?\.ksapisrv\.com\/rest\/n\/feed\/selectionFast\?/i then response.json.jq("if (.feeds | type) == \"array\" then .feeds |= map(select(.ad | not)) else . end")
 response if ${url} ~= /^https:\/\/az2-api-js\.gifshow\.com\/rest\/n\/user\/profile\/v2\?/i then response.json.delete("postRecommends")
+# —— 淘宝｜原作者 杏九 xingjiu29
+^https?:\/\/(?:amdc\.(?:m|wapa)\.taobao\.com|\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?)\/amdc\/mobileDispatch\?.*appkey=21380790 reject
+^https?:\/\/(?:(?:guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?|waimai-guide\.ele\.me)\/gw\/ header-replace Accept-Encoding gzip
+^https?:\/\/(?:(?:guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?|waimai-guide\.ele\.me)\/gw\/ header-del available-dictionary Available-Dictionary x-zstd X-Zstd
+^https?:\/\/acs\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.(?:taobao\.(?!idle)|(?:tmall|alibaba|relationrecommend|trade|cainiao|cnmd|cnt|com\.cainiao|alsc|guge)\.) header-replace Accept-Encoding gzip
+^https?:\/\/acs\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.(?:taobao\.(?!idle)|(?:tmall|alibaba|relationrecommend|trade|cainiao|cnmd|cnt|com\.cainiao|alsc|guge)\.) header-del available-dictionary Available-Dictionary x-zstd X-Zstd
+^https?:\/\/poplayer\.template\.alibaba\.com\/ reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.taobao\.wireless\.home\.splash\.awesome\.get\/ reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.taobao\.homepage\.miniapp\.secondfloor\.getconfig\/ reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.taobao\.auge\.delivery\.private\.popup\.control\/ reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.taobao\.social\.pop\.get\/ reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.taobao\.detail\.assistant\.float\.get\/ reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.taobao\.wireless\.home\.pop\.fatigue\.record\/ reject-dict
+^https?:\/\/waimai-guide\.ele\.me\/gw\/mtop\.alsc\.upp\.tbet\.(?:send|floatrodassetquery)\/ reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.cainiao\.pickup\.xy\.query\.user\.growth\/ reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.cnmd\.pickup\.ads\.show\.queryadvertisement\/ reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.cnmd\.cnt\.netflow\.ads\.show\/ reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.cnmd\.pickup\.ads\.reply\.replyexpose\.batch\/ reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.(?:cnt|cainiao\.nbnetflow)\.reply\.taouser\.expose\.mreply\/ reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.cainiao\.pickup\.(?:identity\.popup\.getnextpopupforidentitycode|popup\.getnextpickuppopup|xiaoyuan\.queryorderawardpopup|xy\.resource\.home\.footer)\/ reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.com\.cainiao\.pickup\.user\.queryusergrowthadvertise\/ reject-dict
+# —— 美团外卖｜原作者 奶思/fmz200
+request if ${url} ~= /^https?:\/\/wmapi\.meituan\.com\/api\/v7\/(loadInfo|openscreen|startpicture)\?/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/(s3plus|flowplus)\.meituan\.net\/v\d\/\w+\/linglong\/\w+\.(gif|jpg|mp4)/i then reject_img(200)
+request if ${url} ~= /^https?:\/\/img\.meituan\.net\/bizad\/bizad_brandCpt_\d+\.jpg/i then reject_img(200)
+request if ${url} ~= /^https?:\/\/img\.meituan\.net\/goodsawardpic\/[a-f0-9]+\.png\.webp/i then reject_img(200)
+request if ${url} ~= /^https?:\/\/s3plus\.meituan\.net\/ocean-blk-index\/index\/blk_conf_73\.json/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/s3plus\.meituan\.net\/v1\/mss_\w+\/(brandcpt-vedio|waimai-alita)\/\w+\.zip$/i then reject_dict(200)
+request if ${url} ~= /^http:\/\/59\.82\.113\.10\/amdc\/mobileDispatch\?appkey=213807&/i then reject_dict(200)
+# —— 高德地图｜原作者 Hey-sayiwanna
+# v4：订单详情 / 搜索 / 导航路线页的纯推广接口，本地回空（接口名参考树先生 ishowshu/qx 的高德重写）
+^https?:\/\/amap-aos-info-nogw\.amap\.com\/ws\/aos\/alimama\/splash_screen_rt reject-dict
+^https?:\/\/m5\.amap\.com\/ws\/(?:info_bff\/rankingCard|shield\/search_business\/process\/marketingOperationStructured|shield\/search_poi\/tips_adv|aos\/activity\/bus\/sign\/task) reject-dict
+^https?:\/\/m5-zb\.amap\.com\/ws\/boss\/transportation\/diversion\/resource\/(?:driving|bus_only_refresh) reject-dict
+^https?:\/\/ai\.amap\.com\/v1\/ai_rec\/nav_start reject-dict
+# —— 百度｜原作者 奶思/fmz200
+request if ${url} ~= /^https?:\/\/fcvbjbcebos\.baidu\.com\/.+.mp4/i then reject(404)
+request if ${url} ~= /^https?:\/\/fcvbjbcebos\.baidu\.com\/.+?\.mp4/i then reject_img(200)
+request if ${url} ~= /^https?:\/\/cover\.baidu\.com\/cover\/page\/dspSwitchAds\//i then reject(404)
+request if ${url} ~= /^https?:\/\/baichuan\.baidu\.com\/rs\/adpmobile\/launch/i then reject(404)
+request if ${url} ~= /^https?:\/\/api\d\.tuisong\.baidu\.com/i then reject_img(200)
+request if ${url} ~= /^https?:\/\/afd\.baidu\.com\/afd\/entry/i then reject(404)
+request if ${url} ~= /^https?:\/\/als\.baidu\.com\/clog\/clog/i then reject(404)
+request if ${url} ~= /^https?:\/\/mobads\.baidu\.com\/cpro\/ui\/mads.+/i then reject(404)
+request if ${url} ~= /^https?:\/\/issuecdn\.baidupcs\.com\/issue\/netdisk\/guanggao\//i then reject(200)
+request if ${url} ~= /^https?:\/\/[\s\S]*\.baidu\.com\/.*?ad[xs]\.php/i then reject_img(200)
+request if ${url} ~= /^https?:\/\/t\d{2}\.baidu\.com/i then reject_img(200)
+request if ${url} ~= /^https?:\/\/log.+?baidu\.com/i then reject(404)
+request if ${url} ~= /^https?:\/\/sa\d\.tuisong\.baidu\.com/i then reject_img(200)
+request if ${url} ~= /^https?:\/\/www.baidu.com\/?action=static&ms=1&version=css_page_2@0.*?/i then reject(404)
+# —— 百度地图｜原作者 奶思/fmz200
+request if ${url} ~= /^https?:\/\/dss0\.bdstatic\.com\/-0U0bnSm1A5BphGlnYG\//i then reject(200)
+request if ${url} ~= /^https?:\/\/dss0\.bdstatic\.com\/.+\/tam-ogel\/.+\.(jpg|mp4)/i then reject(404)
+request if ${url} ~= /^https?:\/\/tb1\.bdstatic\.com\/tb\/cms\/ngmis\/adsense\/*.jpg/i then reject(404)
+request if ${url} ~= /^https?:\/\/tb2\.bdstatic\.com\/tb\/mobile\/spb\/widget\/jump/i then reject_img(200)
+request if ${url} ~= /^https?:\/\/ss0\.bdstatic\.com\/.+?_\d{3}_\d{4}\.jpg/i then reject(200)
+request if ${url} ~= /^https?:\/\/gss0\.bdstatic\.com\/.+?\/static\/wiseindex\/img\/bd_red_packet\.png/i then reject_img(200)
+# —— QQ音乐｜原作者 奶思/fmz200
+request if ${url} ~= /^https?:\/\/us\.l\.qq\.com\/exapp/i then reject(404)
+request if ${url} ~= /^https?:\/\/y\.gtimg\.cn\/music\/common\/upload\/t_splash_info\//i then reject(404)
+request if ${url} ~= /^https?:\/\/.+?\/music\/common\/upload\/t_splash_info\//i then reject(404)
+request if ${url} ~= /^https?:\/\/y\.gtimg\.cn\/music\/common\/\/upload\/kg_ad\/.*?\d{4}\.jpg/i then reject_img(200)
+request if ${url} ~= /^https?:\/\/y\.gtimg\.cn\/music\/common\/upload\/targeted_ads/i then reject_img(200)
+request if ${url} ~= /^https?:\/\/((25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)\.){3}(25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)\/music\/common\/upload\/t_splash_info\//i then reject(404)
+request if ${url} ~= /^https:\/\/music\.y\.qq\.com\/maproxy\/getPbCompressAd/i then reject(404)
+# —— 爱奇艺｜原作者 奶思/fmz200
+# 播放页开通会员提示
+request if ${url} ~= /^https?:\/\/act\.vip\.iqiyi\.com\/interact\/api\/v2\/show\?/i then reject_dict(200)
+# 播放页多余动效
+request if ${url} ~= /^https?:\/\/iface2\.iqiyi\.com\/ivos\/interact\/video\/data\?/i then reject_dict(200)
+# 播放页升级白金会员按钮
+request if ${url} ~= /^https?:\/\/iface2\.iqiyi\.com\/video\/3\.0\/v_interface_proxy\?/i then reject_dict(200)
+# 青少年弹窗
+request if ${url} ~= /^https?:\/\/iface2\.iqiyi\.com\/views_pop\/3\.0\/pop_control\?/i then reject_dict(200)
+# —— 优酷｜原作者 奶思/fmz200
+# 播放页弹窗动图
+request if ${url} ~= /^https?:\/\/acs\.youku\.com\/gw\/mtop\.youku\.(pisp\.scripts\.get|xspace\.play\.position\.preload\.query|xspace\.poplayer\.position\.query)/i then reject_dict(200)
+# —— 芒果TV｜原作者 奶思/fmz200
+# 无用请求
+request if ${url} ~= /^https?:\/\/[\d\.]+:\d{5}\/\?cmd=indexes/i then reject(404)
+# 首页左上角推广
+request if ${url} ~= /^https?:\/\/[\d\.]+\/odin\/c1\/(channel\/ads|skin\/config)\?/i then reject_dict(200)
+# 底部tab红点
+request if ${url} ~= /^https?:\/\/damang\.api\.mgtv\.com\/station\/album\/red\/dot\?/i then reject_dict(200)
+# 播放器界面
+request if ${url} ~= /^https?:\/\/hb-boom\.api\.mgtv\.com\/release\/pullReleaseInfo/i then reject_dict(200)
+# 升级弹窗
+request if ${url} ~= /^https?:\/\/mobile\.api\.mgtv\.com\/v2\/mobile\/checkUpdate\?/i then reject_dict(200)
+# 搜索框填充词
+request if ${url} ~= /^https?:\/\/mobileso\.bz\.mgtv\.com\/spotlight\/search\/v1\?/i then reject_dict(200)
+# —— 小红书｜原作者 奶思/fmz200
+# 惊喜弹窗
+request if ${url} ~= /^https:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v1\/surprisebox\/(?:get_style|open|submit_action)/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/www\.(xiaohongshu|rnote)\.com\/api\/marketing\/box\/trigger\?/i then reject_dict(200)
+# 信息流
+request if ${url} ~= /^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/note\/guide\?/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/note\/detailfeed\/preload\?/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/guide\/user_banner/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/www\.(xiaohongshu|rnote)\.com\/api\/sns\/(v\d+\/ads\/resource|v\d+\/hey\/\w+\/hey_gallery)/i then reject_dict(200)
+# —— 闲鱼｜原作者 奶思/fmz200（信息流脚本原作者 ishowshu）
+# 搜索页多余推荐列表
+request if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.item\.search\.activate\/2\.0/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\.discover\/1\.0/i then reject_dict(200)
+# 这些宝贝超好卖
+request if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.item\.resell\.recommendorhotcate\/1\.0/i then reject_dict(200)
+# 用闲鱼币买更便宜
+request if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlehome\.idle\.coin\.nextfresh\/1\.0/i then reject_dict(200)
+# 闲鱼我的页面底部商品推荐
+request if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.item\.buy\.feeds/i then reject_dict(200)
+# 消息页感兴趣推荐
+request if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.playboy\.recommend\/1\.0/i then reject(404)
+# 开屏广告
+request if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlecommerce\.splash\.ads/i then reject_dict(200)
+
+# 搜索栏填充词
+response if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\.shade\//i then response.json.jq("del(.data)")
+# 首页闲鱼币入口、底部发布球
+response if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.user\.strategy\.list\//i then response.json.jq("del(.data)")
+# 关注的人页面圈子横幅
+response if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.group\.myself\.banner\//i then response.json.jq(".data.bannerList = []")
+# 主页关注的人感兴趣推荐
+response if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.playboy\.recommend\/2\.0/i then response.json.jq(".data.recommends = [] | .data.items = [] | .data.next = false")
+# 商品详情页底部推荐
+response if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.item\.recommend\.list\//i then response.json.jq(".data.cardList = []")
+# 首页关注频道常访问的圈子
+response if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.fun\.follow\.often\.visit/i then response.json.jq(".data.sections = []")
+# 主页关注页面圈子新横幅
+response if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.circle\.myself\.banner\/1\.0/i then response.json.jq(".data.bannerList = []")
+# 主页关注页面圈子常访问
+response if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.circle\.visited\/1\.0/i then response.json.jq(".data.visitedCircleList = []")
+# —— 菜鸟裹裹｜原作者 奶思/fmz200
+# 首页 好物推荐,商品推广,底部标签页,快递详情页,问卷调查,主页图标
+request if ${url} ~= /^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.adkeyword\.get\.cn/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.cncommunity\.my\.station\.query\.cn/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.(batch\.show\.v2|index)\.cn/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.nbopen\.miniapp\.recommend\.cpc\.cn/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.nbmensa\.research\.researchservice\.(acquire|event|close)\.cn/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.nbpresentation\.(homepage\.merge|tabbar\.marketing)\.get\.cn/i then reject_dict(200)
+# 发现页 数字角标 裹裹券
+request if ${url} ~= /^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.com\.cainiao\.cnactivitycenter/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.com\.cainiao\.cncreditmarket\.hit\.getactivityhit\.cn/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.com\.cainiao\.longquan\.place\.getpageresourcecontent\.cn/i then reject_dict(200)
+# 支付宝-菜鸟
+request if ${url} ~= /^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads/i then reject(404)
+# —— 顺丰｜原作者 奶思/fmz200 整理（原 ZenmoFeiShi）
+# APP净化 感谢【怎么肥事】分享
+request if ${url} ~= /^https?:\/\/ucmp\.sf-express\.com\/proxy\/esgcempcore\/memberGoods\/pointMallService\/goodsList/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/ccsp-egmas\.sf-express\.com\/cx-app-video\/video\/app\/video\/labelClusterList/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/ccsp-egmas\.sf-express\.com\/cx-app-base\/base\/app\/ad\/queryInfoFlow/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/ccsp-egmas\.sf-express\.com\/cx-app-base\/base\/app\/bms\/queryRecommend/i then reject_dict(200)
+# —— 滴滴出行｜原作者 奶思/fmz200
+request if ${url} ~= /^https?:\/\/hd\.xiaojukeji\.com\/d/i then reject_dict(200)
+# —— 微信公众号｜原作者 奶思/fmz200
+# 公众号文章下方广告
+response if ${url} ~= /^https?:\/\/mp\.weixin\.qq\.com\/mp\/getappmsgad/i then response.body.replace(/advertisement/, "fmz200")
+# 公众号去除商品推广
+request if ${url} ~= /^https?:\/\/mp\.weixin\.qq\.com\/mp\/cps_product_info\?action/i then reject_dict(200)
+# —— 微博/轻享版｜原作者 Hey-sayiwanna
+# v25：任务中心整个封掉：网页回空白页，任务 / 签到 / 积分接口回空 JSON
+^https?:\/\/m\.weibo\.cn\/c\/checkin(?:\?|#|$) reject-200
+^https?:\/\/m\.weibo\.cn\/c\/checkin\/ reject-dict
+
+# 明文 HTTPDNS 直接断开连接
+^http:\/\/(?:[0-9]+\.){3}[0-9]+(?:\/v?\d+)?\/(?:sign_)?(?:(?:d|ss)[46]?|resolve)\?appkey= reject
+
+# SDK 动态资源包、信息流广告拉取、评论弹幕、搜索框滚动热词轮询与轻享版摇一摇广告决策 0ms 本地回空 JSON
+^https?:\/\/sdkmonitor\.biz\.weibo\.com\/common-resource(?:\?|$) reject-dict
+^https?:\/\/m?api\.weibo\.c(?:n|om)\/2\/(?:ad\/[\w\/]*|comments\/bullet_screens|statuses\/(?:container_positive|push_info|friends\/bubble)|ug\/(?:checkin\/(?:list|stream)|read\/redpacket\/config)|push\/(?:daily|info)|!\/multimedia\/video\/red_package\/[\w\/]*|video\/(?:redpacket|tiny_video_info_show)|photo\/info|vote\/get_vote_detail|account\/recommend_interesttags|profile\/recommend_popuser)(?:\?|$) reject-dict
+^https?:\/\/m?api\.weibo\.c(?:n|om)\/2\/(?:!\/chaohua\/discovery\/home_bottom\/switch|!\/huati\/(?:discovery_home_bottom_getdotinfo|mobile_discovery_searchchange)|!\/wbox\/\w+\/(?:home_bottom_modal|home_bottom_toast|interest_category)|!\/(?:search\/finder_nav_polling|sug\/list\/finderchange|was\/finder\/searchbarchange)|search\/finder_nav_polling|hot\/hours_spotlight|!\/mi\/api\/sap)(?:\?|$) reject-dict
+^https?:\/\/tqt\.weibo\.cn\/(?:api\/fortune\/decisionMaker|data\/collect\.php|sdk\/v\d+\/conf) reject-dict
+^https?:\/\/sdkapp\.uve\.weibo\.com\/interface\/sdk\/(?:get-lbs-cell-info\.php|sdkconfig\.php) reject-dict
+# —— 京东/京东外卖｜原作者 Hey-sayiwanna
+# 剥离京东 16.2+ 网关响应加密协商头与字典压缩头，确保服务端返回标准明文 JSON
+^https?:\/\/(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/ header-del j-e-c J-E-C j-e-h J-E-H available-dictionary Available-Dictionary
+
+# 刷视频赚现金活动页、消息页靠左透明占位图、底栏最高减15动效角标与购物车砸金蛋挂件本地秒回
+^https?:\/\/pro\.m\.jd\.com\/mall\/active\/3LdUeBmbQLYm1FK7rnv7E2tLuNLS\/ reject-200
+^https?:\/\/storage\.360buyimg\.com\/jdpure\/blank\.png reject-img
+^https?:\/\/storage\.jd\.com\/appcms\/\d+homeLabel\w*\.json reject-dict
+^https?:\/\/storage\.360buyimg\.com\/appcartsoa\/(?:client\/cart_egg_entry|datataro)\.json reject-dict
+
+# 商品曝光、广告点击计数与高频监控日志上报本地回空 JSON，省电防重试
+^https?:\/\/sh\.jd\.com\/j\/ reject-dict
+^https?:\/\/ccc-x\.jd\.com\/dsp\/ reject-dict
+^https?:\/\/(?:mars\.jd\.com\/log\/|uranus\.jd\.com\/log\/|saturn\.jd\.com\/log\/|perf(?:-lite)?\.m\.jd\.com\/app_monitor\/|ex\.m\.jd\.com\/exception_monitor\/|cactus\.jd\.com\/behavior_report|h5speed\.m\.jd\.com\/(?:v\d+|event)\/|cltm\.jd\.com\/event\/|anti-sdk-report\.m\.jd\.com\/|dsap\.jd\.com\/api\/v\d+\/websdk\/report|mllog\.jd\.com\/|policy\.jd\.com\/m\/log\/|sgm-w\.jd\.com\/h5|talos-transfer\.jd\.com\/upload) reject-dict
+# —— 拼多多｜原作者 Hey-sayiwanna
+# 明文 HTTPDNS、/d5 与 /ngrtt/ 在 Rewrite 层直接断开连接（防 404 状态码引发高频重试）
+^http:\/\/(?:[0-9]+\.){3}[0-9]+(?::[0-9]+)?\/d[0-9]+(?:\?|$) reject
+^http:\/\/\[[0-9a-fA-F:]+\](?::[0-9]+)?\/d[0-9]+(?:\?|$) reject
+^http:\/\/(?:114\.110\.9[67]\.[0-9]+|101\.35\.204\.35|101\.35\.212\.35|81\.69\.130\.131|81\.69\.130\.121|121\.5\.84\.85)(?::[0-9]+)?\/ reject
+^http:\/\/(?:(?:[0-9]+\.){3}[0-9]+|\[[0-9a-fA-F:]+\]|xg\.(?:pinduoduo|yangkeduo)\.com)(?::[0-9]+)?\/ngrtt\/ reject
+
+# 开屏广告、网页浮层弹窗、搜索热词推广、聊天页与个人中心/订单/收藏底部推荐瀑布流、商品页弹窗横幅 0ms 本地回空 JSON
+^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/api\/cappuccino\/splash(?:\?|$) reject-dict
+^https?:\/\/m\.pinduoduo\.net\/(?:vlayer_tab_popup\.html|mhu_lucky_prefetch\.json) reject-dict
+^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/(?:search_hotquery|api\/(?:zaire_biz\/chat\/resource\/get_list_data|caterham\/v\d+\/query\/(?:new_chat_group|personal|my_order_group|order_express_group|order_detail_group|likes)(?:_elder)?|aristotle\/(?:unrated_order_for_unreceived_tab|query_order_list_tabs_element)|engels\/(?:reviews\/require\/append|wait\/receive\/review)|brand-olay\/goods_detail\/bybt_guide|oak\/integration\/render\/banner_popup|goods_detail_lego_pages\/get_config\/banner_popup|buffon\/nasus\/recommend|alexa\/goods\/back_up|phantom\/gbdbpdv\/extra|manufacturer\/cross\/shortcut\/list|tyrion\/arec_list|dunkirk\/liveactivity\/push\/create\/url\/report))(?:\?|$) reject-dict
+# —— 网易云音乐（仅规则/本地响应，脚本已剔）｜原作者 奶思/fmz200
+request if ${url} ~= /^https?:\/\/(ipv4|interface\d?)\.music\.163.com\/x?e?api\/ad/i then reject_dict(200)
+# 今日运势 商城 Beat专区 音乐收藏家 | type:ACTIVITY | 低至5.2折
+request if ${url} ~= /^https?:\/\/interface\d?\.music\.163\.com\/(x|w)?e?api\/(side-bar\/mini-program\/music-service\/account|delivery\/(batch-deliver|deliver)|moment\/tab\/info\/get|yunbei\/account\/entrance\/get)/i then reject_dict(200)
+# 播放页歌名下方∶乐迷团｜关注｜播放页提示｜音乐应用红点｜播放提示?
+request if ${url} ~= /^https?:\/\/interface\d?\.music\.163\.com\/eapi\/(resource\/comments?\/musiciansaid|community\/friends\/fans-group\/artist\/group\/get|user\/sub\/artist|music\/songshare\/text\/recommend\/get|mine\/applet\/redpoint|resniche\/position\/play\/new\/get)/i then reject_dict(200)
+# 搜索页热搜卡片｜猜你喜欢｜我的应用下方提醒
+request if ${url} ~= /^https?:\/\/interface\d?\.music\.163.com\/w?e?api\/(search\/(chart|default|rcmd\/keyword|specialkeyword)|resource-exposure\/|activity\/bonus\/playpage\/time\/query)/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/interface\d?\.music\.163.com\/eapi\/(mlivestream\/entrance\/playpage|link\/(position\/show\/strategy|scene\/show)|ios\/version|v\d\/content\/exposure\/comment\/banner)/i then reject_dict(200)
+# —— 淘宝闪购（饿了么）｜原作者 Hey-sayiwanna
+# 配置下发每次拿完整内容（不让服务器回 304），脚本才能净化
+^https?:\/\/alsc-config\.ele\.me\/api\/config\/app\/route header-del if-none-match If-None-Match
+^https?:\/\/ele-jarvis\.oss-cn-shanghai\.aliyuncs\.com\/jarvis-config\/client\/eleme\/expired-exp-config\.json header-del if-none-match If-None-Match if-modified-since If-Modified-Since
+# 开屏图与开屏视频
+^https?:\/\/elemecdn\.com\/.+\/sitemap reject
+^https?:\/\/fuss10\.elemecdn\.com\/.+\/w\/(?:640|750|1080|1125|1170|1179|1206|1290)\/h\/\d{3,4} reject
+^https?:\/\/(?:nr-op|cube)\.elemecdn\.com\/[\w\/-]+\.(?:jpeg|jpg|png)\?x-oss-process=image\/resize,m_fill,w_(?:1\d{3}|6\d{2}|750),h_(?:1[2-9]\d{2}|2\d{3}|8\d{2})(?:\/|\/format,webp\/|$) reject
+^https?:\/\/cube\.elemecdn\.com\/\w\/\w{2}\/\w+mp4\.mp4\? reject
+# 无内容的本地应答（开屏视频回空图、弹窗模板回空 JSON）
+^https?:\/\/fuss10\.elemecdn\.com\/.+?\.mp4(?:\?|$) reject-img
+^https?:\/\/poplayer\.template\.alibaba\.com\/.+\.json(?:\?|$) reject-dict
+^https?:\/\/(?:[\w-]+\.)?app-monitor\.ele\.me\/ reject-dict
+# —— 天猫｜原作者 杏九 xingjiu29
+^http:\/\/(?:amdc\.(?:m|wapa)\.taobao\.com|\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?)\/amdc\/mobileDispatch\?.*appkey=12615387 header-replace Accept-Encoding gzip
+^http:\/\/(?:amdc\.(?:m|wapa)\.taobao\.com|\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?)\/amdc\/mobileDispatch\?.*appkey=12615387 header-del available-dictionary Available-Dictionary x-zstd X-Zstd
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.(?:tmall\.(?:infinity\.gateway\.execute|recommend\.trade\.rec\.feeds)|tmallx\.search\.(?:placeholder|searchsign|hq|hotsalelist4xservice)|fc\.(?:resource\.(?:tacdata|data|float\.protocol)\.get|touch\.msgbox(?:frontfacade\.querymodulesconfig|\.topcard\.get)))\/ header-replace Accept-Encoding gzip
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.(?:tmall\.(?:infinity\.gateway\.execute|recommend\.trade\.rec\.feeds)|tmallx\.search\.(?:placeholder|searchsign|hq|hotsalelist4xservice)|fc\.(?:resource\.(?:tacdata|data|float\.protocol)\.get|touch\.msgbox(?:frontfacade\.querymodulesconfig|\.topcard\.get)))\/ header-del available-dictionary Available-Dictionary x-zstd X-Zstd
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.tmall\.rpm\.splash\.query\/ reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.tmall\.fc\.resource\.fatigue\.expose\/ reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.alibaba\.tmall\.app\.ad\.event\.report\/ reject-dict
+# —— 大众点评｜原作者 杏九 xingjiu29
+request if ${url} ~= /^https?:\/\/mapi\.dianping\.com\/mapi\/operating\/loadsplashconfig\.bin/i then reject(404)
+# —— 山姆｜原作者 杏九 xingjiu29
+^https?:\/\/api-sams\.walmartmobile\.cn\/ header-replace Accept-Encoding gzip
+^https?:\/\/api-sams\.walmartmobile\.cn\/ header-del available-dictionary Available-Dictionary x-zstd X-Zstd
+^https?:\/\/api-sams\.walmartmobile\.cn\/api\/v\d+\/sams\/goods-sr-portal\/cartRecommend reject-dict
+# —— 大麦｜原作者 杏九 xingjiu29
+^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/ header-replace Accept-Encoding gzip
+^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/ header-del available-dictionary Available-Dictionary x-zstd X-Zstd
+# —— 盒马｜原作者 杏九 xingjiu29
+^https?:\/\/acs-m\.freshippo\.com\/ header-replace Accept-Encoding gzip
+^https?:\/\/acs-m\.freshippo\.com\/ header-del available-dictionary Available-Dictionary x-zstd X-Zstd
+# —— 飞猪｜原作者 杏九 xingjiu29
+request if ${url} ~= /mtop\.fliggy\.crm\.pageresources/ then reject_dict(200)
+request if ${url} ~= /mtop\.fliggy\.crm\.popresource/ then reject_dict(200)
+request if ${url} ~= /mtop\.fliggy\.crm\.screen\.predict/ then reject_dict(200)
+request if ${url} ~= /mtop\.trip\.my\.recommendcard/ then reject_dict(200)
+request if ${url} ~= /mtop\.fliggy\.tripzoo\.newcrowd\.couponlist/ then reject_dict(200)
+request if ${url} ~= /mtop\.trip\.marketing\.section/ then reject_dict(200)
+request if ${url} ~= /mtop\.trip\.hotel\.bnbguessyoulikev2/ then reject_dict(200)
+request if ${url} ~= /mtop\.trip\.hotel\.guess\.recommend/ then reject_dict(200)
+request if ${url} ~= /mtop\.trip\.hotel\.homerecommend/ then reject_dict(200)
+request if ${url} ~= /mtop\.trip\.hotel\.hotelhome/ then reject_dict(200)
+request if ${url} ~= /mtop\.trip\.train\.coupon/ then reject_dict(200)
+request if ${url} ~= /mtop\.trip\.train\.queryrecommendroute/ then reject_dict(200)
+request if ${url} ~= /mtop\.fliggy\.recommend\.common\.guess\.tab\.feeds/ then reject_dict(200)
+request if ${url} ~= /mtop\.trip\.tfsug\.home\.topbanner/ then reject_dict(200)
+request if ${url} ~= /mtop\.trip\.traffic\.prefetchresource/ then reject_dict(200)
+request if ${url} ~= /mtop\.trip\.train\.homepage/ then reject_dict(200)
+request if ${url} ~= /mtop\.trip\.tfsug\.sug\.list/ then reject_dict(200)
+request if ${url} ~= /mtop\.trip\.cheap\.flight\.suggest/ then reject_dict(200)
+request if ${url} ~= /mtop\.trip\.train\.searchranklist/ then reject_dict(200)
+request if ${url} ~= /mtop\.trip\.bus\.bushomepage/ then reject_dict(200)
+request if ${url} ~= /mtop\.trip\.tfsug\.home/ then reject_dict(200)
+request if ${url} ~= /mtop\.trip\.traffic\.homepage\.gateway/ then reject_dict(200)
+request if ${url} ~= /mtop\.trip\.ftaxi\.promotion\.cards\.suggest/ then reject_dict(200)
+request if ${url} ~= /mtop\.trip\.hotel\.recommend/ then reject_dict(200)
 
 [Script]
 # —— Bilibili 去广告（开屏/推荐/动态/播放页/直播）｜原作者 kokoryh（Sparkle）
@@ -168,6 +1174,218 @@ http-response ^https?:\/\/(tiebac|c\.tieba)\.baidu\.com\/(c\/(s\/sync|f\/(ad\/ge
 http-response ^https?:\/\/(tiebac|c\.tieba)\.baidu\.com\/c\/(b\/ad\/adBid|f\/(frs\/(page|threadlist|generalTabList)|ad\/getFeedAd|pb\/page|excellent\/personalized))\?cmd script-path=https://cdn.jsdelivr.net/gh/app2smile/rules@master/js/tieba-proto.js, requires-body=true, binary-body-mode=true, timeout=10, tag=贴吧proto
 http-response ^https:\/\/(news\.ssp\.qq\.com\/app|r\.inews\.qq\.com\/(get(QQNewsUnreadList|TagFeedList)|gw\/page\/(channel_feed|event_detail)|news_feed\/hot_module_list)) script-path=https://cdn.jsdelivr.net/gh/app2smile/rules@master/js/qq-news.js, requires-body=true, timeout=10, tag=腾讯新闻json
 http-response ^http:\/\/app02\.vgtime\.com:8080\/vgtime-app\/api\/v2\/init\/ad\.json script-path=https://cdn.jsdelivr.net/gh/app2smile/rules@master/js/vgtime.js, requires-body=true, timeout=10, tag=vgTime
+# —— 淘宝｜原作者 杏九 xingjiu29
+http-request ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.relationrecommend\.newfacerecommend\.recommend\/ script-path=https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.js, requires-body=true, timeout=5, tag=淘宝非首页推荐流0ms拦截
+http-response ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.(?:taobao\.wireless\.home\.(?:newface\.(?:awesome|stream)\.(?:get|newget)|awesome\.(?:get|recommend|homepage\.recommend|update)|refresh)|relationrecommend\.newfacerecommend\.recommend)\/ script-path=https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.js, requires-body=true, timeout=30, argument=[{hide_home_icon_bar},{tab_hide_shangou},{tab_hide_guobu},{tab_hide_double12},{tab_hide_fliggy},{tab_hide_chuanda},{tab_hide_jujia},{tab_hide_meishi},{tab_hide_shuma},{tab_hide_xinpin},{tab_hide_yundong},{tab_hide_meizhuang},{tab_hide_huwai},{tab_hide_muying},{tab_hide_qiche},{tab_hide_yuanchandi},{tab_hide_shepin},{tab_hide_chaowan},{mine_hide_coupon_card}], tag=淘宝首页精简
+http-response ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.taobao\.(?:reborn\.mclaren(?:\.(?:async|stream|pageback\.stream))?|mclaren\.menue\.(?:get|general\.view)|volvo\.mytaobao)\/ script-path=https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.js, requires-body=true, timeout=10, argument=[{hide_home_icon_bar},{tab_hide_shangou},{tab_hide_guobu},{tab_hide_double12},{tab_hide_fliggy},{tab_hide_chuanda},{tab_hide_jujia},{tab_hide_meishi},{tab_hide_shuma},{tab_hide_xinpin},{tab_hide_yundong},{tab_hide_meizhuang},{tab_hide_huwai},{tab_hide_muying},{tab_hide_qiche},{tab_hide_yuanchandi},{tab_hide_shepin},{tab_hide_chaowan},{mine_hide_coupon_card}], tag=我的淘宝精简
+http-response ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.(?:trade\.(?:query|update)\.bag|relationrecommend\.wirelessrecommend\.recommend\/(?:1|2)\.0|taobao\.detail\.data\.get|taobao\.newbuy\.data\.(?:adjust|build)|trade\.order\.build|taobao\.bentley\.plugin\.account\.batch|taobao\.wireless\.amp\.imba\.sync\.rebase|taobao\.alimp\.bentley\.msg\.deliver|taobao\.shot\.resources\.load)\/ script-path=https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.js, requires-body=true, timeout=15, tag=淘宝搜索与购物车精简
+http-response ^https?:\/\/waimai-guide\.ele\.me\/gw\/mtop\.alsc\.(?:eleme\.miniapp\.(?:collection\.)?homepagev1(?:\.meishi)?|channel\.eat\.homepagev1|card\.carddatarecallfacade|newretail\.drug\.channelv1(?:\.collection)?)\/ script-path=https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.js, requires-body=true, timeout=15, tag=淘宝闪购精简
+http-response ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.guge\.guangguang\.redpoint\/ script-path=https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/TaobaoBadge.js, requires-body=true, binary-body-mode=false, timeout=10, tag=淘宝视频角标
+http-response ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.taobao\.wireless\.home\.(?:newface\.(?:awesome|stream)\.(?:get|newget)|awesome\.(?:get|recommend|homepage\.recommend|update)|refresh)\/ script-path=https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/TaobaoGlobal.js, requires-body=true, binary-body-mode=false, timeout=10, tag=全球首页修剪
+http-response ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.taobao\.(?:reborn\.mclaren(?:\.(?:async|stream|pageback\.stream))?|mclaren\.menue\.(?:get|general\.view)|volvo\.mytaobao)\/ script-path=https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/TaobaoGlobal.js, requires-body=true, binary-body-mode=false, timeout=10, tag=全球我的淘宝修剪
+# —— 高德地图｜原作者 Hey-sayiwanna
+# 开屏广告：固定回「没有开屏」（脚本在请求阶段直接回应，不经过高德服务器）
+http-request ^https?:\/\/m5\.amap\.com\/ws\/valueadded\/alimama\/splash_screen script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v6.js, requires-body=false, timeout=5, tag=高德开屏秒空
+http-response ^https?:\/\/ai\.amap\.com\/v1\/ai_rec\/home_qs(?:\?|$) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v6.js, requires-body=true, timeout=10, tag=高德首页卡片净化
+http-response ^https?:\/\/m5(?:-zb)?\.amap\.com\/ws\/(?:promotion-web\/resource(?:\/home)?|boss\/car\/order\/content_info|shield\/dsp\/profile\/index\/nodefaasv3|faas\/amap-navigation\/main-page-(?:aiqs|assets))(?:\?|$) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v6.js, requires-body=true, timeout=10, tag=高德打车页我的页首页图层净化
+# —— 百度地图｜原作者 奶思/fmz200
+response if ${url} ~= /^https?:\/\/newclient\.map\.baidu\.com\/client\/phpui2\/\?qt=ads/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/baidumap.js") with enable=${bdduditu_enable}, tag="百度地图广告", timeout=60, requires_body=true
+# —— 爱奇艺｜原作者 奶思/fmz200
+# 首页信息流广告
+response if ${url} ~= /^https?:\/\/[\d\.]+\/3f1\/cards\.iqiyi\.com\/(views_home\/3\.0\/qy_home|waterfall\/3\.0\/feed)\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${aiqiyi_enable}, tag="爱奇艺首页信息流广告", timeout=60, requires_body=true
+response if ${url} ~= /^https?:\/\/access\.if\.iqiyi\.com\/3f1\/cards\.iqiyi\.com\/(views_category\/3\.0\/category_home|views_home\/3\.0\/qy_home|waterfall\/3\.0\/feed)\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${aiqiyi_enable}, tag="爱奇艺首页信息流广告2", timeout=60, requires_body=true
+response if ${url} ~= /^https?:\/\/cards\.iqiyi\.com\/views_category\/3\.0\/(category_home|categorylib_content|film_hybrid)\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${aiqiyi_enable}, tag="爱奇艺首页信息流广告3", timeout=60, requires_body=true
+response if ${url} ~= /^https?:\/\/cards\.iqiyi\.com\/(views_home\/3\.0\/qy_home|waterfall\/3\.0\/feed)\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${aiqiyi_enable}, tag="爱奇艺首页信息流广告4", timeout=60, requires_body=true
+# 播放详情页
+response if ${url} ~= /^https?:\/\/cards\.iqiyi\.com\/views_plt\/3\.0\/player_tabs_v2\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${aiqiyi_enable}, tag="爱奇艺播放详情页广告", timeout=60, requires_body=true
+# 搜索页列表
+response if ${url} ~= /^https?:\/\/cards\.iqiyi\.com\/views_search\/3\.0\/(hot_query_)?search\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${aiqiyi_enable}, tag="爱奇艺搜索页列表广告", timeout=60, requires_body=true
+# 评论区
+response if ${url} ~= /^https?:\/\/comment-card\.iqiyi\.com\/views_comment\/3\.0\/long_video_comments\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${aiqiyi_enable}, tag="爱奇艺评论区", timeout=60, requires_body=true
+# 我的页面菜单
+response if ${url} ~= /^https?:\/\/iface2\.iqiyi\.com\/aggregate\/3\.0\/getMyMenus\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${aiqiyi_enable}, tag="爱奇艺我的页面菜单", timeout=60, requires_body=true
+# 首页左上角天气
+response if ${url} ~= /^https?:\/\/iface2\.iqiyi\.com\/control\/3\.0\/init_proxy\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${aiqiyi_enable}, tag="爱奇艺首页左上角天气", timeout=60, requires_body=true
+# 通用控制,各tab页二楼
+response if ${url} ~= /^https?:\/\/iface2\.iqiyi\.com\/fusion\/3\.0\/common_switch\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${aiqiyi_enable}, tag="爱奇艺通用控制", timeout=60, requires_body=true
+# 底部tab、顶部tab
+response if ${url} ~= /^https?:\/\/iface2\.iqiyi\.com\/views\/3\.0\/(bottom_theme|home_top_menu)\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${aiqiyi_enable}, tag="爱奇艺底部tab、顶部tab", timeout=60, requires_body=true
+# 搜索框填充词
+response if ${url} ~= /^https?:\/\/search\.video\.iqiyi\.com\/q\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${aiqiyi_enable}, tag="爱奇艺搜索框填充词", timeout=60, requires_body=true
+# 开屏广告,播放广告
+response if ${url} ~= /^https?:\/\/(kjp|t7z)\.cupid\.iqiyi\.com\/mixer\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${aiqiyi_enable}, tag="爱奇艺开屏广告", timeout=60, requires_body=true
+# —— 优酷｜原作者 奶思/fmz200
+# 播放详情页,首页信息流,顶部tab,我的页面,评论区
+response if ${url} ~= /^https?:\/\/acs\.youku\.com\/gw\/mtop\.youku\.columbus\.(gateway\.new\.execute|home\.feed|home\.query|uc\.query|ycp\.query)/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${yzku_enable}, tag="优酷", timeout=60, requires_body=true
+# 底部tab
+response if ${url} ~= /^https?:\/\/acs\.youku\.com\/gw\/mtop\.youku\.haidai\.lantern\.appconfig\.get/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${yzku_enable}, tag="优酷底部tab", timeout=60, requires_body=true
+# 青少年模式弹窗
+response if ${url} ~= /^https?:\/\/acs\.youku\.com\/gw\/mtop\.youku\.huluwa\.dispatcher\.youthmode\.config2/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${yzku_enable}, tag="优酷青少年模式弹窗", timeout=60, requires_body=true
+# 搜索列表
+response if ${url} ~= /^https?:\/\/acs\.youku\.com\/gw\/mtop\.youku\.soku\.yksearch/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${yzku_enable}, tag="优酷搜索列表", timeout=60, requires_body=true
+# 热剧弹窗
+response if ${url} ~= /^https?:\/\/push\.m\.youku\.com\/collect-api\/get_push_interval_config_wx\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${yzku_enable}, tag="优酷热剧弹窗", timeout=60, requires_body=true
+# 开屏广告
+response if ${url} ~= /^https?:\/\/un-acs\.youku\.com\/gw\/mtop\.youku\.play\.ups\.appinfo\.get/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${yzku_enable}, tag="优酷开屏广告", timeout=60, requires_body=true
+# —— 芒果TV｜原作者 奶思/fmz200
+# 我的页面
+response if ${url} ~= /^https?:\/\/me\.bz\.mgtv\.com\/v3\/module\/list\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${mhgotv_enable}, tag="芒果TV我的页面", timeout=60, requires_body=true
+# 首页信息流,顶部tab
+response if ${url} ~= /^https?:\/\/mob-st\.bz\.mgtv\.com\/odin\/c1\/channel\/index\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${mhgotv_enable}, tag="芒果TV首页信息流", timeout=60, requires_body=true
+response if ${url} ~= /^https?:\/\/dc2?\.bz\.mgtv\.com\/dynamic\/v1\/channel\/(index|vrsList)\/\w/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${mhgotv_enable}, tag="芒果TV", timeout=60, requires_body=true
+# 底部tab
+response if ${url} ~= /^https?:\/\/mobile\.api\.mgtv\.com\/mobile\/config\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${mhgotv_enable}, tag="芒果TV底部tab", timeout=60, requires_body=true
+# 播放详情页
+response if ${url} ~= /^https?:\/\/mobile\.api\.mgtv\.com\/v10\/video\/info\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${mhgotv_enable}, tag="芒果TV播放详情页", timeout=60, requires_body=true
+response if ${url} ~= /^https?:\/\/mobile-thor\.api\.mgtv\.com\/v1\/vod\/info\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${mhgotv_enable}, tag="芒果TV播放详情页2", timeout=60, requires_body=true
+# 搜索框填充词
+response if ${url} ~= /^https?:\/\/mobileso\.bz\.mgtv\.com\/mobile\/recommend\/v2\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${mhgotv_enable}, tag="芒果TV搜索框填充词", timeout=60, requires_body=true
+# —— 小红书｜原作者 奶思/fmz200
+# 搜索页
+response if ${url} ~= /^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/search\/(banner|hot)_list/i then script("https://github.com/fmz200/wool_scripts/raw/main/Scripts/xiaohongshu/xiaohongshu.js") with enable=${xhs_enable}, tag="小红书搜索页", timeout=60, requires_body=true
+response if ${url} ~= /^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/search\/(hint|trending)\?/i then script("https://github.com/fmz200/wool_scripts/raw/main/Scripts/xiaohongshu/xiaohongshu.js") with enable=${xhs_enable}, tag="小红书搜索页2", timeout=60, requires_body=true
+response if ${url} ~= /^https?:\/\/(so|edith)\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/search\/notes\?/i then script("https://github.com/fmz200/wool_scripts/raw/main/Scripts/xiaohongshu/xiaohongshu.js") with enable=${xhs_enable}, tag="小红书搜索页3", timeout=60, requires_body=true
+# 开屏广告
+response if ${url} ~= /^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/system_service\/config\?/i then script("https://github.com/fmz200/wool_scripts/raw/main/Scripts/xiaohongshu/xiaohongshu.js") with enable=${xhs_enable}, tag="小红书开屏广告", timeout=60, requires_body=true
+response if ${url} ~= /^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/system_service\/splash_config/i then script("https://github.com/fmz200/wool_scripts/raw/main/Scripts/xiaohongshu/xiaohongshu.js") with enable=${xhs_enable}, tag="小红书开屏广告2", timeout=60, requires_body=true
+# 详情页,小部件
+response if ${url} ~= /^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/note\/widgets/i then script("https://github.com/fmz200/wool_scripts/raw/main/Scripts/xiaohongshu/xiaohongshu.js") with enable=${xhs_enable}, tag="小红书详情页", timeout=60, requires_body=true
+response if ${url} ~= /^https?:\/\/(edith|rec|www)\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/(followfeed|homefeed)\?/i then script("https://github.com/fmz200/wool_scripts/raw/main/Scripts/xiaohongshu/xiaohongshu.js") with enable=${xhs_enable}, tag="小红书信息流广告", timeout=60, requires_body=true
+# —— 闲鱼｜原作者 奶思/fmz200（信息流脚本原作者 ishowshu）
+# 商品信息流广告
+response if ${url} ~= /^https:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlehome\.home\.nextfresh\//i then script("https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js") with tag="商品信息流广告", requires_body=true
+# 定位地区页面的信息流广告
+response if ${url} ~= /^https:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.home\//i then script("https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js") with tag="定位地区页面的信息流广告", requires_body=true
+# 个人主页
+response if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.idle\.user\.page\.my\.adapter\//i then script("https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js") with tag="个人主页", requires_body=true
+# 首页顶部频道菜单
+response if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlehome\.home\.circle\.list\/1\.0/i then script("https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js") with tag="首页顶部频道菜单", requires_body=true
+# 商品详情页周边推荐
+response if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.nearby\.itemdetail\.enter\/1\.0/i then script("https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js") with tag="商品详情页周边推荐", requires_body=true
+# 搜索结果信息流广告
+response if ${url} ~= /^https:\/\/g-acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\//i then script("https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js") with tag="搜索结果信息流广告", requires_body=true
+# 同城页横幅广告
+response if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.flow\.plat\.section/i then script("https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js") with tag="同城页横幅广告", requires_body=true
+# —— 12306｜原作者 奶思/fmz200 整理（脚本原作者 kokoryh）
+request if ${url} ~= /^https?:\/\/ad\.12306\.cn\/ad\/ser\/getAdList/i then script("https://raw.githubusercontent.com/kokoryh/Script/master/js/12306.js") with enable=${12306_enable}, tag="12306", timeout=60, requires_body=true
+# —— 菜鸟裹裹｜原作者 奶思/fmz200
+response if ${url} ~= /^https?:\/\/amdc\.m\.taobao\.com\/amdc\/mobileDispatch$/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/header.js") with enable=${cdnngogo_enable}, tag="菜鸟裹裹", timeout=60
+response if ${url} ~= /^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.m?show\.cn/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cainiao/cainiao.js") with enable=${cdnngogo_enable}, tag="菜鸟裹裹2", timeout=60, requires_body=true
+response if ${url} ~= /^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.nbpresentation\.(pickup\.empty\.page|protocol\.homepage)\.get\.cn/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cainiao/cainiao.js") with enable=${cdnngogo_enable}, tag="菜鸟裹裹3", timeout=60, requires_body=true
+# 消息中心
+response if ${url} ~= /^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.nbfriend\.message\.conversation\.list\.cn/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cainiao/cainiao.js") with enable=${cdnngogo_enable}, tag="菜鸟裹裹4", timeout=60, requires_body=true
+# —— 滴滴出行｜原作者 奶思/fmz200
+response if ${url} ~= /^https?:\/\/ct\.xiaojukeji\.com\/agent\/v3\/feeds/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js") with enable=${didiiuxk_enable}, tag="滴滴出行", timeout=60, requires_body=true
+response if ${url} ~= /^https?:\/\/freight\.xiaojukeji\.com\/gateway/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js") with enable=${didiiuxk_enable}, tag="滴滴出行2", timeout=60, requires_body=true
+response if ${url} ~= /^https?:\/\/res\.xiaojukeji\.com\/resapi\/activity\/xpget/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js") with enable=${didiiuxk_enable}, tag="滴滴出行3", timeout=60, requires_body=true
+response if ${url} ~= /^https?:\/\/res\.xiaojukeji\.com\/resapi\/activity\/mget/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js") with enable=${didiiuxk_enable}, tag="滴滴出行4", timeout=60, requires_body=true
+response if ${url} ~= /^https?:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/other\/fast/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js") with enable=${didiiuxk_enable}, tag="滴滴出行5", timeout=60, requires_body=true
+#http-response ^https?:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/core script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js, requires-body=true, timeout=60, tag=滴滴出行6
+response if ${url} ~= /^https?:\/\/conf\.diditaxi\.com\.cn\/dynamic\/conf/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js") with enable=${didiiuxk_enable}, tag="滴滴出行7", timeout=60, requires_body=true
+response if ${url} ~= /^https?:\/\/common\.diditaxi\.com\.cn\/common\/v\d\/usercenter\/me/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js") with enable=${didiiuxk_enable}, tag="滴滴出行8", timeout=60, requires_body=true
+response if ${url} ~= /^https?:\/\/daijia\.kuaidadi\.com\/gateway/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js") with enable=${didiiuxk_enable}, tag="滴滴出行9", timeout=60, requires_body=true
+response if ${url} ~= /^https?:\/\/daijia\.kuaidadi\.com:443\/gateway/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js") with enable=${didiiuxk_enable}, tag="滴滴出行10", timeout=60, requires_body=true
+# 微信小程序个人中心净化 感谢【TEXAS】分享
+response if ${url} ~= /^https?:\/\/common\.diditaxi\.com\.cn\/common\/v5/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js") with enable=${didiiuxk_enable}, tag="微信小程序个人中心净化", timeout=60, requires_body=true
+# —— 微博/轻享版｜原作者 Hey-sayiwanna
+# 一、AI 智搜预载、左上角超话抽屉、关注流直播横栏、点赞领金币激励任务、轻享版开屏/搜索推广与实时开屏跳过：请求阶段本地 0ms 秒回（与 Surge 版 Map Local 一致）
+http-request ^https?:\/\/ai\.s\.weibo\.com\/api\/chat\/pm\/preload\.json script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Weibo/WeiboPure.v28.js, requires-body=false, timeout=5, tag=微博智搜预载秒空
+http-request ^https?:\/\/m?api\.weibo\.c(?:n|om)\/2\/(?:direct_messages\/ai_may_be_ask_(?:show|generate)(?:\?|$)|statuses\/container_timeline_topic\?(?:.*&)?(?:fid|flowId|fromlog)=232590_-_left_discovery|(?:!\/)?live\/media_homelist(?:\?|$)|(?:!\/(?:task|ug)\/[\w\/]*|checkin\/(?:add|show|list|stream|popup|task|reward|info)|ug\/(?:checkin|task|gold|coin|incentive|welfare)\/[\w\/]*)(?:\?|$)) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Weibo/WeiboPure.v28.js, requires-body=false, timeout=5, tag=微博抽屉直播与任务秒空
+http-request ^https?:\/\/(?:weibointl\.api\.weibo\.c(?:n|om)\/portal\.php\?(?:.*&)?a=(?:get_coopen_ads|get_searching_info|hot_search_users|treehole)(?:&|$)|bootrealtime\.uve\.weibo\.com\/v\d+\/ad\/realtime) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Weibo/WeiboPure.v28.js, requires-body=false, timeout=5, tag=微博轻享版开屏与推广秒空
 
-[MITM]
-hostname = app.bilibili.com, grpc.biliapi.net, api.bilibili.com, api.live.bilibili.com, line3-h5-mobile-api.biligame.com, tiebac.baidu.com, c.tieba.baidu.com, api.zhihu.com, www.zhihu.com, appcloud2.zhihu.com, m-cloud.zhihu.com, zhuanlan.zhihu.com, link.zhihu.com, page-info.zhihu.com, zhstatic.zhihu.com, qidian.qpic.cn, mage.if.qidian.com, magev6.if.qidian.com, news.ssp.qq.com, r.inews.qq.com, youtubei.googleapis.com, *.googlevideo.com, api-access.pangolin-sdk-toutiao.com, is.snssdk.com, open.e.kuaishou.com, btrace.qq.com, api2.helper.qq.com, *.beacon.qq.com, mi.gdt.qq.com, lives.l.qq.com, imgcache.qq.com, mtteve.beacon.qq.com, vv.video.qq.com, qt.qq.com, 3gimg.qq.com, y.gtimg.cn, splashqqlive.gtimg.com, qzonestyle.gtimg.cn, discuz.gtimg.cn, bla.gtimg.com, mmgr.gtimg.com, bk.bingo.qq.com, az4-api.ksapisrv.com, az4-api-idc.ksapisrv.com, az2-api.ksapisrv.com, az2-api-idc.ksapisrv.com, apissl.gifshow.com, apissl.ksapisrv.com, az2-api-js.gifshow.com, az2-live.ksapisrv.com
+# 二、微博主版与双端共用核心流净化（轻享版 c=weicoabroad 自动豁免透传接口）
+http-response ^https?:\/\/m?api\.weibo\.c(?:n|om)\/2\/(?:push\/active|account\/login|users\/show|device\/get|remind\/unread_count|client\/(?:publisher_list|abserver_list|get_grayfeature|interrupt|skin)|!\/client\/light_skin|checkin\/[\w\/]*|groups\/(?:allgroups(?:\/v\d+)?|timeline)|cardlist|page|0?flowpage|flowlist|searchall|search\/(?:finder|container_discover|container_timeline)|!\/huati\/discovery_home_bottom_channels|container\/(?:asyn|get_item)|statuses\/(?:(?!.*[?&]c=weicoabroad)(?:container_detail(?=\?|$)|extend|show|longtext_show_batch)|container_detail_(?:comment|mix|forward)|container_timeline(?:_hot|_topic|_topicpage|_unread)?|unread_hot_timeline|unread_friends_timeline|unread_topic_timeline|friends\/timeline|friends_timeline|repost_timeline|video_mixtimeline)|\w{5}\/(?:statuses_unread_hot_timeline|timeline|cardlist)|comments\/(?:build_comments|mix_comments)|(?!.*[?&]c=weicoabroad)profile\/(?:me|userinfo|container_timeline|statuses\/tab|dealatt)|(?!.*[?&]c=weicoabroad)like\/set_like|friendships\/(?:create|destroy)|direct_messages\/user_list|messageflow\/notice|video\/(?:remind_info|home_channels|detail_frame|comment_half_screen|flow_video_list|flow_stream|flow_stream_cache|tiny_stream_video_list|full_screen_stream|tiny_stream_mid_detail|community_tab))(?:\?|$) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Weibo/WeiboPure.v28.js, requires-body=true, timeout=8, argument=[{hide_home_hot},{lock_hot_channels},{block_vote},{single_col_hot},{clean_comment},{profile_grid},{clean_profile},{clean_message},{clean_ai},{intl_msg_trends}], tag=微博主版与双端核心净化
+
+# 三、微博轻享版 portal.php（含极简模式 15 项本地持久化、个性图标解锁）与主版桌面图标/皮肤解锁
+http-response ^https?:\/\/(?:weibointl\.api\.weibo\.c(?:n|om)\/portal\.php\?(?:.*&)?a=(?!(?:get_coopen_ads|get_searching_info|hot_search_users|treehole|get_feedback|show|user_footprint_new|forbid_footprint)(?:&|$))\w+|new\.vip\.weibo\.cn\/(?:aj\/(?:appicon|iconstyle)\/\w+|littleskin\/preview)|dp\.im\.weibo\.cn\/entrance(?:\?|$)) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Weibo/WeiboPure.v28.js, requires-body=true, timeout=8, argument=[{hide_home_hot},{lock_hot_channels},{block_vote},{single_col_hot},{clean_comment},{profile_grid},{clean_profile},{clean_message},{clean_ai},{intl_msg_trends}], tag=微博轻享版与个性图标净化
+
+# 四、双端开屏广告预下载清理（清空本地缓存开屏订单）
+http-response ^https?:\/\/(?:bootpreload\.uve\.weibo\.com\/v\d+\/ad\/preload|sdkapp\.uve\.weibo\.com\/interface\/sdk\/sdkad\.php|wbapp\.uve\.weibo\.com\/(?:preload\/get_ad|wbapplua\/wbpullad\.lua))(?:\?|$) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Weibo/WeiboPure.v28.js, requires-body=true, timeout=8, tag=微博开屏预下载清理
+http-response ^https?:\/\/m\.weibo\.cn\/c\/(?:checkin\/ug\/v2\/signin\/signin|mecard\/cardv3) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Weibo/WeiboPure.v28.js, requires-body=true, timeout=8, tag=微博任务中心去弹窗
+# —— 京东/京东外卖｜原作者 Hey-sayiwanna
+# 一、京东「我的 → 设置 → 去广告设置」本地开关页面（保存、恢复默认都走这一条；保存的开关值在网址里，不用读请求体）
+http-request ^https?:\/\/pro\.m\.jd\.com\/jdpure\/ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v20.js, requires-body=false, timeout=10, argument=[{top_keep_tejia},{top_keep_new},{keep_wallet}], tag=京东去广告设置页
+
+# 二、广告弹窗、引导气泡、底栏轮播角标、直播红包雨气泡与搜索框推广词：请求阶段本地 0ms 直接返回（内容与 Surge 版 Map Local 完全一致）
+http-request ^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)\/client\.action\?(?:.*&)?functionId=(?:queryPagePopWindow|babelGetGuideTips|getWidgetV\d+|stationPullService|pendant|videoRedPacket|hourOrder_entrance_bubble|discoverCorner\w*|bottomNavigationCorner\w*|cornerCarousel|getBubbleInfo|searchBoxWord|cfc_traces|obtainBffGrowingInfo)(?:&|$) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v20.js, requires-body=false, timeout=8, tag=京东弹窗与角标本地秒空
+http-request ^https?:\/\/color\.jddj\.com\/client\.action\?(?:.*&)?functionId=search_recommendRanking(?:&|$) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v20.js, requires-body=false, timeout=8, tag=京东秒送搜索热榜秒空
+
+# 三、京东与京东外卖核心接口及 H5 活动页净化
+http-response ^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/(?:client\.action|api)?\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\d+|hours_feeds_page|wmHome|dp\w*|dianping\w*|uniformRecommend\w*|payFinish\w*|getPayFinish\w*|queryMessages\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|queryWechatDomainActivity_jsf|queryListAsyncInfo)(?:&|$) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v20.js, requires-body=true, timeout=10, argument=[{top_keep_tejia},{top_keep_new},{keep_wallet}], tag=京东核心页面净化
+http-response ^https?:\/\/(?:pro|h5static)\.m\.jd\.com\/mall\/active\/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs)\/ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v20.js, requires-body=true, timeout=10, argument=[{top_keep_tejia},{top_keep_new},{keep_wallet}], tag=京东活动页净化
+# —— 拼多多｜原作者 Hey-sayiwanna
+# 一、全屏弹窗层、首页底部悬浮领券条与多多视频红点轮询：请求阶段本地 0ms 秒回（内容与 Surge 版 Map Local 完全一致）
+http-request ^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/api\/(?:growth\/nagato\/app\/index\/gather(?:\?|$)|light\/live_tab\/query\/live_red_dot(?:\?|$)|(?:aquarius|flow)\/hungary\/(?:window\/)?global\/) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v13.js, requires-body=false, timeout=8, tag=拼多多弹窗与红点本地秒空
+
+# App 内「去广告设置」页面（个人中心 → 去广告设置），本地生成，不经过拼多多服务器
+http-request ^https?:\/\/(?:m\.pinduoduo\.net|mobile\.yangkeduo\.com)\/pddpure\/ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v13.js, requires-body=false, timeout=10, tag=拼多多去广告设置
+
+# 二、接管拼多多标准版与长辈版首页、底栏/顶栏、个人中心、商品详情与订单页净化
+http-response ^https?:\/\/(?:(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/(?:api\/(?:alexa\/(?:homepage\/hub(?:\/[a-z0-9_]+)?|cells\/hub\/v\d+)|philo\/personal\/hub(?:\/[a-z0-9_]+)?|oak\/integration\/render|aristotle\/order_list_v\d+|express\/post\/waybill\/red_packet\/goods_list|brand-hermes-special-api\/widget\/getall)|order\/[^?]*|search))(?:\?|$) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v13.js, requires-body=true, timeout=10, tag=拼多多核心页面净化
+# —— 腾讯视频｜原作者 Hey-sayiwanna（协议参考 ZenmoFeiShi）
+http-request ^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.21.js, requires-body=true, binary-body-mode=true, timeout=10, tag=腾讯视频请求去广告
+http-response ^https?:\/\/(?:i\.video\.qq\.com\/|iacc\.qq\.com\/|config\.ab\.qq\.com\/tab\/GetTabRemoteConfig)(?:\?.*)?$ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.21.js, requires-body=true, binary-body-mode=true, timeout=10, tag=腾讯视频二进制去广告
+# YM 补：Surge 版已有的 rdelivery 配置接口（Loon 版原文件未带，脚本同为作者 v1.21）
+http-response ^https:\/\/rdelivery\.qq\.com\/v1\/sdkconfig\/get(?:\?.*)?$ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.21.js, requires-body=true, timeout=10, tag=腾讯视频配置去广告
+# —— 淘宝闪购（饿了么）｜原作者 Hey-sayiwanna
+# 一、「我的 → 全部功能 → 去广告设置」本地设置页
+http-request ^https?:\/\/shopping\.ele\.me\/tbpure\/ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v20.js, requires-body=false, timeout=10, tag=淘宝闪购去广告设置
+# 二、开屏、弹窗、二楼、底栏动效、广告上报：请求阶段本地 0ms 秒回（内容与 Surge 版 Map Local 一致）
+http-request ^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.eleme\.bootup\.screen\.data\.get\/ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v20.js, requires-body=false, timeout=8, tag=淘宝闪购本地秒回3
+http-request ^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.eleme\.trigger\.respond(?:\.v\d+)?\/ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v20.js, requires-body=false, timeout=8, tag=淘宝闪购本地秒回4
+http-request ^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.eleme\.trigger\.opportunity\.query\/ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v20.js, requires-body=false, timeout=8, tag=淘宝闪购本地秒回5
+http-request ^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.card\.carddatarecallfacade\/.+?%22bizSource%22%3A%22app_popup%22 script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v20.js, requires-body=false, timeout=8, tag=淘宝闪购本地秒回6
+http-request ^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.eleme\.(?:secondfloor|cart\.feeds)\/ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v20.js, requires-body=false, timeout=8, tag=淘宝闪购本地秒回7
+http-request ^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.alsc\.eleme\.bottomtab\/ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v20.js, requires-body=false, timeout=8, tag=淘宝闪购本地秒回8
+http-request ^https?:\/\/(?:[\w-]+\.)?ele\.me\/gw\/mtop\.(?:o2o\.ad(?:\.(?:exposure|click)\.get)?|life\.ad\.click\.get|alsc\.kbtcdp\.ele\.(?:feedback|batchfeedback)|alsc\.notify\.marketbanneruserfeedback|alsc\.playgame\.widget\.token\.query|alsc\.eleme\.miniapp\.popup|eleme\.bulletin|taobao\.upp\.service\.gateway)\/ script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v20.js, requires-body=false, timeout=8, tag=淘宝闪购本地秒回9
+http-request ^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/mtop\.(?:o2o\.ad\.gateway\.get|alibaba\.advertisementservice\.getadv|etao\.noah\.query\/.*tao_splash|fliggy\.crm\.screen\.(?:allresource|predict)|alimama\.etao\.config\.query\/.+?etao_advertise|film\.mtopadvertiseapi\.queryadvertise|taobao\.(?:wireless\.home\.splash|cloudvideo\.video\.query)) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v20.js, requires-body=false, timeout=8, tag=淘宝闪购本地秒回10
+# 三、首页、我的、消息、配置等核心接口净化
+http-response ^https?:\/\/(?:alsc-config\.ele\.me\/api\/config\/app\/route|ele-jarvis\.oss-cn-shanghai\.aliyuncs\.com\/jarvis-config\/client\/eleme\/expired-exp-config\.json|(?:[\w-]+\.)?ele\.me\/gw\/mtop\.(?:alsc\.(?:eleme\.miniapp\.(?:collection\.)?homepagev\d+(?:\.static|\.meishi)?|eleme\.order\.detail\.(?:build|adjust|secondpage\.adjust|tb\.window)|personal\.(?:queryminecenter(?:feeds)?|collectminecenterfeeds)|homepage\.kingkong\.querykingkongs|waimai\.(?:victoria|jarvis)\.abtest\.app\.query|upp\.tbet\.send|notify\.(?:querymisthomecenterbyuserid|msgcenter(?:first|second)pageinfo))|hasee\.pizzaservice\.getresourcesdata|ele\.rights\.(?:page|component)\.recall|relationrecommend\.elemetinyapprecommend\.recommend))(?:\/|\?|$) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v20.js, requires-body=true, timeout=10, tag=淘宝闪购核心净化
+# —— 天猫｜原作者 杏九 xingjiu29
+http-response ^http:\/\/(?:amdc\.(?:m|wapa)\.taobao\.com|\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?)\/amdc\/mobileDispatch\?.*appkey=12615387 script-path=https://raw.githubusercontent.com/xingjiu29/Tmall/refs/heads/main/Tmall.js, requires-body=true, timeout=5, tag=天猫AMDC清洗
+http-request ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.(?:tmall\.(?:fc\.resource\.popplayer\.precheck|recommend\.trade\.rec\.feeds)|fc\.(?:resource\.(?:float\.protocol|data)\.get|touch\.msgbox\.topcard\.get)|tmallx\.search\.(?:searchsign|hq|hotsalelist4xservice))\/ script-path=https://raw.githubusercontent.com/xingjiu29/Tmall/refs/heads/main/Tmall.js, requires-body=true, timeout=5, argument=[{home_hide_cash_icon},{home_hide_hot_words},{home_hide_icon_bar},{home_hide_promo_cards},{tab_hide_alihealth},{tab_hide_guobu},{tab_hide_baibu},{mine_hide_coupon_card},{mine_hide_icon_bar}], tag=天猫0ms直截弹窗热搜资源与推荐流
+http-response ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.(?:tmall\.(?:infinity\.gateway\.execute|recommend\.trade\.rec\.feeds)|tmallx\.search\.(?:placeholder|searchsign|hq|hotsalelist4xservice)|fc\.(?:resource\.(?:tacdata|data|float\.protocol)\.get|touch\.msgbox(?:frontfacade\.querymodulesconfig|\.topcard\.get)))\/ script-path=https://raw.githubusercontent.com/xingjiu29/Tmall/refs/heads/main/Tmall.js, requires-body=true, timeout=15, argument=[{home_hide_cash_icon},{home_hide_hot_words},{home_hide_icon_bar},{home_hide_promo_cards},{tab_hide_alihealth},{tab_hide_guobu},{tab_hide_baibu},{mine_hide_coupon_card},{mine_hide_icon_bar}], tag=天猫精简
+# —— 大众点评｜原作者 杏九 xingjiu29
+http-response ^https?:\/\/mapi\.dianping\.com\/mapi\/dphomepage\/homeframe\.bin script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping-Home.js, requires-body=true, binary-body-mode=true, argument=[{hide_tab_city},{hide_tab_hottopic},{hide_tab_nearby},{hide_tab_follow}], tag=点评-去首页签到入口与顶部频道开关
+http-response ^https?:\/\/mapi\.dianping\.com\/mapi\/dphomepage\/indexmodules\.bin script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping-Home.js, requires-body=true, binary-body-mode=true, tag=点评-去点评榜单免费试
+http-response ^https?:\/\/mapi\.dianping\.com\/mapi\/dphomepage\/operationcomponents\.bin script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping-Home.js, requires-body=true, binary-body-mode=true, tag=点评-去首页侧边栏
+http-response ^https?:\/\/mapi\.dianping\.com\/mapi\/mytabfeedpromotev2\.bin script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping-Home.js, requires-body=true, binary-body-mode=true, tag=点评-去我的页四宫格
+http-response ^https?:\/\/mapi\.dianping\.com\/mapi\/mytabfeedpromote\.bin script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping-Home.js, requires-body=true, binary-body-mode=true, tag=点评-去我的页四宫格新版
+http-response ^https?:\/\/mapi\.dianping\.com\/mapi\/getmytabelementsv2\.bin script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping-Home.js, requires-body=true, binary-body-mode=true, argument=[{my_hide_wallet_row}], tag=点评-我的页工具与笔记
+http-response ^https?:\/\/mapi\.dianping\.com\/mapi\/getmytabelementsv3\.bin script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping-Home.js, requires-body=true, binary-body-mode=true, argument=[{my_hide_wallet_row}], tag=点评-我的页工具与笔记v3
+http-response ^https?:\/\/mapi\.dianping\.com\/mapi\/getmytabelements\.bin script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping-Home.js, requires-body=true, binary-body-mode=true, argument=[{my_hide_wallet_row}], tag=点评-我的页工具与笔记新版
+http-response ^https?:\/\/mapi\.dianping\.com\/mapi\/noble\/mytablifeartistcard\.bin script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping-Home.js, requires-body=true, binary-body-mode=true, tag=点评-生活家计划
+http-response ^https?:\/\/mapi\.dianping\.com\/mapi\/user\.bin script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping-Home.js, requires-body=true, binary-body-mode=true, tag=点评-打卡足迹
+http-response ^https?:\/\/mapi\.dianping\.com\/mapi\/halo\/halo\.newparam script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping-Halo.js, requires-body=true, binary-body-mode=true, tag=点评-去收藏浏览区
+http-response ^https?:\/\/mapi\.dianping\.com\/mapi\/searchindexprompt\.bin script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping-Search.js, requires-body=true, binary-body-mode=true, tag=点评-首页搜索热词
+http-response ^https?:\/\/mapi\.dianping\.com\/mapi\/hotsuggest\.bin script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping-Search.js, requires-body=true, binary-body-mode=true, tag=点评-搜索热点空响应
+http-response ^https?:\/\/mapi\.dianping\.com\/mapi\/searchdirectsuggest\.bin script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping-Search.js, requires-body=true, binary-body-mode=true, tag=点评-搜索发现空响应
+http-response ^https?:\/\/mapi\.dianping\.com\/mapi\/guesslike\/indexfeeds\.bin script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping-Feed.js, requires-body=true, binary-body-mode=true, argument=[{home_hide_feed}], tag=点评-去首页信息流
+http-response ^https?:\/\/mapi\.dianping\.com\/mapi\/guesslike\/overseafeeds\.bin script-path=https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping-Feed.js, requires-body=true, binary-body-mode=true, argument=[{home_hide_feed}], tag=点评-去境外首页信息流
+# —— 山姆｜原作者 杏九 xingjiu29
+http-response ^https?:\/\/api-sams\.walmartmobile\.cn\/api\/v\d+\/sams\/ script-path=https://raw.githubusercontent.com/xingjiu29/SamsClub/refs/heads/main/SamsClub.js, requires-body=true, binary-body-mode=false, timeout=10, tag=山姆去广告
+# —— 微信读书｜原作者 Maasea
+http-response https:\/\/i\.weread\.qq\.com\/(book\/(reading[sS]tat|chapterReview)|user\/profile|groups\/readerEntrance|review\/list|mobileSync) script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/WeRead/weread.js, requires-body=true, tag=WeRead
+# —— 大麦｜原作者 杏九 xingjiu29
+http-response ^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/mtop\.damai\. script-path=https://raw.githubusercontent.com/xingjiu29/Damai/refs/heads/main/Damai.js, requires-body=true, timeout=10, argument=[{hide_home_hotitem},{hide_home_hotshow},{hide_home_movie_coming}], tag=大麦去广告
+http-response ^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/mtop\.alibaba\.emas\.publish\.update\.get\/ script-path=https://raw.githubusercontent.com/xingjiu29/Damai/refs/heads/main/Damai.js, requires-body=true, timeout=10, argument=[{hide_home_hotitem},{hide_home_hotshow},{hide_home_movie_coming}], tag=大麦更新提示
+http-response ^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/mtop\.film\. script-path=https://raw.githubusercontent.com/xingjiu29/Damai/refs/heads/main/Damai.js, requires-body=true, timeout=10, argument=[{hide_home_hotitem},{hide_home_hotshow},{hide_home_movie_coming}], tag=大麦电影广告
+# —— 盒马｜原作者 杏九 xingjiu29
+http-response ^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querysinglepage\/ script-path=https://raw.githubusercontent.com/xingjiu29/Freshippo/refs/heads/main/Freeshippo.js, requires-body=true, binary-body-mode=false, timeout=15, tag=盒马开屏
+http-response ^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.queryindexpage\/ script-path=https://raw.githubusercontent.com/xingjiu29/Freshippo/refs/heads/main/Freeshippo.js, requires-body=true, binary-body-mode=false, timeout=15, argument=[{mine_hide_member_card},{mine_hide_toolbar}], tag=盒马首页
+http-response ^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querysearchpage\/ script-path=https://raw.githubusercontent.com/xingjiu29/Freshippo/refs/heads/main/Freeshippo.js, requires-body=true, binary-body-mode=false, timeout=15, argument=[{mine_hide_member_card},{mine_hide_toolbar}], tag=盒马搜索页
+http-response ^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.sg\.querysinglescene\/ script-path=https://raw.githubusercontent.com/xingjiu29/Freshippo/refs/heads/main/Freeshippo.js, requires-body=true, binary-body-mode=false, timeout=15, argument=[{mine_hide_member_card},{mine_hide_toolbar}], tag=盒马搜索底纹词
+http-response ^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querymypage\/ script-path=https://raw.githubusercontent.com/xingjiu29/Freshippo/refs/heads/main/Freeshippo.js, requires-body=true, binary-body-mode=false, timeout=15, argument=[{mine_hide_member_card},{mine_hide_toolbar}], tag=盒马我的页
+http-response ^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querytabfeedstream\/ script-path=https://raw.githubusercontent.com/xingjiu29/Freshippo/refs/heads/main/Freeshippo.js, requires-body=true, binary-body-mode=false, timeout=15, argument=[{mine_hide_member_card},{mine_hide_toolbar}], tag=盒马底部瀑布流
+http-response ^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.queryChannelPage\/ script-path=https://raw.githubusercontent.com/xingjiu29/Freshippo/refs/heads/main/Freeshippo.js, requires-body=true, binary-body-mode=false, timeout=15, argument=[{mine_hide_member_card},{mine_hide_toolbar}], tag=盒马新版首页
+http-response ^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querychannelfeedstream\/ script-path=https://raw.githubusercontent.com/xingjiu29/Freshippo/refs/heads/main/Freeshippo.js, requires-body=true, binary-body-mode=false, timeout=15, argument=[{mine_hide_member_card},{mine_hide_toolbar}], tag=盒马新版瀑布流
+http-response ^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querynoshopbanner\/ script-path=https://raw.githubusercontent.com/xingjiu29/Freshippo/refs/heads/main/Freeshippo.js, requires-body=true, binary-body-mode=false, timeout=15, tag=盒马无店banner
+# —— 飞猪｜原作者 杏九 xingjiu29
+http-response ^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.(?:fliggy\.crm\.screen\.availablesplashstrategies|trip\.badge\.query|trip\.search\.hotword\.rax|fliggy\.traveldetail\.ultron\.detail\.thirdscreen\.get|fliggy\.ssif\.pattern\.home|fliggy\.guide\.pattern\.route)/[0-9.]+ script-path=https://raw.githubusercontent.com/xingjiu29/Fliggy/refs/heads/main/Fliggy.js, requires-body=true, binary-body-mode=false, timeout=30, tag=飞猪去广告
+
+[Host]
+# —— 京东/京东外卖｜原作者 Hey-sayiwanna
+*.jddebug.com = 0.0.0.0
+
+[Mitm]
+hostname = app.bilibili.com, grpc.biliapi.net, api.bilibili.com, api.live.bilibili.com, line3-h5-mobile-api.biligame.com, tiebac.baidu.com, c.tieba.baidu.com, api.zhihu.com, www.zhihu.com, appcloud2.zhihu.com, m-cloud.zhihu.com, zhuanlan.zhihu.com, link.zhihu.com, page-info.zhihu.com, zhstatic.zhihu.com, qidian.qpic.cn, mage.if.qidian.com, magev6.if.qidian.com, news.ssp.qq.com, r.inews.qq.com, youtubei.googleapis.com, *.googlevideo.com, api-access.pangolin-sdk-toutiao.com, is.snssdk.com, open.e.kuaishou.com, btrace.qq.com, api2.helper.qq.com, *.beacon.qq.com, mi.gdt.qq.com, lives.l.qq.com, imgcache.qq.com, mtteve.beacon.qq.com, vv.video.qq.com, qt.qq.com, 3gimg.qq.com, y.gtimg.cn, splashqqlive.gtimg.com, qzonestyle.gtimg.cn, discuz.gtimg.cn, bla.gtimg.com, mmgr.gtimg.com, bk.bingo.qq.com, az4-api.ksapisrv.com, az4-api-idc.ksapisrv.com, az2-api.ksapisrv.com, az2-api-idc.ksapisrv.com, apissl.gifshow.com, apissl.ksapisrv.com, az2-api-js.gifshow.com, az2-live.ksapisrv.com, *.gds.alibabadns.com, acs.m.taobao.com, guide-acs.m.taobao.com, trade-acs.m.taobao.com, waimai-guide.ele.me, poplayer.template.alibaba.com, img.meituan.net, s3plus.meituan.net, flowplus.meituan.net, ai.amap.com, m5.amap.com, m5-zb.amap.com, amap-aos-info-nogw.amap.com, www.baidu.com, fcvbjbcebos.baidu.com, cover.baidu.com, baichuan.baidu.com, api*.tuisong.baidu.com, afd.baidu.com, mobads.baidu.com, issuecdn.baidupcs.com, update.pan.baidu.com, sa*.tuisong.baidu.com, m.baidu.com, sofire.baidu.com, dss0.bdstatic.com, tb1.bdstatic.com, tb2.bdstatic.com, ss0.bdstatic.com, gss0.bdstatic.com, newclient.map.baidu.com, us.l.qq.com, music.y.qq.com, -i.vip.iqiyi.com, *.iqiyi.com, acs.youku.com, push.m.youku.com, un-acs.youku.com, *.mgtv.com, edith.xiaohongshu.com, www.xiaohongshu.com, ci.xiaohongshu.com, rec.xiaohongshu.com, so.xiaohongshu.com, edith.rnote.com, www.rnote.com, ci.rnote.com, so.rnote.com, rec.rnote.com, acs.m.goofish.com, g-acs.m.goofish.com, ad.12306.cn, cn-acs.m.cainiao.com, amdc.m.taobao.com, ccsp-egmas.sf-express.com, ucmp.sf-express.com, res.xiaojukeji.com, common.diditaxi.com.cn, hd.xiaojukeji.com, freight.xiaojukeji.com, daijia.kuaidadi.com, ct.xiaojukeji.com, conf.diditaxi.com.cn, mp.weixin.qq.com, api.weibo.cn, mapi.weibo.com, weibointl.api.weibo.cn, dp.im.weibo.cn, m.weibo.cn, *.uve.weibo.com, tqt.weibo.cn, new.vip.weibo.cn, ai.s.weibo.com, sdkmonitor.biz.weibo.com, api.m.jd.com, beta-api.m.jd.com, api-ai.jd.com, color.jddj.com, pro.m.jd.com, h5static.m.jd.com, storage.jd.com, storage.360buyimg.com, mars.jd.com, sh.jd.com, ccc-x.jd.com, uranus.jd.com, saturn.jd.com, perf.m.jd.com, perf-lite.m.jd.com, ex.m.jd.com, cactus.jd.com, h5speed.m.jd.com, cltm.jd.com, anti-sdk-report.m.jd.com, dsap.jd.com, mllog.jd.com, policy.jd.com, sgm-w.jd.com, talos-transfer.jd.com, api.pinduoduo.com, api.yangkeduo.com, mobile.yangkeduo.com, m.pinduoduo.net, interface.music.163.com, interface3.music.163.com, ipv4.music.163.com, interface9.music.163.com, i.video.qq.com, iacc.qq.com, config.ab.qq.com, rdelivery.qq.com, mtop.ele.me, shopping.ele.me, alsc-buy2.ele.me, trade.ele.me, rsc-api.ele.me, alsc-config.ele.me, ele-jarvis.oss-cn-shanghai.aliyuncs.com, cube.elemecdn.com, fuss10.elemecdn.com, nr-op.elemecdn.com, elemecdn.com, app-monitor.ele.me, *.app-monitor.ele.me, mapi.dianping.com, api-sams.walmartmobile.cn, i.weread.qq.com, acs-m.freshippo.com, wmapi.meituan.com, als.baidu.com
