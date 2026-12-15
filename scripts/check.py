@@ -15,7 +15,7 @@
    远区 tolerance / 故障转移与 iOS 顺位 interval / Bettbox GUI 开关声明 /
    Surfboard 专用版形态 / upstreams.json watch 登记与防误跟随，逐项数清，
    手工改漏一个家族当场判失败；
-6. 净化模块对账（2026-12-15 扩容 41 App）：五平台 App 清单齐全、desc 计数一致、
+6. 净化模块对账（2026-12-15 扩容 53 App）：五平台 App 清单齐全、desc 计数一致、
    pattern 条目数同量级、hostname 数对齐、合规剔除（网易云伪 VIP 脚本/小红书
    去水印触发行）不回潮、占位符不残留、Surge 脚本名不重名。
 
@@ -539,13 +539,15 @@ MODULE_FILES = {
     "quantumultx": "modules/quantumultx/YM-AdClean.conf",
     "stash": "modules/stash/YM-AdClean.stoverride",
 }
-# 41 App + 广告联盟（2026-12-15 扩容）：每平台文件头 desc 与段落标注都必须齐全
+# 53 App + 广告联盟（2026-12-15 扩容）：每平台文件头 desc 与段落标注都必须齐全
 MODULE_APPS = ["广告联盟", "Bilibili", "贴吧", "知乎", "起点", "腾讯新闻", "YouTube",
                "游戏时光", "快手", "淘宝", "天猫", "美团", "美团外卖", "淘宝闪购",
                "京东", "京东外卖", "拼多多", "闲鱼", "大众点评", "山姆", "盒马",
                "大麦", "飞猪", "高德", "百度", "百度地图", "滴滴", "12306", "菜鸟",
                "顺丰", "微博", "小红书", "微信公众号", "微信读书", "腾讯视频",
-               "爱奇艺", "优酷", "芒果TV", "湖南卫视", "QQ音乐", "网易云"]
+               "爱奇艺", "优酷", "芒果TV", "湖南卫视", "QQ音乐", "网易云",
+               "携程", "红果短剧", "特来电", "瑞幸咖啡", "彩云天气", "一汽大众",
+               "Pinterest", "小蚁摄像机", "包子漫画", "Talkatone", "浩辰CAD看图王", "Discord"]
 
 
 def check_modules_parity():
@@ -558,8 +560,8 @@ def check_modules_parity():
             bad.append(f"{path} 缺失")
             continue
         texts[plat] = text
-        if "41 个 App" not in text:
-            bad.append(f"{path} desc 未标 41 个 App（扩容计数对不上）")
+        if "53 个 App" not in text:
+            bad.append(f"{path} desc 未标 53 个 App（扩容计数对不上）")
         for app in MODULE_APPS:
             if app not in text:
                 bad.append(f"{path} 缺 App 条目 {app}")
@@ -608,7 +610,7 @@ def check_modules_parity():
     if bad:
         FAILURES.append("净化模块对账失败：\n  - " + "\n  - ".join(bad[:40]))
     else:
-        print(f"净化模块对账 OK：41 App 五平台齐全，pattern 条目 {counts}，"
+        print(f"净化模块对账 OK：53 App 五平台齐全，pattern 条目 {counts}，"
               f"hostname {hosts}，合规剔除未回潮")
 
 
