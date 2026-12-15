@@ -59,6 +59,17 @@ IP 栏同理（geoip: 开头）；动作（outbound）按每条标注选 PROXY /
    域名： domain:claude.ai
    域名： domain:meta.ai
    域名： domain:metaaivm.com
+   域名： domain:livekit.cloud
+   域名： domain:cursor-cdn.com
+   域名： domain:cursorapi.com
+   域名： domain:generativeai.google
+   域名： domain:makersuite.google.com
+   域名： domain:deepmind.com
+   域名： domain:chat.com
+   域名： domain:smoot.apple.com
+   域名： domain:guzzoni.apple.com
+   域名： domain:gateway.ai.cloudflare.com
+   域名： domain:proactivebackend-pa.googleapis.com
    域名： domain:ai.meta.com
    域名： domain:perplexity.ai
    域名： domain:x.ai
