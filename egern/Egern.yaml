@@ -1235,8 +1235,149 @@ rules:
       match: "poe.com"
       policy: "🤖 AI服务"
   - domain_suffix:
-      match: "deepseek.com"
+      match: "gemini.google.com"
       policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "aistudio.google.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "generativelanguage.googleapis.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "notebooklm.google.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "copilot.microsoft.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "mistral.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "cohere.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "huggingface.co"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "replicate.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "together.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "groq.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "fireworks.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "openrouter.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "character.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "you.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "phind.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "cursor.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "windsurf.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "codeium.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "replit.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "v0.dev"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "lovable.dev"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "bolt.new"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "runwayml.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "pika.art"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "suno.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "udio.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "elevenlabs.io"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "midjourney.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "stability.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "leonardo.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "ideogram.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "blackforestlabs.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "sora.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "deepseek.com"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "doubao.com"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "kimi.com"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "moonshot.cn"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "tongyi.aliyun.com"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "qianwen.com"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "yiyan.baidu.com"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "chatglm.cn"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "zhipuai.cn"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "minimaxi.com"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "stepfun.com"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "baichuan-ai.com"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "hunyuan.tencent.com"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "xinghuo.xfyun.cn"
+      policy: "DIRECT"
   - domain:
       match: "mtalk.google.com"
       policy: "🔔 FCM推送"
