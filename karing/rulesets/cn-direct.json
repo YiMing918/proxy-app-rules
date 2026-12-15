@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "domain_suffix": [
+        "deepseek.com",
+        "doubao.com",
+        "kimi.com",
+        "moonshot.cn",
+        "tongyi.aliyun.com",
+        "qianwen.com",
+        "yiyan.baidu.com",
+        "chatglm.cn",
+        "zhipuai.cn",
+        "minimaxi.com",
+        "stepfun.com",
+        "baichuan-ai.com",
+        "hunyuan.tencent.com",
+        "xinghuo.xfyun.cn",
+        "qwen.ai",
+        "kimi.ai",
+        "minimax.io",
+        "glm.ai",
+        "z.ai",
+        "bigmodel.cn",
+        "tongyi.com",
+        "qianwenai.com",
+        "yuanbao.tencent.com",
+        "hailuoai.com",
+        "klingai.com",
+        "volcengine.com",
+        "volces.com",
+        "coze.cn",
+        "siliconflow.cn",
+        "doubaocdn.com",
+        "snssdk.com",
+        "isnssdk.com",
+        "stepfun.ai",
+        "steamchina.com",
+        "dl.steam.clngaa.com",
+        "dl.steam.ksyna.com",
+        "bscstorage.net",
+        "eccdnx.com",
+        "pinyuncloud.com",
+        "wmsj.cn",
+        "steamusercontent.com",
+        "steamcontent.com",
+        "steamstatic.com"
+      ]
+    }
+  ]
+}
