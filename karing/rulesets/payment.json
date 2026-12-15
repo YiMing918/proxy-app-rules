@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "domain_suffix": [
+        "wise.com",
+        "revolut.com",
+        "adyen.com",
+        "checkout.com",
+        "payoneer.com",
+        "skrill.com",
+        "cash.app",
+        "stripe.com"
+      ]
+    }
+  ]
+}
