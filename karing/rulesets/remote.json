@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "domain_suffix": [
+        "teamviewer.com",
+        "anydesk.com",
+        "todesk.com"
+      ]
+    }
+  ]
+}
