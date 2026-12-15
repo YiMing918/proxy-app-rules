@@ -105,8 +105,8 @@ RULE_LINE_RE = re.compile(
 def format_ok(path, data):
     """格式抽查：.list 前 500 条非注释行须是规则行或纯域名；.yaml 须含 *_set:。
     二进制/JSON 交给 count_entries 判，不在这里拦。"""
-    if path.endswith((".srs", ".mrs", ".json")):
-        return True
+    if not path.endswith((".list", ".yaml", ".yml")):
+        return True  # .js/.conf 等非规则集文件不做规则格式抽查
     try:
         text = data.decode("utf-8")
     except UnicodeDecodeError:

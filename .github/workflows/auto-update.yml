@@ -61,8 +61,8 @@ jobs:
         if: steps.update.outputs.exit_code == '0'
         run: |
           set +e
-          python3 scripts/check.py
-          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
+          python3 scripts/check.py 2>&1 | tee check.log
+          echo "exit_code=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
           set -e
 
       - name: 提交并推送
@@ -140,7 +140,12 @@ jobs:
             cat update-summary.json 2>/dev/null || echo '（无摘要，同步脚本异常退出）'
             echo '```'
             echo
-            echo "处理口径：分组/结构不动；上游改结构或出现未登记上游时，需要站长确认后再调整登记表（scripts/upstreams.json）。"
+            echo
+            echo "自检日志尾（check.log）："
+            echo '```'
+            tail -40 check.log 2>/dev/null || echo '（无自检日志）'
+            echo '```'
+            echo "处理口径：分组/结构不动；坏上游已自动跳过保旧版，次日自动重试。"
           } > issue-body.md
           num=$(gh issue list --search "规则自动更新失败 in:title state:open" --json number --jq '.[0].number // empty')
           if [ -n "$num" ]; then
