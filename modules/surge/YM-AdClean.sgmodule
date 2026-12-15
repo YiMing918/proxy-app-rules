@@ -13,6 +13,12 @@
 # ────────────────────────────────────────────────────────
 
 [Rule]
+# B站 PCDN 拦截（借鉴 Tartarus2014/Loon-Script 的 Bilibili_Anti_PCDN，无脚本不需证书；不整域拦 bilivideo/biliapi 免断正常播放）
+DOMAIN-SUFFIX,mcdn.bilivideo.cn,REJECT
+DOMAIN-SUFFIX,mcdn.bilivideo.com,REJECT
+DOMAIN-SUFFIX,szbdyd.com,REJECT
+DOMAIN-SUFFIX,edge.mountaintoys.cn,REJECT
+DOMAIN-SUFFIX,pcdn.biliapi.net,REJECT
 # 贴吧/知乎的域名级广告拦截补充（原作者 app2smile 的规则集，REJECT-DROP 直接掐掉）
 RULE-SET,https://cdn.jsdelivr.net/gh/app2smile/rules@master/rule/tieba-ad.list,REJECT-DROP
 RULE-SET,https://cdn.jsdelivr.net/gh/app2smile/rules@master/rule/zhihu-ad.list,REJECT-DROP
