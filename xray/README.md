@@ -57,7 +57,8 @@ FoXray 是纯 Xray 内核，吃的就是完整 Xray JSON 配置（它没有 v2ra
 3. 验证同上。
 
 ### Exclave（安卓）—— 没有规则导入口，两种给法
-Exclave（SagerNet 衍生）的路由规则是它自己的逐条图形规则，**没有任何「导入规则文件」的入口**（按它的官方 Wiki 核过），所以给它两条路：
+Exclave（SagerNet 衍生）的路由规则是它自己的逐条图形规则，没有「导入规则文件」的入口，但有**备份导入**：给它三条路：
+0. **规则备份整包导入（推荐先试）**：下载 `YM-Exclave-rules-backup.json`（链接 https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/YM-Exclave-rules-backup.json ），Exclave → 工具 → 备份 → 导入文件，26 条规则整包进来，只含规则不含节点/设置。由 `scripts/gen_exclave_backup.py` 按 SagerNet 系备份格式（version 1 + RuleEntity Parcel base64）从逐条清单机械生成；**未真机导入验证**，Exclave 若改过字段会导入失败，失败就走下面逐条建。
 1. **逐条建（稳妥）**：打开 `Exclave-rules.txt`，照着 25 条的顺序在「Route」里逐条新建——域名栏一行一条粘、IP 栏同理、动作选标注的 PROXY/BYPASS/BLOCK。先在「Route - Manage route assets」里备好 geosite.dat / geoip.dat（官方默认源即可）。
 2. **整份 Custom config（省事但官方不保证兼容）**：用 `Exclave-custom-config.json`（已按它官方规范备好 DNS 出站、避开保留 tag、占位节点先换成你自己的），以「Custom config」类型导入。官方原话是这种配置「无兼容性保证」，导入后务必实测一遍；不行就回路线 1。
 3. 注意：千万别把普通 Xray 配置当**订阅**导进 Exclave——它当订阅时只解析节点、routing 会被直接丢弃。
