@@ -109,7 +109,7 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 | [quantumultx/](quantumultx/README.md) | 圈 X 完整配置（预置去广告分流 + 重写） |
 | [xray/](xray/README.md) | v2rayNG / V2rayN 路由 + 完整 Xray 配置（FoXray/Streisand）+ Exclave 两件套 |
 | [egern/](egern/README.md) | Egern 完整配置（2026-12-12 新增家族）：分组/规则与 Surge 逐项一致，规则集引 Surge 格式 .list，每日自动更新同轮机械重生成 |
-| [modules/](modules/README.md) | **YM 模块集（净化层）**：Surge/Loon/Quantumult X/Shadowrocket/Stash 各一份去广告合集模块（8 个 App 的开屏/信息流广告脚本净化，原作者 app2smile，YM 整理标注）；主配置管分流、模块管净化，需开 MITM 证书 |
+| [modules/](modules/README.md) | **YM 模块集（净化层）**：Surge/Loon/Quantumult X/Shadowrocket/Stash 各一份去广告合集模块（8 个 App 的开屏/信息流广告净化，原作者 kokoryh/fmz200/Maasea/app2smile 分 App 标注（2026-12-15 换源），YM 整理）；主配置管分流、模块管净化，需开 MITM 证书 |
 
 ## 📏 三条硬规矩（全套统一）
 
@@ -192,7 +192,8 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 | [Loyalsoldier/geoip](https://github.com/Loyalsoldier/geoip) | Loon 的 GeoIP 数据库 | 2026-12（持续更新） |
 | [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) | mihomo mrs 版的二进制分类规则集（27 个 .mrs） | 官方每日构建（2026-12-12 登记跟随） |
 | [KOP-XIAO/QuantumultX](https://github.com/KOP-XIAO/QuantumultX) | 圈 X 的分流规则 | 持续更新 |
-| [app2smile/rules](https://github.com/app2smile/rules) | modules/ 净化模块的全部脚本（运行时直连作者仓 master，作者更新自动跟随） | 持续更新（2026-12-12 补登记） |
+| [app2smile/rules](https://github.com/app2smile/rules) | modules/ 净化模块贴吧/腾讯新闻/游戏时光三条保留脚本（运行时直连作者仓 master） | ⚠️ 已知停更（最后推送 2026-03-04，无活跃替代保留，健康检查登记不重复报警） |
+| [kokoryh/Sparkle](https://github.com/kokoryh/Sparkle) / [fmz200/wool_scripts](https://github.com/fmz200/wool_scripts) / [Maasea/sgmodule](https://github.com/Maasea/sgmodule) | modules/ 净化模块 B站 / 知乎·起点·广告联盟 / YouTube 脚本与规则（运行时直连作者仓） | 2026-12-15 换源换入，watch 探活 |
 | [Orz-3/QuantumultX](https://github.com/Orz-3/QuantumultX) | 圈 X README 里的可选重写推荐链接 | 持续更新 |
 
 ### 每类规则的上游（逐类登记，自动跟随清单在 scripts/upstreams.json）
@@ -206,7 +207,7 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 | 同上分类（域名+IP） | MetaCubeX meta-rules-dat（.mrs 二进制） | mihomo mrs 版 |
 | 同上分类 | v2fly domain-list-community（geosite 分类） | Xray |
 | 国内直连 | QuixoticHeart cn / SagerNet geosite-cn+geoip-cn / MetaCubeX cn.mrs / Loyalsoldier GeoIP | 各家族对应形态 |
-| 应用净化脚本 | app2smile（原作者仓直连） | modules/ 五平台 |
+| 应用净化脚本 | kokoryh（B站）+ fmz200（知乎/起点/广告联盟）+ Maasea（YouTube）+ app2smile（贴吧/腾讯新闻/游戏时光，已知停更保留） | modules/ 五平台 |
 
 ## 🌐 生态清单（大佬规则 / 模块全量表，2026-12-15 整理）
 
@@ -224,16 +225,17 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 | SagerNet | sing-box 官方 geosite/geoip 规则集 | ✅ 在用 | sing-box 家族官方源 |
 | 秋风（TG-Twilight/AWAvenue） | 去广告规则（多平台） | ✅ 在用 | 全家族广告补强层，持续更新 |
 | KOP-XIAO | Quantumult X 分流规则 | ✅ 在用 | 圈 X 家族规则来源 |
-| app2smile | 开屏/信息流广告净化脚本 | ✅ 在用 | modules/ 五平台净化脚本原作者，运行时直连作者仓 |
+| app2smile | 开屏/信息流广告净化脚本 | ⚠️ 部分保留（已停更） | 2026-03-04 后未更新；2026-12-15 起只剩贴吧/腾讯新闻/游戏时光三条无替代保留，其余换活跃源 |
+| kokoryh（Sparkle） | Bilibili 净化脚本 | ✅ 在用 | 2026-12-15 换入 modules/ 五平台；伪造大会员条目与空降助手未收，watch 探活 |
 | QuixoticHeart（rule-set） | 多平台定制规则集（Surge/Loon/小火箭/圈X/Egern 原生集） | ✅ 在用 | 2026-12-15 换源落地：ruleset 分支每日构建、pin 自动跟随、坏版自动跳过保旧版；无 Telegram/Emby/TeamViewer 集，Telegram 改显式域名+网段 |
 | DustinWin（ruleset_geodata） | Clash/mihomo/sing-box ruleset 与 geodata | 👀 watch | 分类/geo 备选，与现行源重叠，先观察 |
 | Sukka（SukkaW/Surge） | Surge/mihomo/sing-box 规则片段与规则集 | 👀 watch | 口碑好的分类备选，与现行源重叠，先观察 |
 | Cats-Team（AdRules） | 中文区广告/追踪/HTTPDNS/PCDN 拦截表 | 👀 watch | 去广告补强候选；与 ACL4SSR+秋风重叠度待评估 |
 | Aethersailor | OpenClash 自定义规则 | ❌ 未收 | OpenClash 已有通用 YAML + 覆写模块两条路，再叠一套会打架 |
-| fmz200（wool_scripts） | Loon/Surge/圈X/小火箭/Egern 配置与去广告合集 | 👀 watch（不整包收） | 体量大、与现有源重叠且含破解会员类内容；只探活观察，破解类去作者仓自取、本仓不给链接 |
+| fmz200（wool_scripts） | Loon/Surge/圈X/小火箭/Egern 配置与去广告合集 | ✅ 在用（单 App 条目）+ watch | 2026-12-15 起知乎/起点/广告联盟条目进 modules/ 五平台；整包不收（含破解会员类内容不收），watch 探活 |
 | 墨鱼（ddgksf2013 等） | iOS 脚本/重写合集 | ❌ 未收 | 以破解会员/签到类为主，与本仓口径不符；去作者仓/社区自取，不给链接 |
-| Tartarus | Surge 模块/脚本 | ❌ 未收 | 含破解会员类；净化层已有 app2smile 一套，不叠第二套 |
-| Maasea（sgmodule） | Surge 模块集 | 👀 watch | 模块候选；含破解类内容只观察不收，最后推送偏旧（2026-07） |
+| Tartarus | Surge 模块/脚本 | ❌ 未收 | 含破解会员类；净化层已有现行一套，不叠第二套 |
+| Maasea（sgmodule） | Surge 模块集 | ✅ 在用（YouTube 条目）+ watch | 2026-12-15 起 YouTube.Enhance 进 modules/ 五平台；最后推送 2026-07-19 偏旧，watch 探活 |
 | limbopro（Adblock4limbo） | 毒奶去网页广告用户脚本 | 👀 watch | 网页净化候选；与现有净化层重叠，先观察 |
 | Kelee | Loon/Surge 插件资源站 | ❌ 未收 | 聚合站含破解会员类；只作情报参考，不进配置、不给链接 |
 | Sub-Store（sub-store-org） | 订阅管理器（圈X/Loon/Surge/Stash/Egern/小火箭） | 🛠️ 工具（见下节） | 不是规则源，是管订阅的工具；已登记 watch 探活 |

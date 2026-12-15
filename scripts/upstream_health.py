@@ -9,10 +9,14 @@
    占位链接（example.com）、测速地址（generate_204）、加密 DNS 端点
    不是文件链接，跳过并在摘要里写明跳过数，不假装验过。
 
-已知归档：blackmatrix7/ios_rule_script 已于 2026-10-27 归档，风险与
-迁移候选（QuixoticHeart/rule-set）已写进 README 与登记表，换源需站长
-拍板；它在摘要里单列「已知风险」，不重复开 issue。其余新归档/404/
-长期未更新/死链判失败（退出码 3），工作流开 issue 去重留痕。
+已知风险（摘要单列、不重复开 issue）：
+- blackmatrix7/ios_rule_script 已于 2026-10-27 归档，分流规则已于
+  2026-12-15 换 QuixoticHeart/rule-set，只剩圈X默认关重写与可选链接。
+- app2smile/rules 已知停更（最后推送 2026-03-04）：净化模块 5 个 App
+  已换活跃源，只剩贴吧/腾讯新闻/游戏时光无替代保留原脚本，登记
+  KNOWN_STALE 后不再因「长期未更新」每周误报；但仓库 404/新归档/
+  登记分支消失/脚本死链仍照常判失败报警。
+其余新归档/404/长期未更新/死链判失败（退出码 3），工作流开 issue 去重留痕。
 摘要 JSON 写到 $SUMMARY_OUT（默认 upstream-health-summary.json）。
 """
 import concurrent.futures
@@ -31,6 +35,7 @@ SUMMARY_OUT = os.environ.get(
     "SUMMARY_OUT", os.path.join(ROOT, "upstream-health-summary.json"))
 STALE_DAYS = 180
 KNOWN_ARCHIVED = {"blackmatrix7/ios_rule_script"}
+KNOWN_STALE = {"app2smile/rules"}  # 已知停更、无替代保留（见上），只豁免长期未更新一项
 URL_RE = re.compile(r"https://[^\s\"'\)\],\}#`<>]+")
 SKIP_HOSTS = ("example.com", "www.gstatic.com", "dns.alidns.com", "doh.pub",
               "dns.google", "dns.cloudflare.com", "cloudflare-dns.com",
@@ -99,7 +104,9 @@ def check_upstreams(token):
             msg = f"{repo}（{mode}）已归档，最后推送 {pushed}"
             (known if repo in KNOWN_ARCHIVED else problems).append(msg)
         if age_days is not None and age_days > STALE_DAYS and repo not in KNOWN_ARCHIVED:
-            problems.append(f"{repo}（{mode}）已 {age_days} 天未推送（最后 {pushed}），疑似停更")
+            msg = f"{repo}（{mode}）已 {age_days} 天未推送（最后 {pushed}），疑似停更"
+            (known if repo in KNOWN_STALE else problems).append(
+                msg + "（已知停更、无替代保留，已登记不重复报警）" if repo in KNOWN_STALE else msg)
         if branch:
             bstatus, _ = api_get(f"/repos/{repo}/branches/{branch}", token)
             row["branch_status"] = bstatus
@@ -164,7 +171,7 @@ def main():
         for p in problems:
             print(" -", p)
         return 3
-    print("健康检查全部通过（已知归档风险除外，见上）")
+    print("健康检查全部通过（已知归档/已知停更风险除外，见上）")
     return 0
 
 

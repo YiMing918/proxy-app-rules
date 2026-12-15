@@ -14,8 +14,9 @@
 
 备用域名把链接里的 `cdn.jsdelivr.net` 换成 `gcore.jsdelivr.net` 即可，同一份文件。
 
-**内容（五份一致）**：8 个 App 的去广告/去开屏脚本条目（每平台 10 条）——广告联盟（穿山甲/优量汇/快手联盟）、Bilibili、贴吧、知乎、起点、腾讯新闻、YouTube、游戏时光。
-**原作者：app2smile**（全部脚本与原始单 App 模块），来源仓 https://github.com/app2smile/rules ；脚本运行时从作者仓加载，作者更新自动跟随。YM 只做整理合并、缺失平台的格式转换与出处标注，未改脚本与匹配规则——每份文件头与各平台 README 都按标注规格写清了原作者、来源、链接、用法。
+**内容（五份一致）**：8 个 App 的去广告/去开屏条目——广告联盟（穿山甲/快手联盟接口＋腾讯广告，规则型无脚本）、Bilibili（开屏/推荐/动态/播放页/直播）、贴吧（开屏/列表/详情/悬浮）、知乎（开屏/悬浮框/推荐/回答列表）、起点（开屏/导读/弹窗，规则型无脚本）、腾讯新闻（开屏/列表/专题）、YouTube（首页/播放页推荐等）、游戏时光（开屏）。每平台 22 条脚本条目（QX 19 条，YouTube 请求脚本在 QX 改 reject-dict、B站 grpc 本地响应 QX 无等价写法）＋规则/重写/本地空响应若干。
+**原作者（2026-12-15 换源后分 App）**：Bilibili＝kokoryh（Sparkle）；知乎/起点/广告联盟（腾讯广告+快手）＝奶思/fmz200（wool_scripts）；YouTube＝Maasea（sgmodule）；贴吧/腾讯新闻/游戏时光＝app2smile（该仓 2026-03-04 后未更新、全网无活跃替代，暂保留原脚本，App 接口一改可能失效且没人修）。来源仓：https://github.com/kokoryh/Sparkle 、https://github.com/fmz200/wool_scripts 、https://github.com/Maasea/sgmodule 、https://github.com/app2smile/rules（贴吧/腾讯新闻/游戏时光）；脚本运行时从各作者仓加载，作者更新自动跟随。YM 只做整理合并、缺失平台的格式转换与出处标注——每份文件头与各平台 README 都按标注规格写清了原作者、来源、链接、用法。
+**换源取舍（如实写）**：app2smile 仓 2026-03-04 后未更新，原 8 个 App 全部靠它一家；2026-12-15 起 5 个换活跃源、3 个（贴吧/腾讯新闻/游戏时光）全网无活跃替代保留原脚本并在健康检查登记已知停更。B站 Sparkle 未整包收：伪造大会员条目（account/mine、myinfo 的 vip 改写）一律剔除、json 脚本匹配范围避开这两个接口，空降助手默认关（不向第三方 bsb.prts.cc 发请求，QX 版无法传参、该条为上游默认开，文件头已明写），CDN 改写关。广告联盟改规则型：fmz200 腾讯广告在其 Surge/小火箭/Stash 版只有 MITM 名单、Loon 版条目全被注释，只有 QX 版是活跃规则清单，五平台按 QX 清单转写。起点用 fmz200 奶思无脚本规则（其 QX 版残留的 app2smile 脚本行已剔除）。知乎补了原模块漏写的 page-info/zhstatic 两个 MITM 域名，重复规则去重。
 **使用前提**：这类净化要解密 HTTPS，必须在 App 里开 MITM 并信任证书；不开证书只有规则层去广告（主配置里已有）。每平台的点击级步骤在各自目录的 README 里。
 
 ## mihomo / sing-box 为什么没有模块文件（如实说明）
@@ -29,11 +30,11 @@
 |---|---|---|---|
 | Quantumult X | blackmatrix7/ios_rule_script 的 rewrite/QuantumultX（Advertising 全家桶） | 规则型去广告＋重写，覆盖最全 | 未整包收：其 Advertising 与主配置规则集重复；作 README 推荐备选 |
 | Quantumult X | KOP-XIAO/QuantumultX（resource-parser.js 资源解析器） | 订阅资源解析基础设施 | 已在主配置里用（钉版跟随中） |
-| Loon | fmz200/wool_scripts 的 blockAds.plugin（约 730 款 App/小程序，8500+ 行） | 去广告聚合天花板 | 未整包收：体量巨大且与主配置规则大量重叠；作 README 推荐备选 |
-| Loon/Surge/QX/Stash | app2smile/rules（单 App 深度去广告：B站/贴吧/知乎/起点等） | 单 App 脚本净化 | **已收**：整理成五平台合集（见上表） |
-| Surge | Maasea/sgmodule（YouTube.Enhance、Bilibili.Helper 等） | YouTube/B站增强 | 未收：偏功能增强且与 app2smile 的 B站条目重叠 |
+| Loon 等五平台 | fmz200/wool_scripts（奶思 split 单 App 模块） | 去广告聚合 | **已收知乎/起点/广告联盟单 App 条目**（2026-12-15 换源）；blockAds 整包未收：体量巨大且与主配置规则大量重叠，作备选 |
+| Loon/Surge/QX/Stash | app2smile/rules（单 App 深度去广告） | 单 App 脚本净化 | **部分保留**：2026-03-04 后停更，2026-12-15 起只剩贴吧/腾讯新闻/游戏时光三条（无活跃替代），其余换活跃源 |
+| Surge | Maasea/sgmodule（YouTube.Enhance） | YouTube 增强 | **已收 YouTube 条目**（2026-12-15 换源，五平台同步）；仓最后推送 2026-07-19 偏旧，watch 探活 |
 | 全 iOS 端 | blackmatrix7/ios_rule_script 的 rule/（分流规则全集） | 分流＋去广告规则源 | 主配置已在引用（钉版跟随中） |
-| Stash | app2smile 的 .stoverride 单 App 版 | 同上 | **已收**（B站/贴吧为作者原版条目，其余 YM 转换） |
+| 全 iOS 端 | kokoryh/Sparkle（Bilibili json/protobuf 脚本） | B站净化 | **已收净化核心条目**（2026-12-15 换源；伪造大会员/空降助手/CDN 改写未收） |
 | Shadowrocket | blackmatrix7 的 rewrite/Shadowrocket（直接放 .sgmodule） | 证明小火箭吃 Surge 格式模块 | 格式依据来源 |
 | mihomo 规则层 | MetaCubeX/meta-rules-dat（.mrs/.srs 双线，日更） | geosite/geoip 数据 | 主配置生态内 |
 | mihomo 规则层 | privacy-protection-tools/anti-AD、Cats-Team/AdRules | 中文区广告＋跟踪＋HTTPDNS/PCDN | 未收：与现有 ACL4SSR＋秋风组合重叠，全上会误杀叠加 |
@@ -51,9 +52,8 @@
 
 - ddgksf2013（墨鱼）系、deezertidal/QuantumultX-Rewrite 等仓里的会员/VIP 解锁、RevenueCat 解锁类重写，及 Orz-3 的 TikTok 地区解锁类重写——原作者见各仓，性质＝破解会员/解锁，**未收录、未引用**。
 
-## 验证记录（2026-12-08 本次构建）
+## 验证记录
 
-- 五份文件逐个自检：脚本条目各 10 条；全部正则可编译；每条脚本的域名都在该文件的 MITM hostname 名单内（游戏时光为 http 明文，豁免）。
-- 全部上游引用实测可达：10 个脚本文件＋2 个规则集（贴吧/知乎）均返回 200（体积 292B–107KB 不等，是真文件不是空壳）。
-- Stash 版过 YAML 真解析：10 条脚本与 10 个 script-providers 一一对应。
-- **未验**：真机导入未验（无 iOS 真机在手边）——格式与条目均逐字对齐作者原版文件，真机上若某个 App 版本变了接口，对应条目可能失效，回上游原版对照即可。
+- 2026-12-08 初版构建：五份文件逐个自检，脚本条目各 10 条、正则可编译、上游引用实测 200、Stash YAML 真解析。
+- 2026-12-15 换源构建：五份文件 pattern 全部单反斜杠且逐条正则可编译（Surge/小火箭各 87 条、Loon 97 条、QX 90 条、Stash 92 条）；13 个样本 URL（B站信息流/开屏/protobuf、知乎推荐/悬浮、起点开屏、贴吧同步、腾讯新闻、YouTube browse、游戏时光、穿山甲 get_ads、优量汇 gdt_mview、快手 ad 接口）在五份文件里逐个真匹配通过；全部脚本 URL 实测 200（Sparkle 2 个、fmz200 zhihu.js、Maasea 2 个、app2smile 保留 4 个＋贴吧规则集）；Stash 版 YAML 真解析（rules 19、url-rewrite 63、body-rewrite 8、script 22、providers 9 一一对应）；文件内无伪造会员条目、无未替换的参数占位符。
+- **未验**：真机导入未验——换源后需在小火箭/Loon 等更新模块，看各 App 去广告是否真生效（尤其 B站/知乎/YouTube 脚本与起点/广告联盟规则型条目）；格式与条目对齐各作者原版，真机上若某个 App 版本变了接口，对应条目可能失效，回上游原版对照即可。

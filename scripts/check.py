@@ -387,6 +387,7 @@ FAR_REGIONS = ["印度", "澳大利亚", "美国", "加拿大", "英国", "德�
                "荷兰", "俄罗斯", "土耳其", "巴西", "其他"]
 WATCH_REPOS = ["DustinWin/ruleset_geodata",
                "Cats-Team/AdRules", "fmz200/wool_scripts", "Maasea/sgmodule",
+               "kokoryh/Sparkle",
                "limbopro/Adblock4limbo", "SukkaW/Surge",
                "sub-store-org/Sub-Store", "Script-Hub-Org/Script-Hub"]
 
@@ -478,7 +479,7 @@ def check_tuning_parity():
 
 
 def check_registry():
-    """登记表对账：watch 九源齐全、模式合法、watch 不被配置钉版误跟随、
+    """登记表对账：watch 源齐全（含净化在用源 fmz200/Maasea/kokoryh）、模式合法、watch 不被配置钉版误跟随、
     blackmatrix7 已换源标注、QuixoticHeart pin 登记。"""
     bad = []
     try:

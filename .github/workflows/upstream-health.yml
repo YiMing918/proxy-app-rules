@@ -48,7 +48,7 @@ jobs:
         run: |
           num=$(gh issue list --search "上游健康检查异常 in:title state:open" --json number --jq '.[0].number // empty')
           if [ -n "$num" ]; then
-            gh issue close "$num" --comment "本轮每周健康检查已恢复正常，自动关闭。已知归档风险（blackmatrix7）仍按 README 登记处理，换源需站长拍板。"
+            gh issue close "$num" --comment "本轮每周健康检查已恢复正常，自动关闭。已知风险仍按登记处理：blackmatrix7 已归档且分流已换源；app2smile 已知停更、净化只剩贴吧/腾讯新闻/游戏时光三条无替代保留（不再每周误报，404/归档仍报警）。"
           fi
 
       - name: 异常留痕（开 issue，去重）

@@ -2,11 +2,11 @@
 
 ## 标注三样
 
-- **原作者**：app2smile（全部脚本与原始单 App 重写）
-- **去哪里拿**：来源仓 https://github.com/app2smile/rules （QX 原版在其 `module/` 目录的 `*-qx.conf`，其余 App 的原版在 `plugin/` 目录）；我们仓的合并版永久链接：
+- **原作者**：Bilibili＝kokoryh（Sparkle）；知乎/起点/广告联盟（腾讯广告+快手）＝奶思/fmz200（wool_scripts）；YouTube＝Maasea（sgmodule）；贴吧/腾讯新闻/游戏时光＝app2smile（该仓 2026-03-04 后未更新、全网无活跃替代，暂保留原脚本，App 接口一改可能失效且没人修）
+- **去哪里拿**：来源仓：https://github.com/kokoryh/Sparkle 、https://github.com/fmz200/wool_scripts 、https://github.com/Maasea/sgmodule 、https://github.com/app2smile/rules（贴吧/腾讯新闻/游戏时光）；我们仓的合并版永久链接：
   - `https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/quantumultx/YM-AdClean.conf`
   - 备用：`https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/quantumultx/YM-AdClean.conf`
-- **怎么用**：见下面步骤。广告联盟/Bilibili/贴吧/YouTube 用作者的 QX 原版条目；知乎/起点/腾讯新闻/游戏时光作者没出 QX 版，由 YM 按 QX 语法从作者 Loon 版逐条转换，匹配规则与脚本地址一字未改。
+- **怎么用**：见下面步骤。本文件由 YM 按各作者原版条目整理合并（取舍见 modules/README.md 换源记录：B站伪造会员条目剔除、空降助手关、广告联盟按 fmz200 QX 活跃清单转写）。
 
 ## 装（两种任选）
 
@@ -22,13 +22,13 @@ https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/quantumultx/Y
 
 **成功标志**：打开 Bilibili/知乎，冷启动没有开屏广告、信息流里没有广告卡片。
 
-## 里面有什么（10 条脚本）
+## 里面有什么
 
-广告联盟（穿山甲/优量汇/快手联盟）、Bilibili（开屏/推荐/动态/播放页）、贴吧（开屏/列表/详情/悬浮）、知乎（开屏/悬浮框/推荐）、起点（开屏/导读/弹窗）、腾讯新闻（开屏/列表/专题）、YouTube（首页/播放页推荐，非贴片广告）、游戏时光（开屏）。
+广告联盟（穿山甲/快手联盟接口＋腾讯广告，规则型无脚本）、Bilibili（开屏/推荐/动态/播放页/直播）、贴吧（开屏/列表/详情/悬浮）、知乎（开屏/悬浮框/推荐/回答列表）、起点（开屏/导读/弹窗，规则型无脚本）、腾讯新闻（开屏/列表/专题）、YouTube（首页/播放页推荐等）、游戏时光（开屏）。脚本运行时从各作者仓加载、作者更新自动跟随；起点/广告联盟为规则型无脚本。
 
 ## hostname 说明
 
-文件开头 `hostname =` 共 13 个域名，即各 App 的接口域名。游戏时光那条是 http 明文接口，不在名单里、也不需要。贴吧/知乎的域名级广告拦截在本仓主配置 `QuantumultX.conf` 的规则集里已有，本文件只补脚本净化，两边别互相删。
+文件开头 `hostname =` 共 55 个域名（含 B站 PCDN 五个通配），即各 App 的接口域名。游戏时光那条是 http 明文接口，不在名单里、也不需要。贴吧的域名级广告拦截在本仓主配置 `QuantumultX.conf` 的规则集里已有，本文件只补脚本净化，两边别互相删。
 
 ## 常见坑
 

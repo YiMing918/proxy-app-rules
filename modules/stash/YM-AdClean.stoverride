@@ -1,54 +1,341 @@
 name: YM 净化模块（去广告合集）· Stash 版
 desc: 8 个常用 App 去广告/去开屏：广告联盟、Bilibili、贴吧、知乎、起点、腾讯新闻、YouTube、游戏时光。需开启 MITM 并信任证书。
 # ── 出处与用法（YM 标注规格）──────────────────────────────
-# 原作者：app2smile（全部脚本与原始单 App 覆写均出自该作者）
-# 来源仓：https://github.com/app2smile/rules （脚本由 Stash 按 script-providers 从该仓 master 分支拉取，作者更新自动跟随）
-# 本文件：YM 整理（proxy-app-rules）——Bilibili/贴吧用作者的 Stash 原版条目；其余六个作者没出 Stash 版，
-#         由 YM 按 Stash 覆写格式从作者的 Surge/Loon 版逐条转换，匹配规则与脚本地址与原版一字未改。
-#         单 App 原版在来源仓 module/ 与 plugin/ 目录。
+# 原作者（2026-12-15 换源后分 App 标注，脚本运行时从各作者仓加载、作者更新自动跟随）：
+#   Bilibili＝kokoryh（Sparkle，https://github.com/kokoryh/Sparkle ）；
+#   知乎/起点/广告联盟（腾讯广告+快手）＝奶思/fmz200（wool_scripts，https://github.com/fmz200/wool_scripts ）；
+#   YouTube＝Maasea（sgmodule，https://github.com/Maasea/sgmodule ）；
+#   贴吧/腾讯新闻/游戏时光＝app2smile（https://github.com/app2smile/rules ）——该仓 2026-03-04 后
+#     未再更新、全网无活跃替代，暂保留原脚本：现在还能用，App 接口一改可能失效且没人修，风险明写在此。
+# 本文件：YM 整理合并（proxy-app-rules）。取各作者净化核心条目合并，未整包收功能增强项；
+#   B站未收伪造大会员的条目（account/mine、myinfo 的 vip 改写一律剔除，json 脚本匹配范围已避开
+#   这两个接口）、未开空降助手（不向第三方 bsb.prts.cc 发请求）、未开 CDN 改写；
+#   知乎补了原模块漏写的 page-info/zhstatic 两个 MITM 域名，重复规则已去重，脚本条目改唯一名防覆盖。
 # 我们仓永久链接：https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/stash/YM-AdClean.stoverride
 # 备用域名：https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/stash/YM-AdClean.stoverride
 # 怎么用：Stash → 设置 → 覆写 → 添加覆写文件 → 粘贴上面链接 → 启用；
 #         再生成并信任 MITM 证书（不装证书脚本类去广告不生效）。细步骤见同目录 README.md。
-# 注意：游戏时光一条是 http 明文接口，不需要证书；其余都要 MITM。
+# 注意：游戏时光一条是 http 明文接口，不需要证书；其余都要 MITM。某些 App 要清缓存或重装才生效。
 # ────────────────────────────────────────────────────────
+
+rules:
+  # B站 PCDN 拦截（借鉴 Tartarus2014/Loon-Script，无脚本不需证书）
+  - DOMAIN-SUFFIX,mcdn.bilivideo.cn,REJECT
+  - DOMAIN-SUFFIX,mcdn.bilivideo.com,REJECT
+  - DOMAIN-SUFFIX,szbdyd.com,REJECT
+  - DOMAIN-SUFFIX,edge.mountaintoys.cn,REJECT
+  - DOMAIN-SUFFIX,pcdn.biliapi.net,REJECT
+  # 知乎广告域名/IP 拦截（原作者 奶思/fmz200）
+  - USER-AGENT,AVOS*,REJECT
+  - DOMAIN,appcloud.zhihu.com,REJECT
+  - DOMAIN,appcloud2.in.zhihu.com,REJECT
+  - DOMAIN,mqtt.zhihu.com,REJECT
+  - DOMAIN,sugar.zhihu.com,REJECT
+  - DOMAIN,crash2.zhihu.com,REJECT
+  - IP-CIDR,118.89.204.198/32,REJECT,no-resolve
+  - IP-CIDR6,2402:4e00:1200:ed00:0:9089:6dac:96b6/128,REJECT,no-resolve
+  - DOMAIN,zxid-m.mobileservice.cn,REJECT
+  - IP-CIDR,103.41.167.237/32,REJECT,no-resolve
+  # 快手广告域名拦截（原作者 奶思/fmz200）
+  - DOMAIN-SUFFIX,e.kuaishou.com,REJECT
+  - DOMAIN-SUFFIX,cm.downloader.commercial.kuaishou.com,REJECT
+  - DOMAIN-SUFFIX,cm.ad.gifshow.com,REJECT
+  - DOMAIN-SUFFIX,cm.kwad.com,REJECT
 
 http:
   mitm:
     - 'app.bilibili.com'
     - 'grpc.biliapi.net'
-    - 'tiebac.baidu.com, c.tieba.baidu.com'
+    - 'api.bilibili.com'
+    - 'api.live.bilibili.com'
+    - 'line3-h5-mobile-api.biligame.com'
+    - 'tiebac.baidu.com'
+    - 'c.tieba.baidu.com'
     - 'api.zhihu.com'
     - 'www.zhihu.com'
     - 'appcloud2.zhihu.com'
+    - 'm-cloud.zhihu.com'
+    - 'zhuanlan.zhihu.com'
+    - 'link.zhihu.com'
+    - 'page-info.zhihu.com'
+    - 'zhstatic.zhihu.com'
+    - 'qidian.qpic.cn'
+    - 'mage.if.qidian.com'
     - 'magev6.if.qidian.com'
     - 'news.ssp.qq.com'
     - 'r.inews.qq.com'
     - 'youtubei.googleapis.com'
+    - '*.googlevideo.com'
     - 'api-access.pangolin-sdk-toutiao.com'
     - 'is.snssdk.com'
-    - 'mi.gdt.qq.com'
     - 'open.e.kuaishou.com'
+    - 'btrace.qq.com'
+    - 'api2.helper.qq.com'
+    - '*.beacon.qq.com'
+    - 'mi.gdt.qq.com'
+    - 'lives.l.qq.com'
+    - 'imgcache.qq.com'
+    - 'mtteve.beacon.qq.com'
+    - 'vv.video.qq.com'
+    - 'qt.qq.com'
+    - '3gimg.qq.com'
+    - 'y.gtimg.cn'
+    - 'splashqqlive.gtimg.com'
+    - 'qzonestyle.gtimg.cn'
+    - 'discuz.gtimg.cn'
+    - 'bla.gtimg.com'
+    - 'mmgr.gtimg.com'
+    - 'bk.bingo.qq.com'
+    - 'az4-api.ksapisrv.com'
+    - 'az4-api-idc.ksapisrv.com'
+    - 'az2-api.ksapisrv.com'
+    - 'az2-api-idc.ksapisrv.com'
+    - 'apissl.gifshow.com'
+    - 'apissl.ksapisrv.com'
+    - 'az2-api-js.gifshow.com'
+    - 'az2-live.ksapisrv.com'
+  url-rewrite:
+    # —— 广告联盟去广告（穿山甲/快手联盟接口＋腾讯广告，规则型无脚本）｜原作者 奶思/fmz200（腾讯广告清单取其 QX 版活跃条目转写；其 Stash 版只有 MITM 名单无规则）
+    - >-
+      ^https:\/\/(api-access\.pangolin-sdk-toutiao\.com|is\.snssdk\.com)\/api\/ad\/union\/sdk\/get_ads - reject-dict
+    - >-
+      ^https:\/\/open\.e\.kuaishou\.com\/rest\/e\/v3\/open\/univ - reject-dict
+    - >-
+      ^https?:\/\/btrace\.qq\.com - reject-200
+    - >-
+      ^https?:\/\/api2\.helper\.qq\.com\/game\/buttons - reject-img
+    - >-
+      ^https?:\/\/\w+\.beacon\.qq\.com - reject
+    - >-
+      ^https?:\/\/mi\.gdt\.qq\.com\/gdt_mview\.fcg - reject
+    - >-
+      ^https?:\/\/lives\.l\.qq\.com\/livemsg\?sdtfrom= - reject-img
+    - >-
+      ^https?:\/\/imgcache\.qq\.com\/qqlive\/ - reject-img
+    - >-
+      ^https?:\/\/mtteve\.beacon\.qq\.com\/analytics - reject-img
+    - >-
+      ^https?:\/\/vv\.video\.qq\.com\/getvmind\? - reject-200
+    - >-
+      ^https?:\/\/qt\.qq\.com\/lua\/mengyou\/get_splash_screen_info - reject-200
+    - >-
+      ^https?:\/\/3gimg\.qq\.com\/tencentMapTouch\/app\/activity\/ - reject-200
+    - >-
+      ^https?:\/\/3gimg\.qq\.com\/tencentMapTouch\/splash\/ - reject-200
+    - >-
+      ^https?:\/\/y\.gtimg\.cn\/music\/.*?_Ad/\d+\.png - reject-img
+    - >-
+      ^https?:\/\/splashqqlive\.gtimg\.com\/website\/\d{6} - reject-img
+    - >-
+      ^https?:\/\/qzonestyle\.gtimg\.cn\/qzone\/biz\/gdt\/mob\/sdk\/ios\/v2\/ - reject-img
+    - >-
+      ^https?:\/\/discuz\.gtimg\.cn\/cloud\/scripts\/discuz_tips\.js - reject-img
+    - >-
+      ^https?:\/\/bla\.gtimg\.com\/qqlive\/\d{6}.+?\.png - reject-img
+    - >-
+      ^https?:\/\/mmgr\.gtimg\.com\/gjsmall\/qiantu\/upload\/ - reject-img
+    - >-
+      ^https?:\/\/mmgr\.gtimg\.com\/gjsmall\/qqpim\/public\/ios\/splash\/.+?\/\d{4}_\d{4} - reject-img
+    - >-
+      ^https?://bk\.bingo\.qq\.com/bk/crx/data/videoAd.*$ - reject-dict
+    # —— Bilibili 开屏/活动接口本地空响应｜原作者 kokoryh（Sparkle）
+    - >-
+      ^https:\/\/app\.bilibili\.com\/x\/v2\/splash\/list\? - reject-dict
+    - >-
+      ^https:\/\/ap[ip]\.bilibili\.com\/x\/(resource\/(top\/activity|patch\/tab(\/v2)?)|v2\/search\/square|vip\/ads\/materials)\? - reject-dict
+    - >-
+      ^https:\/\/api\.bilibili\.com\/pgc\/activity\/deliver\/material\/receive\? - reject-dict
+    - >-
+      ^https:\/\/api\.live\.bilibili\.com\/xlive\/e-commerce-interface\/v1\/ecommerce-user\/get_shopping_info\? - reject-dict
+    - >-
+      ^https:\/\/line3-h5-mobile-api\.biligame\.com\/game\/live\/large_card_material\? - reject-dict
+    # —— 知乎 URL 拦截/本地空响应｜原作者 奶思/fmz200
+    - >-
+      ^https:\/\/api\.zhihu\.com\/unlimited\/go\/my_card - reject
+    - >-
+      ^https:\/\/api\.zhihu\.com\/ab\/api\/v1\/products\/zhihu\/platforms\/ios\/config - reject
+    - >-
+      ^https:\/\/link\.zhihu\.com\/\?(?:[^#?&]+&)*target=(?:https?)?(?:%3A|:)?(?:\/\/|%2F%2F)?(.*) http://$1 302
+    - >-
+      ^https:\/\/www\.zhihu\.com\/api\/v4\/hot_recommendation - reject
+    - >-
+      ^https:\/\/www\.zhihu\.com\/api\/v4\/mcn\/v2\/linkcards\? - reject
+    - >-
+      ^https:\/\/www\.zhihu\.com\/api\/v4/(?:answers|questions)\/\d+/related-readings - reject
+    - >-
+      ^https:\/\/www\.zhihu\.com\/commercial_api\/banners_v3\/mobile_banner - reject
+    - >-
+      ^https:\/\/zhuanlan\.zhihu\.com\/api\/articles\/\d+\/recommendation - reject
+    - >-
+      ^https:\/\/zhstatic\.zhihu\.com\/brand-ad - reject
+    - >-
+      ^https:\/\/api\.zhihu\.com\/commercial_api\/(?:answer\/\d+\/bottom-v2|article\/\d+\/bottom-v2|banners_v3\/app_topstory_banner|launch_v2|real_time_launch_v2) - reject-dict
+    - >-
+      ^https:\/\/api\.zhihu\.com\/content-distribution-core\/bubble\/common\/settings - reject-dict
+    - >-
+      ^https:\/\/api\.zhihu\.com\/(?:moments\/lastread|drama\/hot-drama-list) - reject-dict
+    - >-
+      ^https:\/\/api\.zhihu\.com\/root\/window - reject-dict
+    - >-
+      ^https:\/\/api\.zhihu\.com\/(?:bazaar\/float_window|market\/popovers_v2) - reject-dict
+    - >-
+      ^https:\/\/api\.zhihu\.com\/me\/guides - reject-dict
+    - >-
+      ^https:\/\/api\.zhihu\.com\/search\/(hot_search|preset_words) - reject-dict
+    - >-
+      ^https:\/\/www\.zhihu\.com\/api\/v4\/search\/related_queries\/(?:article|answer)\/\d+ - reject-dict
+    - >-
+      ^https:\/\/api\.zhihu\.com\/comment_v5\/(?:articles|answers)\/\d+\/list-headers - reject-dict
+    - >-
+      ^https:\/\/api\.zhihu\.com\/prague\/related_suggestion_native\/feed\? - reject-dict
+    - >-
+      ^https:\/\/api\.zhihu\.com\/v5\.1\/topics\/answer\/\d+\/relation - reject-dict
+    - >-
+      ^https:\/\/api\.zhihu\.com\/ad-style-service\/request - reject-dict
+    - >-
+      ^https:\/\/appcloud2\.zhihu\.com\/v3\/resource\?(?:[^#?&]+&)*group_name=mp - reject-dict
+    - >-
+      ^https:\/\/api\.zhihu\.com\/distribute\/rhea\/qa_ad_card\/h5\/recommendation\? - reject-dict
+    # —— 起点 URL 拦截/本地空响应（无脚本）｜原作者 奶思/fmz200
+    - >-
+      ^https?:\/\/mage\.if\.qidian\.com\/argus\/api\/v\d\/client\/getsplashscreen - reject
+    - >-
+      ^https?://magev6.if.qidian.com/argus/api/v1/client/iosad - reject
+    - >-
+      ^https?://magev6.if.qidian.com/argus/api/v1/bookshelf/getad - reject
+    - >-
+      ^https?://magev6.if.qidian.com/argus/api/v4/client/getsplashscreen? - reject
+    - >-
+      ^https?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/adv\/getadvlistbatch - reject
+    - >-
+      ^https?:\/\/qidian\.qpic\.cn\/qidian_common - reject-200
+    - >-
+      ^https?:\/\/mage\.if\.qidian\.com\/Atom\.axd\/Api\/Client\/GetConfIOS - reject-200
+    - >-
+      ^https?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/adv - reject-dict
+    - >-
+      ^https?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/followsubscribe - reject-dict
+    - >-
+      ^http[s]?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/bookshelf\/refresh - reject-dict
+    - >-
+      ^https?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/bookshelf\/getTopOperation - reject-dict
+    - >-
+      ^https?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v2\/adv\/getadvlistbatch - reject-dict
+    # —— 快手本地空响应｜原作者 奶思/fmz200
+    - >-
+      ^https:\/\/az2-api\.ksapisrv\.com\/rest\/n\/taskCenter\/task\/report\? - reject-dict
+    - >-
+      ^https:\/\/az2-api\.ksapisrv\.com\/rest\/n\/ad\/ - reject-dict
+  body-rewrite:
+    # —— 知乎搜索推荐词清理｜原作者 奶思/fmz200
+    - >-
+      ^https:\/\/api\.zhihu\.com\/search\/recommend_query\/v2\? response-replace-regex "recommend_queries":\{.+\} "recommend_queries":{}
+    # —— 快手净化（jq 改响应）｜原作者 奶思/fmz200
+    - >-
+      ^https:\/\/(apissl|az2-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/system\/startup\? response-jq delpaths([["reskinConfig"]])
+    - >-
+      ^https:\/\/(apissl|az2-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/system\/startup\? response-jq delpaths([["sidebarExSquareStyle","moreList"]])
+    - >-
+      ^https:\/\/(apissl|az2-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/system\/startup\? response-jq delpaths([["sidebarExSquareStyle","topList"]])
+    - >-
+      ^https:\/\/(apissl|az2-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/system\/startup\? response-jq .sidebarExSquareStyle.commonlyUsedList |= map(select(.title == "设置" or .title == "历史记录" or .title == "草稿箱" or .title == "我的钱包" or .title == "小程序" or .title == "未成年人模式" or .title == "官方客服" or .title == "内容偏好" or .title == "离线模式" or .title == "稍后再看" or .title == "举报中心" or .title == "挂件"))
+    - >-
+      ^https:\/\/az2-live\.ksapisrv\.com\/rest\/n\/live\/feed\/square\/refresh\? response-jq delpaths([["data","banners"]])
+    - >-
+      ^https:\/\/az4-api(-idc)?\.ksapisrv\.com\/rest\/n\/feed\/selectionFast\? response-jq if (.feeds | type) == "array" then .feeds |= map(select(.ad | not)) else . end
+    - >-
+      ^https:\/\/az2-api-js\.gifshow\.com\/rest\/n\/user\/profile\/v2\? response-jq delpaths([["postRecommends"]])
   script:
-    # —— 广告联盟去广告（穿山甲/优量汇/快手联盟）｜原作者 app2smile｜脚本 js/adsense.js（YM 按 Stash 格式转换）
-    - match: ^https:\/\/((api-access\.pangolin-sdk-toutiao|is\.snssdk)\.com\/api\/ad\/union\/sdk\/get_ads|open\.e\.kuaishou\.com\/rest\/e\/v3\/open\/univ$|mi\.gdt\.qq\.com\/gdt_mview\.fcg\?)
-      name: ym_adsense
-      type: response
-      require-body: true
-      timeout: 10
-    # —— Bilibili 去广告（开屏/推荐/动态/播放页）｜原作者 app2smile｜脚本 js/bilibili-json.js、js/bilibili-proto.js（作者 Stash 原版条目）
-    - match: ^https:\/\/app\.bilibili\.com\/x\/(v2\/(splash\/(list|show)|feed\/index\?)|resource\/show\/tab\/v2)
+    # —— Bilibili 去广告｜原作者 kokoryh（Sparkle）
+    - match: ^https:\/\/app\.bilibili\.com\/x\/(?:resource\/show\/tab\/v2|v2\/(?:splash\/(?:show|event\/list2)|feed\/index(?:\/story)?))\?
       name: ym_bili_json
       type: response
       require-body: true
       timeout: 10
-    - match: ^https:\/\/(grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.app\.(viewunite\.v1\.View\/View|dynamic\.v2\.Dynamic\/DynAll)$
+      argument: '{"showCreatorHub":0,"optimizeCdn":"#","cdnHost":"","logLevel":"4"}'
+    - match: ^https:\/\/api\.live\.bilibili\.com\/xlive\/(?:app-interface\/v2\/index\/feed|app-room\/v1\/index\/getInfoBy(?:Room|User))\?
+      name: ym_bili_json
+      type: response
+      require-body: true
+      timeout: 10
+    - match: ^https:\/\/(?:grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.(?:app\.(?:show\.v1\.Popular\/Index|dynamic\.v2\.Dynamic\/DynAll|view(?:unite)?\.v1\.View\/(?:View|ViewProgress|RelatesFeed|AIRelateAsync)|playurl\.v1\.PlayURL\/PlayView|playerunite\.v1\.Player\/PlayViewUnite)|polymer\.app\.search\.v1\.Search\/SearchAll|community\.service\.dm\.v1\.DM\/DmView|main\.community\.reply\.v1\.Reply\/MainList|pgc\.gateway\.player\.v2\.PlayURL\/PlayView)$
       name: ym_bili_proto
       type: response
       require-body: true
       binary-mode: true
       timeout: 10
-    # —— 贴吧去广告（开屏/列表/详情/悬浮）｜原作者 app2smile｜脚本 js/tieba-json.js、js/tieba-proto.js（作者 Stash 原版条目；「推荐页不展示视频贴」可选项未启用）
+      argument: '{"displayUpList":"auto","purifyComment":1,"bsb":"#","optimizeCdn":"#","cdnHost":"","logLevel":"4"}'
+    # —— 知乎去广告｜原作者 奶思/fmz200
+    - match: ^https:\/\/(?:api|page-info)\.zhihu\.com\/(?:answers|articles)\/v2\/\d+
+      name: ym_zhihu
+      type: response
+      require-body: true
+    - match: ^https:\/\/api\.zhihu\.com\/commercial_api\/app_float_layer
+      name: ym_zhihu
+      type: response
+      require-body: true
+    - match: ^https:\/\/api\.zhihu\.com\/feed\/render\/tab\/config\?
+      name: ym_zhihu
+      type: response
+      require-body: true
+    - match: ^https:\/\/api\.zhihu\.com\/(?:moments_v3|topstory\/hot-lists\/total|topstory\/recommend)
+      name: ym_zhihu
+      type: response
+      require-body: true
+    - match: ^https:\/\/api\.zhihu\.com\/root\/tab
+      name: ym_zhihu
+      type: response
+      require-body: true
+    - match: ^https:\/\/api\.zhihu\.com\/v2\/topstory\/hot-lists\/everyone-seeing\?
+      name: ym_zhihu
+      type: response
+      require-body: true
+    - match: ^https:\/\/api\.zhihu\.com\/bazaar\/vip_tab\/header\?
+      name: ym_zhihu
+      type: response
+      require-body: true
+    - match: ^https:\/\/api\.zhihu\.com\/next-(?:bff|data|render)
+      name: ym_zhihu
+      type: response
+      require-body: true
+    - match: ^https:\/\/api\.zhihu\.com\/questions\/\d+(?:\/answers|\/feeds|\?include=)
+      name: ym_zhihu
+      type: response
+      require-body: true
+    - match: ^https:\/\/www\.zhihu\.com\/api\/v4\/(?:articles|answers)\/\d+\/recommendations?\?
+      name: ym_zhihu
+      type: response
+      require-body: true
+    - match: ^https:\/\/appcloud2\.zhihu\.com\/v3\/config
+      name: ym_zhihu
+      type: response
+      require-body: true
+    - match: ^https:\/\/m-cloud\.zhihu\.com\/api\/cloud\/config\/all\?
+      name: ym_zhihu
+      type: response
+      require-body: true
+    # —— YouTube 去广告/增强｜原作者 Maasea（sgmodule）
+    - match: ^https:\/\/youtubei\.googleapis\.com\/(youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch|log_event|config))(\?(.*))?$
+      name: ym_youtube_resp
+      type: response
+      require-body: true
+      binary-mode: true
+      timeout: 10
+      argument: '{"captionLang":"off","blockUpload":true,"blockImmersive":true,"blockShorts":false,"debug":false}'
+    - match: ^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&ack.*
+      name: ym_youtube_req
+      type: request
+      require-body: true
+      binary-mode: true
+      timeout: 10
+      argument: '{"captionLang":"off"}'
+    - match: ^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event
+      name: ym_youtube_req
+      type: request
+      require-body: true
+      binary-mode: true
+      timeout: 10
+    # —— 贴吧/腾讯新闻/游戏时光（保留 app2smile，无活跃替代，风险见文件头）
     - match: ^https?:\/\/(tiebac|c\.tieba)\.baidu\.com\/(c\/(s\/sync|f\/(ad\/getSplashAd|frs\/(page|threadlist|generalTabList)|pb\/(pic)?page|excellent\/personalized))$|tiebaads\/commonbatch\?)
       name: ym_tieba_json
       type: response
@@ -60,32 +347,11 @@ http:
       require-body: true
       binary-mode: true
       timeout: 10
-    # —— 知乎去广告（开屏/悬浮框/推荐/回答列表）｜原作者 app2smile｜脚本 js/zhihu.js（YM 按 Stash 格式转换）
-    - match: ^https:\/\/(appcloud2\.zhihu\.com\/v3\/config$|www\.zhihu\.com\/api\/v4\/(answers\/\d+\/recommendations|articles\/\d+\/recommendation)|api\.zhihu\.com\/(topstory\/recommend|commercial_api\/(real_time_launch_v2|app_float_layer$)|questions\/\d+\/feeds\?|v4\/questions\/\d+\/answers\?))
-      name: ym_zhihu
-      type: response
-      require-body: true
-      timeout: 10
-    # —— 起点去广告（开屏/导读/弹窗/悬浮图标）｜原作者 app2smile｜脚本 js/qidian.js（YM 按 Stash 格式转换）
-    - match: ^https:\/\/magev6\.if\.qidian\.com\/argus\/api\/(v4\/client\/getsplashscreen|v2\/(deeplink\/geturl|dailyrecommend\/getdailyrecommend)|v1\/(client\/getconf$|bookshelf\/getHoverAdv|adv\/getadvlistbatch\?positions=iOS_tab))
-      name: ym_qidian
-      type: response
-      require-body: true
-      timeout: 10
-    # —— 腾讯新闻去广告（开屏/列表/专题）｜原作者 app2smile｜脚本 js/qq-news.js（YM 按 Stash 格式转换；开屏广告有缓存，需重装 App）
     - match: ^https:\/\/(news\.ssp\.qq\.com\/app|r\.inews\.qq\.com\/(get(QQNewsUnreadList|TagFeedList)|gw\/page\/(channel_feed|event_detail)|news_feed\/hot_module_list))
       name: ym_qqnews
       type: response
       require-body: true
       timeout: 10
-    # —— YouTube 去广告（首页瀑布流/播放页推荐，非贴片广告）｜原作者 app2smile｜脚本 js/youtube.js（YM 按 Stash 格式转换）
-    - match: ^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next)
-      name: ym_youtube
-      type: response
-      require-body: true
-      binary-mode: true
-      timeout: 10
-    # —— 游戏时光去开屏（http 明文接口，不走 MITM）｜原作者 app2smile｜脚本 js/vgtime.js（YM 按 Stash 格式转换）
     - match: ^http:\/\/app02\.vgtime\.com:8080\/vgtime-app\/api\/v2\/init\/ad\.json
       name: ym_vgtime
       type: response
@@ -93,14 +359,20 @@ http:
       timeout: 10
 
 script-providers:
-  ym_adsense:
-    url: https://cdn.jsdelivr.net/gh/app2smile/rules@master/js/adsense.js
-    interval: 86400
   ym_bili_json:
-    url: https://cdn.jsdelivr.net/gh/app2smile/rules@master/js/bilibili-json.js
+    url: https://raw.githubusercontent.com/kokoryh/Sparkle/master/dist/bilibili.json.js
     interval: 86400
   ym_bili_proto:
-    url: https://cdn.jsdelivr.net/gh/app2smile/rules@master/js/bilibili-proto.js
+    url: https://raw.githubusercontent.com/kokoryh/Sparkle/master/dist/bilibili.protobuf.response.js
+    interval: 86400
+  ym_zhihu:
+    url: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js
+    interval: 86400
+  ym_youtube_resp:
+    url: https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.response.js
+    interval: 86400
+  ym_youtube_req:
+    url: https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.request.js
     interval: 86400
   ym_tieba_json:
     url: https://cdn.jsdelivr.net/gh/app2smile/rules@master/js/tieba-json.js
@@ -108,26 +380,9 @@ script-providers:
   ym_tieba_proto:
     url: https://cdn.jsdelivr.net/gh/app2smile/rules@master/js/tieba-proto.js
     interval: 86400
-  ym_zhihu:
-    url: https://cdn.jsdelivr.net/gh/app2smile/rules@master/js/zhihu.js
-    interval: 86400
-  ym_qidian:
-    url: https://cdn.jsdelivr.net/gh/app2smile/rules@master/js/qidian.js
-    interval: 86400
   ym_qqnews:
     url: https://cdn.jsdelivr.net/gh/app2smile/rules@master/js/qq-news.js
-    interval: 86400
-  ym_youtube:
-    url: https://cdn.jsdelivr.net/gh/app2smile/rules@master/js/youtube.js
     interval: 86400
   ym_vgtime:
     url: https://cdn.jsdelivr.net/gh/app2smile/rules@master/js/vgtime.js
     interval: 86400
-
-# B站 PCDN 拦截（借鉴 Tartarus2014/Loon-Script，无脚本不需证书）
-rules:
-  - DOMAIN-SUFFIX,mcdn.bilivideo.cn,REJECT
-  - DOMAIN-SUFFIX,mcdn.bilivideo.com,REJECT
-  - DOMAIN-SUFFIX,szbdyd.com,REJECT
-  - DOMAIN-SUFFIX,edge.mountaintoys.cn,REJECT
-  - DOMAIN-SUFFIX,pcdn.biliapi.net,REJECT
