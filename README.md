@@ -2,7 +2,7 @@
 
 **一套分流规则，全平台代理 APP 通用。** 分组默认、去广告、网速优化全部预置好——按你的 APP 挑一份文件导入，再导入你自己的节点订阅，就能用。不用懂规则语法，不用自己拼配置。
 
-![覆盖 APP](https://img.shields.io/badge/覆盖_APP-23-blue) ![家族](https://img.shields.io/badge/家族-10-green) ![规则来源](https://img.shields.io/badge/规则来源-官方_+_知名维护源-orange)
+![覆盖 APP](https://img.shields.io/badge/覆盖_APP-38-blue) ![家族](https://img.shields.io/badge/家族-10-green) ![规则来源](https://img.shields.io/badge/规则来源-官方_+_知名维护源-orange)
 
 > 本仓库只提供**配置文件**，不提供任何节点、订阅或账号。节点请用你自己的订阅。
 
@@ -14,7 +14,7 @@
 
 - **FlClash**：用下面「⭐ FlClash 永久链接」那条，填到 FlClash → 覆写 → 通过 URL 导入。
 - **Bettbox**：用下面「⭐ Bettbox 永久链接」那条（专用版，别和 FlClash 的混用），导入步骤见 mihomo/README.md 的 Bettbox 小节。
-- **其他 APP**（Clash Meta、sing-box、Surge、Shadowrocket、Loon、Quantumult X 等共 23 个）：在下面「📦 全家总表」里按 APP 名找它的一键链接，每个家族文件夹的 README 里有点击级导入步骤。
+- **其他 APP**（Clash Meta、sing-box、Surge、Shadowrocket、Loon、Quantumult X 等共 38 个）：在下面「📦 全家总表」里按 APP 名找它的一键链接，每个家族文件夹的 README 里有点击级导入步骤。
 
 ## ⭐ FlClash 永久链接（站长主入口）
 
@@ -55,9 +55,13 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 | sing-box 官方端（SFA） | sing-box/sing-box-config.json | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/sing-box/sing-box-config.json | [sing-box/README.md](sing-box/README.md) |
 | NekoBox | sing-box/nekobox-config.json（专用变体，走自定义配置） | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/sing-box/nekobox-config.json | [sing-box/README.md](sing-box/README.md) |
 | Hiddify | sing-box/sing-box-config.json（须开 Enable Full Config） | 同 SFA | [sing-box/README.md](sing-box/README.md) |
-| Karing | 只取节点（完整配置它不执行，分流在 App 内按默认总表建组） | — | [sing-box/README.md](sing-box/README.md) |
+| Karing | karing/rulesets/*.json（逐组规则集链接，照表建分流组） | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/karing/rulesets/ai.json 等 9 份 | [karing/README.md](karing/README.md) |
 | v2rayNG | xray/v2rayNG-V2rayN-routing.json | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/v2rayNG-V2rayN-routing.json | [xray/README.md](xray/README.md) |
 | Exclave | xray/Exclave-rules.txt（逐条建）或 xray/Exclave-custom-config.json | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/Exclave-rules.txt | [xray/README.md](xray/README.md) |
+| Clash Mi | mihomo/mihomo-universal.yaml | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/mihomo-universal.yaml | [mihomo/README.md](mihomo/README.md) |
+| Clash Plus | mihomo/mihomo-universal.yaml | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/mihomo-universal.yaml | [mihomo/README.md](mihomo/README.md) |
+| Happ | xray/xray-full-config.json | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/xray-full-config.json | [xray/README.md](xray/README.md) |
+| AnXray | xray/v2rayNG-V2rayN-routing.json | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/v2rayNG-V2rayN-routing.json | [xray/README.md](xray/README.md) |
 
 ### 苹果（iOS / iPadOS）
 
@@ -72,8 +76,10 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 | FoXray | xray/xray-full-config.json（完整 Xray 配置） | 同 Streisand | [xray/README.md](xray/README.md) |
 | sing-box 官方端（SFI） | sing-box/sing-box-config.json | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/sing-box/sing-box-config.json | [sing-box/README.md](sing-box/README.md) |
 | Hiddify | sing-box/sing-box-config.json（须开 Enable Full Config） | 同 SFI | [sing-box/README.md](sing-box/README.md) |
-| Karing | 只取节点（分流在 App 内按默认总表建组） | — | [sing-box/README.md](sing-box/README.md) |
+| Karing | karing/rulesets/*.json（逐组规则集链接，照表建分流组） | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/karing/rulesets/ai.json 等 9 份 | [karing/README.md](karing/README.md) |
 | Egern | egern/Egern.yaml | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/egern/Egern.yaml | [egern/README.md](egern/README.md) |
+| Clash Mi | mihomo/mihomo-universal.yaml | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/mihomo-universal.yaml | [mihomo/README.md](mihomo/README.md) |
+| Happ / V2Box | xray/xray-full-config.json | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/xray-full-config.json | [xray/README.md](xray/README.md) |
 
 ### 电脑
 
@@ -85,14 +91,24 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 | sing-box 官方端 | sing-box/sing-box-config.json | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/sing-box/sing-box-config.json | [sing-box/README.md](sing-box/README.md) |
 | V2rayN | xray/v2rayNG-V2rayN-routing.json | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/v2rayNG-V2rayN-routing.json | [xray/README.md](xray/README.md) |
 | Hiddify | sing-box/sing-box-config.json（须开 Enable Full Config） | 同上 | [sing-box/README.md](sing-box/README.md) |
-| Karing | 只取节点（分流在 App 内按默认总表建组） | — | [sing-box/README.md](sing-box/README.md) |
+| Karing | karing/rulesets/*.json（逐组规则集链接，照表建分流组） | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/karing/rulesets/ai.json 等 9 份 | [karing/README.md](karing/README.md) |
 | Surge（Mac） | surge/Surge.conf | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/surge/Surge.conf | [surge/README.md](surge/README.md) |
+| Clash Mi（电脑） | mihomo/mihomo-universal.yaml | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/mihomo-universal.yaml | [mihomo/README.md](mihomo/README.md) |
+| GUI.for.SingBox | sing-box/sing-box-config.json | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/sing-box/sing-box-config.json | [sing-box/README.md](sing-box/README.md) |
+| GUI.for.Clash | mihomo/mihomo-universal.yaml | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/mihomo-universal.yaml | [mihomo/README.md](mihomo/README.md) |
+| Throne / NekoRay | xray/xray-full-config.json | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/xray-full-config.json | [xray/README.md](xray/README.md) |
+| v2rayA | xray/xray-full-config.json | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/xray-full-config.json | [xray/README.md](xray/README.md) |
+| ClashX Meta（Mac） | mihomo/mihomo-universal.yaml | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/mihomo-universal.yaml | [mihomo/README.md](mihomo/README.md) |
+| Loon / Shadowrocket（Mac） | loon/Loon.conf / shadowrocket/Shadowrocket.conf | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/loon/Loon.conf | [loon/README.md](loon/README.md) |
 
 ### 软路由
 
 | APP | 用哪个文件 | 一键链接 | 详细说明 |
 |---|---|---|---|
 | OpenClash | mihomo/mihomo-universal.yaml（整份，推荐）或 openclash/openclash-rules-module.yaml（覆写模块） | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/mihomo-universal.yaml | [openclash/README.md](openclash/README.md) |
+| Nikki（mihomo 内核） | mihomo/mihomo-universal.yaml | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/mihomo-universal.yaml | [mihomo/README.md](mihomo/README.md) |
+| HomeProxy（sing-box 内核） | sing-box/sing-box-config.json | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/sing-box/sing-box-config.json | [sing-box/README.md](sing-box/README.md) |
+| PassWall / SSR-Plus | 无整份文件：订阅照常加，模式选「大陆白名单/绕过大陆」，与全套国内直连口径一致 | — | 本行说明 |
 
 老版 v2rayNG 还有一份三栏粘贴版：`xray/v2rayNG-custom-rules.txt`（链接：https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/v2rayNG-custom-rules.txt ）。
 
@@ -101,7 +117,8 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 | 文件夹 | 是什么 |
 |---|---|
 | [mihomo/](mihomo/README.md) | FlClash 覆写脚本（永久链接）+ Bettbox 专用脚本 + mihomo 通用 YAML + mrs 二进制规则版 YAML，Clash 系全家共用 |
-| [sing-box/](sing-box/README.md) | sing-box 主配置（SFA/SFI/Hiddify）+ NekoBox 专用变体；Karing 只取节点（文件里写明） |
+| [sing-box/](sing-box/README.md) | sing-box 主配置（SFA/SFI/Hiddify）+ NekoBox 专用变体 |
+| [karing/](karing/README.md) | Karing 逐组规则集链接（9 份 JSON，每日机械生成）+ 建组步骤 |
 | [stash/](stash/README.md) | Stash 专用配置（按 Stash 方言裁剪，勿用 mihomo 通用版） |
 | [openclash/](openclash/README.md) | OpenClash 覆写模块（整份 YAML 当配置是推荐路线） |
 | [surge/](surge/README.md) | Surge 配置 |
