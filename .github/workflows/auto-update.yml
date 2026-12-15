@@ -4,11 +4,14 @@ name: auto-update-rules
 # 登记分支的最新提交。只动引用版本，分组/结构/命名/规则取舍一概不动
 # （口径见 scripts/update_pins.py 与 scripts/check.py）。
 # 坏上游自动跳过保旧钉版、其余照常发布并开 issue 留痕，次日自动重试；
-# 自检不过不发布。
+# 自检不过不发布。发布后同轮 purge jsDelivr 并回读逐字节比对
+# （@main 分支缓存 12 小时，不清用户拉到的还是旧版；细节见
+# scripts/purge_jsdelivr.py。本工作流用 GITHUB_TOKEN 推送不会触发
+# jsdelivr-purge.yml，所以必须在这里同轮清，不能指望那个工作流。）
 
 on:
   schedule:
-    - cron: "40 22 * * *" # 每天 06:40（北京时间），与其它管线错开
+    - cron: "40 22 * * *" # UTC 22:40 = 北京时间次日 06:40（GitHub cron 一律 UTC），与其它管线错开
   workflow_dispatch:
 
 permissions:
@@ -24,7 +27,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      # fetch-depth: 0：purge 回退自愈要查最近一次用户面提交，浅克隆查不到
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-python@v7
         with:
@@ -66,12 +72,32 @@ jobs:
           set -e
 
       - name: 提交并推送
+        id: commit
         if: steps.update.outputs.exit_code == '0' && steps.check.outputs.exit_code == '0'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -z "$(git status --porcelain -- . ':!update-summary.json' ':!check.log')" ]; then
-            echo "无变化，本轮安静结束"
+          # 先把本轮变更文件清单落盘，发布后 purge 只清这些文件
+          python3 - <<'PYEOF'
+          import subprocess
+          out = subprocess.run(
+              ["git", "-c", "core.quotepath=false", "status", "--porcelain",
+               "--", ".", ":!update-summary.json", ":!check.log",
+               ":!changed-files.txt"],
+              capture_output=True, text=True).stdout
+          files = []
+          for line in out.splitlines():
+              p = line[3:].strip()
+              if " -> " in p:
+                  p = p.split(" -> ")[-1]
+              files.append(p.strip('"'))
+          with open("changed-files.txt", "w", encoding="utf-8") as fh:
+              fh.write("\n".join(files) + ("\n" if files else ""))
+          print(f"本轮变更文件 {len(files)} 个：{files}")
+          PYEOF
+          if [ ! -s changed-files.txt ]; then
+            echo "published=false" >> "$GITHUB_OUTPUT"
+            echo "无变化，本轮不发布（purge 步骤仍会回读自愈上轮 CDN）"
             # 若有挂着的失败 issue，说明已恢复，关掉留痕
             num=$(gh issue list --search "规则自动更新失败 in:title state:open" --json number --jq '.[0].number // empty')
             if [ -n "$num" ]; then
@@ -102,12 +128,30 @@ jobs:
           print("\n".join(lines))
           PYEOF
           )
-          git add -A -- . ':!update-summary.json' ':!check.log'
+          git add -A -- . ':!update-summary.json' ':!check.log' ':!changed-files.txt'
           git commit -m "$msg"
           git push || { git pull --rebase origin main && git push; }
+          echo "published=true" >> "$GITHUB_OUTPUT"
           num=$(gh issue list --search "规则自动更新失败 in:title state:open" --json number --jq '.[0].number // empty')
           if [ -n "$num" ]; then
             gh issue close "$num" --comment "本轮自动同步已恢复并发布，自动关闭。"
+          fi
+
+      # 发布后清 CDN：只清本轮变更文件并回读比对；无变化轮次清单为空，
+      # 脚本自动回退到最近一次用户面提交的文件再清+回读（自愈上轮没清干净的）
+      - name: 发布后 purge jsDelivr 并回读比对
+        id: purge
+        if: steps.update.outputs.exit_code == '0' && steps.check.outputs.exit_code == '0' && steps.commit.outcome == 'success'
+        run: python3 scripts/purge_jsdelivr.py --files-from changed-files.txt
+
+      - name: purge 恢复留痕（关掉挂着的 purge 失败 issue）
+        if: steps.purge.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          num=$(gh issue list --search "jsDelivr purge/回读失败 in:title state:open" --json number --jq '.[0].number // empty')
+          if [ -n "$num" ]; then
+            gh issue close "$num" --comment "本轮 purge 后回读已逐字节一致，自动关闭。运行：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           fi
 
       - name: 坏上游自动跳过留痕（已保旧版发布，次日自动重试）
@@ -124,8 +168,10 @@ jobs:
             gh issue close "$num" --comment "本轮无自动跳过，上游已恢复并跟上，自动关闭。"
           fi
 
+      # purge 失败单独留痕（见下一步），不许误报成「未发布」：那时其实已发布、
+      # 只是 CDN 没跟上
       - name: 失败留痕（开 issue，不发布）
-        if: failure() || steps.update.outputs.exit_code != '0' || steps.check.outputs.exit_code != '0'
+        if: ${{ (failure() || steps.update.outputs.exit_code != '0' || steps.check.outputs.exit_code != '0') && steps.purge.outcome != 'failure' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -154,6 +200,19 @@ jobs:
             gh issue create --title "⚠️ 规则自动更新失败（待处理）" --body-file issue-body.md
           fi
           exit 1
+
+      - name: purge 失败留痕（已发布但 CDN 没跟上，开 issue，去重）
+        if: failure() && steps.purge.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          body=$(printf '## 发布后 jsDelivr purge/回读失败\n\n本轮已发布到 main，但 CDN（cdn/fastly）多轮 purge+回读仍与仓库逐字节不一致，用户可能仍拉到旧版。\n\n- 时间：%s\n- 运行：%s/%s/actions/runs/%s\n\n处理口径：全自动——明天 06:40 自动同步轮次（哪怕无上游变化）会再次 purge 自愈；恢复后本 issue 自动关闭。gcore 不在 purge 覆盖内（最长 12 小时自然过期），不算本失败。\n' "$(date -u '+%Y-%m-%d %H:%M UTC')" "${{ github.server_url }}" "${{ github.repository }}" "${{ github.run_id }}")
+          num=$(gh issue list --search "jsDelivr purge/回读失败 in:title state:open" --json number --jq '.[0].number // empty')
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --body "$body"
+          else
+            gh issue create --title "⚠️ jsDelivr purge/回读失败（CDN 可能仍是旧版，自动重试中）" --body "$body"
+          fi
 
       # 心跳保活：上游长期无变化时防 GitHub 60 天无活动停用定时任务
       - name: 心跳保活
