@@ -23,15 +23,15 @@ G=[
 ]
 groups=[]
 for i,(name,bi,remote,act) in enumerate(G):
-    g={"name":name,"index":i,"groupid":"custom","enable":True,"switch":True,"or":False,
-       "outbound":act[0] if act[0]!="urltest" else "currentSelected"}
+    g={"groupid":"custom","name":name,"type":"","or":False}
     if bi: g["rule_set_build_in"]=bi
     if remote: g["rule_set"]=remote
     groups.append(g)
-routing={"items":[{"groupid":"custom","remark":"自定义","enable":True,"edit_able":False,"groups":groups}],"rule_set_items":[]}
-use={"disable":[],"select_default":"","recent":[],"fav":[],"ruleset_direct_download":[],
+routing={"items":[{"groupid":"custom","urlOrPath":"","remark":"自定义","editAble":False,"groups":groups}],"rule_set_items":[]}
+use={"disable":[],"select_default":"","recent":[{"groupid":"urltest","attach":"","latency":"","outlet_ip":"","outlet_region":"","type":"urltest","tag":"urltest_out"}],"fav":[],"ruleset_direct_download":[],
  "diversion_group":[{"diversion_groupid":"custom","diversion_name":n,"server_groupid":a[0],"server_name":a[1],"dns_servers":[]} for n,_,_,a in G],
  "server_select_search_select":[],"add_profile_select":[]}
+use["diversion_group"].append({"diversion_groupid":"final","diversion_name":"","server_groupid":"currentSelected","server_name":"","dns_servers":[]})
 REGIONS=[("🇺🇸 美国自动","LAX|SJC|ORD|DFW|JFK|EWR|IAD|SEA|MIA|ATL|DEN|PHX|IAH|BOS|PDX|SLC|LAS|SAN|Los_Angeles|San_Jose|Chicago|Dallas|New_York|Seattle|Miami|Atlanta|Denver|Phoenix|Houston|Boston"),
 ("🇯🇵 日本自动","NRT|HND|KIX|CTS|OKA|Tokyo|Osaka|Japan"),
 ("🇭🇰 香港自动","HKG|Hong_Kong|HongKong"),
@@ -40,9 +40,11 @@ REGIONS=[("🇺🇸 美国自动","LAX|SJC|ORD|DFW|JFK|EWR|IAD|SEA|MIA|ATL|DEN|P
 ("🇰🇷 韩国自动","ICN|PUS|CJU|Seoul|Korea"),
 ("🇬🇧 英国自动","LHR|EDI|GLA|London"),
 ("🇨🇦 加拿大自动","YYZ|YUL|YYC|Toronto|Vancouver")]
-subscribe={"items":[{"groupid":"custom","remark":"自定义","enable":True,"edit_able":False,"index":0,"servers":[],
- "urltests":[{"remark":n,"tags":[],"regexs":[r]} for n,r in REGIONS]}]}
-files={"karing_routing_group.json":routing,"karing_subscribe_use.json":use,"karing_subscribe.json":subscribe}
+subscribe={"items":[{"groupid":"custom","type":"unknown","site":"","remark":"自定义","urlOrPath":"","userAgentAppend":True,"userAgentCompatible":"","userAgentCompatibles":[""],"xhwid":False,"proxyFilter":{"method":"all","keywordOrRegx":"","matchAttribute":False},"proxyFilterRemove":[],"keepDiversionRules":False,"enableDiversionRules":True,"reloadAfterProfileUpdate":False,"testLatencyAfterProfileUpdate":False,"testLatencyAutoRemove":False,"enable":True,"editAble":True,"updateTime":"","proxyStrategy":"preferProxy","decryptPasswordAES":"","decryptPasswordAGE":"","outboundDns":[],"preferOutboundDns":True,"supportX25519MLKEM768":False,"updateDurationMinutes":None,"traffic":None,"announce":None,"isp":None,"servers":[],
+ "urltests":[{"remark":n,"tags":[],"regexs":[r],"pre_proxy":""} for n,r in REGIONS]}]}
+import os
+setting=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"karing_setting_template.json")))
+files={"karing_routing_group.json":routing,"karing_subscribe_use.json":use,"karing_subscribe.json":subscribe,"karing_setting.json":setting}
 buf=io.BytesIO()
 with zipfile.ZipFile(buf,"w",zipfile.ZIP_DEFLATED) as z:
     for fn,obj in files.items():
