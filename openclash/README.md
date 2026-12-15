@@ -8,8 +8,8 @@ OpenClash 的内核就是 mihomo，所以有两条路，**推荐第一条**：
 - **路线二（覆写模块）**：`openclash/openclash-rules-module.yaml` —— 给「已经在用自己订阅、不想换整份配置，只想叠加本仓的分组+规则」的用户。它是 OpenClash 覆写模块的 `[YAML]` 段：用 `+proxy-groups` / `+rule-providers` / `+rules` 把 83 个分组、5 个规则集、54 条规则合并进你现有的订阅配置里（分组用 `include-all` 收节点，不挑订阅）。
 
 - **仓库链接**（两个域名是同一份文件，哪个能打开用哪个）：
-  - 通用版：`https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/mihomo-universal.yaml`（备用域名把 `gcore` 换成 `cdn`）
-  - 模块版：`https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/openclash/openclash-rules-module.yaml`（备用域名把 `gcore` 换成 `cdn`）
+  - 通用版：`https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/mihomo-universal.yaml`（备用域名把 `cdn` 换成 `gcore`）
+  - 模块版：`https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/openclash/openclash-rules-module.yaml`（备用域名把 `cdn` 换成 `gcore`）
 
 - **去广告 / 网速优化**：两条路都是 mihomo 家族同一套——ACL4SSR 四件套 + 秋风去广告规则集、加密 DNS 分流、fake-ip、嗅探、TCP 并发，全在。注意 LuCI「覆写设置」里勾的 DNS/端口/TUN 会在启动时盖掉配置里的同名字段，以 LuCI 为准，别两边打架。
 

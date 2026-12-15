@@ -5,7 +5,7 @@
 - **原作者**：Bilibili＝kokoryh（Sparkle）；知乎/起点/广告联盟/快手/美团/美团外卖/百度/百度地图/QQ音乐/爱奇艺/优酷/芒果TV/湖南卫视/小红书/闲鱼（信息流脚本 ishowshu）/12306（脚本 kokoryh）/菜鸟/顺丰/滴滴/微信公众号/网易云（仅规则）＝奶思/fmz200（wool_scripts）；微博/京东（含京东外卖）/拼多多/腾讯视频/淘宝闪购/高德＝Hey-sayiwanna（Surge-Modules）；淘宝/天猫/大众点评/山姆/大麦/盒马/飞猪＝杏九 xingjiu29；YouTube/微信读书＝Maasea（sgmodule）；贴吧/腾讯新闻/游戏时光＝app2smile（2026-03-04 后未更新、全网无活跃替代，暂保留，接口一改可能失效）
 - **去哪里拿**：来源仓：https://github.com/kokoryh/Sparkle 、https://github.com/fmz200/wool_scripts 、https://github.com/Hey-sayiwanna/Surge-Modules 、https://github.com/xingjiu29 、https://github.com/Maasea/sgmodule 、https://github.com/app2smile/rules（贴吧/腾讯新闻/游戏时光）；我们仓的合并版永久链接：
   - `https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/stash/YM-AdClean.stoverride`
-  - 备用：`https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/stash/YM-AdClean.stoverride`
+  - 备用：`https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/stash/YM-AdClean.stoverride`
 - **怎么用**：见下面步骤。本文件由 YM 按各作者原版条目整理合并（取舍见 modules/README.md：破解会员/伪 VIP/去水印行已剔，网易云只留规则）。
 
 ## 装（三步）

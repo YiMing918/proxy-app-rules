@@ -12,13 +12,13 @@
   - `Exclave-custom-config.json` + `Exclave-rules.txt` —— Exclave 专用（见下面小节）：前者是按它官方 Custom config 规范改好的完整配置（带 DNS 出站、避开保留 tag），后者是 25 条规则的逐条清单（照着在它界面里建）。
 - **能用在哪些 APP**：**v2rayNG**（安卓）、**V2rayN**（电脑 Windows/Mac/Linux）、**FoXray**（苹果，纯 Xray 内核，吃完整 Xray JSON 配置）、**Streisand**（苹果，双内核，吃完整 Xray JSON 或 sing-box JSON）、**Exclave**（安卓，SagerNet 衍生，没有规则文件导入口，单独照顾，见下面小节）。
 - **仓库链接**：
-  - `https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/v2rayNG-V2rayN-routing.json`
-  - `https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/v2rayNG-custom-rules.txt`
-  - `https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/xray-routing.json`
-  - `https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/xray-full-config.json`
-  - `https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/Exclave-custom-config.json`
-  - `https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/Exclave-rules.txt`
-  - （以上链接把 `gcore` 换成 `cdn` 是同文件的备用域名，哪个能打开用哪个）
+  - `https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/v2rayNG-V2rayN-routing.json`
+  - `https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/v2rayNG-custom-rules.txt`
+  - `https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/xray-routing.json`
+  - `https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/xray-full-config.json`
+  - `https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/Exclave-custom-config.json`
+  - `https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/Exclave-rules.txt`
+  - （以上链接把 `cdn` 换成 `gcore` 是同文件的备用域名，哪个能打开用哪个）
 - **有什么用**：
   - 分流：AI、YouTube、流媒体、社交等该走代理的走代理；国内、哔哩、苹果、微软、远控、测速直连；广告拦掉。
   - 去广告：用 geosite 的广告分类（category-ads-all）在路由层直接拦，不用装证书。

@@ -4,7 +4,7 @@
 
 - **哪个 APP**：Loon，苹果手机/平板上的代理工具（App Store 付费下载）。
 - **文件**：`Loon.conf` —— 一份完整配置，含分流分组、节点筛选器、去广告规则，还预装了一个去广告插件的引用。
-- **仓库链接**：`https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/loon/Loon.conf`
+- **仓库链接**：`https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/loon/Loon.conf`
 - **有什么用**：
   - 分流：不同网站/App 自动走不同地区的节点（AI 走美国、YouTube 默认跟 🚀 节点选择、国内直连），不用手动切。
   - 去广告：两层——域名规则拦截（不用证书）+ 秋风去广告插件（规则型，也不用证书）。

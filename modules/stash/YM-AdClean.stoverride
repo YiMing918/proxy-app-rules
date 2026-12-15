@@ -27,7 +27,7 @@ desc: 53 个 App + 广告联盟去广告/去开屏：广告联盟、Bilibili、�
 #   保证接口直连可解密、防节点 IP 风控），会覆盖你对这些域名的分流选择；
 #   MITM 名单约 196 个域名全开耗电与风控风险自担，不用的 App 可在模块里删对应段。
 # 我们仓永久链接：https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/stash/YM-AdClean.stoverride
-# 备用域名：https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/stash/YM-AdClean.stoverride
+# 备用域名：https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/stash/YM-AdClean.stoverride
 # 怎么用：Stash → 设置 → 覆写 → 添加覆写文件 → 粘贴上面链接 → 启用；
 #         再生成并信任 MITM 证书（不装证书脚本类去广告不生效）。细步骤见同目录 README.md。
 # 注意：游戏时光一条是 http 明文接口，不需要证书；其余都要 MITM。某些 App 要清缓存或重装才生效。

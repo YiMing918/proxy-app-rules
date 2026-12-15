@@ -4,7 +4,7 @@
 
 - **哪个 APP**：Egern（iOS / iPadOS 代理工具，App Store 可下）。
 - **文件**：`Egern.yaml` —— 一份完整配置，含分流分组、去广告规则、DNS 设置。
-- **一键链接**：`https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/egern/Egern.yaml`
+- **一键链接**：`https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/egern/Egern.yaml`
 - **口径**：分组/默认/顺位链/地区识别/规则顺序/兜底与 Surge 家族逐项一致（由 `scripts/gen_egern.py` 从 `surge/Surge.conf` 机械生成，每日自动更新同轮重生成，不会和 Surge 版漂移）。规则集引 QuixoticHeart Egern 原生 `.yaml`，上游与钉版同 Surge（QuixoticHeart，Egern 引原生 .yaml），每日自动跟随。
 
 ## 怎么用

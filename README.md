@@ -27,12 +27,12 @@ FlClash →「覆写」→「通过 URL 导入」粘贴上面这条即可。脚�
 ## ⭐ Bettbox 永久链接
 
 ```
-https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/Bettbox_override.js
+https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/Bettbox_override.js
 ```
 
-Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、形式按 Bettbox 约定，已实测可跑）。备用域名：把 `gcore` 换成 `cdn`，同一份文件。导入步骤见 [mihomo/README.md](mihomo/README.md) 的 Bettbox 小节。
+Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、形式按 Bettbox 约定，已实测可跑）。备用域名：把 `cdn` 换成 `gcore`，同一份文件。导入步骤见 [mihomo/README.md](mihomo/README.md) 的 Bettbox 小节。
 
-> **CDN 缓存提醒**：永久链接走 jsDelivr `@main`，刚更新的版本最长可能滞后约 12 小时才在 CDN 上生效。急用最新版时，把链接里的 `gcore.jsdelivr.net/gh/` 换成 `raw.githubusercontent.com/`、去掉 `@main` 改成 `/main/` 重新导入；日常用永久链接即可，不用换。
+> **CDN 缓存提醒**：永久链接走 jsDelivr `@main`，刚更新的版本最长可能滞后约 12 小时才在 CDN 上生效。急用最新版时，把链接里的 `cdn.jsdelivr.net/gh/` 换成 `raw.githubusercontent.com/`、去掉 `@main` 改成 `/main/` 重新导入；日常用永久链接即可，不用换。
 
 ## 🚀 快速开始（三步）
 
@@ -42,59 +42,59 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 
 ## 📦 全家总表（平台 / APP / 文件 / 一键链接）
 
-链接都是 jsDelivr 国内镜像（gcore），手机直连可达；把 `gcore.jsdelivr.net` 换成 `cdn.jsdelivr.net`，或改用 GitHub 原始地址（`raw.githubusercontent.com/YiMing918/proxy-app-rules/main/...`），效果一样。
+链接都是 jsDelivr 镜像（cdn），手机直连可达；把 `cdn.jsdelivr.net` 换成 `gcore.jsdelivr.net`，或改用 GitHub 原始地址（`raw.githubusercontent.com/YiMing918/proxy-app-rules/main/...`），效果一样。
 
 ### 安卓
 
 | APP | 用哪个文件 | 一键链接 | 详细说明 |
 |---|---|---|---|
 | FlClash | mihomo/FlClash_override.js（覆写脚本） | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/FlClash_override.js | [mihomo/README.md](mihomo/README.md) |
-| Bettbox | mihomo/Bettbox_override.js（专用覆写脚本） | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/Bettbox_override.js | [mihomo/README.md](mihomo/README.md) |
-| Clash Meta for Android | mihomo/mihomo-universal.yaml | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/mihomo-universal.yaml | [mihomo/README.md](mihomo/README.md) |
-| Surfboard | surfboard/Surfboard.conf（专用版，勿再用 Surge 版） | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/surfboard/Surfboard.conf | [surfboard/README.md](surfboard/README.md) |
-| sing-box 官方端（SFA） | sing-box/sing-box-config.json | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/sing-box/sing-box-config.json | [sing-box/README.md](sing-box/README.md) |
-| NekoBox | sing-box/nekobox-config.json（专用变体，走自定义配置） | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/sing-box/nekobox-config.json | [sing-box/README.md](sing-box/README.md) |
+| Bettbox | mihomo/Bettbox_override.js（专用覆写脚本） | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/Bettbox_override.js | [mihomo/README.md](mihomo/README.md) |
+| Clash Meta for Android | mihomo/mihomo-universal.yaml | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/mihomo-universal.yaml | [mihomo/README.md](mihomo/README.md) |
+| Surfboard | surfboard/Surfboard.conf（专用版，勿再用 Surge 版） | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/surfboard/Surfboard.conf | [surfboard/README.md](surfboard/README.md) |
+| sing-box 官方端（SFA） | sing-box/sing-box-config.json | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/sing-box/sing-box-config.json | [sing-box/README.md](sing-box/README.md) |
+| NekoBox | sing-box/nekobox-config.json（专用变体，走自定义配置） | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/sing-box/nekobox-config.json | [sing-box/README.md](sing-box/README.md) |
 | Hiddify | sing-box/sing-box-config.json（须开 Enable Full Config） | 同 SFA | [sing-box/README.md](sing-box/README.md) |
 | Karing | 只取节点（完整配置它不执行，分流在 App 内按默认总表建组） | — | [sing-box/README.md](sing-box/README.md) |
-| v2rayNG | xray/v2rayNG-V2rayN-routing.json | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/v2rayNG-V2rayN-routing.json | [xray/README.md](xray/README.md) |
-| Exclave | xray/Exclave-rules.txt（逐条建）或 xray/Exclave-custom-config.json | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/Exclave-rules.txt | [xray/README.md](xray/README.md) |
+| v2rayNG | xray/v2rayNG-V2rayN-routing.json | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/v2rayNG-V2rayN-routing.json | [xray/README.md](xray/README.md) |
+| Exclave | xray/Exclave-rules.txt（逐条建）或 xray/Exclave-custom-config.json | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/Exclave-rules.txt | [xray/README.md](xray/README.md) |
 
 ### 苹果（iOS / iPadOS）
 
 | APP | 用哪个文件 | 一键链接 | 详细说明 |
 |---|---|---|---|
-| Shadowrocket（小火箭） | shadowrocket/Shadowrocket.conf | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/shadowrocket/Shadowrocket.conf | [shadowrocket/README.md](shadowrocket/README.md) |
-| Loon | loon/Loon.conf | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/loon/Loon.conf | [loon/README.md](loon/README.md) |
-| Quantumult X（圈 X） | quantumultx/QuantumultX.conf | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/quantumultx/QuantumultX.conf | [quantumultx/README.md](quantumultx/README.md) |
-| Surge | surge/Surge.conf | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/surge/Surge.conf | [surge/README.md](surge/README.md) |
-| Stash | stash/Stash.yaml（专用版，勿用 mihomo 通用版） | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/stash/Stash.yaml | [stash/README.md](stash/README.md) |
-| Streisand | xray/xray-full-config.json（完整 Xray 配置） | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/xray-full-config.json | [xray/README.md](xray/README.md) |
+| Shadowrocket（小火箭） | shadowrocket/Shadowrocket.conf | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/shadowrocket/Shadowrocket.conf | [shadowrocket/README.md](shadowrocket/README.md) |
+| Loon | loon/Loon.conf | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/loon/Loon.conf | [loon/README.md](loon/README.md) |
+| Quantumult X（圈 X） | quantumultx/QuantumultX.conf | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/quantumultx/QuantumultX.conf | [quantumultx/README.md](quantumultx/README.md) |
+| Surge | surge/Surge.conf | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/surge/Surge.conf | [surge/README.md](surge/README.md) |
+| Stash | stash/Stash.yaml（专用版，勿用 mihomo 通用版） | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/stash/Stash.yaml | [stash/README.md](stash/README.md) |
+| Streisand | xray/xray-full-config.json（完整 Xray 配置） | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/xray-full-config.json | [xray/README.md](xray/README.md) |
 | FoXray | xray/xray-full-config.json（完整 Xray 配置） | 同 Streisand | [xray/README.md](xray/README.md) |
-| sing-box 官方端（SFI） | sing-box/sing-box-config.json | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/sing-box/sing-box-config.json | [sing-box/README.md](sing-box/README.md) |
+| sing-box 官方端（SFI） | sing-box/sing-box-config.json | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/sing-box/sing-box-config.json | [sing-box/README.md](sing-box/README.md) |
 | Hiddify | sing-box/sing-box-config.json（须开 Enable Full Config） | 同 SFI | [sing-box/README.md](sing-box/README.md) |
 | Karing | 只取节点（分流在 App 内按默认总表建组） | — | [sing-box/README.md](sing-box/README.md) |
-| Egern | egern/Egern.yaml | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/egern/Egern.yaml | [egern/README.md](egern/README.md) |
+| Egern | egern/Egern.yaml | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/egern/Egern.yaml | [egern/README.md](egern/README.md) |
 
 ### 电脑
 
 | APP | 用哪个文件 | 一键链接 | 详细说明 |
 |---|---|---|---|
 | FlClash | mihomo/FlClash_override.js（覆写脚本） | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/FlClash_override.js | [mihomo/README.md](mihomo/README.md) |
-| Clash Verge Rev | mihomo/mihomo-universal.yaml（或 FlClash_override.js 当扩展脚本） | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/mihomo-universal.yaml | [mihomo/README.md](mihomo/README.md) |
+| Clash Verge Rev | mihomo/mihomo-universal.yaml（或 FlClash_override.js 当扩展脚本） | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/mihomo-universal.yaml | [mihomo/README.md](mihomo/README.md) |
 | Mihomo Party | mihomo/mihomo-universal.yaml（或 FlClash_override.js 当 JS 覆写） | 同上 | [mihomo/README.md](mihomo/README.md) |
-| sing-box 官方端 | sing-box/sing-box-config.json | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/sing-box/sing-box-config.json | [sing-box/README.md](sing-box/README.md) |
-| V2rayN | xray/v2rayNG-V2rayN-routing.json | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/v2rayNG-V2rayN-routing.json | [xray/README.md](xray/README.md) |
+| sing-box 官方端 | sing-box/sing-box-config.json | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/sing-box/sing-box-config.json | [sing-box/README.md](sing-box/README.md) |
+| V2rayN | xray/v2rayNG-V2rayN-routing.json | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/v2rayNG-V2rayN-routing.json | [xray/README.md](xray/README.md) |
 | Hiddify | sing-box/sing-box-config.json（须开 Enable Full Config） | 同上 | [sing-box/README.md](sing-box/README.md) |
 | Karing | 只取节点（分流在 App 内按默认总表建组） | — | [sing-box/README.md](sing-box/README.md) |
-| Surge（Mac） | surge/Surge.conf | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/surge/Surge.conf | [surge/README.md](surge/README.md) |
+| Surge（Mac） | surge/Surge.conf | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/surge/Surge.conf | [surge/README.md](surge/README.md) |
 
 ### 软路由
 
 | APP | 用哪个文件 | 一键链接 | 详细说明 |
 |---|---|---|---|
-| OpenClash | mihomo/mihomo-universal.yaml（整份，推荐）或 openclash/openclash-rules-module.yaml（覆写模块） | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/mihomo-universal.yaml | [openclash/README.md](openclash/README.md) |
+| OpenClash | mihomo/mihomo-universal.yaml（整份，推荐）或 openclash/openclash-rules-module.yaml（覆写模块） | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/mihomo-universal.yaml | [openclash/README.md](openclash/README.md) |
 
-老版 v2rayNG 还有一份三栏粘贴版：`xray/v2rayNG-custom-rules.txt`（链接：https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/v2rayNG-custom-rules.txt ）。
+老版 v2rayNG 还有一份三栏粘贴版：`xray/v2rayNG-custom-rules.txt`（链接：https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/v2rayNG-custom-rules.txt ）。
 
 ## 📁 文件夹地图
 

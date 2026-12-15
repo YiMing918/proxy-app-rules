@@ -4,7 +4,7 @@
 
 - **文件**：`Stash.yaml` —— Stash 专用完整配置。它不是把 mihomo 通用 YAML 原样搬过来：Stash 的内核是自研的、不是 mihomo，按 Stash 官方 Wiki 的字段集把通用版裁剪过——删掉了 Stash 不认的系统层字段（端口、TUN、嗅探、profile 等），DNS 按 Stash 的写法重写（`default-nameserver` / `nameserver` / `nameserver-policy`，Fake-IP 是 Stash 内置行为、不用写）。分组（含 2026-12-08 新默认口径）、规则、规则集与 mihomo 通用版逐项一致。
 - **仓库链接**（两个域名是同一份文件，哪个能打开用哪个）：
-  - `https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/stash/Stash.yaml`
+  - `https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/stash/Stash.yaml`
   - `https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/stash/Stash.yaml`
 - **有什么用**：
   - 分流：不同网站/App 自动走不同出口（AI 走美国、YouTube 默认跟总开关、国内直连）。

@@ -6,7 +6,7 @@
   由 `scripts/gen_surfboard.py` 从 `surge/Surge.conf` 机械生成，勿手改：
   分组、默认线路、顺位链、地区识别、规则顺序、兜底与 Surge 家族逐组一致（59 组）。
 - **仓库链接**（两个域名是同一份文件，哪个能打开用哪个）：
-  - `https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/surfboard/Surfboard.conf`
+  - `https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/surfboard/Surfboard.conf`
   - `https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/surfboard/Surfboard.conf`
 - **有什么用**：分流（AI 走美国、YouTube 默认跟 🚀 节点选择、国内直连）+ 域名去广告，不用装证书。
 

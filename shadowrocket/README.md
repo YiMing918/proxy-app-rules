@@ -4,7 +4,7 @@
 
 - **哪个 APP**：Shadowrocket，俗称「小火箭」，苹果手机/平板上的代理工具（App Store 付费下载）。
 - **文件**：`Shadowrocket.conf` —— 一份完整配置，导入后自带全套分流分组、去广告规则和网速优化设置。
-- **仓库链接**：`https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/shadowrocket/Shadowrocket.conf`
+- **仓库链接**：`https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/shadowrocket/Shadowrocket.conf`
 - **有什么用**：
   - 分流：不同网站/App 自动走不同地区的节点（比如 AI 走美国、YouTube 默认跟总开关、国内网站直连），不用手动切来切去。
   - 去广告：拦掉常见广告域名和 App 开屏/内嵌广告的请求，不用装证书就能生效。

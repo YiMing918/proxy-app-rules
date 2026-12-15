@@ -4,7 +4,7 @@
 
 - **哪个 APP**：Quantumult X，俗称「圈 X」「QX」，苹果手机/平板上的代理工具（App Store 付费下载）。
 - **文件**：`QuantumultX.conf` —— 一份完整配置，含分流策略组（按节点名自动分地区）、远程分流规则、去广告分流 + 去广告重写。
-- **仓库链接**：`https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/quantumultx/QuantumultX.conf`
+- **仓库链接**：`https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/quantumultx/QuantumultX.conf`
 - **有什么用**：
   - 分流：不同网站/App 自动走不同地区的节点（AI 走美国、YouTube 默认跟总开关、国内直连），不用手动切。
   - 去广告：两层——域名分流拦截（不用证书）+ AllInOne 重写（改 App 内容，要装证书才工作，不装也不报错）。

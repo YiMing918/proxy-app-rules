@@ -12,8 +12,8 @@
   - **Karing**（安卓/苹果/电脑）：**本文件不能当完整配置用**——Karing 只从文件里取节点，分流是它自己的一套，不按这份 JSON 的 route 跑（见下面小节，别导错）。
   - **Streisand**（苹果）：它也吃 sing-box JSON，但更推荐用 xray 家族的完整 Xray 配置，见 [xray/](../xray/README.md)。
 - **仓库链接**（两个域名同一份文件，哪个能打开用哪个）：
-  - 主配置：`https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/sing-box/sing-box-config.json` ／ `https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/sing-box/sing-box-config.json`
-  - NekoBox 变体：`https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/sing-box/nekobox-config.json` ／ `https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/sing-box/nekobox-config.json`
+  - 主配置：`https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/sing-box/sing-box-config.json`
+  - NekoBox 变体：`https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/sing-box/nekobox-config.json`
 - **版本要求**：这份配置用的是 sing-box 1.12 以后的新格式（已用官方内核 1.12 实测校验通过）；APP 太旧会导入报错，先把 SFA/Hiddify 更新到最新版再导入。NekoBox 最新版 1.4.2 的内核正好是 1.12 线，能认。
 - **有什么用**：
   - 分流：不同网站/App 自动走不同地区的出口（AI 走美国、YouTube 默认跟 🚀 节点选择、国内直连）。
