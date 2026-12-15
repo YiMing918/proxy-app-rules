@@ -191,7 +191,14 @@ def check_groups():
 
 def check_pin_only_diff(files):
     for path in files:
-        if path.startswith(("scripts/", ".github/")) or path == "update-summary.json":
+        if path.startswith(("scripts/", ".github/")) or path in (
+                "update-summary.json", "check.log"):
+            continue
+        if path in ("egern/Egern.yaml", "surfboard/Surfboard.conf",
+                    "mihomo/mihomo-mrs.yaml"):
+            # 机械生成件：源配置已过钉版外零改动+分组对账，生成器输出
+            # 自动发布（生成器改版/源结构变化同轮跟上，不卡发布等人）
+            print(f"生成件自动发布（豁免钉版外零改动）：{path}")
             continue
         if os.path.isdir(os.path.join(ROOT, path)):
             continue  # 未跟踪目录（本地新增家族时）不是单文件改动

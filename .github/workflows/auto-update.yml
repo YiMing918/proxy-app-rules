@@ -70,7 +70,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -z "$(git status --porcelain -- . ':!update-summary.json')" ]; then
+          if [ -z "$(git status --porcelain -- . ':!update-summary.json' ':!check.log')" ]; then
             echo "无变化，本轮安静结束"
             # 若有挂着的失败 issue，说明已恢复，关掉留痕
             num=$(gh issue list --search "规则自动更新失败 in:title state:open" --json number --jq '.[0].number // empty')
@@ -102,7 +102,7 @@ jobs:
           print("\n".join(lines))
           PYEOF
           )
-          git add -A -- . ':!update-summary.json'
+          git add -A -- . ':!update-summary.json' ':!check.log'
           git commit -m "$msg"
           git push || { git pull --rebase origin main && git push; }
           num=$(gh issue list --search "规则自动更新失败 in:title state:open" --json number --jq '.[0].number // empty')
