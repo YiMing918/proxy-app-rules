@@ -1,0 +1,28 @@
+#!/usr/bin/env python3
+"""从 sing-box 主配置机械生成 Karing 自定义分流组规则集（source JSON）。
+Karing 不执行完整配置的 route，只认 App 内分流组；每组一份远程规则集链接，
+在 Karing「设置→分流→分流规则→编辑→自定义分流组」逐组粘贴。
+每日 auto-update 同轮重生成，保证与 sing-box 口径一致。"""
+import json, os
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+cfg = json.load(open(os.path.join(ROOT, "sing-box/sing-box-config.json"), encoding="utf-8"))
+# outbound -> (文件名, 说明)
+GROUPS = {
+    "🤖 AI服务": "ai", "📱 社交媒体": "social", "🎬 流媒体": "streaming",
+    "🎮 游戏平台": "games", "💰 支付平台": "payment", "₿ 加密货币": "crypto",
+    "⏩ 测速": "speedtest", "🖥️ 远控工具": "remote", "direct": "cn-direct",
+}
+data = {v: {"domain_suffix": [], "domain": [], "domain_keyword": []} for v in GROUPS.values()}
+for r in cfg["route"]["rules"]:
+    name = GROUPS.get(r.get("outbound"))
+    if not name: continue
+    for k in data[name]:
+        for d in r.get(k, []):
+            if d not in data[name][k]: data[name][k].append(d)
+out = os.path.join(ROOT, "karing/rulesets"); os.makedirs(out, exist_ok=True)
+for name, fields in data.items():
+    rule = {k: v for k, v in fields.items() if v}
+    doc = {"version": 1, "rules": [rule]}
+    with open(os.path.join(out, name + ".json"), "w", encoding="utf-8") as f:
+        json.dump(doc, f, ensure_ascii=False, indent=2); f.write("\n")
+    print(name, sum(len(v) for v in rule.values()))
