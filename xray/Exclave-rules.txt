@@ -15,6 +15,9 @@ IP 栏同理（geoip: 开头）；动作（outbound）按每条标注选 PROXY /
    域名： domain:oaistatic.com
    域名： domain:anthropic.com
    域名： domain:claude.ai
+   域名： domain:meta.ai
+   域名： domain:metaaivm.com
+   域名： domain:ai.meta.com
    域名： domain:perplexity.ai
    域名： domain:x.ai
    域名： domain:grok.com
