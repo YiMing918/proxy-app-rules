@@ -16,6 +16,12 @@
 # ────────────────────────────────────────────────────────
 
 [Rule]
+# B站 PCDN 拦截（借鉴 Tartarus2014/Loon-Script 的 Bilibili_Anti_PCDN，无脚本不需证书；不整域拦 bilivideo/biliapi 免断正常播放）
+DOMAIN-SUFFIX,mcdn.bilivideo.cn,REJECT
+DOMAIN-SUFFIX,mcdn.bilivideo.com,REJECT
+DOMAIN-SUFFIX,szbdyd.com,REJECT
+DOMAIN-SUFFIX,edge.mountaintoys.cn,REJECT
+DOMAIN-SUFFIX,pcdn.biliapi.net,REJECT
 # 贴吧/知乎的广告服务器 IP 直掐（原作者 app2smile 插件原带条目）
 DOMAIN,180.76.76.200,REJECT
 IP-CIDR,180.76.76.200/32,REJECT,no-resolve
