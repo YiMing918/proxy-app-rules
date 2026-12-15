@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "domain_suffix": [
+        "primevideo.com",
+        "hulu.com",
+        "twitch.tv",
+        "vimeo.com",
+        "tidal.com",
+        "deezer.com",
+        "soundcloud.com",
+        "emby.media"
+      ]
+    }
+  ]
+}
