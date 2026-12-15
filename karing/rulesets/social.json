@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "domain_suffix": [
+        "discord.com",
+        "reddit.com",
+        "linkedin.com",
+        "snapchat.com",
+        "threads.net"
+      ]
+    }
+  ]
+}
