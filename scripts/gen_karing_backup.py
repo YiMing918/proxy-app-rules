@@ -3,29 +3,42 @@ CDN="https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/karing/rulesets/
 # name, builtin, remote, action(server_groupid, server_name)
 G=[
  ("🛑 广告拦截",["acl:BanAD","geosite:category-ads-all"],[],("block","block")),
- ("🇨🇳 国内直连",["acl:ChinaDomain","acl:ChinaIp"],[CDN+"cn-direct.json"],("direct","direct")),
+ ("🇨🇳 国内直连",["acl:ChinaDomain","acl:ChinaIp"],[CDN+"cn-direct.json"],("direct","direct_out")),
  ("🤖 AI服务",[],[CDN+"ai.json"],("urltest","🇺🇸 美国自动")),
- ("📺 YouTube",["geosite:youtube"],[],("currentSelected","currentSelected")),
- ("🔍 Google服务",["geosite:google","geoip:google"],[],("currentSelected","currentSelected")),
- ("✈️ Telegram",["geosite:telegram","geoip:telegram"],[],("currentSelected","currentSelected")),
- ("🎬 流媒体",["geosite:netflix","geosite:disney","geosite:hbo","geosite:spotify"],[CDN+"streaming.json"],("currentSelected","currentSelected")),
- ("📱 社交媒体",["geosite:twitter","geosite:facebook","geosite:instagram","geosite:tiktok"],[CDN+"social.json"],("currentSelected","currentSelected")),
- ("🎮 游戏平台",["geosite:steam"],[CDN+"games.json"],("currentSelected","currentSelected")),
- ("🐙 GitHub",["geosite:github"],[],("currentSelected","currentSelected")),
+ ("📺 YouTube",["geosite:youtube"],[],("currentSelected","")),
+ ("🔍 Google服务",["geosite:google","geoip:google"],[],("currentSelected","")),
+ ("✈️ Telegram",["geosite:telegram","geoip:telegram"],[],("currentSelected","")),
+ ("🎬 流媒体",["geosite:netflix","geosite:disney","geosite:hbo","geosite:spotify"],[CDN+"streaming.json"],("currentSelected","")),
+ ("📱 社交媒体",["geosite:twitter","geosite:facebook","geosite:instagram","geosite:tiktok"],[CDN+"social.json"],("currentSelected","")),
+ ("🎮 游戏平台",["geosite:steam"],[CDN+"games.json"],("currentSelected","")),
+ ("🐙 GitHub",["geosite:github"],[],("currentSelected","")),
  ("💰 支付平台",["geosite:paypal"],[CDN+"payment.json"],("urltest","🇺🇸 美国自动")),
  ("₿ 加密货币",["geosite:category-cryptocurrency"],[CDN+"crypto.json"],("urltest","🇺🇸 美国自动")),
- ("⏩ 测速",[],[CDN+"speedtest.json"],("currentSelected","currentSelected")),
- ("🖥️ 远控工具",[],[CDN+"remote.json"],("direct","direct")),
- ("📺 哔哩哔哩",["geosite:bilibili","acl:Bilibili"],[],("direct","direct")),
- ("🍎 苹果服务",["geosite:apple"],[],("direct","direct")),
- ("Ⓜ️ 微软服务",["geosite:microsoft"],[],("direct","direct")),
- ("🌏 国外穿墙",["geosite:geolocation-!cn"],[],("currentSelected","currentSelected")),
+ ("⏩ 测速",[],[CDN+"speedtest.json"],("currentSelected","")),
+ ("🖥️ 远控工具",[],[CDN+"remote.json"],("direct","direct_out")),
+ ("📺 B站直连",["geosite:bilibili","acl:Bilibili"],[],("direct","direct_out")),
+ ("🍎 苹果直连",["geosite:apple"],[],("direct","direct_out")),
+ ("Ⓜ️ 微软直连",["geosite:microsoft"],[],("direct","direct_out")),
+ ("🌏 国外兜底",["geosite:geolocation-!cn"],[],("currentSelected","")),
 ]
+import os
+def embed(g,url):
+    # 远程 rule_set JSON 真机不命中（2026-12-16 探测实证），域名直接嵌进组
+    fn=url.rsplit("/",1)[-1]
+    for base in [os.path.join(os.path.dirname(os.path.abspath(__file__)),"rulesets"),
+                 os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","karing","rulesets")]:
+        p=os.path.join(base,fn)
+        if os.path.exists(p):
+            for r in json.load(open(p))["rules"]:
+                for k,v in r.items(): g.setdefault(k,[]).extend(v)
+            return
+    raise FileNotFoundError(fn)
 groups=[]
 for i,(name,bi,remote,act) in enumerate(G):
-    g={"groupid":"custom","name":name,"type":"","or":False}
+    # or=True 才是 OR 逻辑；False=AND 会让组永不命中（2026-12-16 真机探测 final 实证）
+    g={"groupid":"custom","name":name,"type":"","or":True}
     if bi: g["rule_set_build_in"]=bi
-    if remote: g["rule_set"]=remote
+    for url in remote: embed(g,url)
     groups.append(g)
 routing={"items":[{"groupid":"custom","urlOrPath":"","remark":"自定义","editAble":False,"groups":groups}],"rule_set_items":[]}
 use={"disable":[],"select_default":"","recent":[{"groupid":"urltest","attach":"","latency":"","outlet_ip":"","outlet_region":"","type":"urltest","tag":"urltest_out"}],"fav":[],"ruleset_direct_download":[],
