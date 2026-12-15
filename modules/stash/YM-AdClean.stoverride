@@ -123,3 +123,11 @@ script-providers:
   ym_vgtime:
     url: https://cdn.jsdelivr.net/gh/app2smile/rules@master/js/vgtime.js
     interval: 86400
+
+# B站 PCDN 拦截（借鉴 Tartarus2014/Loon-Script，无脚本不需证书）
+rules:
+  - DOMAIN-SUFFIX,mcdn.bilivideo.cn,REJECT
+  - DOMAIN-SUFFIX,mcdn.bilivideo.com,REJECT
+  - DOMAIN-SUFFIX,szbdyd.com,REJECT
+  - DOMAIN-SUFFIX,edge.mountaintoys.cn,REJECT
+  - DOMAIN-SUFFIX,pcdn.biliapi.net,REJECT
