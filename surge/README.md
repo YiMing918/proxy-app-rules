@@ -1,10 +1,10 @@
-# Surge 家族包（Surge + Surfboard）
+# Surge 家族包（Surge）
 
 ## 这是什么
 
 - **哪个 APP**：
   - **Surge**：苹果手机/平板/Mac 上的老牌代理工具（付费）。
-  - **Surfboard**：安卓上的代理工具，配置格式和 Surge 基本同源，这份配置可以直接导入使用（差异见文末）。
+  - **Surfboard**：安卓上的代理工具，2026-12-15 起有专用版 `surfboard/Surfboard.conf`（由本文件机械生成并按 Surfboard 官方语法适配），请用专用版、别再导这份 Surge 版，见 [../surfboard/README.md](../surfboard/README.md)。
 - **文件**：`Surge.conf` —— 一份完整配置，含分流分组、去广告规则、网速优化设置。
 - **仓库链接**：`https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/surge/Surge.conf`
 - **有什么用**：
@@ -44,10 +44,11 @@ Surge 里订阅是加在配置里的：主页 →「设置（齿轮）」→「�
 - **节点不进组（地区组空的）**：分组按节点名地区词认人（香港/🇭🇰/HK 都认）；节点名不带地区信息的去「👋 手动选择」直接挑。
 - **某个网站打不开**：「🛑 广告拦截」组临时改 DIRECT，能打开就是被误拦。
 
-## 怎么用（Surfboard，安卓）
-1. Surfboard 主页点右上角「+」或「导入配置」→ 选文件/粘贴链接导入 `Surge.conf`。
-2. 导入后在配置列表里**点选这份配置**并启动，才算生效。
-3. Surfboard 与 Surge 的差别：不支持 Surge 的脚本/模块体系（下面表格里的模块类在 Surfboard 上装不了），个别 Surge 专属参数会被忽略；分流、分组、去广告规则这三样核心功能一致可用。
+## Surfboard（安卓）用专用版
+
+2026-12-15 起 Surfboard 有专用版 `surfboard/Surfboard.conf`（由本文件机械生成，
+按 Surfboard 官方语法适配：http 测速、include-all-proxies、删 MITM 段），
+导入步骤与差别表见 [../surfboard/README.md](../surfboard/README.md)，别再导这份 Surge 版。
 
 ## 分组默认表（默认口径与 FlClash v3.8 一致）
 
@@ -113,7 +114,7 @@ Surge 里订阅是加在配置里的：主页 →「设置（齿轮）」→「�
 - **倍率分组是近似**：靠正则认「0.5x」「倍率2」这类写法，写法太野的节点名可能认不全，还可能误判（比如 `X2Pro` 这类名字会被当成 2 倍率）；倍率分错组只影响省钱策略，不影响连通与安全。
 - **没有 UnBan 白名单表**：改用 blackmatrix7 广告表（自家做了防误杀），效果接近。
 - **节点名同时带两个地区词时**可能同时进两个组，影响很小。
-- **Surfboard**：模块/脚本体系不支持、个别参数被忽略（见上文），核心分流一致。
+- **Surfboard**：用专用版（见上文），模块/脚本体系不支持，核心分流与本家族逐组一致。
 
 ## 与 FlClash 基准版逐项对账（v3.7 功能清单，默认口径为 2026-12-08 新口径）
 

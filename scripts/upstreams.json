@@ -1,1 +1,119 @@
-{"comment":"规则上游登记表。update_pins.py 只跟随这里登记的仓库与分支；配置里出现未登记的上游引用会直接判失败并开 issue，不擅自跟随。branch 是引用文件所在分支（SagerNet 两仓的 .srs 在 rule-set 分支，该分支为整仓重建式发布，无共同祖先，只认分支头）。Loyalsoldier/geoip 是分支引用（@release），文件里没有提交号可顶，只做可达性检查。Orz-3/QuantumultX 只出现在 quantumultx/README.md 的可选重写推荐链接里（不在配置内），一并登记跟随，防文档链接过期。MetaCubeX/meta-rules-dat 是 mihomo mrs 版的二进制规则集来源（meta 分支整仓重建式发布，只认分支头，2026-12-12 登记）。app2smile/rules 是 modules/ 净化脚本的原作者仓，脚本运行时按 master 分支引用直连作者仓（作者更新自动跟随是既定口径），只登记做可达性跟随、不钉版（2026-12-12 补登记，此前漏登记）。","upstreams":[{"branch":"master","mode":"pin","repo":"ACL4SSR/ACL4SSR"},{"branch":"main","mode":"pin","repo":"TG-Twilight/AWAvenue-Ads-Rule"},{"branch":"master","mode":"pin","repo":"blackmatrix7/ios_rule_script"},{"branch":"master","mode":"pin","repo":"KOP-XIAO/QuantumultX"},{"branch":"rule-set","mode":"pin","repo":"SagerNet/sing-geosite"},{"branch":"rule-set","mode":"pin","repo":"SagerNet/sing-geoip"},{"branch":"release","mode":"branch-ref","repo":"Loyalsoldier/geoip"},{"branch":"master","mode":"pin","repo":"Orz-3/QuantumultX"},{"branch":"meta","mode":"pin","repo":"MetaCubeX/meta-rules-dat"},{"branch":"master","mode":"branch-ref","repo":"app2smile/rules"}]}
+{
+ "comment": "规则上游登记表。update_pins.py 只跟随这里登记的仓库与分支；配置里出现未登记的上游引用会直接判失败并开 issue，不擅自跟随。branch 是引用文件所在分支（SagerNet 两仓的 .srs 在 rule-set 分支，该分支为整仓重建式发布，无共同祖先，只认分支头）。Loyalsoldier/geoip 是分支引用（@release），文件里没有提交号可顶，只做可达性检查。Orz-3/QuantumultX 只出现在 quantumultx/README.md 的可选重写推荐链接里（不在配置内），一并登记跟随，防文档链接过期。MetaCubeX/meta-rules-dat 是 mihomo mrs 版的二进制规则集来源（meta 分支整仓重建式发布，只认分支头，2026-12-12 登记）。app2smile/rules 是 modules/ 净化脚本的原作者仓，脚本运行时按 master 分支引用直连作者仓（作者更新自动跟随是既定口径），只登记做可达性跟随、不钉版（2026-12-12 补登记，此前漏登记）。 2026-12-15 补 watch 模式：只探活/归档/长期未更新报警（scripts/upstream_health.py 每周跑），不自动跟随、不自动替换配置引用；watch 仓出现在配置钉版引用里会被 check.py 判失败（防误跟随）。blackmatrix7/ios_rule_script 已于 2026-10-27 归档（2026-12-15 API 实测 archived=true、最后推送 2026-10-27）：现行钉版文件仍可达、继续 pin 跟随只会停在归档头，风险是分类不再更新、新服务域名漏收；迁移候选 QuixoticHeart/rule-set（多平台同分类规则集，watch 中），换源需站长拍板，本轮不擅自换。",
+ "upstreams": [
+  {
+   "branch": "master",
+   "mode": "pin",
+   "repo": "ACL4SSR/ACL4SSR",
+   "note": "mihomo 家族去广告四件套来源。"
+  },
+  {
+   "branch": "main",
+   "mode": "pin",
+   "repo": "TG-Twilight/AWAvenue-Ads-Rule",
+   "note": "秋风去广告，全家族广告补强层。"
+  },
+  {
+   "branch": "master",
+   "mode": "pin",
+   "repo": "blackmatrix7/ios_rule_script",
+   "note": "⚠️ 已归档（2026-10-27，最后推送同日）：钉版仍可达但不再更新；迁移候选 QuixoticHeart/rule-set，换源需站长定，本轮不换。"
+  },
+  {
+   "branch": "master",
+   "mode": "pin",
+   "repo": "KOP-XIAO/QuantumultX",
+   "note": "圈 X 分流规则来源。"
+  },
+  {
+   "branch": "rule-set",
+   "mode": "pin",
+   "repo": "SagerNet/sing-geosite",
+   "note": "sing-box 官方 geosite .srs（rule-set 分支）。"
+  },
+  {
+   "branch": "rule-set",
+   "mode": "pin",
+   "repo": "SagerNet/sing-geoip",
+   "note": "sing-box 官方 geoip .srs（rule-set 分支）。"
+  },
+  {
+   "branch": "release",
+   "mode": "branch-ref",
+   "repo": "Loyalsoldier/geoip",
+   "note": "Loon GeoIP 数据库，分支引用只做可达性。"
+  },
+  {
+   "branch": "master",
+   "mode": "pin",
+   "repo": "Orz-3/QuantumultX",
+   "note": "圈 X README 可选重写推荐链接，防文档链接过期。"
+  },
+  {
+   "branch": "meta",
+   "mode": "pin",
+   "repo": "MetaCubeX/meta-rules-dat",
+   "note": "mihomo mrs 二进制规则集（meta 分支）。"
+  },
+  {
+   "branch": "master",
+   "mode": "branch-ref",
+   "repo": "app2smile/rules",
+   "note": "modules/ 净化脚本原作者仓，运行时直连 master。"
+  },
+  {
+   "repo": "QuixoticHeart/rule-set",
+   "branch": "master",
+   "mode": "watch",
+   "note": "多平台定制规则集（mihomo/Surge/Loon/Stash/小火箭/圈X/Egern/sing-box）；blackmatrix7 归档后的头号迁移候选，换源需站长定。"
+  },
+  {
+   "repo": "DustinWin/ruleset_geodata",
+   "branch": "main",
+   "mode": "watch",
+   "note": "Clash/mihomo/sing-box ruleset 与 geodata 定制集，观察作分类/geo 备选。"
+  },
+  {
+   "repo": "Cats-Team/AdRules",
+   "branch": "script",
+   "mode": "watch",
+   "note": "中文区广告/追踪/恶意/HTTPDNS/PCDN 拦截表，观察作去广告补强候选。"
+  },
+  {
+   "repo": "fmz200/wool_scripts",
+   "branch": "main",
+   "mode": "watch",
+   "note": "Loon/Surge/圈X/小火箭/Egern 配置与去广告规则合集；体量大、与现有源重叠，只观察不整包收。"
+  },
+  {
+   "repo": "Maasea/sgmodule",
+   "branch": "master",
+   "mode": "watch",
+   "note": "Surge 模块集，观察作模块候选（2026-12-15 实测最后推送 2026-07-19，偏旧）。"
+  },
+  {
+   "repo": "limbopro/Adblock4limbo",
+   "branch": "main",
+   "mode": "watch",
+   "note": "毒奶去网页广告用户脚本（圈X/Surge/小火箭/Loon/Stash），观察作净化候选。"
+  },
+  {
+   "repo": "SukkaW/Surge",
+   "branch": "master",
+   "mode": "watch",
+   "note": "Sukka 规则片段/规则集（Surge/mihomo/Clash Premium/sing-box），观察作分类备选。"
+  },
+  {
+   "repo": "sub-store-org/Sub-Store",
+   "branch": "master",
+   "mode": "watch",
+   "note": "订阅管理器（圈X/Loon/Surge/Stash/Egern/小火箭）；工具类只观察版本与可用性，不进配置。"
+  },
+  {
+   "repo": "Script-Hub-Org/Script-Hub",
+   "branch": "main",
+   "mode": "watch",
+   "note": "重写/脚本转换工具（圈X/Loon/Surge/Stash/Egern/小火箭）；工具类只观察，不进配置。"
+  }
+ ]
+}

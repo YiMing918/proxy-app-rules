@@ -49,7 +49,7 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 | FlClash | mihomo/FlClash_override.js（覆写脚本） | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/FlClash_override.js | [mihomo/README.md](mihomo/README.md) |
 | Bettbox | mihomo/Bettbox_override.js（专用覆写脚本） | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/Bettbox_override.js | [mihomo/README.md](mihomo/README.md) |
 | Clash Meta for Android | mihomo/mihomo-universal.yaml | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/mihomo-universal.yaml | [mihomo/README.md](mihomo/README.md) |
-| Surfboard | surge/Surge.conf | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/surge/Surge.conf | [surge/README.md](surge/README.md) |
+| Surfboard | surfboard/Surfboard.conf（专用版，勿再用 Surge 版） | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/surfboard/Surfboard.conf | [surfboard/README.md](surfboard/README.md) |
 | sing-box 官方端（SFA） | sing-box/sing-box-config.json | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/sing-box/sing-box-config.json | [sing-box/README.md](sing-box/README.md) |
 | NekoBox | sing-box/nekobox-config.json（专用变体，走自定义配置） | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/sing-box/nekobox-config.json | [sing-box/README.md](sing-box/README.md) |
 | Hiddify | sing-box/sing-box-config.json（须开 Enable Full Config） | 同 SFA | [sing-box/README.md](sing-box/README.md) |
@@ -102,7 +102,8 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 | [sing-box/](sing-box/README.md) | sing-box 主配置（SFA/SFI/Hiddify）+ NekoBox 专用变体；Karing 只取节点（文件里写明） |
 | [stash/](stash/README.md) | Stash 专用配置（按 Stash 方言裁剪，勿用 mihomo 通用版） |
 | [openclash/](openclash/README.md) | OpenClash 覆写模块（整份 YAML 当配置是推荐路线） |
-| [surge/](surge/README.md) | Surge 配置，Surfboard 可直接导入 |
+| [surge/](surge/README.md) | Surge 配置 |
+| [surfboard/](surfboard/README.md) | Surfboard 专用配置（2026-12-15 新增，由 Surge 版机械生成：http 测速、include-all-proxies、删 MITM 段） |
 | [shadowrocket/](shadowrocket/README.md) | 小火箭完整配置 |
 | [loon/](loon/README.md) | Loon 完整配置（预置秋风去广告插件） |
 | [quantumultx/](quantumultx/README.md) | 圈 X 完整配置（预置去广告分流 + 重写） |
@@ -150,7 +151,7 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 | 🛑 广告拦截 / 🍃 应用净化 | 拒绝（REJECT） | 想临时放行广告就把分组改成 DIRECT |
 | 🐟 漏网之鱼 | 跟「🚀 节点选择」一样 | 没被任何规则认领的流量 |
 
-测速节奏按家族列明（间隔 600 秒、容差 50 毫秒是全套统一的省额度设计，不要改小间隔；但“懒测速”不是全套都有）：mihomo 两份（FlClash 覆写脚本、通用 YAML）有 lazy: true，只测在用的组；Quantumult X 靠 alive-checking=false 等价实现（没在用的自动组不测速）；Loon、Surge、Shadowrocket、sing-box 的 url-test 组没有任何懒测速参数，是全量定时测速——全主动测速一天能烧掉自建节点的大半免费额度，用这几个家族时请留意。
+测速节奏按家族列明（2026-12-15 调优后：一般间隔 600 秒、近区容差 50 毫秒是省额度设计，不要再改小；只有🛡️ 故障转移与 iOS 平台顺位 fallback 间隔 300 秒、远区地区自动容差 100 毫秒——远区延迟本身大，容差太小会来回跳；mihomo 故障转移 max-failed-times=2、顺位 fallback 与 provider 健康检查带 expected-status: 204、use/filter 组带 empty-fallback: REJECT 防空组悄悄直连，Stash 官方未列后两字段故 Stash 版不写；“懒测速”不是全套都有）：mihomo 两份（FlClash 覆写脚本、通用 YAML）有 lazy: true，只测在用的组；Quantumult X 靠 alive-checking=false 等价实现（没在用的自动组不测速）；Loon、Surge、Shadowrocket、sing-box 的 url-test 组没有任何懒测速参数，是全量定时测速——全主动测速一天能烧掉自建节点的大半免费额度，用这几个家族时请留意。
 
 ## ⚖️ 各家族出入（如实说明）
 
@@ -159,11 +160,12 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 | FlClash 覆写脚本 v3.9 | ✅ fallback 顺位链作默认第一位，组内仍可手动任选 | ✅ 家宽只在 🏠 家宽节点与 👋 手动选择两个手动组 | 地区识别最全；倍率按节点名数字精确算 |
 | mihomo 通用 YAML | ✅ fallback 顺位链 | ✅ 全部自动组剔除家宽 | 与 JS 的差别：倍率靠正则近似 |
 | sing-box | ⚠️ 半自动：默认组排第一顺位，但某组为空时选择器不会自己跳，要手动切一次 | ✅ 家宽不进任何自动组 | 不按节点名分地区：每地区组要把占位节点换成你的真实节点（见家族 README） |
-| Surge / Surfboard | ✅ fallback 顺位链 | ✅ | Surfboard 不支持模块/脚本，个别 Surge 参数会被忽略 |
+| Surge | ✅ fallback 顺位链 | ✅ | — |
+| Surfboard | ✅ fallback 顺位链（专用版，与 Surge 逐组一致） | ✅ | 不支持模块/脚本/MITM；测速 URL 必须 http、地区组靠 include-all-proxies+filter，专用版已适配（见 surfboard/README.md） |
 | Shadowrocket | ✅ fallback 顺位链 | ✅ | 地区组不能在组内逐个挑节点（语法限制），去手动选择里挑 |
 | Loon | ✅ fallback 顺位链 | ✅ | DNS 不按国内外分流（统一国内加密 DNS） |
 | Quantumult X | ✅ available 顺位链 | ✅ | 故障转移没有检查间隔参数（连接失败即时顺延） |
-| Stash | ✅ fallback 顺位链 | ✅ 静态正则剔除家宽（全家宽动态兜底做不到，同通用 YAML） | 专用方言版，勿用 mihomo 通用版 |
+| Stash | ✅ fallback 顺位链 | ✅ 静态正则剔除家宽（全家宽动态兜底做不到，同通用 YAML） | 专用方言版，勿用 mihomo 通用版；官方未列 empty-fallback/expected-status，空组按官方说明走 DIRECT；pre-matching 只许 REJECT 直达、与广告组可切 DIRECT 冲突，未启用（见 stash/README.md） |
 | OpenClash | ✅ fallback 顺位链（同 YAML） | ✅ 静态正则剔除家宽（全家宽动态兜底做不到） | 整份通用 YAML 导入为推荐路线，覆写模块为备选 |
 | Egern | ✅ fallback 顺位链（与 Surge 逐组一致，机械生成） | ✅ | iOS 独占，真导入需真机实测（未验）；规则集引 Surge 格式 .list |
 | Xray（v2rayNG 等） | ❌ 没有「组」的概念：所有走代理的服务共用你当前选中的一个节点 | ➖ 天然满足（没有任何自动组），但也没有家宽分组 | 按服务分地区、自动测速、故障转移这三样机制上做不到；直连类与广告类与全套一致 |
@@ -172,6 +174,7 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 
 - 配置里引用的规则集（分流/去广告）都是**远程引用**：APP 会按配置里写的周期（一般每天）自己去来源站拉新，不用你管。
 - 本仓库里**钉住的引用版本会自动跟随上游**：每天 06:40（北京时间）自动检查一轮，把各配置文件里以提交号钉住的上游规则引用（ACL4SSR、秋风去广告、blackmatrix7、SagerNet 等）前移到其登记分支的最新版。自动同步只动引用版本，**分组、结构、命名、规则取舍一律不动**，且发布前要过自检（分组逐组对账、引用文件逐个验活）；自检不过就不发布，并自动开 issue 留痕。上游清单与同步脚本在 `scripts/` 里。
+- **上游健康每周自动检查**（2026-12-15 新增）：每周一 07:17 查登记表全部上游（在用源 + watch 观察源）是否归档、404、登记分支消失、超过 180 天未更新，并验配置内外部 URL 死链；发现问题自动开 issue 去重留痕，恢复后自动关闭。watch 源只报警、**不自动跟随、不自动替换**配置引用——新同类源先报警、人工确认后才收。
 - 除引用版本外，本仓库的文件有更新时：在 APP 里对这份配置点一次「更新 / 重新导入」即可；FlClash 覆写脚本点一次「通过URL重新获取」。
 - 本仓库的每份配置都经过对应内核或结构校验才发布（mihomo / sing-box / Xray 官方内核实测，其余做分组引用闭环核对）。
 
@@ -182,7 +185,7 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 | 来源 | 用在哪 | 最近更新 |
 |---|---|---|
 | [ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) | mihomo 家族去广告四件套 | 2026-12（持续更新） |
-| [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) | Surge / 小火箭 / Loon / 圈 X 的分流规则与分应用脚本 | 2026-10（上游已归档，不再更新） |
+| [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) | Surge / 小火箭 / Loon / 圈 X 的分流规则与分应用脚本 | ⚠️ **2026-10-27 已归档**（最后推送同日）：现行钉版仍可达、继续用不会立刻坏，但分类不再更新、新服务域名会漏收；迁移候选 QuixoticHeart/rule-set（已登记 watch 观察），换源需站长拍板，本轮不擅自换 |
 | [SagerNet sing-geosite / sing-geoip](https://github.com/SagerNet/sing-geosite) | sing-box 官方规则集 | 官方持续发布 |
 | [TG-Twilight/AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule)（秋风去广告） | 全家族的广告补强层 | 2026-12（持续更新） |
 | [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community) | Xray 家族的 geosite 分类 | 持续更新 |
@@ -204,6 +207,61 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 | 同上分类 | v2fly domain-list-community（geosite 分类） | Xray |
 | 国内直连 | blackmatrix7 China / SagerNet geosite-cn+geoip-cn / MetaCubeX cn.mrs / Loyalsoldier GeoIP | 各家族对应形态 |
 | 应用净化脚本 | app2smile（原作者仓直连） | modules/ 五平台 |
+
+## 🌐 生态清单（大佬规则 / 模块全量表，2026-12-15 整理）
+
+收录口径：只收免费、正规、长期维护的规则与净化脚本；**破解会员类一律不收、不给链接**，
+下表对这类只标作者与去处（去作者自己的仓/社区找），装不装自己决定、风险自担。
+「watch」= 已登记进 `scripts/upstreams.json` 每周探活报警，只观察不自动跟随；
+「在用」= 配置里实际引用、每日自动同步钉版。
+
+| 来源（原作者） | 用途 | 我们收没收 | 为啥 |
+|---|---|---|---|
+| blackmatrix7（ios_rule_script） | iOS 分流规则 + 分应用脚本 | ⚠️ 在用（已归档） | 2026-10-27 归档、分类停更；钉版仍可达先继续用，迁移候选 QuixoticHeart，换源需站长定 |
+| ACL4SSR | Clash 去广告四件套 + 规则碎片 | ✅ 在用 | mihomo 家族去广告主力，持续更新 |
+| Loyalsoldier | GeoIP 增强库（多格式） | ✅ 在用 | Loon GeoIP 数据库，官方级持续发布 |
+| MetaCubeX | mihomo 内核 + meta-rules-dat 二进制规则集 | ✅ 在用 | mrs 版规则集来源，官方每日构建 |
+| SagerNet | sing-box 官方 geosite/geoip 规则集 | ✅ 在用 | sing-box 家族官方源 |
+| 秋风（TG-Twilight/AWAvenue） | 去广告规则（多平台） | ✅ 在用 | 全家族广告补强层，持续更新 |
+| KOP-XIAO | Quantumult X 分流规则 | ✅ 在用 | 圈 X 家族规则来源 |
+| app2smile | 开屏/信息流广告净化脚本 | ✅ 在用 | modules/ 五平台净化脚本原作者，运行时直连作者仓 |
+| QuixoticHeart（rule-set） | 多平台定制规则集（mihomo/Surge/Loon/Stash/小火箭/圈X/Egern/sing-box） | 👀 watch | blackmatrix7 归档后的头号迁移候选；分类对齐与真机验证未做完前不换源 |
+| DustinWin（ruleset_geodata） | Clash/mihomo/sing-box ruleset 与 geodata | 👀 watch | 分类/geo 备选，与现行源重叠，先观察 |
+| Sukka（SukkaW/Surge） | Surge/mihomo/sing-box 规则片段与规则集 | 👀 watch | 口碑好的分类备选，与现行源重叠，先观察 |
+| Cats-Team（AdRules） | 中文区广告/追踪/HTTPDNS/PCDN 拦截表 | 👀 watch | 去广告补强候选；与 ACL4SSR+秋风重叠度待评估 |
+| Aethersailor | OpenClash 自定义规则 | ❌ 未收 | OpenClash 已有通用 YAML + 覆写模块两条路，再叠一套会打架 |
+| fmz200（wool_scripts） | Loon/Surge/圈X/小火箭/Egern 配置与去广告合集 | 👀 watch（不整包收） | 体量大、与现有源重叠且含破解会员类内容；只探活观察，破解类去作者仓自取、本仓不给链接 |
+| 墨鱼（ddgksf2013 等） | iOS 脚本/重写合集 | ❌ 未收 | 以破解会员/签到类为主，与本仓口径不符；去作者仓/社区自取，不给链接 |
+| Tartarus | Surge 模块/脚本 | ❌ 未收 | 含破解会员类；净化层已有 app2smile 一套，不叠第二套 |
+| Maasea（sgmodule） | Surge 模块集 | 👀 watch | 模块候选；含破解类内容只观察不收，最后推送偏旧（2026-07） |
+| limbopro（Adblock4limbo） | 毒奶去网页广告用户脚本 | 👀 watch | 网页净化候选；与现有净化层重叠，先观察 |
+| Kelee | Loon/Surge 插件资源站 | ❌ 未收 | 聚合站含破解会员类；只作情报参考，不进配置、不给链接 |
+| Sub-Store（sub-store-org） | 订阅管理器（圈X/Loon/Surge/Stash/Egern/小火箭） | 🛠️ 工具（见下节） | 不是规则源，是管订阅的工具；已登记 watch 探活 |
+| Script-Hub（Script-Hub-Org） | 重写/脚本格式转换工具 | 🛠️ 工具（见下节） | 把别家模块转成自己 APP 格式的工具；已登记 watch 探活 |
+| BoxJs（chavyleung） | 脚本变量/订阅管理面板 | 🛠️ 工具（见下节） | 管脚本参数的面板；本仓模块无可调参数，暂不需要 |
+
+### Sub-Store / Script-Hub / BoxJs 怎么用（工具节）
+
+- **Sub-Store**：订阅管理器。适合「多个订阅要合并、改名、按地区过滤、转格式再喂给 APP」的人：
+  在支持的 APP（圈X/Loon/Surge/Stash/Egern/小火箭）里按其官方文档装模块后，本地打开它的面板，
+  把你的订阅链接加进去做合并/过滤，生成的新订阅链接再填回 APP。本仓配置不依赖它——
+  节点订阅原样填进各家族配置就能用；只有订阅本身需要加工时才需要它。订阅链接含你的账号信息，
+  只在自己设备上用，别把生成链接发给别人。
+- **Script-Hub**：重写/脚本转换器。适合「看到一个别家平台的模块、想转成自己 APP 能装的格式」：
+  按其官方文档装好后，把原模块链接喂给它转换，再把转换结果装进自己的 APP。
+  转换不改变脚本内容本身，来源不可信的模块转完一样不可信；破解会员类本仓不提供链接。
+- **BoxJs**：脚本参数面板。适合「装了带可调参数的脚本、想在图形界面改参数」：
+  本仓 modules/ 净化模块没有可调参数，装不装都不影响本仓配置；以后若收带参数的模块再补说明。
+
+## 🤖 自动化程度（如实标注）
+
+| 事项 | 状态 | 说明 |
+|---|---|---|
+| 在用上游钉版同步 | ✅ 已自动 | 每天 06:40 前移钉版、重生成 Egern/mrs/Surfboard、发布前自检（分组/调优/登记逐项对账）、失败开 issue 不发布 |
+| 上游归档/404/停更/死链报警 | ✅ 已自动 | 每周一健康检查，含 watch 观察源；异常开 issue 去重，恢复自动关 |
+| 新同类源发现 | ⚠️ 半自动 | watch 名单靠人工登记、健康检查只报警；新源是否收、是否换源（尤其 blackmatrix7→QuixoticHeart）需人工确认后才动配置 |
+| 配置真机验证 | ❌ 做不到 | Actions 里只能做语法/结构/对账校验；各 APP 真机导入与播放效果靠站长手机实测，未验项在各家族 README 标注 |
+| 客户端内更新 | ⚠️ 半自动 | 远程规则集 APP 自己拉新；配置文件本身有新版时需在 APP 里点一次更新/重新导入（FlClash/Bettbox 脚本同理） |
 
 ## ⚠️ 安全提醒
 

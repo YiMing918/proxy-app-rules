@@ -1,0 +1,78 @@
+name: upstream-health
+
+# 上游健康检查：每周一轮，查登记表全部上游（pin / branch-ref / watch）
+# 是否归档、404、登记分支消失、长期未更新，并验配置内外部 URL 死链。
+# watch 源只探活报警，不自动跟随、不自动替换（换源需站长拍板）。
+# 发现问题开 issue 去重留痕；恢复后自动关 issue。每日的钉版同步与
+# 发布前自检在 auto-update.yml，本工作流不发布任何配置。
+
+on:
+  schedule:
+    - cron: "17 23 * * 0" # 每周一 07:17（北京时间）
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: upstream-health
+  cancel-in-progress: false
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: 上游健康检查（归档/404/停更/死链）
+        id: health
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SUMMARY_OUT: ${{ github.workspace }}/upstream-health-summary.json
+        run: |
+          set +e
+          python3 scripts/upstream_health.py
+          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
+          set -e
+
+      - name: 恢复留痕（关掉挂着的健康 issue）
+        if: steps.health.outputs.exit_code == '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          num=$(gh issue list --search "上游健康检查异常 in:title state:open" --json number --jq '.[0].number // empty')
+          if [ -n "$num" ]; then
+            gh issue close "$num" --comment "本轮每周健康检查已恢复正常，自动关闭。已知归档风险（blackmatrix7）仍按 README 登记处理，换源需站长拍板。"
+          fi
+
+      - name: 异常留痕（开 issue，去重）
+        if: steps.health.outputs.exit_code != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            echo "## 每周上游健康检查发现异常"
+            echo
+            echo "- 时间：$(date -u '+%Y-%m-%d %H:%M UTC')"
+            echo "- 运行：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo
+            echo "摘要（upstream-health-summary.json）："
+            echo '```json'
+            cat upstream-health-summary.json 2>/dev/null || echo '（无摘要，健康检查脚本异常退出）'
+            echo '```'
+            echo
+            echo "处理口径：watch 源只报警不自动跟随；换源/改分类需站长拍板，不擅自替换配置引用。"
+          } > issue-body.md
+          num=$(gh issue list --search "上游健康检查异常 in:title state:open" --json number --jq '.[0].number // empty')
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --body-file issue-body.md
+          else
+            gh issue create --title "⚠️ 上游健康检查异常（待处理）" --body-file issue-body.md
+          fi
+          exit 1

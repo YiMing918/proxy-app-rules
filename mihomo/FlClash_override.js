@@ -53,6 +53,9 @@
 // + 冷启动优化(记住选择和 fake-ip 映射) + DNS 分流防污染
 // 注意: url-test 测的是响应延迟不是下载带宽, 已做容差优化防乱跳; 真实网速偶尔手测确认。
 
+// 2026-12-15 分组调优：远区地区自动 tolerance 50→100（印/澳/美/加/英/德/法/荷/俄/土/巴西/其他），
+// 🛡️ 故障转移 interval 600→300、max-failed-times 3→2，顺位 fallback 补 expected-status: 204；
+// 其余 interval=600、generate_204、consistent-hashing、默认分组与兜底全不动。
 function main(config) {
   if (!config || !Array.isArray(config.proxies) || config.proxies.length === 0) {
     return config;
@@ -116,6 +119,7 @@ function main(config) {
     { label: "🇧🇷 巴西",   re: /(🇧🇷|(^|[^A-Za-z0-9])GRU([^A-Za-z]|$)|(^|[^A-Za-z0-9])GIG([^A-Za-z]|$)|(^|[^A-Za-z0-9])BSB([^A-Za-z]|$)|Rio\s?de\s?Janeiro|(^|[^A-Za-z0-9])Brasilia([^A-Za-z]|$)|里约热内卢|巴西利亚|巴西|圣保罗|聖保羅|(^|[^A-Za-z0-9])Brazil([^A-Za-z]|$)|Sao\s?Paulo|(^|[^A-Za-z0-9])BR([^A-Za-z]|$))/i }
   ];
 
+  var FAR_REGIONS = { "🇮🇳 印度": 1, "🇦🇺 澳大利亚": 1, "🇺🇸 美国": 1, "🇨🇦 加拿大": 1, "🇬🇧 英国": 1, "🇩🇪 德国": 1, "🇫🇷 法国": 1, "🇳🇱 荷兰": 1, "🇷🇺 俄罗斯": 1, "🇹🇷 土耳其": 1, "🇧🇷 巴西": 1 }; // 远区自动 tolerance=100，近区 50（2026-12-15 调优）
   var assigned = {};
   var regionSelectors = [];
   var regionGroups = [];
@@ -127,7 +131,7 @@ function main(config) {
     });
     if (members.length === 0) return;
     var autoName = r.label + "自动";
-    regionGroups.push(autoGroup(autoName, members, 50));
+    regionGroups.push(autoGroup(autoName, members, FAR_REGIONS[r.label] ? 100 : 50));
     regionGroups.push({ name: r.label, type: "select", proxies: [autoName].concat(members) });
     regionSelectors.push(r.label);
   });
@@ -136,7 +140,7 @@ function main(config) {
   // 的 exclude-filter 是手写巨型正则。地区表改一处, 另一处也要同步改。
   var rest = autoPool.filter(function (n) { return !assigned[n]; });
   if (rest.length > 0) {
-    regionGroups.push(autoGroup("🌍 其他自动", rest, 50));
+    regionGroups.push(autoGroup("🌍 其他自动", rest, 100));
     regionGroups.push({ name: "🌍 其他", type: "select", proxies: ["🌍 其他自动"].concat(rest) });
     regionSelectors.push("🌍 其他");
   }
@@ -204,7 +208,7 @@ function main(config) {
   groups.push(autoGroup(AUTO, autoMembers, 50));
   groups.push({
     name: FALLBACK, type: "fallback", proxies: autoMembers.slice(),
-    url: TEST_URL, interval: 600, lazy: true, timeout: 5000, "max-failed-times": 3
+    url: TEST_URL, interval: 300, lazy: true, timeout: 5000, "max-failed-times": 2
   });
   groups.push({
     name: LB, type: "load-balance", strategy: "consistent-hashing", proxies: autoMembers.slice(),
@@ -254,7 +258,7 @@ function main(config) {
     members.push(AUTO);
     return {
       name: svcName + "·顺位", type: "fallback", proxies: members,
-      url: TEST_URL, interval: 600, lazy: true, timeout: 5000, "max-failed-times": 3
+      url: TEST_URL, interval: 600, lazy: true, timeout: 5000, "max-failed-times": 3, "expected-status": 204
     };
   }
   var serviceGroups = [

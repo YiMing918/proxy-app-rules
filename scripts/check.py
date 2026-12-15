@@ -10,7 +10,11 @@
    环境缺可选组件（PyYAML/node）只降级跳过对应子项并在日志写明，绝不判失败
    ——环境问题不许卡死发布；分组提取本身全部纯文本/JSON 实现，不依赖可选组件；
 4. 可达性：仓内全部钉版远程引用（含 Loyalsoldier @release 分支引用）在
-   jsDelivr 上返回 200，覆写脚本引用到的文件一个都不能缺。
+   jsDelivr 上返回 200，覆写脚本引用到的文件一个都不能缺；
+5. 调优与登记对账（2026-12-15）：empty-fallback / expected-status /
+   远区 tolerance / 故障转移与 iOS 顺位 interval / Bettbox GUI 开关声明 /
+   Surfboard 专用版形态 / upstreams.json watch 登记与防误跟随，逐项数清，
+   手工改漏一个家族当场判失败。
 
 任一项失败：退出码 3，工作流不提交、开 issue 留痕。
 """
@@ -154,6 +158,7 @@ GROUP_EXTRACTORS = {
     "sing-box/sing-box-config.json": groups_singbox,
     "sing-box/nekobox-config.json": groups_singbox,
     "surge/Surge.conf": groups_conf_surge_style,
+    "surfboard/Surfboard.conf": groups_conf_surge_style,
     "loon/Loon.conf": groups_conf_surge_style,
     "shadowrocket/Shadowrocket.conf": groups_conf_surge_style,
     "quantumultx/QuantumultX.conf": groups_conf_qx,
@@ -302,6 +307,7 @@ def check_family_parity():
         uni = set(groups_mihomo_yaml(read_work("mihomo/mihomo-universal.yaml")))
         mrs = set(groups_mihomo_yaml(read_work("mihomo/mihomo-mrs.yaml")))
         surge = set(groups_conf_surge_style(read_work("surge/Surge.conf")))
+        surfboard = set(groups_conf_surge_style(read_work("surfboard/Surfboard.conf")))
         egern = set(groups_egern(read_work("egern/Egern.yaml")))
     except Exception as e:  # noqa: BLE001
         FAILURES.append(f"跨家族分组提取失败：{e}")
@@ -310,6 +316,11 @@ def check_family_parity():
         FAILURES.append(f"mrs 版与通用版分组不一致：多 {sorted(mrs-uni)} 少 {sorted(uni-mrs)}")
     else:
         print(f"跨家族对账 OK：mihomo 通用版 = mrs 版，共 {len(uni)} 组")
+    if surfboard != surge:
+        FAILURES.append("Surfboard 与 Surge 分组不一致："
+                        f"多 {sorted(surfboard-surge)} 少 {sorted(surge-surfboard)}")
+    else:
+        print(f"跨家族对账 OK：Surfboard = Surge，共 {len(surge)} 组")
     if egern - {"📥 订阅节点"} != surge:
         FAILURES.append("Egern 与 Surge 分组不一致："
                         f"多 {sorted(egern-surge-{'📥 订阅节点'})} 少 {sorted(surge-egern)}")
@@ -319,7 +330,7 @@ def check_family_parity():
 
 AI_FOREIGN = ["openai.com","chatgpt.com","anthropic.com","claude.ai","meta.ai","metaaivm.com","ai.meta.com","perplexity.ai","x.ai","grok.com","poe.com","gemini.google.com","copilot.microsoft.com","mistral.ai","cohere.com","huggingface.co","groq.com","openrouter.ai","character.ai","cursor.com","sora.com","pplx.ai","hf.co","cursor.sh","manus.im","devin.ai","genspark.ai","kagi.com","cohere.ai","llama.com","muse.ai","copilot.com","ai.google.dev","cerebras.ai","livekit.cloud","cursor-cdn.com","cursorapi.com","generativeai.google","makersuite.google.com","deepmind.google","deepmind.com","chat.com","smoot.apple.com","guzzoni.apple.com","gateway.ai.cloudflare.com","proactivebackend-pa.googleapis.com"]
 AI_DOMESTIC = ["deepseek.com","doubao.com","kimi.com","moonshot.cn","chatglm.cn","minimaxi.com","qwen.ai","kimi.ai","minimax.io","glm.ai","z.ai","bigmodel.cn","tongyi.com","yuanbao.tencent.com","hailuoai.com","klingai.com","volcengine.com","volces.com","coze.cn","siliconflow.cn","snssdk.com"]
-FAMILY_FILES = ["mihomo/FlClash_override.js","mihomo/Bettbox_override.js","mihomo/mihomo-universal.yaml","mihomo/mihomo-mrs.yaml","stash/Stash.yaml","openclash/openclash-rules-module.yaml","surge/Surge.conf","egern/Egern.yaml","loon/Loon.conf","shadowrocket/Shadowrocket.conf","quantumultx/QuantumultX.conf","sing-box/sing-box-config.json","sing-box/nekobox-config.json","xray/v2rayNG-V2rayN-routing.json","xray/xray-routing.json","xray/xray-full-config.json","xray/Exclave-custom-config.json","xray/Exclave-rules.txt","xray/v2rayNG-custom-rules.txt"]
+FAMILY_FILES = ["mihomo/FlClash_override.js","mihomo/Bettbox_override.js","mihomo/mihomo-universal.yaml","mihomo/mihomo-mrs.yaml","stash/Stash.yaml","openclash/openclash-rules-module.yaml","surge/Surge.conf","surfboard/Surfboard.conf","egern/Egern.yaml","loon/Loon.conf","shadowrocket/Shadowrocket.conf","quantumultx/QuantumultX.conf","sing-box/sing-box-config.json","sing-box/nekobox-config.json","xray/v2rayNG-V2rayN-routing.json","xray/xray-routing.json","xray/xray-full-config.json","xray/Exclave-custom-config.json","xray/Exclave-rules.txt","xray/v2rayNG-custom-rules.txt"]
 
 def check_content_parity():
     """内容对账（2026-12-15 深审）：AI 名单每家族齐全、_Domain 配套集不漏引、
@@ -331,6 +342,7 @@ def check_content_parity():
             if d not in text:
                 bad.append(f"{path} 缺 AI 域名 {d}")
     for path, cats in [("surge/Surge.conf", ["Advertising","China","Global","Apple"]),
+                       ("surfboard/Surfboard.conf", ["Advertising","China","Global","Apple"]),
                        ("shadowrocket/Shadowrocket.conf", ["Advertising","China","Global","Apple"]),
                        ("loon/Loon.conf", ["Advertising","China","Global","Apple"]),
                        ("egern/Egern.yaml", ["Advertising_Domain","China_Domain","Global_Domain","Apple_Domain"])]:
@@ -356,12 +368,152 @@ def check_content_parity():
         print(f"内容对账 OK：{len(FAMILY_FILES)} 家族 AI 名单齐全，_Domain 配套集齐全，模块 pattern 单反斜杠")
 
 
+FAR_REGIONS = ["印度", "澳大利亚", "美国", "加拿大", "英国", "德国", "法国",
+               "荷兰", "俄罗斯", "土耳其", "巴西", "其他"]
+WATCH_REPOS = ["QuixoticHeart/rule-set", "DustinWin/ruleset_geodata",
+               "Cats-Team/AdRules", "fmz200/wool_scripts", "Maasea/sgmodule",
+               "limbopro/Adblock4limbo", "SukkaW/Surge",
+               "sub-store-org/Sub-Store", "Script-Hub-Org/Script-Hub"]
+
+
+def check_tuning_parity():
+    """分组调优对账（2026-12-15）：逐家族数清，手工改漏当场失败。
+
+    口径：mihomo 通用/mrs/OpenClash 的 use/filter 组 empty-fallback: REJECT
+    共 54 组、顺位 fallback expected-status: 204 共 9 组（OpenClash 无
+    provider，provider health-check 只在通用/mrs 各 1 处）；Stash 官方
+    文档未列 empty-fallback/expected-status，故 Stash 两项必须为 0；
+    远区地区自动 tolerance=100（mihomo/Stash/Surge 系/Loon/圈X/Egern 各
+    12 组，sing-box 只有 4 个远区组）；故障转移 interval=300（圈X
+    available 无间隔参数、sing-box 无此组，不计）；iOS 顺位 fallback
+    interval=300（Surge/Surfboard/小火箭/Loon/Stash/Egern 各 9 组，
+    mihomo 顺位保持 600）；Bettbox 首行 GUI 开关声明必须在。"""
+    bad = []
+
+    def count(path, needle):
+        return (read_work(path) or "").count(needle)
+
+    def count_groups(path, needle):
+        # 只数分组段（头注释里提到字段名不算数）
+        text = read_work(path) or ""
+        for marker in ("proxy-groups:", "+proxy-groups:", "[Proxy Group]", "[policy]"):
+            if marker in text:
+                text = text.split(marker, 1)[1]
+                break
+        return text.count(needle)
+
+    def expect(path, needle, want, label):
+        got = count_groups(path, needle)
+        if got != want:
+            bad.append(f"{path} {label} 应 {want} 处、实 {got} 处（{needle}）")
+
+    for path in ("mihomo/mihomo-universal.yaml", "mihomo/mihomo-mrs.yaml",
+                 "openclash/openclash-rules-module.yaml"):
+        expect(path, "empty-fallback: REJECT", 54, "empty-fallback")
+        # 顺位 9 处 + 头注释里可能提到 1 处，按组行形态数
+        got = len(re.findall(r"·顺位.*expected-status: 204", read_work(path) or ""))
+        if path.startswith("openclash"):
+            got = count_groups(path, "expected-status: 204")
+        if got != 9:
+            bad.append(f"{path} 顺位 expected-status 应 9 组、实 {got} 组")
+    for path in ("mihomo/mihomo-universal.yaml", "mihomo/mihomo-mrs.yaml"):
+        # provider health-check 的 timeout/expected-status（组内 timeout 不带此形态）
+        if not re.search(r"health-check:\n(?:.*\n)*?\s+timeout: 5000\n\s+expected-status: 204",
+                         read_work(path) or ""):
+            bad.append(f"{path} provider health-check 缺 timeout: 5000 + expected-status: 204")
+    expect("stash/Stash.yaml", "empty-fallback", 0, "Stash 不写 empty-fallback")
+    got = len(re.findall(r"·顺位.*expected-status", read_work("stash/Stash.yaml") or ""))
+    if got != 0:
+        bad.append(f"stash/Stash.yaml 顺位不应写 expected-status（官方未列），实 {got} 处")
+    for path, needle in [
+            ("mihomo/mihomo-universal.yaml", "tolerance: 100"),
+            ("mihomo/mihomo-mrs.yaml", "tolerance: 100"),
+            ("stash/Stash.yaml", "tolerance: 100"),
+            ("openclash/openclash-rules-module.yaml", "tolerance: 100"),
+            ("surge/Surge.conf", "tolerance=100"),
+            ("surfboard/Surfboard.conf", "tolerance=100"),
+            ("shadowrocket/Shadowrocket.conf", "tolerance=100"),
+            ("loon/Loon.conf", "tolerance = 100"),
+            ("quantumultx/QuantumultX.conf", "tolerance=100"),
+            ("egern/Egern.yaml", "tolerance: 100")]:
+        expect(path, needle, 12, "远区 tolerance=100")
+    for path in ("sing-box/sing-box-config.json", "sing-box/nekobox-config.json"):
+        expect(path, '"tolerance": 100', 4, "远区 tolerance=100")
+    for path in ("mihomo/FlClash_override.js", "mihomo/Bettbox_override.js"):
+        text = read_work(path) or ""
+        for needle in ("FAR_REGIONS", '"expected-status": 204'):
+            if needle not in text:
+                bad.append(f"{path} 缺调优标记 {needle}")
+        if not re.search(r"FALLBACK.*?interval: 300.*?max-failed-times\W+2", text, re.S):
+            bad.append(f"{path} 故障转移应 interval: 300 + max-failed-times: 2")
+    bett = (read_work("mihomo/Bettbox_override.js") or "").splitlines()
+    if not bett or bett[0].strip() != "const Compatible_With_Bettbox = { ruleOptionsEnable: true };":
+        bad.append("mihomo/Bettbox_override.js 首行缺 Bettbox GUI 开关声明 Compatible_With_Bettbox")
+    # Surfboard 形态：无 MITM 段、测速 http、地区组 include-all-proxies
+    surf = read_work("surfboard/Surfboard.conf") or ""
+    if "\n[MITM]" in surf or "url=https://" in surf or "\nRULE-SET,LAN" in surf:
+        bad.append("surfboard/Surfboard.conf 含 Surfboard 不认的 [MITM]/https 测速/RULE-SET,LAN")
+    if surf.count("include-all-proxies=true") < 31:
+        bad.append("surfboard/Surfboard.conf include-all-proxies 组数不足（地区组会空）")
+    if bad:
+        FAILURES.append("调优对账失败：\n  - " + "\n  - ".join(bad[:40]))
+    else:
+        print("调优对账 OK：empty-fallback/expected-status/远区 tolerance/"
+              "故障与顺位 interval/Bettbox 声明/Surfboard 形态逐家族数清")
+
+
+def check_registry():
+    """登记表对账：watch 九源齐全、模式合法、watch 不被配置钉版误跟随、
+    blackmatrix7 归档风险已标注。"""
+    bad = []
+    try:
+        manifest = json.load(open(os.path.join(ROOT, "scripts", "upstreams.json"),
+                                  encoding="utf-8"))["upstreams"]
+    except Exception as e:  # noqa: BLE001
+        FAILURES.append(f"scripts/upstreams.json 解析失败：{e}")
+        return
+    by_repo = {u.get("repo"): u for u in manifest}
+    if len(by_repo) != len(manifest):
+        bad.append("upstreams.json 有重复 repo 登记")
+    for u in manifest:
+        if u.get("mode") not in ("pin", "branch-ref", "watch"):
+            bad.append(f"{u.get('repo')} mode 不合法：{u.get('mode')}")
+        if not u.get("branch"):
+            bad.append(f"{u.get('repo')} 缺 branch 登记")
+    for repo in WATCH_REPOS:
+        if by_repo.get(repo, {}).get("mode") != "watch":
+            bad.append(f"watch 源 {repo} 未按 watch 模式登记")
+    bm = by_repo.get("blackmatrix7/ios_rule_script", {})
+    if "归档" not in (bm.get("note") or "") or "QuixoticHeart" not in (bm.get("note") or ""):
+        bad.append("blackmatrix7 登记未标注归档风险与迁移候选 QuixoticHeart")
+    # watch 仓不许出现在配置钉版引用里（出现即误跟随风险）
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [d for d in dirnames if d not in {".git", ".github", "scripts"}]
+        for name in filenames:
+            if name == "README.md":
+                continue
+            try:
+                text = open(os.path.join(dirpath, name), encoding="utf-8").read()
+            except (UnicodeDecodeError, OSError):
+                continue
+            for repo in WATCH_REPOS:
+                if re.search(r"gh/" + re.escape(repo) + r"@[0-9a-f]{12}/", text):
+                    bad.append(f"{os.path.relpath(os.path.join(dirpath, name), ROOT)} "
+                               f"钉版引用了 watch 源 {repo}（watch 只报警不跟随）")
+    if bad:
+        FAILURES.append("登记表对账失败：\n  - " + "\n  - ".join(bad[:40]))
+    else:
+        print(f"登记表对账 OK：{len(manifest)} 个上游，watch {len(WATCH_REPOS)} 源齐全且未被误跟随")
+
+
 def main():
     files = changed_files()
     print("本轮改动文件：", files if files else "（无）")
     check_groups()
     check_family_parity()
     check_content_parity()
+    check_tuning_parity()
+    check_registry()
     check_pin_only_diff(files)
     check_parseable()
     check_reachable()

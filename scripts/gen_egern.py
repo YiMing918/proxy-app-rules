@@ -70,7 +70,7 @@ def main():
     out.append("# 由 scripts/gen_egern.py 从 surge/Surge.conf 机械生成，勿手改：")
     out.append("# 分组/默认/顺位链/地区识别/规则顺序/兜底与 Surge 家族逐项一致。")
     out.append("# 规则集引 Surge 格式 .list（Egern 官方支持），上游与钉版同 Surge，")
-    out.append("# 每日自动更新同轮前移。测速 interval=600 秒是省额度设计，别改小。")
+    out.append("# 每日自动更新同轮前移。测速一般 interval=600 秒（省额度），只有故障转移/顺位 300 秒、远区 tolerance=100。")
     out.append("# 用法：把下面「📥 订阅节点」的 url 换成你自己的订阅链接，其余不用动。")
     out.append("# 导入步骤与各家族出入见本文件夹 README.md。")
     out.append("# ============================================================")
