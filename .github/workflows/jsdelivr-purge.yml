@@ -1,0 +1,87 @@
+name: jsdelivr-purge
+
+# 推送到 main 后自动 purge jsDelivr 并回读比对（全自动，不依赖 AI/人工）：
+# @main 分支缓存 TTL 12 小时，不 purge 用户最长半天拉到的还是旧版。
+# 只清变更的用户面文件，回读 cdn/fastly 两家逐字节一致才算完；
+# 对不上退避重试，多轮仍对不上开 issue 留痕（去重），修好自动关。
+# gcore 不在 purge 覆盖内，只在日志里报状态（细节见 scripts/purge_jsdelivr.py）。
+#
+# 注意：auto-update.yml 用 GITHUB_TOKEN 自己提交的发布不会触发本工作流
+# （GitHub 防递归规则），那条路在 auto-update.yml 内部同轮 purge；
+# 本工作流管的是人工/API 推送到 main 的变更。两条路共用同一脚本。
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      files:
+        description: "要 purge 的文件（空格分隔；留空 = 最近一次用户面提交的文件）"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: jsdelivr-purge
+  cancel-in-progress: false
+
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # fetch-depth: 0：要拿 push 前后两个提交算变更文件清单
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: 算变更文件清单
+        env:
+          INPUT_FILES: ${{ inputs.files }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.event.after }}
+        run: |
+          if [ -n "$INPUT_FILES" ]; then
+            printf '%s\n' $INPUT_FILES > changed-files.txt
+          elif [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ] \
+               && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            git -c core.quotepath=false diff --name-only "$BEFORE" "$AFTER" > changed-files.txt
+          else
+            git -c core.quotepath=false diff --name-only HEAD~1 HEAD > changed-files.txt || true
+          fi
+          echo "变更文件清单："
+          cat changed-files.txt
+
+      - name: purge jsDelivr 并回读比对
+        id: purge
+        run: python3 scripts/purge_jsdelivr.py --files-from changed-files.txt
+
+      - name: 恢复留痕（关掉挂着的 purge 失败 issue）
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          num=$(gh issue list --search "jsDelivr purge/回读失败 in:title state:open" --json number --jq '.[0].number // empty')
+          if [ -n "$num" ]; then
+            gh issue close "$num" --comment "本轮 purge 后回读已逐字节一致，自动关闭。运行：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+
+      - name: 失败留痕（开 issue，去重）
+        if: failure() && steps.purge.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          body=$(printf '## 推送后 jsDelivr purge/回读失败\n\n变更已在 main 上，但 CDN（cdn/fastly）多轮 purge+回读仍与仓库逐字节不一致，用户可能仍拉到旧版。\n\n- 时间：%s\n- 运行：%s/%s/actions/runs/%s\n\n处理口径：全自动——下一次推送、或每天 06:40 自动同步轮次，都会再次 purge 自愈；恢复后本 issue 自动关闭。gcore 不在 purge 覆盖内（最长 12 小时自然过期），不算本失败。\n' "$(date -u '+%Y-%m-%d %H:%M UTC')" "${{ github.server_url }}" "${{ github.repository }}" "${{ github.run_id }}")
+          num=$(gh issue list --search "jsDelivr purge/回读失败 in:title state:open" --json number --jq '.[0].number // empty')
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --body "$body"
+          else
+            gh issue create --title "⚠️ jsDelivr purge/回读失败（CDN 可能仍是旧版，自动重试中）" --body "$body"
+          fi
