@@ -1227,6 +1227,39 @@ rules:
       match: "metaaivm.com"
       policy: "🤖 AI服务"
   - domain_suffix:
+      match: "livekit.cloud"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "cursor-cdn.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "cursorapi.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "generativeai.google"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "makersuite.google.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "deepmind.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "chat.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "smoot.apple.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "guzzoni.apple.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "gateway.ai.cloudflare.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "proactivebackend-pa.googleapis.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
       match: "ai.meta.com"
       policy: "🤖 AI服务"
   - domain_suffix:
