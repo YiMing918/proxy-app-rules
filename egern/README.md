@@ -5,7 +5,7 @@
 - **哪个 APP**：Egern（iOS / iPadOS 代理工具，App Store 可下）。
 - **文件**：`Egern.yaml` —— 一份完整配置，含分流分组、去广告规则、DNS 设置。
 - **一键链接**：`https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/egern/Egern.yaml`
-- **口径**：分组/默认/顺位链/地区识别/规则顺序/兜底与 Surge 家族逐项一致（由 `scripts/gen_egern.py` 从 `surge/Surge.conf` 机械生成，每日自动更新同轮重生成，不会和 Surge 版漂移）。规则集直接引 Surge 格式 `.list`（Egern 官方支持 Surge 规则集），上游与钉版同 Surge（blackmatrix7），每日自动跟随。
+- **口径**：分组/默认/顺位链/地区识别/规则顺序/兜底与 Surge 家族逐项一致（由 `scripts/gen_egern.py` 从 `surge/Surge.conf` 机械生成，每日自动更新同轮重生成，不会和 Surge 版漂移）。规则集引 QuixoticHeart Egern 原生 `.yaml`，上游与钉版同 Surge（QuixoticHeart，Egern 引原生 .yaml），每日自动跟随。
 
 ## 怎么用
 
@@ -25,7 +25,7 @@ AI 主用美国；YouTube / 流媒体 / 社交 主用 🚀 节点选择、顺位
 | 地区/自动组筛节点 | Surge 用 `policy-regex-filter`；Egern 等价写法是订阅组 + `flatten: true` + `filter` 正则，正则原文照搬 |
 | 私有地址直连 | Surge 用内置 `RULE-SET,LAN`；Egern 无 LAN 内置集，改用 4 条 `ip_cidr`（192.168/10/172.16/127）等价落地，排在规则最前 |
 | DNS | Surge 是统一国内加密 DNS；Egern 支持按域名转发，本版 `.cn` 走国内加密、其余走国外加密（与 mihomo 家族同口径，比 Surge 版更细） |
-| 去广告 | 与 Surge 版同为 blackmatrix7 Advertising 一层；mihomo 家族的 ACL4SSR 四件套+秋风补强层在 Surge/Egern 形态下没有对应件，不假装等效 |
+| 去广告 | 与 Surge 版同为 QuixoticHeart adrules 一层；mihomo 家族的 ACL4SSR 四件套+秋风补强层在 Surge/Egern 形态下没有对应件，不假装等效 |
 | 懒测速 | Egern 的 auto_test 没有懒测速参数，全量定时测速（interval=600 秒省额度设计照旧），节点额度紧的留意 |
 | 模块/净化 | Egern 官方支持 Surge 模块，`modules/` 里的 Surge 净化模块可按 Surge 的装法在 Egern「工具 → 模块」添加（需 MITM 证书）；本配置本体不用装证书 |
 

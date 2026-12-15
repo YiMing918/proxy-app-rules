@@ -173,7 +173,7 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 ## 🔄 更新与维护
 
 - 配置里引用的规则集（分流/去广告）都是**远程引用**：APP 会按配置里写的周期（一般每天）自己去来源站拉新，不用你管。
-- 本仓库里**钉住的引用版本会自动跟随上游**：每天 06:40（北京时间）自动检查一轮，把各配置文件里以提交号钉住的上游规则引用（ACL4SSR、秋风去广告、blackmatrix7、SagerNet 等）前移到其登记分支的最新版。自动同步只动引用版本，**分组、结构、命名、规则取舍一律不动**，且发布前要过自检（分组逐组对账、引用文件逐个验活）；自检不过就不发布，并自动开 issue 留痕。上游清单与同步脚本在 `scripts/` 里。
+- 本仓库里**钉住的引用版本会自动跟随上游**：每天 06:40（北京时间）自动检查一轮，把各配置文件里以提交号钉住的上游规则引用（ACL4SSR、秋风去广告、QuixoticHeart、SagerNet 等）前移到其登记分支的最新版。自动同步只动引用版本，**分组、结构、命名、规则取舍一律不动**，且发布前要过自检（分组逐组对账、引用文件逐个验活、格式抽查）；某个上游坏了（文件没了/条目骤降/格式变）自动跳过保旧钉版、其余照常发布并开 issue，次日自动重试，上游修好自动跟上；自检不过不发布。上游清单与同步脚本在 `scripts/` 里。
 - **上游健康每周自动检查**（2026-12-15 新增）：每周一 07:17 查登记表全部上游（在用源 + watch 观察源）是否归档、404、登记分支消失、超过 180 天未更新，并验配置内外部 URL 死链；发现问题自动开 issue 去重留痕，恢复后自动关闭。watch 源只报警、**不自动跟随、不自动替换**配置引用——新同类源先报警、人工确认后才收。
 - 除引用版本外，本仓库的文件有更新时：在 APP 里对这份配置点一次「更新 / 重新导入」即可；FlClash 覆写脚本点一次「通过URL重新获取」。
 - 本仓库的每份配置都经过对应内核或结构校验才发布（mihomo / sing-box / Xray 官方内核实测，其余做分组引用闭环核对）。
@@ -185,7 +185,7 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 | 来源 | 用在哪 | 最近更新 |
 |---|---|---|
 | [ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) | mihomo 家族去广告四件套 | 2026-12（持续更新） |
-| [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) | Surge / 小火箭 / Loon / 圈 X 的分流规则与分应用脚本 | ⚠️ **2026-10-27 已归档**（最后推送同日）：现行钉版仍可达、继续用不会立刻坏，但分类不再更新、新服务域名会漏收；迁移候选 QuixoticHeart/rule-set（已登记 watch 观察），换源需站长拍板，本轮不擅自换 |
+| [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) | Surge / 小火箭 / Loon / 圈 X 的分流规则与分应用脚本 | ⚠️ **2026-10-27 已归档**：分流规则已于 2026-12-15 换 QuixoticHeart/rule-set；仅剩圈 X 默认关的 AllInOne 重写与可选模块链接还引它（钉版防死链） |
 | [SagerNet sing-geosite / sing-geoip](https://github.com/SagerNet/sing-geosite) | sing-box 官方规则集 | 官方持续发布 |
 | [TG-Twilight/AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule)（秋风去广告） | 全家族的广告补强层 | 2026-12（持续更新） |
 | [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community) | Xray 家族的 geosite 分类 | 持续更新 |
@@ -200,12 +200,12 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 | 规则类 | 上游 | 用在哪些家族 |
 |---|---|---|
 | 去广告（域名层） | ACL4SSR 四件套 + 秋风 AWAvenue | mihomo（含 mrs 版） |
-| 去广告（域名层） | blackmatrix7 Advertising | Surge / Egern / 小火箭 / Loon / 圈 X |
-| AI / YouTube / Google / Telegram / 流媒体 / 社交 / 支付 / 加密货币 / 游戏 / GitHub | blackmatrix7 对应分类 .list | Surge / Egern / 小火箭 / Loon / 圈 X |
+| 去广告（域名层） | QuixoticHeart adrules | Surge / Egern / 小火箭 / Loon / 圈 X |
+| AI / YouTube / Google / Telegram / 流媒体 / 社交 / 支付 / 加密货币 / 游戏 / GitHub | QuixoticHeart 对应分类规则集 | Surge / Egern / 小火箭 / Loon / 圈 X |
 | 同上分类（域名+IP） | SagerNet sing-geosite / sing-geoip（.srs 二进制） | sing-box |
 | 同上分类（域名+IP） | MetaCubeX meta-rules-dat（.mrs 二进制） | mihomo mrs 版 |
 | 同上分类 | v2fly domain-list-community（geosite 分类） | Xray |
-| 国内直连 | blackmatrix7 China / SagerNet geosite-cn+geoip-cn / MetaCubeX cn.mrs / Loyalsoldier GeoIP | 各家族对应形态 |
+| 国内直连 | QuixoticHeart cn / SagerNet geosite-cn+geoip-cn / MetaCubeX cn.mrs / Loyalsoldier GeoIP | 各家族对应形态 |
 | 应用净化脚本 | app2smile（原作者仓直连） | modules/ 五平台 |
 
 ## 🌐 生态清单（大佬规则 / 模块全量表，2026-12-15 整理）
@@ -217,7 +217,7 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 
 | 来源（原作者） | 用途 | 我们收没收 | 为啥 |
 |---|---|---|---|
-| blackmatrix7（ios_rule_script） | iOS 分流规则 + 分应用脚本 | ⚠️ 在用（已归档） | 2026-10-27 归档、分类停更；钉版仍可达先继续用，迁移候选 QuixoticHeart，换源需站长定 |
+| blackmatrix7（ios_rule_script） | iOS 分流规则 + 分应用脚本 | ⚠️ 已退役（已归档） | 2026-12-15 分流规则换 QuixoticHeart；仅 AllInOne 重写（默认关）与可选模块链接保留 |
 | ACL4SSR | Clash 去广告四件套 + 规则碎片 | ✅ 在用 | mihomo 家族去广告主力，持续更新 |
 | Loyalsoldier | GeoIP 增强库（多格式） | ✅ 在用 | Loon GeoIP 数据库，官方级持续发布 |
 | MetaCubeX | mihomo 内核 + meta-rules-dat 二进制规则集 | ✅ 在用 | mrs 版规则集来源，官方每日构建 |
@@ -225,7 +225,7 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 | 秋风（TG-Twilight/AWAvenue） | 去广告规则（多平台） | ✅ 在用 | 全家族广告补强层，持续更新 |
 | KOP-XIAO | Quantumult X 分流规则 | ✅ 在用 | 圈 X 家族规则来源 |
 | app2smile | 开屏/信息流广告净化脚本 | ✅ 在用 | modules/ 五平台净化脚本原作者，运行时直连作者仓 |
-| QuixoticHeart（rule-set） | 多平台定制规则集（mihomo/Surge/Loon/Stash/小火箭/圈X/Egern/sing-box） | 👀 watch | blackmatrix7 归档后的头号迁移候选；分类对齐与真机验证未做完前不换源 |
+| QuixoticHeart（rule-set） | 多平台定制规则集（Surge/Loon/小火箭/圈X/Egern 原生集） | ✅ 在用 | 2026-12-15 换源落地：ruleset 分支每日构建、pin 自动跟随、坏版自动跳过保旧版；无 Telegram/Emby/TeamViewer 集，Telegram 改显式域名+网段 |
 | DustinWin（ruleset_geodata） | Clash/mihomo/sing-box ruleset 与 geodata | 👀 watch | 分类/geo 备选，与现行源重叠，先观察 |
 | Sukka（SukkaW/Surge） | Surge/mihomo/sing-box 规则片段与规则集 | 👀 watch | 口碑好的分类备选，与现行源重叠，先观察 |
 | Cats-Team（AdRules） | 中文区广告/追踪/HTTPDNS/PCDN 拦截表 | 👀 watch | 去广告补强候选；与 ACL4SSR+秋风重叠度待评估 |
@@ -259,7 +259,7 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 |---|---|---|
 | 在用上游钉版同步 | ✅ 已自动 | 每天 06:40 前移钉版、重生成 Egern/mrs/Surfboard、发布前自检（分组/调优/登记逐项对账）、失败开 issue 不发布 |
 | 上游归档/404/停更/死链报警 | ✅ 已自动 | 每周一健康检查，含 watch 观察源；异常开 issue 去重，恢复自动关 |
-| 新同类源发现 | ⚠️ 半自动 | watch 名单靠人工登记、健康检查只报警；新源是否收、是否换源（尤其 blackmatrix7→QuixoticHeart）需人工确认后才动配置 |
+| 新同类源发现 | ⚠️ 半自动 | watch 名单靠人工登记、健康检查只报警；新源是否收需人工确认后才动配置（blackmatrix7→QuixoticHeart 已于 2026-12-15 换完） |
 | 配置真机验证 | ❌ 做不到 | Actions 里只能做语法/结构/对账校验；各 APP 真机导入与播放效果靠站长手机实测，未验项在各家族 README 标注 |
 | 客户端内更新 | ⚠️ 半自动 | 远程规则集 APP 自己拉新；配置文件本身有新版时需在 APP 里点一次更新/重新导入（FlClash/Bettbox 脚本同理） |
 

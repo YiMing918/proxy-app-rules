@@ -2,7 +2,7 @@
 # Egern 完整配置（iOS / iPadOS，2026-12-12 新增家族）
 # 由 scripts/gen_egern.py 从 surge/Surge.conf 机械生成，勿手改：
 # 分组/默认/顺位链/地区识别/规则顺序/兜底与 Surge 家族逐项一致。
-# 规则集引 Surge 格式 .list（Egern 官方支持），上游与钉版同 Surge，
+# QuixoticHeart 规则集引 Egern 原生 .yaml（Surge .list 路径机械映射），钉版同 Surge，
 # 每日自动更新同轮前移。测速一般 interval=600 秒（省额度），只有故障转移/顺位 300 秒、远区 tolerance=100。
 # 用法：把下面「📥 订阅节点」的 url 换成你自己的订阅链接，其余不用动。
 # 导入步骤与各家族出入见本文件夹 README.md。
@@ -1198,11 +1198,7 @@ rules:
       match: "squareup.com"
       policy: "💰 支付平台"
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/Advertising/Advertising.list"
-      policy: "🛑 广告拦截"
-      update_interval: 86400
-  - domain_set:
-      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/Advertising/Advertising_Domain.list"
+      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f7e333c04e3b/egern/adrules.yaml"
       policy: "🛑 广告拦截"
       update_interval: 86400
   - domain_suffix:
@@ -1695,119 +1691,135 @@ rules:
       match: "todesk.com"
       policy: "🖥️ 远控工具"
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/OpenAI/OpenAI.list"
+      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f7e333c04e3b/egern/ai.yaml"
       policy: "🤖 AI服务"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/Claude/Claude.list"
-      policy: "🤖 AI服务"
-      update_interval: 86400
-  - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/YouTube/YouTube.list"
+      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f7e333c04e3b/egern/youtube.yaml"
       policy: "📺 YouTube"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/Google/Google.list"
+      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f7e333c04e3b/egern/google.yaml"
       policy: "🔍 Google服务"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/GoogleFCM/GoogleFCM.list"
+      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f7e333c04e3b/egern/googlefcm.yaml"
       policy: "🔔 FCM推送"
       update_interval: 86400
-  - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/Telegram/Telegram.list"
+  - domain_suffix:
+      match: "telegram.org"
       policy: "✈️ Telegram"
-      update_interval: 86400
+  - domain_suffix:
+      match: "telegram.me"
+      policy: "✈️ Telegram"
+  - domain_suffix:
+      match: "t.me"
+      policy: "✈️ Telegram"
+  - domain_suffix:
+      match: "telegra.ph"
+      policy: "✈️ Telegram"
+  - domain_suffix:
+      match: "telegram.dog"
+      policy: "✈️ Telegram"
+  - domain_suffix:
+      match: "telegram.space"
+      policy: "✈️ Telegram"
+  - domain_suffix:
+      match: "tdesktop.com"
+      policy: "✈️ Telegram"
+  - domain_suffix:
+      match: "telesco.pe"
+      policy: "✈️ Telegram"
+  - domain_suffix:
+      match: "cdn-telegram.org"
+      policy: "✈️ Telegram"
+  - domain_suffix:
+      match: "telegram-cdn.org"
+      policy: "✈️ Telegram"
+  - domain_suffix:
+      match: "graph.org"
+      policy: "✈️ Telegram"
+  - domain_suffix:
+      match: "contest.com"
+      policy: "✈️ Telegram"
+  - ip_cidr:
+      match: 149.154.160.0/20
+      policy: "✈️ Telegram"
+      no_resolve: true
+  - ip_cidr:
+      match: 91.108.0.0/16
+      policy: "✈️ Telegram"
+      no_resolve: true
+  - ip_cidr:
+      match: 5.28.192.0/18
+      policy: "✈️ Telegram"
+      no_resolve: true
+  - ip_cidr:
+      match: 109.239.140.0/24
+      policy: "✈️ Telegram"
+      no_resolve: true
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/Netflix/Netflix.list"
+      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f7e333c04e3b/egern/netflix.yaml"
       policy: "🎬 流媒体"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/Disney/Disney.list"
+      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f7e333c04e3b/egern/disney.yaml"
       policy: "🎬 流媒体"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/HBO/HBO.list"
+      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f7e333c04e3b/egern/hbo.yaml"
       policy: "🎬 流媒体"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/Spotify/Spotify.list"
+      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f7e333c04e3b/egern/spotify.yaml"
       policy: "🎬 流媒体"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/Emby/Emby.list"
-      policy: "🎬 流媒体"
-      update_interval: 86400
-  - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/GitHub/GitHub.list"
+      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f7e333c04e3b/egern/gits.yaml"
       policy: "🐙 GitHub"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/Steam/Steam.list"
+      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f7e333c04e3b/egern/games.yaml"
       policy: "🎮 游戏平台"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/Twitter/Twitter.list"
+      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f7e333c04e3b/egern/socialmedia.yaml"
       policy: "📱 社交媒体"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/Facebook/Facebook.list"
+      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f7e333c04e3b/egern/tiktok.yaml"
       policy: "📱 社交媒体"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/Instagram/Instagram.list"
-      policy: "📱 社交媒体"
-      update_interval: 86400
-  - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/TikTok/TikTok.list"
-      policy: "📱 社交媒体"
-      update_interval: 86400
-  - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/PayPal/PayPal.list"
+      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f7e333c04e3b/egern/paypal.yaml"
       policy: "💰 支付平台"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/Cryptocurrency/Cryptocurrency.list"
+      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f7e333c04e3b/egern/crypto.yaml"
       policy: "₿ 加密货币"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/Speedtest/Speedtest.list"
+      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f7e333c04e3b/egern/speedtest.yaml"
       policy: "⏩ 测速"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/BiliBili/BiliBili.list"
+      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f7e333c04e3b/egern/bilibili.yaml"
       policy: "📺 哔哩哔哩"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/Apple/Apple.list"
-      policy: "🍎 苹果服务"
-      update_interval: 86400
-  - domain_set:
-      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/Apple/Apple_Domain.list"
+      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f7e333c04e3b/egern/apple.yaml"
       policy: "🍎 苹果服务"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/Microsoft/Microsoft.list"
+      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f7e333c04e3b/egern/microsoft.yaml"
       policy: "Ⓜ️ 微软服务"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/TeamViewer/TeamViewer.list"
-      policy: "🖥️ 远控工具"
-      update_interval: 86400
-  - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/China/China.list"
-      policy: "DIRECT"
-      update_interval: 86400
-  - domain_set:
-      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/China/China_Domain.list"
+      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f7e333c04e3b/egern/cn.yaml"
       policy: "DIRECT"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/Global/Global.list"
-      policy: "🚀 节点选择"
-      update_interval: 86400
-  - domain_set:
-      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/Global/Global_Domain.list"
+      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f7e333c04e3b/egern/proxy.yaml"
       policy: "🚀 节点选择"
       update_interval: 86400
   - geoip:

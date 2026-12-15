@@ -341,15 +341,23 @@ def check_content_parity():
         for d in AI_FOREIGN + AI_DOMESTIC:
             if d not in text:
                 bad.append(f"{path} 缺 AI 域名 {d}")
-    for path, cats in [("surge/Surge.conf", ["Advertising","China","Global","Apple"]),
-                       ("surfboard/Surfboard.conf", ["Advertising","China","Global","Apple"]),
-                       ("shadowrocket/Shadowrocket.conf", ["Advertising","China","Global","Apple"]),
-                       ("loon/Loon.conf", ["Advertising","China","Global","Apple"]),
-                       ("egern/Egern.yaml", ["Advertising_Domain","China_Domain","Global_Domain","Apple_Domain"])]:
+    # QuixoticHeart 规则集对账（2026-12-15 换源）：六家族必引核心集，
+    # Telegram 无 QH 集、改显式域名，逐家族查 telegram.org 在位
+    qh_core = ["adrules", "ai", "youtube", "google", "cn", "proxy", "apple"]
+    for path, plat, ext in [("surge/Surge.conf", "surge", "list"),
+                            ("surfboard/Surfboard.conf", "surge", "list"),
+                            ("shadowrocket/Shadowrocket.conf", "shadowrocket", "list"),
+                            ("loon/Loon.conf", "loon", "list"),
+                            ("quantumultx/QuantumultX.conf", "quantumultx", "list"),
+                            ("egern/Egern.yaml", "egern", "yaml")]:
         text = read_work(path) or ""
-        for c in cats:
-            if f"{c}_Domain" not in text and c not in text:
-                bad.append(f"{path} 漏引 {c}_Domain 配套域名表")
+        for c in qh_core:
+            if f"QuixoticHeart/rule-set@" not in text or f"/{plat}/{c}.{ext}" not in text:
+                bad.append(f"{path} 漏引 QuixoticHeart {plat}/{c}.{ext}")
+        if "telegram.org" not in text:
+            bad.append(f"{path} 缺 Telegram 显式域名（QH 无 telegram 集）")
+        if "blackmatrix7/ios_rule_script@" in text and "AllInOne" not in text:
+            bad.append(f"{path} 仍引 blackmatrix7 分流规则（已换源）")
     samples = {"bilibili": "https://app.bilibili.com/x/v2/splash/list",
                "tieba": "https://c.tieba.baidu.com/c/s/sync",
                "zhihu": "https://api.zhihu.com/topstory/recommend"}
@@ -365,12 +373,12 @@ def check_content_parity():
     if bad:
         FAILURES.append("内容对账失败：\n  - " + "\n  - ".join(bad[:40]))
     else:
-        print(f"内容对账 OK：{len(FAMILY_FILES)} 家族 AI 名单齐全，_Domain 配套集齐全，模块 pattern 单反斜杠")
+        print(f"内容对账 OK：{len(FAMILY_FILES)} 家族 AI 名单齐全，QuixoticHeart 核心集+Telegram 显式域名齐全，模块 pattern 单反斜杠")
 
 
 FAR_REGIONS = ["印度", "澳大利亚", "美国", "加拿大", "英国", "德国", "法国",
                "荷兰", "俄罗斯", "土耳其", "巴西", "其他"]
-WATCH_REPOS = ["QuixoticHeart/rule-set", "DustinWin/ruleset_geodata",
+WATCH_REPOS = ["DustinWin/ruleset_geodata",
                "Cats-Team/AdRules", "fmz200/wool_scripts", "Maasea/sgmodule",
                "limbopro/Adblock4limbo", "SukkaW/Surge",
                "sub-store-org/Sub-Store", "Script-Hub-Org/Script-Hub"]
@@ -464,7 +472,7 @@ def check_tuning_parity():
 
 def check_registry():
     """登记表对账：watch 九源齐全、模式合法、watch 不被配置钉版误跟随、
-    blackmatrix7 归档风险已标注。"""
+    blackmatrix7 已换源标注、QuixoticHeart pin 登记。"""
     bad = []
     try:
         manifest = json.load(open(os.path.join(ROOT, "scripts", "upstreams.json"),
@@ -484,8 +492,11 @@ def check_registry():
         if by_repo.get(repo, {}).get("mode") != "watch":
             bad.append(f"watch 源 {repo} 未按 watch 模式登记")
     bm = by_repo.get("blackmatrix7/ios_rule_script", {})
-    if "归档" not in (bm.get("note") or "") or "QuixoticHeart" not in (bm.get("note") or ""):
-        bad.append("blackmatrix7 登记未标注归档风险与迁移候选 QuixoticHeart")
+    if "归档" not in (bm.get("note") or "") or "换 QuixoticHeart" not in (bm.get("note") or ""):
+        bad.append("blackmatrix7 登记未标注归档与已换 QuixoticHeart")
+    qh = by_repo.get("QuixoticHeart/rule-set", {})
+    if qh.get("mode") != "pin" or qh.get("branch") != "ruleset":
+        bad.append("QuixoticHeart/rule-set 未按 pin/ruleset 登记（换源后须自动跟随）")
     # watch 仓不许出现在配置钉版引用里（出现即误跟随风险）
     for dirpath, dirnames, filenames in os.walk(ROOT):
         dirnames[:] = [d for d in dirnames if d not in {".git", ".github", "scripts"}]

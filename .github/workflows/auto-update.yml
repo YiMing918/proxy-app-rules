@@ -3,7 +3,8 @@ name: auto-update-rules
 # 规则上游自动同步：每天一轮，把各配置文件里钉住的上游规则引用前移到
 # 登记分支的最新提交。只动引用版本，分组/结构/命名/规则取舍一概不动
 # （口径见 scripts/update_pins.py 与 scripts/check.py）。
-# 自检不过就不发布，并开 issue 留痕；不做自动回退。
+# 坏上游自动跳过保旧钉版、其余照常发布并开 issue 留痕，次日自动重试；
+# 自检不过不发布。
 
 on:
   schedule:
@@ -85,8 +86,8 @@ jobs:
           s = json.load(open("update-summary.json", encoding="utf-8"))
           lines = ["chore: 规则上游自动同步", ""]
           for u in s["upstreams"]:
-              if u["status"] == "latest":
-                  lines.append(f"- {u['repo']}：已是最新 {u['old']}，未动")
+              if u["status"] in ("latest", "skipped-bad-upstream", "frozen"):
+                  lines.append(f"- {u['repo']}：{u['status']}，保钉版 {u['old']}")
                   continue
               oe = sum(v["old_entries"] or 0 for v in u["files"].values())
               ne = sum(v["new_entries"] or 0 for v in u["files"].values())
@@ -107,6 +108,20 @@ jobs:
           num=$(gh issue list --search "规则自动更新失败 in:title state:open" --json number --jq '.[0].number // empty')
           if [ -n "$num" ]; then
             gh issue close "$num" --comment "本轮自动同步已恢复并发布，自动关闭。"
+          fi
+
+      - name: 坏上游自动跳过留痕（已保旧版发布，次日自动重试）
+        if: success() && steps.update.outputs.exit_code == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          skipped=$(python3 -c "import json;s=json.load(open('update-summary.json'));print('\n'.join(n for n in s.get('notes',[]) if n.startswith('自动跳过')))" 2>/dev/null || true)
+          num=$(gh issue list --search "上游自动跳过 in:title state:open" --json number --jq '.[0].number // empty')
+          if [ -n "$skipped" ]; then
+            body=$(printf '## 坏上游已自动跳过（保旧钉版，其余照常发布）\n\n%s\n\n次日自动重试，上游修好自动跟上并关闭本 issue。运行：%s/%s/actions/runs/%s\n' "$skipped" "${{ github.server_url }}" "${{ github.repository }}" "${{ github.run_id }}")
+            if [ -n "$num" ]; then gh issue comment "$num" --body "$body"; else gh issue create --title "⚠️ 上游自动跳过（已保旧版，自动重试中）" --body "$body"; fi
+          elif [ -n "$num" ]; then
+            gh issue close "$num" --comment "本轮无自动跳过，上游已恢复并跟上，自动关闭。"
           fi
 
       - name: 失败留痕（开 issue，不发布）

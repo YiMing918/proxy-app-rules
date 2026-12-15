@@ -5,9 +5,10 @@
 口径（站长定死，不许擅自更改）：
 - 只许动引用里的提交号（@<12位>），文件结构、分组、分类、命名、规则取舍一概不动；
 - 只跟随 scripts/upstreams.json 登记过的仓库与分支；发现未登记的上游引用直接失败；
-- 上游若删改了被引用的文件（路径不存在），判失败、不发布、由工作流开 issue 留痕，
-  不许把新类别/新路径擅自映射进来；
-- 单个被引用文件条目数骤降超过 30% 判可疑失败（防上游掏空/改版式）；
+- 上游若删改被引用文件、条目/体积骤降超 30%、或格式抽查不过（防掏空/改版式）：
+  该上游本轮自动跳过、保旧钉版（自动回退到上一好版），其余上游照常发布，
+  工作流开 issue 留痕，次日自动重试——能自动处置的不等人（2026-12-15 站长定）；
+- 未登记上游仍判失败不发布（防擅自跟随来历不明的源）；
 - 全部核查通过后才落盘改文件；没变化就安静退出。
 
 退出码：0 = 成功（含无变化）；3 = 核查失败（未改任何文件）。
@@ -96,6 +97,33 @@ def count_entries(path, data):
     return len(lines)
 
 
+RULE_LINE_RE = re.compile(
+    r"^(DOMAIN|DOMAIN-SUFFIX|DOMAIN-KEYWORD|DOMAIN-WILDCARD|HOST|HOST-SUFFIX|HOST-KEYWORD|HOST-WILDCARD|"
+    r"IP-CIDR|IP-CIDR6|IP6-CIDR|IP-ASN|PROCESS-NAME|USER-AGENT|URL-REGEX|GEOIP),")
+
+
+def format_ok(path, data):
+    """格式抽查：.list 前 500 条非注释行须是规则行或纯域名；.yaml 须含 *_set:。
+    二进制/JSON 交给 count_entries 判，不在这里拦。"""
+    if path.endswith((".srs", ".mrs", ".json")):
+        return True
+    try:
+        text = data.decode("utf-8")
+    except UnicodeDecodeError:
+        return False
+    if path.endswith((".yaml", ".yml")):
+        return "_set:" in text
+    lines = [ln.strip() for ln in text.splitlines()
+             if ln.strip() and not ln.strip().startswith(("#", "//", ";"))][:500]
+    if not lines:
+        return False
+    good = sum(1 for ln in lines
+               if RULE_LINE_RE.match(ln)
+               or re.match(r"^[a-z0-9.*-]+\.[a-z]{2,}$", ln.lower())
+               or ln.startswith(("+.", "- ", "payload:")))
+    return good / len(lines) >= 0.9
+
+
 def scan_refs():
     """扫全仓文本文件，返回 {repo: {"pin": pin, "files": {relpath: [upstreampath,...]}}}"""
     refs = {}
@@ -155,8 +183,11 @@ def main():
             _, data = http_get(f"https://api.github.com/repos/{repo}/branches/{meta['branch']}", token=token)
             head = json.loads(data)["commit"]["sha"][:12]
         except Exception as e:  # noqa: BLE001
-            summary["failed"] = True
-            summary["notes"].append(f"{repo} 取分支 {meta['branch']} 最新提交失败：{e}")
+            summary["notes"].append(
+                f"自动跳过 {repo}：取分支 {meta['branch']} 最新提交失败（{e}），保旧钉版 {info['pin']}，次日自动重试")
+            summary["upstreams"].append({"repo": repo, "branch": meta["branch"],
+                                          "old": info["pin"], "new": info["pin"],
+                                          "status": "skipped-bad-upstream"})
             continue
         if head == info["pin"]:
             summary["upstreams"].append({"repo": repo, "branch": meta["branch"],
@@ -171,37 +202,42 @@ def main():
         json.dump(summary, open(SUMMARY_OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         return 3
 
-    # 先全部核查（存在性 + 条目数），一条不过就不落盘
+    # 逐上游核查（存在性 + 条目数 + 格式）：坏的上游自动跳过保旧钉版，
+    # 其余照常发布；次日自动重试，上游修好自动跟上，不等人处置。
+    good_plan = []
     for repo, old_pin, new_pin, files in plan:
         up = next(u for u in summary["upstreams"] if u["repo"] == repo)
+        repo_bad = []
         for rel, upaths in files.items():
             for upath in sorted(set(upaths)):
                 o_status, o_data, _ = fetch_rule(repo, old_pin, upath)
                 n_status, n_data, via = fetch_rule(repo, new_pin, upath)
                 if n_status != 200:
-                    summary["failed"] = True
-                    summary["notes"].append(
-                        f"{repo}@{new_pin} 缺文件 {upath}（HTTP {n_status}）：上游可能改了结构/路径，不擅自映射，请站长定")
+                    repo_bad.append(f"缺文件 {upath}（HTTP {n_status}）")
+                    continue
+                if not format_ok(upath, n_data):
+                    repo_bad.append(f"{upath} 格式抽查不过（疑似上游改版式）")
                     continue
                 oe = count_entries(upath, o_data) if o_status == 200 else None
                 ne = count_entries(upath, n_data)
-                if o_status == 200 and o_data and len(o_data) > 1024 and n_data is not None and (len(o_data) - len(n_data)) / len(o_data) > DROP_LIMIT:
-                    summary["failed"] = True
-                    summary["notes"].append(
-                        f"{repo} {upath} 体积骤降 {len(o_data)} → {len(n_data)} 字节（降幅超过 30%），疑似上游改版式/二进制损坏，不发布")
+                if o_status == 200 and o_data and len(o_data) > 1024 and (len(o_data) - len(n_data)) / len(o_data) > DROP_LIMIT:
+                    repo_bad.append(f"{upath} 体积骤降 {len(o_data)} → {len(n_data)} 字节（超 30%）")
                     continue
                 if oe is not None and ne is not None and oe > 0 and (oe - ne) / oe > DROP_LIMIT:
-                    summary["failed"] = True
-                    summary["notes"].append(
-                        f"{repo} {upath} 条目数骤降 {oe} → {ne}（降幅超过 30%），疑似上游改版式，不发布")
+                    repo_bad.append(f"{upath} 条目数骤降 {oe} → {ne}（超 30%）")
                     continue
                 up["files"][upath] = {"old_entries": oe, "new_entries": ne,
                                       "old_bytes": len(o_data) if o_status == 200 else None,
                                       "new_bytes": len(n_data), "via": via}
-    if summary["failed"]:
-        json.dump(summary, open(SUMMARY_OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-        print("\n".join(summary["notes"]))
-        return 3
+        if repo_bad:
+            up["status"] = "skipped-bad-upstream"
+            up["new"] = old_pin
+            summary["notes"].append(
+                f"自动跳过 {repo}@{new_pin}（保旧钉版 {old_pin}，次日自动重试）："
+                + "；".join(repo_bad))
+        else:
+            good_plan.append((repo, old_pin, new_pin, files))
+    plan = good_plan
 
     # 落盘：只替换该上游引用里的 @旧钉版 → @新钉版
     for repo, old_pin, new_pin, files in plan:
