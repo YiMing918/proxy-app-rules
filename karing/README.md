@@ -1,5 +1,20 @@
 # Karing 分流配置（安卓 / 苹果 / 电脑 / 电视）
 
+## ⚡ 现成导入（不用手动建组）
+
+备份包已配好 **18 个分流组 + 8 个地区自动组**（美国/日本/香港/新加坡/德国/韩国/英国/加拿大自动挑最快），AI/支付/加密货币自动走美国，国内直连，广告拦截。
+
+**一键导入**（手机点开，Karing 会弹导入确认）：
+`karing://restore-backup?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2FYiMing918%2Fproxy-app-rules%40main%2Fkaring%2FYM-Karing.backup.zip`
+
+**手动导入**：下载 [YM-Karing.backup.zip](https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/karing/YM-Karing.backup.zip)，Karing → 设置 → 备份与同步 → 导入/导出 → 导入，选这个文件，开关全开点确定。
+
+⚠️ **导入会覆盖现有配置**（备份机制就是整份覆盖）：导入后把你的节点订阅链接重新添加一次（添加配置 → 粘订阅链接），分流组和地区自动组都在，不用再建。主页运行模式选「规则」，国家与地区选「中国」，断开重连生效。用「分流规则探测」验：chatgpt.com 命中 AI 组、baidu.com 直连。
+
+> 备份包不含任何节点/订阅，只有分流组、地区自动组和规则集链接。格式按 Karing 官方预置分流结构生成，真机导入效果以实测为准；导入失败就用下面逐组建的老办法。
+
+---
+
 Karing 是 sing-box 内核，但它**不执行完整配置里的分流**：导什么格式都只取节点，
 分流走它 App 内的「分流规则组」。所以本仓给 Karing 的不是一份配置文件，
 而是**逐组规则集链接**——照下面建组，就是和全套一样的分组模式：
