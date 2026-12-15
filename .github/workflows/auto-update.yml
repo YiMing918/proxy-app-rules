@@ -61,6 +61,7 @@ jobs:
           python3 scripts/gen_egern.py
           python3 scripts/gen_mrs.py
           python3 scripts/gen_surfboard.py
+          python3 scripts/gen_karing.py
 
       - name: 发布前自检（逐组对账等）
         id: check
