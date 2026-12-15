@@ -42,6 +42,11 @@
 
 更全的调研细节（mihomo 四种覆写形态、sing-box 无模块机制的证据、各源格式与活跃度）在本次任务报告里；本表只留结论。
 
+## 2026-12-15 Loon 生态借鉴（Peng-YM/Loon-Gallery、Tartarus2014/Loon-Script、Sub-Store）
+
+- **已借**：B站 PCDN 拦截规则（Tartarus2014 仓 Bilibili_Anti_PCDN，无脚本）已进五平台模块；其 AI.lsr 对照补漏的 AI 域名已进全家族主配置 AI 组。
+- **未借**：Loon-Gallery 是插件索引站（2024-12 后未更新），只作发现渠道不作依赖；Sub-Store 是订阅转换工具（本仓只出规则不转订阅，README 推荐用户自装）；墨鱼系微博/菜鸟、Unlock/签到/TikTok 地区解锁类按规矩不收；京东/美团/网易云去广告脚本作者与适配版本待真机验证，暂不整包收，列备选。
+
 ## 未收：破解性质（一行带过，按规矩不做不收）
 
 - ddgksf2013（墨鱼）系、deezertidal/QuantumultX-Rewrite 等仓里的会员/VIP 解锁、RevenueCat 解锁类重写，及 Orz-3 的 TikTok 地区解锁类重写——原作者见各仓，性质＝破解会员/解锁，**未收录、未引用**。
