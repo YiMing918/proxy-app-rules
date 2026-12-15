@@ -22,7 +22,40 @@ IP 栏同理（geoip: 开头）；动作（outbound）按每条标注选 PROXY /
    域名： domain:x.ai
    域名： domain:grok.com
    域名： domain:poe.com
-   域名： domain:deepseek.com
+   域名： domain:gemini.google.com
+   域名： domain:aistudio.google.com
+   域名： domain:generativelanguage.googleapis.com
+   域名： domain:notebooklm.google.com
+   域名： domain:copilot.microsoft.com
+   域名： domain:mistral.ai
+   域名： domain:cohere.com
+   域名： domain:huggingface.co
+   域名： domain:replicate.com
+   域名： domain:together.ai
+   域名： domain:groq.com
+   域名： domain:fireworks.ai
+   域名： domain:openrouter.ai
+   域名： domain:character.ai
+   域名： domain:you.com
+   域名： domain:phind.com
+   域名： domain:cursor.com
+   域名： domain:windsurf.com
+   域名： domain:codeium.com
+   域名： domain:replit.com
+   域名： domain:v0.dev
+   域名： domain:lovable.dev
+   域名： domain:bolt.new
+   域名： domain:runwayml.com
+   域名： domain:pika.art
+   域名： domain:suno.com
+   域名： domain:udio.com
+   域名： domain:elevenlabs.io
+   域名： domain:midjourney.com
+   域名： domain:stability.ai
+   域名： domain:leonardo.ai
+   域名： domain:ideogram.ai
+   域名： domain:blackforestlabs.ai
+   域名： domain:sora.com
    域名： geosite:openai
    域名： geosite:category-ai-!cn
 5. YouTube 走代理 → PROXY（走代理）
