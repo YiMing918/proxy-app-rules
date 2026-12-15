@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "domain_suffix": [
+        "epicgames.com",
+        "riotgames.com",
+        "battle.net",
+        "playstation.com",
+        "nintendo.com",
+        "roblox.com"
+      ]
+    }
+  ]
+}
