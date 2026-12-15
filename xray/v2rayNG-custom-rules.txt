@@ -71,6 +71,17 @@ domain:anthropic.com
 domain:claude.ai
 domain:meta.ai
 domain:metaaivm.com
+domain:livekit.cloud
+domain:cursor-cdn.com
+domain:cursorapi.com
+domain:generativeai.google
+domain:makersuite.google.com
+domain:deepmind.com
+domain:chat.com
+domain:smoot.apple.com
+domain:guzzoni.apple.com
+domain:gateway.ai.cloudflare.com
+domain:proactivebackend-pa.googleapis.com
 domain:ai.meta.com
 domain:perplexity.ai
 domain:x.ai
