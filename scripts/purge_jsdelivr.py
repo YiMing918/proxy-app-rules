@@ -124,7 +124,8 @@ def purge_one(repo, branch, path):
     except Exception:  # noqa: BLE001
         pass
     entry = (info.get("paths") or {}).get(f"/gh/{repo}@{branch}/{path}") or {}
-    return status, info.get("status"), entry.get("throttled"), entry.get("providers")
+    return (status, info.get("status"), entry.get("throttled"),
+            entry.get("providers"), entry.get("throttlingReset"))
 
 
 def fetch_sha(host, repo, branch, path):
@@ -173,6 +174,8 @@ def main():
 
     pending = list(files)
     throttled_paths = set()  # 被 purge 接口限流的路径下一轮只回读、不再 purge  hammer
+    throttled_reset_max = 0  # 限流重置秒数（2026-12-16 实测 throttled=true/reset=2256：
+    # 连推+多轮 purge 把接口打进限流，继续 hammer 只会延长，须停手等重置）
     delays = [5, 10, 20, 40, 60, 90, 120, 120, 120]
     for attempt in range(1, args.attempts + 1):
         still = []
@@ -182,13 +185,15 @@ def main():
                 throttled_paths.discard(path)
             else:
                 try:
-                    status, pstatus, throttled, providers = purge_one(
+                    status, pstatus, throttled, providers, reset = purge_one(
                         args.repo, args.branch, path)
                     print(f"[第{attempt}轮] purge {path}：HTTP {status} "
                           f"status={pstatus} throttled={throttled} "
-                          f"providers={providers}")
+                          f"throttlingReset={reset} providers={providers}")
                     if throttled:
                         throttled_paths.add(path)
+                        if reset:
+                            throttled_reset_max = max(throttled_reset_max, reset)
                 except Exception as e:  # noqa: BLE001
                     print(f"[第{attempt}轮] purge {path} 异常：{e}")
             exp_sha, exp_len = expected[path]
@@ -217,6 +222,10 @@ def main():
         pending = still
         if not pending:
             break
+        if throttled_reset_max > 180:
+            print(f"purge 接口限流中（throttlingReset 最高 {throttled_reset_max} 秒），"
+                  "停手不再 hammer，等限流重置后由下轮推送/每日同步自愈")
+            break
         if attempt < args.attempts:
             wait = delays[min(attempt - 1, len(delays) - 1)]
             print(f"还有 {len(pending)} 个文件 CDN 未跟上，{wait} 秒后重试…")
@@ -242,9 +251,13 @@ def main():
 
     with open("purge-summary.json", "w", encoding="utf-8") as fh:
         json.dump({"files": files, "pending": pending,
-                   "attempts": args.attempts}, fh, ensure_ascii=False, indent=1)
+                   "attempts": args.attempts,
+                   "throttled_reset_max": throttled_reset_max},
+                  fh, ensure_ascii=False, indent=1)
     if pending:
-        print(f"::error::jsDelivr purge 后回读仍不一致：{pending}")
+        print(f"::error::jsDelivr purge 后回读仍不一致：{pending}"
+              + (f"（purge 接口限流，throttlingReset 最高 {throttled_reset_max} 秒，"
+                 "等重置后自动重试）" if throttled_reset_max > 180 else ""))
         return 1
     print(f"jsDelivr purge 完成：{len(files)} 个文件在 "
           f"{'、'.join(HARD_HOSTS)} 上已回读逐字节一致。")
