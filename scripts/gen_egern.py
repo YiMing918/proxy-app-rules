@@ -37,6 +37,8 @@ def parse_surge(text):
             continue
         if section == "[proxy group]" and "=" in s:
             name, rest = s.split("=", 1)
+            if name.strip() == SUB_GROUP:
+                continue  # Surge 订阅占位组由下面 external 组同名承接
             filt = None
             m = re.search(r",policy-regex-filter=(.*)$", rest)
             if m:
@@ -45,6 +47,8 @@ def parse_surge(text):
             parts = [p.strip() for p in rest.split(",")]
             gtype, members, opts = parts[0], [], {}
             for p in parts[1:]:
+                if p.startswith(("include-other-group=", "include-all-proxies=")):
+                    continue  # Surge 成员来源参数，Egern 用 policies+flatten 承接
                 if "=" in p and p.split("=", 1)[0] in (
                         "url", "interval", "tolerance", "timeout"):
                     k, v = p.split("=", 1)
