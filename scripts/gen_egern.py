@@ -165,6 +165,13 @@ def main():
             out.append(f"      policy: {q(policy)}")
             out.append("      update_interval: 86400")
             rule_policies.append(policy)
+        elif kind == "DOMAIN-WILDCARD":
+            # Egern 无 wildcard 类型，换等价 domain_regex（* -> .*，全锚定）
+            pat = "^" + re.escape(parts[1].strip()).replace(r"\*", ".*") + "$"
+            out.append("  - domain_regex:")
+            out.append(f"      match: {q(pat)}")
+            out.append(f"      policy: {q(parts[2].strip())}")
+            rule_policies.append(parts[2].strip())
         elif kind in ("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD"):
             key = {"DOMAIN": "domain", "DOMAIN-SUFFIX": "domain_suffix",
                    "DOMAIN-KEYWORD": "domain_keyword"}[kind]

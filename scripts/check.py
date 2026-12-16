@@ -392,6 +392,11 @@ def check_content_parity():
             bad.append(f"{path} 缺 Telegram 显式域名（QH 无 telegram 集）")
         if "blackmatrix7/ios_rule_script@" in text and "AllInOne" not in text:
             bad.append(f"{path} 仍引 blackmatrix7 分流规则（已换源）")
+    # TikTok 功能域名防误杀（2026-12-16 真机 log 被广告集拦）：20 家族
+    # 都必须带 log/tnc tiktokv 白名单，漏一个家族判失败
+    for path in FAMILY_FILES:
+        if "tiktokv" not in (read_work(path) or ""):
+            bad.append(f"{path} 缺 TikTok log/tnc 防误杀白名单（tiktokv）")
     samples = {"bilibili": "https://app.bilibili.com/x/v2/splash/list",
                "tieba": "https://c.tieba.baidu.com/c/s/sync",
                "zhihu": "https://api.zhihu.com/topstory/recommend"}

@@ -154,6 +154,9 @@ geosite:steam
 geosite:twitter
 geosite:facebook
 geosite:instagram
+# TikTok 功能域名防误杀（2026-12-16 真机）：log/tnc 被广告集误拦（tnc 断了观看记录/推荐坏），须压在广告集之前走社交媒体；ads/analytics 等广告域名仍拦（三栏版优先级由 App 定，压不过拦截栏时用 JSON 版）
+regexp:^log[^-]*-normal-.*\.tiktokv\.(us|com|eu)$
+regexp:^tnc.*\.tiktokv\.(us|com|eu)$
 geosite:tiktok
 geosite:paypal
 geosite:category-cryptocurrency

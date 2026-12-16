@@ -8,6 +8,10 @@
         "linkedin.com",
         "snapchat.com",
         "threads.net"
+      ],
+      "domain_regex": [
+        "^log[^-]*-normal-.*\\.tiktokv\\.(us|com|eu)$",
+        "^tnc.*\\.tiktokv\\.(us|com|eu)$"
       ]
     }
   ]

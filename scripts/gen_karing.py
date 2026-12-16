@@ -12,7 +12,7 @@ GROUPS = {
     "🎮 游戏平台": "games", "💰 支付平台": "payment", "₿ 加密货币": "crypto",
     "⏩ 测速": "speedtest", "🖥️ 远控工具": "remote", "direct": "cn-direct",
 }
-data = {v: {"domain_suffix": [], "domain": [], "domain_keyword": []} for v in GROUPS.values()}
+data = {v: {"domain_suffix": [], "domain": [], "domain_keyword": [], "domain_regex": []} for v in GROUPS.values()}
 for r in cfg["route"]["rules"]:
     name = GROUPS.get(r.get("outbound"))
     if not name: continue

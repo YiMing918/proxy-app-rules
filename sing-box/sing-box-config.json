@@ -756,6 +756,13 @@
         "action": "hijack-dns"
       },
       {
+        "domain_regex": [
+          "^log[^-]*-normal-.*\\.tiktokv\\.(us|com|eu)$",
+          "^tnc.*\\.tiktokv\\.(us|com|eu)$"
+        ],
+        "outbound": "📱 社交媒体"
+      },
+      {
         "rule_set": [
           "ads-all",
           "ads-awa"

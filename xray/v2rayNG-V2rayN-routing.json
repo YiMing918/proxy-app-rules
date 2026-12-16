@@ -1,5 +1,14 @@
 [
   {
+    "type": "field",
+    "remarks": "TikTok log/tnc 防误杀",
+    "outboundTag": "proxy",
+    "domain": [
+      "regexp:^log[^-]*-normal-.*\\.tiktokv\\.(us|com|eu)$",
+      "regexp:^tnc.*\\.tiktokv\\.(us|com|eu)$"
+    ]
+  },
+  {
     "remarks": "去广告（geosite 内置广告分类）",
     "outboundTag": "block",
     "domain": [

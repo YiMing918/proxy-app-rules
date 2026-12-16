@@ -1194,6 +1194,24 @@ rules:
       match: 127.0.0.0/8
       policy: DIRECT
       no_resolve: true
+  - domain_regex:
+      match: "^log.*\\-normal\\-.*\\.tiktokv\\.us$"
+      policy: "📱 社交媒体"
+  - domain_regex:
+      match: "^log.*\\-normal\\-.*\\.tiktokv\\.com$"
+      policy: "📱 社交媒体"
+  - domain_regex:
+      match: "^log.*\\-normal\\-.*\\.tiktokv\\.eu$"
+      policy: "📱 社交媒体"
+  - domain_regex:
+      match: "^tnc.*\\.tiktokv\\.us$"
+      policy: "📱 社交媒体"
+  - domain_regex:
+      match: "^tnc.*\\.tiktokv\\.com$"
+      policy: "📱 社交媒体"
+  - domain_regex:
+      match: "^tnc.*\\.tiktokv\\.eu$"
+      policy: "📱 社交媒体"
   - domain_suffix:
       match: "squareup.com"
       policy: "💰 支付平台"

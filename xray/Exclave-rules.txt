@@ -1,8 +1,11 @@
-Exclave 逐条建规则清单（共 26 条，顺序即优先级，从上往下建）
+Exclave 逐条建规则清单（共 27 条，顺序即优先级，从上往下建）
 建法：Exclave → Route → 右上角 + 新建规则；域名栏一行一条粘（带 domain:/geosite:/full: 前缀的原样粘），
 IP 栏同理（geoip: 开头）；动作（outbound）按每条标注选 PROXY / BYPASS（直连）/ BLOCK（拦截）。
 前提：先在 Route - Manage route assets 里备好 geosite.dat / geoip.dat。
 
+0.5 TikTok 功能域名防误杀（2026-12-16 真机）：log/tnc 被广告集误拦（tnc 断了观看记录/推荐坏），须压在广告集之前走社交媒体；ads/analytics 等广告域名仍拦 → PROXY（代理）
+   域名： regexp:^log[^-]*-normal-.*\.tiktokv\.(us|com|eu)$
+   域名： regexp:^tnc.*\.tiktokv\.(us|com|eu)$
 1. 去广告（geosite 内置广告分类） → BLOCK（拦截）
    域名： geosite:category-ads-all
 2. 局域网 IP 直连 → BYPASS（直连）
