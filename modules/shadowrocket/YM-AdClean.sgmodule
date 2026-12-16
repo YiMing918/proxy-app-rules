@@ -1,5 +1,5 @@
 #!name=YM 净化模块（去广告合集）· Shadowrocket 版
-#!desc=92 个 App + 广告联盟去广告/去开屏：广告联盟、Bilibili、贴吧、知乎、起点、腾讯新闻、YouTube、游戏时光、快手、淘宝、天猫、美团、美团外卖、淘宝闪购（饿了么）、京东、京东外卖、拼多多、闲鱼、大众点评、山姆、盒马、大麦、飞猪、高德地图、百度、百度地图、滴滴出行、12306、菜鸟裹裹、顺丰、微博/轻享版、小红书、微信公众号、微信读书、腾讯视频、爱奇艺、优酷、芒果TV、湖南卫视、QQ音乐、网易云音乐、携程、红果短剧、特来电、瑞幸咖啡、彩云天气、一汽大众、Pinterest、小蚁摄像机、包子漫画、Talkatone、浩辰CAD看图王、Discord自动翻译、豆瓣、虎扑、懂车帝、汽车之家、58同城、贝壳找房、去哪儿旅行、同程旅行、猫眼、淘票票、咪咕视频、喜马拉雅、蜻蜓FM、猫耳FM、番茄小说、七猫小说、快看漫画、皮皮虾、最右、Soul、斗鱼、虎牙直播、全民K歌、美图秀秀、WPS、有道词典、作业帮、央视频、得物、唯品会、苏宁易购、当当、Keep、IT之家、什么值得买、酷安、雪球、酷狗音乐、酷我音乐、AcFun。需开启 MITM 并信任证书。
+#!desc=176 个 App + 广告联盟去广告/去开屏：广告联盟、Bilibili、贴吧、知乎、起点、腾讯新闻、YouTube、游戏时光、快手、淘宝、天猫、美团、美团外卖、淘宝闪购（饿了么）、京东、京东外卖、拼多多、闲鱼、大众点评、山姆、盒马、大麦、飞猪、高德地图、百度、百度地图、滴滴出行、12306、菜鸟裹裹、顺丰、微博/轻享版、小红书、微信公众号、微信读书、腾讯视频、爱奇艺、优酷、芒果TV、湖南卫视、QQ音乐、网易云音乐、携程、红果短剧、特来电、瑞幸咖啡、彩云天气、一汽大众、Pinterest、小蚁摄像机、包子漫画、Talkatone、浩辰CAD看图王、Discord自动翻译、豆瓣、虎扑、懂车帝、汽车之家、58同城、贝壳找房、去哪儿旅行、同程旅行、猫眼、淘票票、咪咕视频、喜马拉雅、蜻蜓FM、猫耳FM、番茄小说、七猫小说、快看漫画、皮皮虾、最右、Soul、斗鱼、虎牙直播、全民K歌、美图秀秀、WPS、有道词典、作业帮、央视频、得物、唯品会、苏宁易购、当当、Keep、IT之家、什么值得买、酷安、雪球、酷狗音乐、酷我音乐、AcFun、网易新闻、澎湃新闻、界面新闻、财联社、华尔街见闻、虎嗅、一点资讯、ZAKER、人民日报、哔哩哔哩漫画、腾讯体育、央视影音、PP视频、Twitch、Reddit、X/Twitter、亚马逊、LOFTER、脉脉、少数派、懂球帝、TapTap、京东金融、京东健康、转转、网易严选、小米商城、华为商城、叮咚买菜、永辉生活、肯德基、麦当劳、必胜客、曹操出行、嘀嗒出行、首汽约车、途虎养车、易车、马蜂窝、途牛、艺龙旅行、华住会、途家民宿、航旅纵横、飞常准、高铁管家、中国国航、南方航空、厦门航空、QQ浏览器、搜狗输入法、百度输入法、讯飞输入法、墨迹天气、中国天气、滴答清单、钉钉、腾讯地图、车来了、丰巢、中通快递、百度翻译、东方财富、天天基金、富途牛牛、中国移动、中国联通、中国电信、百词斩、粉笔、猿辅导、学习通、知网、金山词霸、丁香医生、美柚、薄荷健康、米家、萤石云视频、下厨房、爱回收、前程无忧、猎聘、小米有品。需开启 MITM 并信任证书。
 # ── 出处与用法（YM 标注规格）──────────────────────────────
 # 原作者（分 App 标注，脚本运行时从各作者仓加载、作者更新自动跟随）：
 #   Bilibili＝kokoryh（Sparkle，https://github.com/kokoryh/Sparkle ）；
@@ -20,12 +20,17 @@
 #   Talkatone/CAD看图王/Discord翻译——对照 LOWERTOP/Shadowrocket-First（无许可证，只借思路）
 #   与 fmz200 等全网同类后由 YM 自有脚本 modules/scripts/ 实现；Qing/DeepSeek/Spotify 等
 #   解锁类不收，Talkatone 只收去广告不改分流，一汽大众不加直连规则。
+# 2026-12-16 扩容二（92→176 个）：再补 84 个主流 App（新闻/视频/电商/出行/旅行/工具/金融资讯/教育/健康等，
+#   名单见 desc 与 modules/README.md），源＝奶思/fmz200 split 五平台原生（脚本作者 zirawell 的哔哩哔哩漫画/叮咚买菜/
+#   途虎/马蜂窝/中国国航已逐个审计无解锁逻辑）；合规剔除：前程无忧脚本含 isVip=true 伪 VIP 只留规则/重写、
+#   百度输入法脚本上游已 404 只留规则/重写、Spotify 破解脚本与 UC/快递100/汽水音乐超大条目未收；
+#   fmz 原文件 3 处畸形 hostname 已修。Loon 新语法已转旧语法兼容 3.3.5。
 # 平台差异：Hey/杏九缺原生格式的平台由 YM 转写（参数取作者默认值，文件内逐条标注）；
 #   QX/Stash 的本地空响应多为 reject-dict 近似、Header 改写在 Stash 未转，
 #   个别 App 在这两平台效果可能弱于 Surge/Loon/小火箭，未真机验。
 # 注意：京东/微博/淘宝闪购/拼多多等条目带 DOMAIN-SUFFIX … DIRECT 规则（作者设计，
 #   保证接口直连可解密、防节点 IP 风控），会覆盖你对这些域名的分流选择；
-#   MITM 名单约 328 个域名全开耗电与风控风险自担，不用的 App 可在模块里删对应段。
+#   MITM 名单约 467 个域名全开耗电与风控风险自担，不用的 App 可在模块里删对应段。
 # 我们仓永久链接：https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/shadowrocket/YM-AdClean.sgmodule
 # 备用域名：https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/shadowrocket/YM-AdClean.sgmodule
 # 怎么用：小火箭 → 配置 → 模块 → 右上角＋ → 粘贴上面链接 → 启用；
@@ -966,6 +971,164 @@ DOMAIN-SUFFIX,ad.xueqiu.com,REJECT
 # —— 作业帮｜原作者 奶思/fmz200（2026-12-16 扩容）
 DOMAIN-SUFFIX,bu01.zybang.com,REJECT
 DOMAIN-SUFFIX,bu02.zybang.com,REJECT
+# —— 澎湃新闻｜原作者 奶思/fmz200（2026-12-16 扩容二）
+DOMAIN,admonitor.thepaper.cn,REJECT
+DOMAIN,adpai.thepaper.cn,REJECT
+DOMAIN,imgadpai.thepaper.cn,REJECT
+DOMAIN-SUFFIX,ad.thepaper.cn,REJECT
+DOMAIN-SUFFIX,imgad.thepaper.cn,REJECT
+# —— 一点资讯｜原作者 奶思/fmz200（2026-12-16 扩容二）
+DOMAIN-SUFFIX,imagelx.yidianzixun.com,REJECT
+DOMAIN-SUFFIX,l.yidianzixun.com,REJECT
+DOMAIN-SUFFIX,lx-upload-log.yidianzixun.com,REJECT
+DOMAIN-SUFFIX,oppo.yidianzixun.com,REJECT
+DOMAIN-SUFFIX,s.yidianzixun.com,REJECT
+# —— ZAKER｜原作者 奶思/fmz200（2026-12-16 扩容二）
+DOMAIN-SUFFIX,adm.myzaker.com,REJECT
+DOMAIN-SUFFIX,ggs.myzaker.com,REJECT
+DOMAIN-SUFFIX,push-android.myzaker.com,REJECT
+# —— 央视影音｜原作者 奶思/fmz200（2026-12-16 扩容二）
+DOMAIN,galaxy.bjcathay.com,REJECT
+DOMAIN,mdrecv.app.cntvwb.cn,REJECT
+DOMAIN,sdapprecv.app.cntvwb.cn,REJECT
+DOMAIN,vdapprecv.app.cntvwb.cn,REJECT
+DOMAIN-SUFFIX,a.cctv.com,REJECT
+DOMAIN-SUFFIX,ad.cctv.com,REJECT
+DOMAIN-SUFFIX,ad.cntv.cn,REJECT
+DOMAIN-SUFFIX,ad-cdn.cctv.com,REJECT
+DOMAIN-SUFFIX,ad-cdn_core.cctv.com,REJECT
+DOMAIN-SUFFIX,ad_core.cctv.com,REJECT
+DOMAIN-SUFFIX,ad_m.cctv.com,REJECT
+DOMAIN-SUFFIX,adguanggao.eee114.com,REJECT
+DOMAIN-SUFFIX,afp.qiyi.com,REJECT
+DOMAIN-SUFFIX,cctv.adsunion.com,REJECT
+DOMAIN-SUFFIX,d.cntv.cn,REJECT
+DOMAIN-SUFFIX,de.pandora.xiaomi.com,REJECT
+DOMAIN-SUFFIX,mishop.pandora.xiaomi.com,REJECT
+DOMAIN-SUFFIX,cws-cctv.conviva.com,REJECT
+DOMAIN-SUFFIX,mdrecv.app.cntvwb.cn,REJECT
+DOMAIN-SUFFIX,sdapprecv.app.cntvwb.cn,REJECT
+DOMAIN-SUFFIX,vdapprecv.app.cntvwb.cn,REJECT
+# —— PP视频｜原作者 奶思/fmz200（2026-12-16 扩容二）
+DOMAIN,ads.aplus.pptv.com,REJECT
+DOMAIN,ads.aplusapi.pptv.com,REJECT
+DOMAIN,asimgs.pplive.cn,REJECT
+DOMAIN,de.as.pptv.com,REJECT
+DOMAIN-SUFFIX,afp.pplive.com,REJECT
+DOMAIN-SUFFIX,gas.data.pplive.com,REJECT
+DOMAIN-SUFFIX,plt.data.pplive.com,REJECT
+DOMAIN-SUFFIX,web.data.pplive.com,REJECT
+DOMAIN-SUFFIX,pp2.pptv.com,REJECT
+DOMAIN-SUFFIX,stat.pptv.com,REJECT
+DOMAIN-SUFFIX,app.aplus.pptv.com,REJECT
+DOMAIN-SUFFIX,as.aplus.pptv.com,REJECT
+DOMAIN-SUFFIX,jp.as.pptv.com,REJECT
+DOMAIN-SUFFIX,static.g.pptv.com,REJECT
+# —— Twitch｜原作者 奶思/fmz200（2026-12-16 扩容二）
+DOMAIN-SUFFIX,fan.twitch.tv,REJECT
+DOMAIN-SUFFIX,spade.twitch.tv,REJECT
+# —— X/Twitter｜原作者 奶思/fmz200（2026-12-16 扩容二）
+DOMAIN-SUFFIX,ads-twitter.com,REJECT
+DOMAIN-SUFFIX,p.twitter.com,REJECT
+DOMAIN-SUFFIX,scribe.twitter.com,REJECT
+DOMAIN-SUFFIX,syndication.twitter.com,REJECT
+DOMAIN-SUFFIX,syndication-o.twitter.com,REJECT
+DOMAIN-SUFFIX,urls.api.twitter.com,REJECT
+# —— 亚马逊｜原作者 奶思/fmz200（2026-12-16 扩容二）
+DOMAIN-SUFFIX,amazon-adsystem.com,REJECT
+DOMAIN-SUFFIX,mads.amazon.com,REJECT
+DOMAIN-SUFFIX,sdb.amazonaws.com,REJECT
+DOMAIN-SUFFIX,airpushmarketing.s3.amazonaws.com,REJECT
+DOMAIN-SUFFIX,epowernetworktrackerimages.s3.amazonaws.com,REJECT
+DOMAIN-SUFFIX,gateways.s3.amazonaws.com,REJECT
+DOMAIN-SUFFIX,kbnetworkz.s3.amazonaws.com,REJECT
+DOMAIN-SUFFIX,secretmedia.s3.amazonaws.com,REJECT
+DOMAIN-SUFFIX,smblock.s3.amazonaws.com,REJECT
+DOMAIN-SUFFIX,whistleout.s3.amazonaws.com,REJECT
+# —— 懂球帝｜原作者 奶思/fmz200（2026-12-16 扩容二）
+DOMAIN-KEYWORD,apimg.qunliao.info,REJECT
+# —— 华为商城｜原作者 奶思/fmz200（2026-12-16 扩容二）
+DOMAIN-SUFFIX,hiad.vmall.com,REJECT
+DOMAIN-SUFFIX,ad.hicloud.com,REJECT
+# —— 叮咚买菜｜原作者 奶思/fmz200（2026-12-16 扩容二）
+DOMAIN,trackercollect.ddxq.mobi,REJECT
+DOMAIN,ddfs-public.ddimg.mobi,REJECT
+DOMAIN,rttrack.ddxq.mobi,REJECT
+# —— 途虎养车｜原作者 奶思/fmz200（2026-12-16 扩容二）
+DOMAIN,analytics.tuhu.com,REJECT
+DOMAIN,ta.tuhu.cn,REJECT
+# —— 易车｜原作者 奶思/fmz200（2026-12-16 扩容二）
+DOMAIN,adx.yiche.com,REJECT
+DOMAIN,log.ycapp.yiche.com,REJECT
+DOMAIN-SUFFIX,bglog.bitauto.com,REJECT
+DOMAIN-SUFFIX,g.bitauto.com,REJECT
+DOMAIN-SUFFIX,gimg.bitauto.com,REJECT
+DOMAIN-SUFFIX,gstat.bitauto.com,REJECT
+# —— 飞常准｜原作者 奶思/fmz200（2026-12-16 扩容二）
+DOMAIN,adv-adlog.variflight.com,REJECT
+DOMAIN,adv-ads.variflight.com,REJECT
+DOMAIN,app-ad.variflight.com,REJECT
+# —— 搜狗输入法｜原作者 奶思/fmz200（2026-12-16 扩容二）
+# DOMAIN-SUFFIX, business-cdn.shouji.sogou.com, REJECT
+DOMAIN-SUFFIX,push-service-ios.sginput.qq.com,REJECT
+# —— 讯飞输入法｜原作者 奶思/fmz200（2026-12-16 扩容二）
+DOMAIN-KEYWORD,ossp.voicecloud.cn,REJECT
+DOMAIN-KEYWORD,bj.imp.voiceads.cn,REJECT
+DOMAIN-KEYWORD,m.panda.voiceads.cn,REJECT
+DOMAIN-KEYWORD,iflyad.bj.openstorage.cn,REJECT
+# —— 墨迹天气｜原作者 奶思/fmz200（2026-12-16 扩容二）
+DOMAIN-KEYWORD,me.api.moji.com,REJECT
+DOMAIN-KEYWORD,android.bugly.qq.com,REJECT
+DOMAIN-KEYWORD,av1.xdrig.com,REJECT
+DOMAIN-KEYWORD,adash.man.aliyuncs.com,REJECT
+DOMAIN,ad.api.moji.com,REJECT
+DOMAIN,adlaunch.moji.com,REJECT
+DOMAIN,ads.mojicdn.com,REJECT
+DOMAIN,v1.log.moji.com,REJECT
+DOMAIN-SUFFIX,cdn.moji.com,REJECT
+DOMAIN-SUFFIX,fds.api.moji.com,REJECT
+DOMAIN-SUFFIX,app.moji001.com,REJECT
+DOMAIN-SUFFIX,ugc.moji001.com,REJECT
+DOMAIN-SUFFIX,cdn.moji002.com,REJECT
+DOMAIN-SUFFIX,cdn2.moji002.com,REJECT
+# —— 滴答清单｜原作者 奶思/fmz200（2026-12-16 扩容二）
+DOMAIN-KEYWORD,image.bianxianmao.com,REJECT
+# —— 车来了｜原作者 奶思/fmz200（2026-12-16 扩容二）
+DOMAIN-SUFFIX,atrace.chelaile.net.cn,REJECT
+DOMAIN,logs.chelaile.net.cn,REJECT
+DOMAIN,ad.chelaile.net.cn,REJECT
+# —— 东方财富｜原作者 奶思/fmz200（2026-12-16 扩容二）
+DOMAIN-SUFFIX,bduserlog.eastmoney.com,REJECT
+DOMAIN-SUFFIX,js4.eastmoney.com,REJECT
+DOMAIN-SUFFIX,same.eastmoney.com,REJECT
+# —— 中国移动｜原作者 奶思/fmz200（2026-12-16 扩容二）
+IP-CIDR,120.240.95.37/32,REJECT,no-resolve
+# —— 中国联通｜原作者 奶思/fmz200（2026-12-16 扩容二）
+DOMAIN-SUFFIX,m1.ad.10010.com,REJECT
+# —— 中国电信｜原作者 奶思/fmz200（2026-12-16 扩容二）
+DOMAIN,ad.21cn.com,REJECT
+DOMAIN,ad.k.21cn.com,REJECT
+DOMAIN,admarket.21cn.com,REJECT
+DOMAIN,adshows.21cn.com,REJECT
+IP-CIDR,122.229.8.47/32,REJECT,no-resolve
+IP-CIDR,122.229.29.89/32,REJECT,no-resolve
+# —— 百词斩｜原作者 奶思/fmz200（2026-12-16 扩容二）
+DOMAIN,advertise.baicizhan.com,REJECT
+DOMAIN,advertise.baicizhan.org,REJECT
+# —— 金山词霸｜原作者 奶思/fmz200（2026-12-16 扩容二）
+DOMAIN,ad-stat.ksosoft.com,REJECT
+DOMAIN,img.auction-ads.wpscdn.cn,REJECT
+DOMAIN,counter.kingsoft.com,REJECT
+DOMAIN,counter.ksosoft.com,REJECT
+DOMAIN,minfo.wps.cn,REJECT
+DOMAIN,mobad.ijinshan.com,REJECT
+DOMAIN,ups.ksmobile.net,REJECT
+DOMAIN,ws.ksmobile.net,REJECT
+# —— 美柚｜原作者 奶思/fmz200（2026-12-16 扩容二）
+DOMAIN,ad.seeyouyima.com,REJECT
+# —— 米家｜原作者 奶思/fmz200（2026-12-16 扩容二）
+DOMAIN,sdkconfig.ad.xiaomi.com,REJECT
+
 [URL Rewrite]
 # —— 广告联盟去广告（穿山甲/快手联盟接口＋腾讯广告，规则型无脚本）｜原作者 奶思/fmz200（腾讯广告清单取其 QX 版活跃条目转写；其 Surge/小火箭版只有 MITM 名单无规则）
 ^https:\/\/(api-access\.pangolin-sdk-toutiao\.com|is\.snssdk\.com)\/api\/ad\/union\/sdk\/get_ads - reject-dict
@@ -1161,6 +1324,163 @@ DOMAIN-SUFFIX,bu02.zybang.com,REJECT
 # —— 最右｜原作者 奶思/fmz200（2026-12-16 扩容）
 ^https?:\/\/api\.izuiyou\.com\/ad\/ - reject
 ^https?:\/\/adapi\.izuiyou\.com\/ - reject
+# —— 澎湃新闻｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/adpai\.thepaper\.cn\/.+&ad= - reject
+# —— 界面新闻｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/img\.jiemian\.com\/ads\/ - reject
+# —— 财联社｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/api3\.cls\.cn\/v1\/boot\/ad - reject
+# —— 华尔街见闻｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/api\.wallstreetcn\.com\/apiv\d\/advertising\/ - reject
+# —— 虎嗅｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/api-ad-product\.huxiu\.com\/Api\/Product\/SDK\/Advert\/Query\/queryAdvertListInfo - reject
+# —— 人民日报｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/app\.peopleapp\.com\/Api\/\d+/HomeApi\/(adv|getAdvertImage) - reject
+^https?:\/\/stat\.peopleapp\.com\/ - reject
+# —— 腾讯体育｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/news\.ssp\.qq\.com\/app - reject
+^https?:\/\/sports3\.gtimg\.com\/community\/20cf93884470434eaf38b2e77ab7796a\.png - reject
+# —— 少数派｜原作者 奶思/fmz200（2026-12-16 扩容二）
+https://ios.sspai.com/api/v3/recommend/page/get\?ad.*ios_home_modal - reject
+# —— 懂球帝｜原作者 奶思/fmz200（2026-12-16 扩容二）
+#^https?:\/\/ap\.dongqiudi\.com\/plat\/v reject
+^https?:\/\/ap\.dongdianqiu\.com\/plat\/v4 - reject
+# —— 京东金融｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/ms\.jr\.jd\.com\/gw\/generic\/aladdin\/(new)?na\/m\/getLoadingPicture - reject
+^https?:\/\/appconf\.mail\.163\.com\/mmad\/ - reject
+^https?:\/\/support\.you\.163\.com\/xhr\/boot\/getBootMedia\.json - reject
+# —— 网易严选｜原作者 奶思/fmz200（2026-12-16 扩容二）
+https://support.you.163.com/appversync/check.do - reject
+^https?:\/\/m\.you\.163\.com\/activity\/popWindow - reject
+^https?:\/\/yanxuan\.nosdn\.127\.net\/.*\.mp4 - reject
+# —— 叮咚买菜｜原作者 奶思/fmz200（2026-12-16 扩容二）
+# 开屏广告
+^https?:\/\/maicai\.api\.ddxq\.mobi\/advert\/ - reject
+# 首页弹窗
+^https?:\/\/maicai\.api\.ddxq\.mobi\/homeApi\/getHomeAdPop - reject
+# 我的页VIP栏净化
+^https?:\/\/gw\.api\.ddxq\.mobi\/vip-app-service\/vip\/my\/page\/advertising - reject
+# —— 肯德基｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/res\.kfc\.com.\cn\/advertisement\/ - reject
+# —— 必胜客｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/res\.pizzahut\.com\.cn\/CRM\/phad\/apphome\/apphome - reject
+# —— 曹操出行｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/cap\.caocaokeji\.cn\/advert-bss\/ - reject
+# —— 嘀嗒出行｜原作者 奶思/fmz200（2026-12-16 扩容二）
+# 小程序净化
+^https?:\/\/capis(-\d)?\.didapinche\.com\/adbase - reject
+^https?:\/\/capis(-\d)?\.didapinche\.com\/ad\/ - reject
+# —— 首汽约车｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/gw-passenger\.01zhuanche\.com\/gw-passenger\/zhuanche-passenger-token\/leachtoken\/webservice\/homepage\/queryADs - reject
+^https?:\/\/gw-passenger\.01zhuanche\.com\/gw-passenger\/zhuanche-passengerController\/notk\/passenger\/recommendADs - reject
+# —— 途虎养车｜原作者 奶思/fmz200（2026-12-16 扩容二）
+# 包含途虎小程序和App净化
+^https?:\/\/(mkt-)?gateway\.tuhu\.cn(\/mkt)?\/mkt-cms\/circle\/recommend\/ - reject
+^https?:\/\/(mkt-)?gateway\.tuhu\.cn(\/mkt)?\/mkt-scene-marketing-service\/api\/scene\/queryScheme - reject
+^https?:\/\/(mkt-)?gateway\.tuhu\.cn(\/mkt)?\/mkt-push-message-box\/banner\/cms\/getIndexBanner - reject
+^https?:\/\/(mkt-)?gateway\.tuhu\.cn(\/mkt)?\/mlp-product-search-api\/search\/helper\/defaultAndHotWord - reject
+^https?:\/\/(cl-)?gateway\.tuhu\.cn(\/cl)?\/ext-website-cl-beauty-api\/beautyIndex\/getBeautyIndex - reject
+^https?:\/\/(cl-)?gateway\.tuhu\.cn(\/cl)?\/ext-website-cl-beauty-api\/channelPage\/v\d\/channelPageCouponPromptComponent - reject
+^https?:\/\/(cl-)?gateway\.tuhu\.cn(\/cl)?\/cl-common-api\/api\/personalCenter\/getAutoSuperConfig - reject
+# —— 马蜂窝｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/mapi\.mafengwo\.cn\/(travelguide\/)?ad - reject
+^https?:\/\/mapi\.mafengwo\.cn\/widget\/note\/get_widget_note - reject
+^https?:\/\/mapi\.mafengwo\.cn\/system\/push\/get_local_push_config - reject
+# —— 艺龙旅行｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/webboot\.zhangyue\.com\/zycl\/api\/ad\/ - reject
+^https?:\/\/saad\.ms\.zhangyue\.net\/ad - reject
+# —— 华住会｜原作者 奶思/fmz200（2026-12-16 扩容二）
+# 开屏广告
+^https?:\/\/appapi\.huazhu\.com:\d+\/client\/app\/getAppStartPage\/ - reject
+# —— 途家民宿｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/client\.tujia\.com\/bnbapp-node\/app\/(promotion\/popup\/getpopupups\/bnb|portal\/getStartPictureAdvertising) - reject
+# —— 航旅纵横｜原作者 奶思/fmz200（2026-12-16 扩容二）
+# 此条存在首页横幅误杀，可以禁止MITM域名
+^https:\/\/oss\.umetrip\.com\/fs\/advert\/polite - reject
+^http?:\/\/(discardrp|startup)\.umetrip\.com\/gateway\/api\/umetrip\/native - reject
+# —— 飞常准｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/app\.variflight\.com\/ad\/ - reject
+^https?:\/\/app\.variflight\.com\/v\d\/advert\/ - reject
+# —— 高铁管家｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/[a-z]*\.rsscc\.com\/[a-z]*\/adver - reject
+# —— 厦门航空｜原作者 奶思/fmz200（2026-12-16 扩容二）
+# 开屏广告
+^https:\/\/mobileapi\.xiamenair\.com\/mobile-starter - reject
+# —— QQ浏览器｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/us\.l\.qq\.com\/exapp\?spsa=\d - reject
+# —— 搜狗输入法｜原作者 奶思/fmz200（2026-12-16 扩容二）
+# 开屏广告
+^https?://(ios|android)\.sogou\.com/[^/]+/sogou_input_[^/]+/[^/]+/index\.html - reject
+# —— 百度输入法｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/r6\.mo\.baidu\.com\/res\/file/advertisement\/files\/.+\.jpg - reject
+^https?:\/\/res\.mi\.baidu\.com\/imeres\/ime-res\/advertisement\/files\/.+\.jpg - reject
+^https?:\/\/mime\.baidu\.com\/v5\/activity\/advertisementnonrealtime - reject
+^https?:\/\/mime\.baidu\.com\/v5\/start_screen_ads\/list - reject
+^https?:\/\/mime\.baidu\.com\/v5\/hotpatch\/check\?hotpatch - reject
+# —— 车来了｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/pic1\.chelaile\.net\.cn\/adv\/ - reject
+^https?:\/\/(api|atrace)\.chelaile\.net\.cn\/adpub\/ - reject
+^https?:\/\/api\.chelaile\.net\.cn\/goocity\/advert\/ - reject
+^https?:\/\/web\.chelaile\.net\.cn\/api\/adpub\/ad - reject
+^https?:\/\/cdn\.\w{3}\.chelaileapp\.cn\/(api\/)?adpub - reject
+# —— 丰巢｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https:\/\/dsp\.fcbox\.com\/adSearch\/get\? - reject
+^https:\/\/external\.fcbox\.com\/wxgw\/post\/suggestion\/query - reject
+^https:\/\/rtm\.fcbox\.com\/rtsWeb\/api\/resource\/ad\/queryAd - reject
+# 已无法MITM
+^https?:\/\/consumer\.fcbox\.com\/v\d\/ad\/ - reject
+# —— 百度翻译｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/mime\.baidu\.com\/v\d\/IosStart\/getStartInfo - reject
+^https?:\/\/mime\.baidu\.com\/v\d\/activity\/advertisement - reject
+# —— 东方财富｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/emdcadvertise\.eastmoney\.com\/infoService\/v\d - reject
+# —— 天天基金｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/appactive\.1234567\.com\.cn\/AppoperationApi\/OperationService\/GetAppStartImg - reject
+# —— 富途牛牛｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/api\d\.futunn\.com\/ad\/ - reject
+^https?:\/\/api\.futunn\.com\/v\d\/ad\/ - reject
+# 首页右下角角标
+^https?:\/\/api\.futunn\.com\/treasure-chest\/box-data - reject
+# —— 中国移动｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/explorePage\/getAdverList - reject
+# 多个悬浮窗
+^https?:\/\/(client\.app\.coc|app)\.10086\.cn\/biz-orange\/DN\/emotionMarket - reject
+# —— 中国电信｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/cloud\.189\.cn\/include\/splash\/ - reject
+# —— 学习通｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/learn\.chaoxing\.com\/apis\/service\/appConfig\? - reject
+# —— 金山词霸｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/dict-mobile\.iciba\.com\/interface\/index\.php\?.+(c=ad|collectFeedsAdShowCount|KSFeedsAdCardViewController) - reject
+^https?:\/\/mobile-pic\.cache\.iciba\.com\/feeds_ad\/ - reject
+^https?:\/\/.+?\.kingsoft-office-service\.com - reject
+# —— 丁香医生｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/dxy\.com\/app\/i\/ask\/biz\/feed\/launch - reject
+# —— 美柚｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^http:\/\/x\.seeyouyima\.com\/adx\/staticstics\? - reject
+^https:\/\/axxd\.xmseeyouyima\.com\/ad\/ - reject
+^https:\/\/axxd\.xmseeyouyima\.com\/ad_statistics\? - reject
+^https:\/\/axxd\.xmseeyouyima\.com\/v1\/getad\? - reject
+^https:\/\/axxd\.xmseeyouyima\.com\/pregetad\? - reject
+# —— 萤石云视频｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/i\.ys7\.com\/api\/ads - reject
+# —— 下厨房｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/api\.xiachufang\.com\/v\d\/ad/ - reject
+# —— 爱回收｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/gw\.aihuishou\.com\/app-portal\/home\/getadvertisement - reject
+# —— 前程无忧｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/appapi\.51job(app)?\.com\/api\/market\/(adtrace|get_launch|get_prompt) - reject
+^https?:\/\/cupid\.51job(app)?\.com\/open\/index\/recommend-infos - reject
+# 去广告 (需卸载App重装) img01.51jobcdn.com
+^https:\/\/img01\.51jobcdn\.com\/im\/mkt/(?:tg/((19|20)\d{2})banner/(?!jcgz2/)|\d{4}/bd/\d{4}/).*\.jpg - reject
+# 开屏及营销广告
+^https?:\/\/appapi\.51job(app)?\.com\/api\/market\/(?>adtrace|get_launch|get_prompt) - reject
+# 顶部弹窗
+^https?:\/\/cupid\.51job(app)?\.com\/open\/guide\/home-page-top - reject
+# 首页右上角浮窗及右边浮标
+^https?:\/\/cupid\.51job(app)?\.com\/open\/user-task\/user\/task\/init - reject
+# 弹窗广告
+^https?:\/\/cupid\.51job(app)?\.com\/launch-hub\/open\/noauth\/popUp - reject
+
 [Body Rewrite]
 # —— 知乎搜索推荐词清理｜原作者 奶思/fmz200
 http-response ^https:\/\/api\.zhihu\.com\/search\/recommend_query\/v2\? "recommend_queries":\{.+\} "recommend_queries":{}
@@ -1194,6 +1514,14 @@ http-response-jq ^https:\/\/mobwsa\.ximalaya\.com\/mobile-playpage\/playpage\/ta
 http-response-jq ^https:\/\/mobwsa\.ximalaya\.com\/mobile-playpage\/playpage\/tabs\/v2\/ 'delpaths([["data","playpage","resourceMap","playPageTip"]])'
 http-response-jq ^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/mobile-user\/v\d\/homePage\/ 'delpaths([["data","freeListenV2"]])'
 http-response-jq ^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/mobile-user\/v\d\/homePage\/ '.data.serviceModule.entrances |= map(select(.name == "全部服务"))'
+# —— 转转｜原作者 奶思/fmz200（2026-12-16 扩容二）
+http-response ^https?:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzinfoshow\/getfeedflowinfo\? userRed fmz200
+http-response ^https?:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzinfoshow\/getchoicegoodsinfos infoData fmz200
+# —— 叮咚买菜｜原作者 奶思/fmz200（2026-12-16 扩容二）
+http-response ^https?:\/\/maicai\.api\.ddxq\.mobi\/homeApi\/newDetails suspension fmz200
+# —— 途家民宿｜原作者 奶思/fmz200（2026-12-16 扩容二）
+http-response ^https?:\/\/client\.tujia\.com\/bnbapp-node\/app\/portal\/getportalconfig\/bnb\/v2 "banners":\[.+\], "banners":[],
+
 [Map Local]
 # —— Bilibili 开屏/活动接口本地响应｜原作者 kokoryh（Sparkle）
 ^https:\/\/app\.bilibili\.com\/x\/v2\/splash\/list\? header="content-type: application/json" data-type=text data="{\"code\":0,\"message\":\"OK\",\"ttl\":1,\"data\":{\"max_time\":0,\"min_interval\":31536000,\"pull_interval\":31536000,\"keep_ids\":[],\"show\":[],\"list\":[{}],\"splash_request_id\":\"\"}}"
@@ -1625,6 +1953,212 @@ https?:\/\/(ipv4|interface\d?)\.music\.163.com\/e?api\/ad data-type=text data="{
 ^https?:\/\/cdn\.cmgadx\.com\/sdk\/pool\/m8uTS50pt3DC0Xd6\.json data-type=text data=" "
 # —— 作业帮｜原作者 奶思/fmz200（2026-12-16 扩容）
 ^https?:\/\/(syh|www)\.zybang\.com\/adx\/ data-type=text data=" "
+# —— 网易新闻｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/c\.m\.163\.com\/nc\/gl\/ data-type=text data=" "
+# —— 华尔街见闻｜原作者 奶思/fmz200（2026-12-16 扩容二）
+# 开屏广告 感谢【Joe Joy】分享
+^https?:\/\/api-one-wscn\.awtmt\.com\/apiv1\/advertising\/ads\/[0-9]+\/materials data-type=text data="{}" header="Content-Type:application/json"
+# —— 人民日报｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/adstatic\.peopleapp\.com\/upload\/AppLoad\/.*.(jpg|png) data-type=text data=" "
+# —— 哔哩哔哩漫画｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/i\d\.hdslb\.com\/bfs\/fawkes data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/i\d\.hdslb\.com\/bfs\/manga-static\/\w+\.(?>jpg|png)$ data-type=text data=" "
+^https?:\/\/i\d\.hdslb\.com\/bfs\/manga-static\/\w+\.(?>jpg|png)@1200w_1500h_1e_1c data-type=text data=" "
+^https?:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/(?>Recommend|MoreRecommend|Flash|ListFlash|GetBubbles|GetActivityTab|GetCommonBanner|GetComicConfigPicList|SearchBanner|AppInit) data-type=text data=" "
+^https?:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Shop\/GetShopItems data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/manga\.bilibili\.com\/twirp\/user\.v\d\.SeasonV\d\/GetSeasonInfo data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/manga\.bilibili\.com\/twirp\/user\.v\d\.Read\/ActInfo data-type=text data=" "
+^https?:\/\/manga\.bilibili\.com\/twirp\/novel\.v\d\.Novel\/MoreRecommend data-type=text data="{}" header="Content-Type:application/json"
+# —— 央视影音｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/www\.cntv\.cn\/nettv\/adp\/ data-type=text data=" "
+# —— 亚马逊｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/api-cslp-emt\.amazon\.cn\/gateway\/content\/widget\/popup data-type=text data=" "
+^https?:\/\/api-cslp-emt\.amazon\.cn\/gateway\/recommend data-type=text data="{}" header="Content-Type:application/json"
+# —— LOFTER｜原作者 奶思/fmz200（2026-12-16 扩容二）
+# 开屏广告 感谢@林夕分享
+^https?:\/\/ad\.lofter.com\/v1\.1\/yitou\/madr data-type=text data=" "
+^https?:\/\/images\.pinduoduo\.com\/marketing\_api data-type=text data=" "
+^https?:\/\/lofter\.lf127\.net\/ad\-material data-type=text data=" "
+# —— 脉脉｜原作者 奶思/fmz200（2026-12-16 扩容二）
+# 开屏广告、职位页面横幅
+^https:\/\/(h3\.)?open\.taou\.com\/maimai\/adshow\? data-type=text data="{}" header="Content-Type:application/json"
+# 赠送礼物 横幅
+^https:\/\/(h3\.)?open\.taou\.com\/maimai\/pay\/v5\/check_gift\? data-type=text data="{}" header="Content-Type:application/json"
+# 帖子文末推广卡片
+^https:\/\/(h3\.)?open\.taou\.com\/maimai\/go_gossip_darwin\/external\/v2\/query_flow_cards\? data-type=text data="{}" header="Content-Type:application/json"
+# —— TapTap｜原作者 奶思/fmz200（2026-12-16 扩容二）
+# 开屏广告 感谢【TEXAS】分享
+^https?:\/\/api\.taptapdada\.com\/startup-logo\/v\d\/combo\? data-type=text data="{}" header="Content-Type:application/json"
+# —— 京东金融｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/m.360buyimg\.com\/mobilecms\/s1125x2436_jfs\/ data-type=text data=" "
+^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=start data-type=tiny-gif
+^https?:\/\/(bdsp-x|dsp-x)\.jd\.com\/adx\/ data-type=text data=" "
+# —— 京东健康｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/m\.360buyimg\.com\/babel\/jfs\/t1\/[0-9]{6}\/[0-9]{2}\/[0-9]{5}\/[0-9]{6}\/.*.jpg data-type=text data=" "
+# —— 转转｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/app\.zhuanzhuan\.com\/zzx\/transfer\/getConfigInfo data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/app\.zhuanzhuan\.com\/zzopen\/popwindow\/getallpopwin\? data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzlogic\/getOpenScreen data-type=text data="{}" header="Content-Type:application/json"
+# 转转右下角悬浮广告
+^https?:\/\/app\.zhuanzhuan\.com\/zz\/transfer\/userred\?scene=homePage data-type=text data="{}" header="Content-Type:application/json"
+# —— 叮咚买菜｜原作者 奶思/fmz200（2026-12-16 扩容二）
+# VIP开通弹窗
+^https?:\/\/maicai\.api\.ddxq\.mobi\/vip\/getVipAd data-type=text data="{}" header="Content-Type:application/json"
+# 我的页弹窗(暂未启用)
+^https:\/\/maicai\.api\.ddxq\.mobi\/homeApi\/queryMyPagePopup data-type=text data="{}" header="Content-Type:application/json"
+# 我的页-猜你喜欢
+^https?:\/\/maicai\.api\.ddxq\.mobi\/homeApi\/userLike data-type=text data="{}" header="Content-Type:application/json"
+# 购物车顶部VIP横条
+^https?:\/\/maicai\.api\.ddxq\.mobi\/cart\/vipGuide data-type=text data="{}" header="Content-Type:application/json"
+# 购物车-猜你喜欢
+^https?:\/\/maicai\.api\.ddxq\.mobi\/order\/getRecommend data-type=text data="{}" header="Content-Type:application/json"
+# —— 永辉生活｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/api\.yonghuivip\.com\/web\/shensuan\/ad\/getAd data-type=text data=" "
+# —— 肯德基｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/res\.kfc\.com\.cn\/CRM\/kfcad\/apphome5\/apphome data-type=text data=" "
+^https?:\/\/res\.kfc\.com\.cn\/CRM\/kfcad\/apphome6\/\w+\.json\? data-type=text data="{}" header="Content-Type:application/json"
+# —— 麦当劳｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/api\.mcd\.cn\/bff\/portal\/home\/splash data-type=text data=" "
+# —— 必胜客｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/res\.pizzahut\.com\.cn\/CRM\/phad\/member\/app\/member data-type=text data=" "
+# —— 曹操出行｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/ptmpcap\.caocaokeji\.cn\/advert-bss\/ data-type=tiny-gif
+# —— 嘀嗒出行｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/adx-cn\.anythinktech\.com\/bid data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/capis(-?\w*)?\.didapinche\.com\/publish\/api\/upgrade data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/www\.didapinche\.com\/app\/adstat\/ data-type=text data=" "
+# —— 首汽约车｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/gw-passenger\.01zhuanche\.com\/gw-passenger\/car-rest\/webservice\/passenger\/recommendADs data-type=text data=" "
+^https?:\/\/img\.yun\.01zhuanche\.com\/statics\/app\/advertisement\/.+?-750-1334 data-type=tiny-gif
+# —— 途虎养车｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/(mkt-)?gateway\.tuhu\.cn(\/mkt)?\/[a-z-]+\/recommend data-type=text data="{}" header="Content-Type:application/json"
+# —— 易车｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/api\.ycapp\.yiche\.com\/appnews\/getadlist data-type=tiny-gif
+^https?:\/\/api\.ycapp\.yiche\.com\/yicheapp\/getadlist data-type=tiny-gif
+^https?:\/\/cheyouapi\.ycapp\.yiche\.com\/appforum\/getusermessagecount data-type=tiny-gif
+# —— 马蜂窝｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/mapi\.mafengwo\.cn\/system\/update\/check_update data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/mapi\.mafengwo\.cn\/system\/config\/(get|mark)_(push|alert)_config data-type=text data="{}" header="Content-Type:application/json"
+# —— 途牛｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/m\.tuniu\.com\/api\/operation\/splash\/ data-type=text data=" "
+# —— 艺龙旅行｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/mobile-api2011\.elong\.com\/ad(?>v|gateway) data-type=text data=" "
+# —— 华住会｜原作者 奶思/fmz200（2026-12-16 扩容二）
+# 推荐信息
+^https?:\/\/hweb-hotel\.huazhu\.com\/home\/queryRecommond data-type=text data="{}" header="Content-Type:application/json"
+# 新客专享: queryNewNotice | 天天特惠四方格: querySelectHotel | 华住品牌: queryHotelBrand | 华住商城: queryMall | 华住世界: huazhuWorld
+^https?:\/\/hweb-hotel\.huazhu\.com\/{1,2}home\/(?>queryNewNotice|querySelectHotel|queryHotelBrand|queryMall|huazhuWorld) data-type=text data=" "
+# 弹窗广告
+^https?:\/\/hweb-manager\.huazhu\.com\/notice\/getAppPopupNotifyAlert data-type=text data="{}" header="Content-Type:application/json"
+# 更新屏蔽
+^https?:\/\/hweb-manager\.huazhu\.com\/bundle\/upgrade\/check data-type=text data="{}" header="Content-Type:application/json"
+# 搜索酒店上方Banner
+^https?:\/\/hweb-manager\.huazhu\.com\/hotels\/ad\/ data-type=text data="{}" header="Content-Type:application/json"
+# —— 途家民宿｜原作者 奶思/fmz200（2026-12-16 扩容二）
+# 需要卸载重装
+^https?:\/\/client\.tujia\.com\/bnbapp-node data-type=text data="{}" header="Content-Type:application/json"
+# —— 高铁管家｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/cdn\.133\.cn\/md\/gtgj\/.+\/.+720x1280 data-type=text data="{}" header="Content-Type:application/json"
+# —— 南方航空｜原作者 奶思/fmz200（2026-12-16 扩容二）
+# 弹窗
+^https?:\/\/3g\.csair\.com\/CSMBP\/bookProcess\/homepopup\/queryAdvertisement data-type=text data=" "
+# —— 搜狗输入法｜原作者 奶思/fmz200（2026-12-16 扩容二）
+# 屏蔽游戏中心
+^https?:\/\/h5api\.sginput\.qq\.com\/v1\/gcenter\/ios\/homepage data-type=text data="{}" header="Content-Type:application/json"
+# —— 百度输入法｜原作者 奶思/fmz200（2026-12-16 扩容二）
+# 百度输入法开屏
+^https?:\/\/mime\.baidu\.com\/v5\/start_screen_ads/list data-type=text data="{}" header="Content-Type:application/json"
+# 应用内灵感语录 输入页面推荐里语录
+^https?:\/\/mime\.baidu\.com\/sapi\/v1\/lccorpus\/(applist|pannellist) data-type=text data="{}" header="Content-Type:application/json"
+# 输入法点击图标
+^https?:\/\/mime\.baidu\.com\/sapi\/v1\/circle\/joinedlist data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/mime\.baidu\.com\/commer\/pocket_api\/enterprise_list data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/mbd\.baidu\.com\/ccs\/v1\/start\/confsync\?appname=baidu_input data-type=text data="{}" header="Content-Type:application/json"
+# —— 中国天气｜原作者 奶思/fmz200（2026-12-16 扩容二）
+# 横幅广告
+^https?:\/\/e\.weather\.com\.cn\/weChat\/typhoonNull\.json data-type=text data="{}" header="Content-Type:application/json"
+# —— 滴答清单｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/img\.admobile\.top\/admobile-adRequest\/.*.(jpg|png) data-type=text data=" "
+^https?:\/\/webcdn\.m\.qq\.com\/qiantu\/upload\/202[0-9]{5}\/.*.(jpg|png) data-type=text data=" "
+# —— 钉钉｜原作者 奶思/fmz200（2026-12-16 扩容二）
+# 误杀少 解决阿里系的开屏 目前测试咸鱼/钉钉 感谢【zzzzzz】分享
+^https?:\/\/(gw|img)\.alicdn\.com\/imgextra\/.+\/[\w!]+\d+-\d+-.+-\b([8-9]\d{2,}|[1-9]\d{3,})\b-\b([5-9]\d{2,}|[1-9]\d{3,})\b data-type=text data="{}" header="Content-Type:application/json"
+# —— 腾讯地图｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/4gimg\.map\.qq\.com\/mwaSplash\/ data-type=text data=" "
+# —— 车来了｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/atrace\.chelaile\.net\.cn\/adpub\/ data-type=tiny-gif
+^https?:\/\/atrace\.chelaile\.net\.cn\/exhibit\?&adv_image data-type=tiny-gif
+# —— 中通快递｜原作者 奶思/fmz200（2026-12-16 扩容二）
+# 微信小程序净化
+^https?:\/\/hdgateway\.zto\.com\/getApolloConfig data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/hdgateway\.zto\.com\/track data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/hdgateway\.zto\.com\/getAdInfo data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/hdgateway\.zto\.com\/listJumperShow data-type=text data="{}" header="Content-Type:application/json"
+# —— 东方财富｜原作者 奶思/fmz200（2026-12-16 扩容二）
+# 东方航空
+^https?:\/\/app\.ceair\.com\/customize\/security\/update data-type=text data=" "
+^https?:\/\/app\.ceair\.com\/customize\/main\/adScreen data-type=text data="{}" header="Content-Type:application/json"
+# —— 天天基金｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/j5\.dfcfw\.com\/WG\/conf\/202[0-9]{5}/.*.(jpg|png) data-type=text data=" "
+^https?:\/\/j5\.dfcfw\.com\/WG\/appconf\/202[0-9]{5}/.*.(jpg|png) data-type=text data=" "
+# —— 富途牛牛｜原作者 奶思/fmz200（2026-12-16 扩容二）
+# 我的横幅广告
+^https?:\/\/api\.futunn\.com\/v2\/optimus\/my-homepage-config data-type=text data="{}" header="Content-Type:application/json"
+# 账户和交易横幅广告
+^https?:\/\/api\.futunn\.com\/v2\/config\/promote-config data-type=text data="{}" header="Content-Type:application/json"
+# —— 中国移动｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/init\/startInit data-type=text data=" "
+# —— 中国联通｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/m\.client\.10010\.com\/mobileService\/(activity|customer)\/(accountListData|get_client_adv|get_startadv) data-type=tiny-gif
+^https?:\/\/m\.client\.10010\.com\/mobileService\/customer\/getclientconfig\.htm data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/m\.client\.10010\.com\/uniAdmsInterface\/(getHomePageAd|getWelcomeAd) data-type=tiny-gif
+^https?:\/\/[^(apple|10010)]+\.(com|cn)\/(a|A)d(s|v)?(\/|\.js) data-type=tiny-gif
+^https?:\/\/m1\.ad\.10010\.com\/noticeMag\/images\/imageUpload\/2\d{3} data-type=tiny-gif
+^https?:\/\/res\.mall\.10010\.cn\/mall\/common\/js\/fa\.js?referer= data-type=tiny-gif
+# —— 中国电信｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/zt-app\.go189\.cn\/zt-app\/welcome\/.*?Animation data-type=tiny-gif
+# —— 猿辅导｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/xyst\.yuanfudao\.com\/iphone\/splashesV\d data-type=text data=" "
+# —— 知网｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/xyz\.cnki\.net\/resourcev7\/api\/manualpush\/SlidsList$ data-type=text data=" "
+# —— 金山词霸｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/service\.iciba\.com\/popo\/open\/screens\/v\d\?adjson data-type=text data=" "
+^https?:\/\/\w+?\.kingsoft-office-service\.com\/ad data-type=text data=" "
+# —— 薄荷健康｜原作者 奶思/fmz200（2026-12-16 扩容二）
+# 记录 悬浮部件
+^https:\/\/api\.boohee\.com\/meta-interface\/v1\/index\/page_float_bubbles\? data-type=text data="{}" header="Content-Type:application/json"
+# 记录 发布
+^https:\/\/api\.boohee\.com\/meta-interface\/v1\/index\/tool_buttons\? data-type=text data="{}" header="Content-Type:application/json"
+# 记录 搜索发现
+^https:\/\/api\.boohee\.com\/app-interface\/v1\/search\/search\? data-type=text data="{}" header="Content-Type:application/json"
+# 记录 消息 通知 横幅推广
+^https:\/\/status\.boohee\.com\/api\/v1\/merged_messages$ data-type=text data="{}" header="Content-Type:application/json"
+# 弹窗配置
+^https:\/\/bohe\.sfo-tx-shanghai-01\.saas\.sensorsdata\.cn\/api\/v2\/sfo\/user_popup_configs\? data-type=text data="{}" header="Content-Type:application/json"
+# 绑定设备 横幅推广
+^https:\/\/api\.boohee\.com\/meta-interface\/v1\/index\/sensor-banners\? data-type=text data="{}" header="Content-Type:application/json"
+# —— 米家｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/home\.mi\.com\/cgi-op\/api\/v1\/recommendation\/(banner|carousel\/banners|myTab|openingBanner) data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/home\.mi\.com\/cgi-op\/api\/v1\/resource\/realtime\/openingBanner data-type=text data="{}" header="Content-Type:application/json"
+# —— 下厨房｜原作者 奶思/fmz200（2026-12-16 扩容二）
+# 首页会有一小部分图片误杀
+^https?:\/\/images\.cib\.com\.cn\/commons\/uploads\/commons\/[a-zA-Z0-9]{32}\.jpg\?ver=20221[1-2]{1} data-type=text data=" "
+^https?:\/\/images\.cib\.com\.cn\/commons\/uploads\/commons\/[a-zA-Z0-9]{32}\.jpg\?ver=20230[1-9]{1} data-type=text data=" "
+# 去开屏
+^http?:\/\/.*\.pglstatp-toutiao\.com data-type=text data=" "
+^http:\/\/res1\.hubcloud\.com\.cn data-type=text data=" "
+# —— 前程无忧｜原作者 奶思/fmz200（2026-12-16 扩容二）
+# 屏蔽更新
+^https?:\/\/appapi\.51job(app)?\.com\/api\/util\/get_version data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/cupid\.51job(app)?\.com\/open\/noauth\/index\/last-version data-type=text data="{}" header="Content-Type:application/json"
+# 底栏中央活动标
+^https?:\/\/cupid\.51job(app)?\.com\/open\/index\/notice-infos data-type=text data="{}" header="Content-Type:application/json"
+# —— 猎聘｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/api-ac\.liepin\.com\/api\/com\.liepin\.cyclops\.live\.get-ad-cards data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/api-wanda\.liepin\.com\/api\/com\.liepin\.cbp\.baizhong\.op\.v2-show-4app data-type=text data=" "
+# —— 小米有品｜原作者 奶思/fmz200（2026-12-16 扩容二）
+^https?:\/\/shopapi\.io\.mi\.com\/mtop\/mf\/resource\/homePage\/pageConfig data-type=text data=" "
+
 [Script]
 # —— Bilibili 去广告（开屏/推荐/动态/播放页/直播）｜原作者 kokoryh（Sparkle）
 bilibili.json = type=http-response,pattern=^https:\/\/app\.bilibili\.com\/x\/(?:resource\/show\/tab\/v2|v2\/(?:splash\/(?:show|event\/list2)|feed\/index(?:\/story)?))\?,argument="{\"showCreatorHub\":0,\"optimizeCdn\":\"#\",\"cdnHost\":\"\",\"logLevel\":\"4\"}",requires-body=1,max-size=-1,script-path=https://raw.githubusercontent.com/kokoryh/Sparkle/master/dist/bilibili.json.js,script-update-interval=86400
@@ -1941,6 +2475,53 @@ soul_ads-11 = type=http-response, pattern=^https?:\/\/gateway-mobile-gray\.soula
 soul_ads-12 = type=http-response, pattern=^https?:\/\/47\.110\.187\.87\/winterfell\/v2\/getIpByDomain, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/soul/soul_ads.js, requires-body=true, timeout=60
 # —— 有道词典｜原作者 奶思/fmz200（2026-12-16 扩容）
 网易有道词典 = type=http-response, pattern=^https?:\/\/dict\.youdao\.com\/(homepage\/promotion|course\/tab\/home|homepage\/tile), script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/youdao/dict-youdao-ad.js, requires-body=true, timeout=60
+# —— 哔哩哔哩漫画｜原作者 奶思/fmz200（2026-12-16 扩容二）
+哔哩哔哩漫画 = type=http-response, pattern=^https?:\/\/manga\.bilibili\.com\/twirp\/user\.v\d\.User\/UCenterConf, script-path=https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/bilibiliManga.js, requires-body=true, timeout=60
+哔哩哔哩漫画-2 = type=http-response, pattern=^https?:\/\/manga\.bilibili\.com\/twirp\/user\.v\d\.User\/GetInitInfo, script-path=https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/bilibiliManga.js, requires-body=true, timeout=60
+哔哩哔哩漫画-3 = type=http-response, pattern=^https?:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Home\/HomeFeed, script-path=https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/bilibiliManga.js, requires-body=true, timeout=60
+哔哩哔哩漫画-4 = type=http-response, pattern=^https?:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comment\/Main, script-path=https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/bilibiliManga.js, requires-body=true, timeout=60
+# —— Reddit｜原作者 奶思/fmz200（2026-12-16 扩容二）
+# 过滤推广 关NSFW提示 感谢【xream】分享
+reddit = type=http-response, pattern=^https?:\/\/gql(-fed)?\.reddit\.com, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/reddit.js, requires-body=true, timeout=60
+# —— 脉脉｜原作者 奶思/fmz200（2026-12-16 扩容二）
+# 帖子末尾 看过此贴的用户也在看
+脉脉帖子末尾 = type=http-response, pattern=^https:\/\/(h3\.)?open\.taou\.com\/maimai\/feed\/v6\/detail_recommend_feeds\?, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/maimai/maimai_ads.js, requires-body=true, timeout=60
+# 移除信息流和评论区大块广告 信息流广告focus_feed / 评论区广告gossip_detail_comment / 评论区广告feed_detail_comment?
+脉脉 = type=http-response, pattern=^https:\/\/(h3\.)?open\.taou\.com\/maimai\/(feed|gossip)\/v\d\/(focus_feed|gossip_detail_comment|feed_detail_comment?)\?, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/maimai/maimai_ads.js, requires-body=true, timeout=60
+# —— 转转｜原作者 奶思/fmz200（2026-12-16 扩容二）
+# “我的”页面去除冗余的模块
+转转 = type=http-response, pattern=^https?:\/\/app\.zhuanzhuan\.com\/zz\/transfer\/getmyprofilev3, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhuanzhuan/zhuanzhuan.js, requires-body=true, timeout=60
+# —— 小米商城｜原作者 奶思/fmz200（2026-12-16 扩容二）
+小米商城 = type=http-response, pattern=^https?:\/\/api\.m\.mi\.com\/v1\/app\/start, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/myBlockAds.js, requires-body=true, timeout=60
+# —— 叮咚买菜｜原作者 奶思/fmz200（2026-12-16 扩容二）
+# 开屏广告及首页推荐流及底部状态栏优化
+叮咚买菜 = type=http-response, pattern=^https?:\/\/maicai\.api\.ddxq\.mobi\/homeApi\/(?>bottomNavi|homeFlowDetail), script-path=https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/ddxq.js, requires-body=true, timeout=60
+# 右下角AI
+叮咚买菜-2 = type=http-response, pattern=^https?:\/\/maicai\.api\.ddxq\.mobi\/tool\/getConfig, script-path=https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/ddxq.js, requires-body=true, timeout=60
+# 我的页净化
+叮咚买菜-3 = type=http-response, pattern=^https?:\/\/user\.api\.ddxq\.mobi\/userportal-service\/api\/v\d\/user\/queryMyPage, script-path=https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/ddxq.js, requires-body=true, timeout=60
+# —— 途虎养车｜原作者 奶思/fmz200（2026-12-16 扩容二）
+途虎养车去广告 = type=http-response, pattern=^https?:\/\/(cl-)?gateway\.tuhu\.cn(\/cl)?\/cl-common-api\/api\/personalCenter\/getCmsModuleList, script-path=https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/tuhu.js, requires-body=true, timeout=60
+途虎养车去广告-2 = type=http-response, pattern=^https?:\/\/(cl-)?gateway\.tuhu\.cn(\/cl)?\/[a-z-]+\/homePage\/getHomePageInfo, script-path=https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/tuhu.js, requires-body=true, timeout=60
+途虎养车去广告-3 = type=http-response, pattern=^https?:\/\/(cl-)?gateway\.tuhu\.cn(\/cl)?\/cl-shop-api\/shopTab\/getModuleForC, script-path=https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/tuhu.js, requires-body=true, timeout=60
+# —— 马蜂窝｜原作者 奶思/fmz200（2026-12-16 扩容二）
+马蜂窝 = type=http-response, pattern=^https?:\/\/mapi\.mafengwo\.cn\/user\/profile\/get_(list|profile), script-path=https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/mafengwo.js, requires-body=true, timeout=60
+# —— 航旅纵横｜原作者 奶思/fmz200（2026-12-16 扩容二）
+航旅纵横 = type=http-response, pattern=^http?:\/\/(114\.115\.217\.129)|(home\.umetrip\.com)\/gateway\/api\/umetrip\/native$, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/umetrip/umetrip_ads.js, requires-body=true, timeout=60
+# —— 中国国航｜原作者 奶思/fmz200（2026-12-16 扩容二）
+中国国际航空 = type=http-response, pattern=^https:\/\/m\.airchina\.com\.cn\/airchina\/gateway\/v\d(\.\d)*\/api\/services, script-path=https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/airchina.js, timeout=60
+# —— 粉笔｜原作者 奶思/fmz200（2026-12-16 扩容二）
+粉笔开屏广告 = type=http-response, pattern=^https?:\/\/tiku\.fenbi\.com\/activity\/app\/launcher\?, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/fenbi.js, requires-body=true, timeout=60
+# —— 美柚｜原作者 奶思/fmz200（2026-12-16 扩容二）
+美柚App净化 = type=http-response, pattern=^https:\/\/config-service\.seeyouyima\.com\/api\/configs\/batch\?, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/meiyou/meiyou_ads.js, requires-body=true, timeout=60
+美柚App净化-2 = type=http-response, pattern=^https:\/\/config-service\.seeyouyima\.com\/api\/configs\?, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/meiyou/meiyou_ads.js, requires-body=true, timeout=60
+# —— 薄荷健康｜原作者 奶思/fmz200（2026-12-16 扩容二）
+# 记录 大家都在看data.recom_cards / 底部按钮data.recom_btns
+薄荷健康 = type=http-response, pattern=^https:\/\/api\.boohee\.com\/meta-interface\/v2\/index\?, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/bohe/bohe_ads.js, requires-body=true, timeout=60
+# 广场 推荐 红标data.tabs[1].badge /轮播图data.recommend_ads
+薄荷健康-2 = type=http-response, pattern=^https:\/\/api\.boohee\.com\/meta-interface\/v1\/index\/plaza\?, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/bohe/bohe_ads.js, requires-body=true, timeout=60
+# 代谢中心 顶部轮播图top_banner / 免费问诊推广diagnos_config / 合作医疗机构partner_hospital / 医患问答question_answer / 热门商品product / 品牌大事件brand_story
+薄荷健康-3 = type=http-response, pattern=^https:\/\/api\.boohee\.com\/open-interface\/v1\/string\/market_page\?title=metabolism_config$, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/bohe/bohe_ads.js, requires-body=true, timeout=60
 [Header Rewrite]
 # —— 淘宝｜原作者 杏九 xingjiu29
 http-request ^https?:\/\/(?:(?:guide-acs|trade-acs)\.m\.taobao\.com|waimai-guide\.ele\.me)\/gw\/ header-replace Accept-Encoding gzip
@@ -1990,4 +2571,4 @@ http-request ^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.(?:taobao\.(?!idle)|(?:t
 *.jddebug.com = 0.0.0.0
 
 [MITM]
-hostname = %APPEND% app.bilibili.com, grpc.biliapi.net, api.bilibili.com, api.live.bilibili.com, line3-h5-mobile-api.biligame.com, tiebac.baidu.com, c.tieba.baidu.com, api.zhihu.com, www.zhihu.com, appcloud2.zhihu.com, m-cloud.zhihu.com, zhuanlan.zhihu.com, link.zhihu.com, page-info.zhihu.com, zhstatic.zhihu.com, qidian.qpic.cn, mage.if.qidian.com, magev6.if.qidian.com, news.ssp.qq.com, r.inews.qq.com, youtubei.googleapis.com, *.googlevideo.com, api-access.pangolin-sdk-toutiao.com, is.snssdk.com, open.e.kuaishou.com, btrace.qq.com, api2.helper.qq.com, *.beacon.qq.com, mi.gdt.qq.com, lives.l.qq.com, imgcache.qq.com, mtteve.beacon.qq.com, vv.video.qq.com, qt.qq.com, 3gimg.qq.com, y.gtimg.cn, splashqqlive.gtimg.com, qzonestyle.gtimg.cn, discuz.gtimg.cn, bla.gtimg.com, mmgr.gtimg.com, bk.bingo.qq.com, az4-api.ksapisrv.com, az4-api-idc.ksapisrv.com, az2-api.ksapisrv.com, az2-api-idc.ksapisrv.com, apissl.gifshow.com, apissl.ksapisrv.com, az2-api-js.gifshow.com, az2-live.ksapisrv.com, acs.m.taobao.com, guide-acs.m.taobao.com, trade-acs.m.taobao.com, waimai-guide.ele.me, poplayer.template.alibaba.com, img.meituan.net, s3plus.meituan.net, flowplus.meituan.net, ai.amap.com, m5.amap.com, m5-zb.amap.com, amap-aos-info-nogw.amap.com, www.baidu.com, fcvbjbcebos.baidu.com, cover.baidu.com, baichuan.baidu.com, api*.tuisong.baidu.com, afd.baidu.com, mobads.baidu.com, issuecdn.baidupcs.com, update.pan.baidu.com, sa*.tuisong.baidu.com, m.baidu.com, sofire.baidu.com, dss0.bdstatic.com, tb1.bdstatic.com, tb2.bdstatic.com, ss0.bdstatic.com, gss0.bdstatic.com, newclient.map.baidu.com, us.l.qq.com, music.y.qq.com, -i.vip.iqiyi.com, *.iqiyi.com, acs.youku.com, push.m.youku.com, un-acs.youku.com, *.mgtv.com, edith.xiaohongshu.com, www.xiaohongshu.com, ci.xiaohongshu.com, rec.xiaohongshu.com, so.xiaohongshu.com, edith.rnote.com, www.rnote.com, ci.rnote.com, so.rnote.com, rec.rnote.com, acs.m.goofish.com, g-acs.m.goofish.com, ad.12306.cn, cn-acs.m.cainiao.com, amdc.m.taobao.com, ccsp-egmas.sf-express.com, ucmp.sf-express.com, res.xiaojukeji.com, common.diditaxi.com.cn, hd.xiaojukeji.com, freight.xiaojukeji.com, daijia.kuaidadi.com, ct.xiaojukeji.com, conf.diditaxi.com.cn, mp.weixin.qq.com, api.weibo.cn, mapi.weibo.com, weibointl.api.weibo.cn, dp.im.weibo.cn, m.weibo.cn, *.uve.weibo.com, tqt.weibo.cn, new.vip.weibo.cn, ai.s.weibo.com, sdkmonitor.biz.weibo.com, api.m.jd.com, beta-api.m.jd.com, api-ai.jd.com, color.jddj.com, pro.m.jd.com, h5static.m.jd.com, storage.jd.com, storage.360buyimg.com, mars.jd.com, sh.jd.com, ccc-x.jd.com, uranus.jd.com, saturn.jd.com, perf.m.jd.com, perf-lite.m.jd.com, ex.m.jd.com, cactus.jd.com, h5speed.m.jd.com, cltm.jd.com, anti-sdk-report.m.jd.com, dsap.jd.com, mllog.jd.com, policy.jd.com, sgm-w.jd.com, talos-transfer.jd.com, api.pinduoduo.com, api.yangkeduo.com, mobile.yangkeduo.com, m.pinduoduo.net, ipv4.music.163.com, interface.music.163.com, interface3.music.163.com, interface9.music.163.com, i.video.qq.com, iacc.qq.com, config.ab.qq.com, rdelivery.qq.com, mtop.ele.me, shopping.ele.me, alsc-buy2.ele.me, trade.ele.me, rsc-api.ele.me, alsc-config.ele.me, ele-jarvis.oss-cn-shanghai.aliyuncs.com, cube.elemecdn.com, fuss10.elemecdn.com, nr-op.elemecdn.com, elemecdn.com, app-monitor.ele.me, *.app-monitor.ele.me, mapi.dianping.com, api-sams.walmartmobile.cn, i.weread.qq.com, *.gds.alibabadns.com, acs-m.freshippo.com, wmapi.meituan.com, als.baidu.com, m.ctrip.com, sgi.teld.cn, sgi.teld.cc, capi.lkcoffee.com, ecapi.lkcoffee.com, starplucker.cyapi.cn, wrapper.cyapi.cn, oneapp-api.faw-vw.com, api.pinterest.com, api.xiaoyi.com, static-tw.baozimh.com, *.baozimhcn.com, *.dzmanga.com, discord.com, discordapp.com, engsapi.dwgfastview.com, api.douban.com, games.mobileapi.hupu.com, du.hupucdn.com, i*.hoopchina.com.cn, goblin.hupu.com, adproxy.autohome.com.cn, app2.autoimg.cn, *.58cdn.com.cn, app.58.com, apps.api.ke.com, qde.qunar.com, homefront.qunar.com, client.qunar.com, *.ly.com, *.17usoft.com, *.17u.cn, mobilehotelapi.elong.com, quic-tcmapi.elong.com, p0.pipi.cn, ggc.miguvideo.com, public-deliver9.miguvideo.com, display*-sc.miguvideo.com, recommend-dy.miguvideo.com, app-sc.miguvideo.com, common-sc.miguvideo.com, ggx*.miguvideo.com, ggic*.miguvideo.com, gslbali.ximalaya.com, search.ximalaya.com, searchwsa.ximalaya.com, mobile.ximalaya.com, mobilehera.ximalaya.com, mobwsa.ximalaya.com, m.ximalaya.com, mwsa.ximalaya.com, app.missevan.com, *.pangolin-sdk-toutiao.com, *.pangolin-sdk-toutiao.*, *.pstatp.com, *.pstatp.com.*, *.pglstatp-toutiao.com.*, *.pglstatp-toutiao.com, gurd.snssdk.com, gurd.snssdk.com.*, i-lq.snssdk.com, i-lq.snssdk.com.*, *default.ixigua.com, open.e.kuaishou.cn, api-access.pangolin-sdk-toutiao-b.com, api-access.pangolin-sdk-toutiao1.com, dsp-x.jd.com, api-cfg.wtzw.com, p1-lm.adukwai.com, lf-cdn-tos.bytescm.com, api.kkmh.com, api.izuiyou.com, adapi.izuiyou.com, 47.110.187.87, ssp.soulapp.cn, chat-live.soulapp.cn, api-chat.soulapp.cn, api-account.soulapp.cn, api-global.soulapp.me, api-a.soulapp.cn, api-pay.soulapp.cn, gateway-mobile-gray.soulapp.cn, post.soulapp.cn, api-user.soulapp.cn, daoyu.sdo.com, rtbapi.douyucdn.cn, staticlive.douyucdn.cn, capi.douyucdn.cn, douyucdn.cn, cdn.wup.huya.com, business.msstatic.com, cdnfile1.msstatic.com, live-ads.huya.com, mea.meitudata.com, adui.tg.meitu.com, ios.wps.cn, mobile-pic.cache.iciba.com, dict.youdao.com, api-overmind.youdao.com, cdke.youdao.com, dictvip-business.youdao.com, dsp-impr2.youdao.com, impservice.dictapp.youdao.com, oral.youdao.com, oimage*.ydstatic.com, syh.zybang.com, www.zybang.com, cdn.cmgadx.com, app.dewu.com, cdn.poizon.com, b.appsimg.com, mapi.appvipshop.com, mpcs.suning.com, image.suning.com, luckman.suning.com, api.gotokeep.com, kad.gotokeep.com, static1.keepcdn.com, napi.ithome.com, homepage-api.smzdm.com, haojia-api.smzdm.com, app-api.smzdm.com, user-api.smzdm.com, article-api.smzdm.com, qianbao.smzdm.com, s-api.smzdm.com, haojia.m.smzdm.com, api.coolapk.com, www.coolapk.com, api.xueqiu.com, open.xueqiu.com, stock.xueqiu.com, 39.103.79.14, 39.106.97.84, 47.95.49.75, 101.201.62.20, 101.201.62.26, 101.201.175.228, 124.250.48.3, 182.92.145.50, 182.92.251.113, audiobookpay.kuwo.cn, mgxhtj.kuwo.cn, nmobi.kuwo.cn, searchrecterm.kuwo.cn, musicpay.kuwo.cn, aes.acfun.cn, api-new.app.acfun.cn
+hostname = %APPEND% app.bilibili.com, grpc.biliapi.net, api.bilibili.com, api.live.bilibili.com, line3-h5-mobile-api.biligame.com, tiebac.baidu.com, c.tieba.baidu.com, api.zhihu.com, www.zhihu.com, appcloud2.zhihu.com, m-cloud.zhihu.com, zhuanlan.zhihu.com, link.zhihu.com, page-info.zhihu.com, zhstatic.zhihu.com, qidian.qpic.cn, mage.if.qidian.com, magev6.if.qidian.com, news.ssp.qq.com, r.inews.qq.com, youtubei.googleapis.com, *.googlevideo.com, api-access.pangolin-sdk-toutiao.com, is.snssdk.com, open.e.kuaishou.com, btrace.qq.com, api2.helper.qq.com, *.beacon.qq.com, mi.gdt.qq.com, lives.l.qq.com, imgcache.qq.com, mtteve.beacon.qq.com, vv.video.qq.com, qt.qq.com, 3gimg.qq.com, y.gtimg.cn, splashqqlive.gtimg.com, qzonestyle.gtimg.cn, discuz.gtimg.cn, bla.gtimg.com, mmgr.gtimg.com, bk.bingo.qq.com, az4-api.ksapisrv.com, az4-api-idc.ksapisrv.com, az2-api.ksapisrv.com, az2-api-idc.ksapisrv.com, apissl.gifshow.com, apissl.ksapisrv.com, az2-api-js.gifshow.com, az2-live.ksapisrv.com, acs.m.taobao.com, guide-acs.m.taobao.com, trade-acs.m.taobao.com, waimai-guide.ele.me, poplayer.template.alibaba.com, img.meituan.net, s3plus.meituan.net, flowplus.meituan.net, ai.amap.com, m5.amap.com, m5-zb.amap.com, amap-aos-info-nogw.amap.com, www.baidu.com, fcvbjbcebos.baidu.com, cover.baidu.com, baichuan.baidu.com, api*.tuisong.baidu.com, afd.baidu.com, mobads.baidu.com, issuecdn.baidupcs.com, update.pan.baidu.com, sa*.tuisong.baidu.com, m.baidu.com, sofire.baidu.com, dss0.bdstatic.com, tb1.bdstatic.com, tb2.bdstatic.com, ss0.bdstatic.com, gss0.bdstatic.com, newclient.map.baidu.com, us.l.qq.com, music.y.qq.com, -i.vip.iqiyi.com, *.iqiyi.com, acs.youku.com, push.m.youku.com, un-acs.youku.com, *.mgtv.com, edith.xiaohongshu.com, www.xiaohongshu.com, ci.xiaohongshu.com, rec.xiaohongshu.com, so.xiaohongshu.com, edith.rnote.com, www.rnote.com, ci.rnote.com, so.rnote.com, rec.rnote.com, acs.m.goofish.com, g-acs.m.goofish.com, ad.12306.cn, cn-acs.m.cainiao.com, amdc.m.taobao.com, ccsp-egmas.sf-express.com, ucmp.sf-express.com, res.xiaojukeji.com, common.diditaxi.com.cn, hd.xiaojukeji.com, freight.xiaojukeji.com, daijia.kuaidadi.com, ct.xiaojukeji.com, conf.diditaxi.com.cn, mp.weixin.qq.com, api.weibo.cn, mapi.weibo.com, weibointl.api.weibo.cn, dp.im.weibo.cn, m.weibo.cn, *.uve.weibo.com, tqt.weibo.cn, new.vip.weibo.cn, ai.s.weibo.com, sdkmonitor.biz.weibo.com, api.m.jd.com, beta-api.m.jd.com, api-ai.jd.com, color.jddj.com, pro.m.jd.com, h5static.m.jd.com, storage.jd.com, storage.360buyimg.com, mars.jd.com, sh.jd.com, ccc-x.jd.com, uranus.jd.com, saturn.jd.com, perf.m.jd.com, perf-lite.m.jd.com, ex.m.jd.com, cactus.jd.com, h5speed.m.jd.com, cltm.jd.com, anti-sdk-report.m.jd.com, dsap.jd.com, mllog.jd.com, policy.jd.com, sgm-w.jd.com, talos-transfer.jd.com, api.pinduoduo.com, api.yangkeduo.com, mobile.yangkeduo.com, m.pinduoduo.net, ipv4.music.163.com, interface.music.163.com, interface3.music.163.com, interface9.music.163.com, i.video.qq.com, iacc.qq.com, config.ab.qq.com, rdelivery.qq.com, mtop.ele.me, shopping.ele.me, alsc-buy2.ele.me, trade.ele.me, rsc-api.ele.me, alsc-config.ele.me, ele-jarvis.oss-cn-shanghai.aliyuncs.com, cube.elemecdn.com, fuss10.elemecdn.com, nr-op.elemecdn.com, elemecdn.com, app-monitor.ele.me, *.app-monitor.ele.me, mapi.dianping.com, api-sams.walmartmobile.cn, i.weread.qq.com, *.gds.alibabadns.com, acs-m.freshippo.com, wmapi.meituan.com, als.baidu.com, m.ctrip.com, sgi.teld.cn, sgi.teld.cc, capi.lkcoffee.com, ecapi.lkcoffee.com, starplucker.cyapi.cn, wrapper.cyapi.cn, oneapp-api.faw-vw.com, api.pinterest.com, api.xiaoyi.com, static-tw.baozimh.com, *.baozimhcn.com, *.dzmanga.com, discord.com, discordapp.com, engsapi.dwgfastview.com, api.douban.com, games.mobileapi.hupu.com, du.hupucdn.com, i*.hoopchina.com.cn, goblin.hupu.com, adproxy.autohome.com.cn, app2.autoimg.cn, *.58cdn.com.cn, app.58.com, apps.api.ke.com, qde.qunar.com, homefront.qunar.com, client.qunar.com, *.ly.com, *.17usoft.com, *.17u.cn, mobilehotelapi.elong.com, quic-tcmapi.elong.com, p0.pipi.cn, ggc.miguvideo.com, public-deliver9.miguvideo.com, display*-sc.miguvideo.com, recommend-dy.miguvideo.com, app-sc.miguvideo.com, common-sc.miguvideo.com, ggx*.miguvideo.com, ggic*.miguvideo.com, gslbali.ximalaya.com, search.ximalaya.com, searchwsa.ximalaya.com, mobile.ximalaya.com, mobilehera.ximalaya.com, mobwsa.ximalaya.com, m.ximalaya.com, mwsa.ximalaya.com, app.missevan.com, *.pangolin-sdk-toutiao.com, *.pangolin-sdk-toutiao.*, *.pstatp.com, *.pstatp.com.*, *.pglstatp-toutiao.com.*, *.pglstatp-toutiao.com, gurd.snssdk.com, gurd.snssdk.com.*, i-lq.snssdk.com, i-lq.snssdk.com.*, *default.ixigua.com, open.e.kuaishou.cn, api-access.pangolin-sdk-toutiao-b.com, api-access.pangolin-sdk-toutiao1.com, dsp-x.jd.com, api-cfg.wtzw.com, p1-lm.adukwai.com, lf-cdn-tos.bytescm.com, api.kkmh.com, api.izuiyou.com, adapi.izuiyou.com, 47.110.187.87, ssp.soulapp.cn, chat-live.soulapp.cn, api-chat.soulapp.cn, api-account.soulapp.cn, api-global.soulapp.me, api-a.soulapp.cn, api-pay.soulapp.cn, gateway-mobile-gray.soulapp.cn, post.soulapp.cn, api-user.soulapp.cn, daoyu.sdo.com, rtbapi.douyucdn.cn, staticlive.douyucdn.cn, capi.douyucdn.cn, douyucdn.cn, cdn.wup.huya.com, business.msstatic.com, cdnfile1.msstatic.com, live-ads.huya.com, mea.meitudata.com, adui.tg.meitu.com, ios.wps.cn, mobile-pic.cache.iciba.com, dict.youdao.com, api-overmind.youdao.com, cdke.youdao.com, dictvip-business.youdao.com, dsp-impr2.youdao.com, impservice.dictapp.youdao.com, oral.youdao.com, oimage*.ydstatic.com, syh.zybang.com, www.zybang.com, cdn.cmgadx.com, app.dewu.com, cdn.poizon.com, b.appsimg.com, mapi.appvipshop.com, mpcs.suning.com, image.suning.com, luckman.suning.com, api.gotokeep.com, kad.gotokeep.com, static1.keepcdn.com, napi.ithome.com, homepage-api.smzdm.com, haojia-api.smzdm.com, app-api.smzdm.com, user-api.smzdm.com, article-api.smzdm.com, qianbao.smzdm.com, s-api.smzdm.com, haojia.m.smzdm.com, api.coolapk.com, www.coolapk.com, api.xueqiu.com, open.xueqiu.com, stock.xueqiu.com, 39.103.79.14, 39.106.97.84, 47.95.49.75, 101.201.62.20, 101.201.62.26, 101.201.175.228, 124.250.48.3, 182.92.145.50, 182.92.251.113, audiobookpay.kuwo.cn, mgxhtj.kuwo.cn, nmobi.kuwo.cn, searchrecterm.kuwo.cn, musicpay.kuwo.cn, aes.acfun.cn, api-new.app.acfun.cn, c.m.163.com, adpai.thepaper.cn, img.jiemian.com, api3.cls.cn, api-one-wscn.awtmt.com, api.wallstreetcn.com, api-ad-product.huxiu.com, this-is-an-example.com, app.peopleapp.com, stat.peopleapp.com, adstatic.peopleapp.com, manga.bilibili.com, i*.hdslb.com, sports3.gtimg.com, www.cntv.cn, gql.reddit.com, gql-fed.reddit.com, api-cslp-emt.amazon.cn, ad.lofter.com, images.pinduoduo.com, lofter.lf127.net, open.taou.com, h3.open.taou.com, ios.sspai.com, ap.dongdianqiu.com, ap.dongqiudi.com, api.taptapdada.com, m.360buyimg.com, bdsp-x.jd.com, ms.jr.jd.com, appconf.mail.163.com, support.you.163.com, app.zhuanzhuan.com, m.you.163.com, yanxuan.nosdn.127.net, api.m.mi.com, maicai.api.ddxq.mobi, gw.api.ddxq.mobi, user.api.ddxq.mobi, api.yonghuivip.com, res.kfc.com.cn, api.mcd.cn, res.pizzahut.com.cn, ptmpcap.caocaokeji.cn, cap.caocaokeji.cn, capis*.didapinche.com, adx-cn.anythinktech.com, www.didapinche.com, gw-passenger.01zhuanche.com, img.yun.01zhuanche.com, mkt-gateway.tuhu.cn, cl-gateway.tuhu.cn, gateway.tuhu.cn, api.ycapp.yiche.com, cheyouapi.ycapp.yiche.com, mapi.mafengwo.cn, m.tuniu.com, mobile-api2011.elong.com, webboot.zhangyue.com, saad.ms.zhangyue.net, appapi.huazhu.com, hweb-hotel.huazhu.com, hweb-manager.huazhu.com, client.tujia.com, home.umetrip.com, discardrp.umetrip.com, startup.umetrip.com, oss.umetrip.com, app.variflight.com, cdn.133.cn, jt.rsscc.com, jp.rsscc.com, m.airchina.com.cn, 3g.csair.com, mobileapi.xiamenair.com, business-cdn.shouji.sogou.com, ios.sogou.com, android.sogou.com, h5api.sginput.qq.com, r6.mo.baidu.com, res.mi.baidu.com, mime.baidu.com, mbd.baidu.com, e.weather.com.cn, img.admobile.top, webcdn.m.qq.com, gw.alicdn.com, img.alicdn.com, 4gimg.map.qq.com, pic1.chelaile.net.cn, api.chelaile.net.cn, atrace.chelaile.net.cn, web.chelaile.net.cn, cdn.*.chelaileapp.cn, external.fcbox.com, dsp.fcbox.com, consumer.fcbox.com, rtm.fcbox.com, hdgateway.zto.com, app.ceair.com, emdcadvertise.eastmoney.com, j5.dfcfw.com, appactive.1234567.com.cn, api*.futunn.com, client.app.coc.10086.cn, app.10086.cn, m.client.10010.com, m1.ad.10010.com, res.mall.10010.cn, cloud.189.cn, zt-app.go189.cn, tiku.fenbi.com, xyst.yuanfudao.com, learn.chaoxing.com, xyz.cnki.net, dict-mobile.iciba.com, service.iciba.com, *.kingsoft-office-service.com, dxy.com, x.seeyouyima.com, axxd.xmseeyouyima.com, config-service.seeyouyima.com, api.boohee.com, bohe.sfo-tx-shanghai-01.saas.sensorsdata.cn, lego.boohee.com, status.boohee.com, home.mi.com, i.ys7.com, res1.hubcloud.com.cn, res1.hubcloud.com.cnhostname = api.xiachufang.com, api.xiachufang.com, gw.aihuishou.com, appapi.51job*.com, cupid.51job*.com, cupid.51job*.comhostname = img01.51jobcdn.com, img01.51jobcdn.com, api-ac.liepin.com, api-wanda.liepin.com, shopapi.io.mi.com

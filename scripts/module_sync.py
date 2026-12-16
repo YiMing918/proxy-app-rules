@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""净化模块（modules/，92 App 六平台）上游每日同步（2026-12-16 新增）。
+"""净化模块（modules/，176 App 六平台）上游每日同步（2026-12-16 新增）。
 
 背景：模块里的规则/重写是转写进仓的，但脚本运行时直连作者仓分支
 （fmz200 / Hey-sayiwanna / xingjiu29 / Maasea / kokoryh / app2smile 等），
@@ -80,6 +80,9 @@ NEGATION_RE = re.compile(r"不解锁|未解锁|禁止|不收|未收|不做|no un
 # 登记豁免：(repo, path 后缀) → 豁免的信号名集合。理由见模块说明第 3 条。
 COMPLIANCE_ALLOW = {
     ("fmz200/wool_scripts", "Scripts/xiaohongshu/xiaohongshu.js"): {"去水印"},
+    # myBlockAds.js 的 is_vip=true 在上游为注释状态（JavDB 段），本仓触发
+    # 范围只限小米商城开屏接口，不会执行到；只豁免该项，其余信号照扫。
+    ("fmz200/wool_scripts", "Scripts/myBlockAds.js"): {"伪造会员状态"},
 }
 
 
