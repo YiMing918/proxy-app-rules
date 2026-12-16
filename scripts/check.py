@@ -409,11 +409,11 @@ def check_tuning_parity():
     共 54 组、顺位 fallback expected-status: 204 共 9 组（OpenClash 无
     provider，provider health-check 只在通用/mrs 各 1 处）；Stash 官方
     文档未列 empty-fallback/expected-status，故 Stash 两项必须为 0；
-    远区地区自动 tolerance=100（mihomo/Stash/Surge 系/Loon/圈X/Egern 各
-    12 组，sing-box 只有 4 个远区组）；故障转移 interval=300（圈X
-    available 无间隔参数、sing-box 无此组，不计）；iOS 顺位 fallback
-    interval=300（Surge/Surfboard/小火箭/Loon/Stash/Egern 各 9 组，
-    mihomo 顺位保持 600）；Bettbox 首行 GUI 开关声明必须在。"""
+    iOS 六家族（Loon/Surge/小火箭/圈X/Egern/Surfboard）2026-12-16 改
+    真选最快：interval=120、tolerance=20 全组（分组段内数：interval
+    圈X 25 组、Surfboard 35 组、其余 36 组；tolerance 各 25 组）；其余家族远区 tolerance=100（mihomo/Stash/
+    OpenClash 各 12 组，sing-box 只有 4 个远区组）；Bettbox 首行 GUI
+    开关声明必须在。"""
     bad = []
 
     def count(path, needle):
@@ -455,14 +455,18 @@ def check_tuning_parity():
             ("mihomo/mihomo-universal.yaml", "tolerance: 100"),
             ("mihomo/mihomo-mrs.yaml", "tolerance: 100"),
             ("stash/Stash.yaml", "tolerance: 100"),
-            ("openclash/openclash-rules-module.yaml", "tolerance: 100"),
-            ("surge/Surge.conf", "tolerance=100"),
-            ("surfboard/Surfboard.conf", "tolerance=100"),
-            ("shadowrocket/Shadowrocket.conf", "tolerance=100"),
-            ("loon/Loon.conf", "tolerance = 100"),
-            ("quantumultx/QuantumultX.conf", "tolerance=100"),
-            ("egern/Egern.yaml", "tolerance: 100")]:
+            ("openclash/openclash-rules-module.yaml", "tolerance: 100")]:
         expect(path, needle, 12, "远区 tolerance=100")
+    # iOS 六家族真选最快（2026-12-16）：tolerance=20 全组、interval=120 全组
+    for path, tol, ntol, iv, niv in [
+            ("surge/Surge.conf", "tolerance=20", 25, "interval=120", 36),
+            ("surfboard/Surfboard.conf", "tolerance=20", 25, "interval=120", 35),
+            ("shadowrocket/Shadowrocket.conf", "tolerance=20", 25, "interval=120", 36),
+            ("loon/Loon.conf", "tolerance = 20", 25, "interval = 120", 36),
+            ("quantumultx/QuantumultX.conf", "tolerance=20", 25, "check-interval=120", 25),
+            ("egern/Egern.yaml", "tolerance: 20", 25, "interval: 120", 36)]:
+        expect(path, tol, ntol, "六家族 tolerance=20")
+        expect(path, iv, niv, "六家族 interval=120")
     for path in ("sing-box/sing-box-config.json", "sing-box/nekobox-config.json"):
         expect(path, '"tolerance": 100', 4, "远区 tolerance=100")
     for path in ("mihomo/FlClash_override.js", "mihomo/Bettbox_override.js"):
@@ -484,8 +488,8 @@ def check_tuning_parity():
     if bad:
         FAILURES.append("调优对账失败：\n  - " + "\n  - ".join(bad[:40]))
     else:
-        print("调优对账 OK：empty-fallback/expected-status/远区 tolerance/"
-              "故障与顺位 interval/Bettbox 声明/Surfboard 形态逐家族数清")
+        print("调优对账 OK：empty-fallback/expected-status/六家族 interval=120+tolerance=20/"
+              "其余远区 tolerance/Bettbox 声明/Surfboard 形态逐家族数清")
 
 
 def check_registry():
