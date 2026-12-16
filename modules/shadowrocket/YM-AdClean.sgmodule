@@ -1,5 +1,5 @@
 #!name=YM 净化模块（去广告合集）· Shadowrocket 版
-#!desc=53 个 App + 广告联盟去广告/去开屏：广告联盟、Bilibili、贴吧、知乎、起点、腾讯新闻、YouTube、游戏时光、快手、淘宝、天猫、美团、美团外卖、淘宝闪购（饿了么）、京东、京东外卖、拼多多、闲鱼、大众点评、山姆、盒马、大麦、飞猪、高德地图、百度、百度地图、滴滴出行、12306、菜鸟裹裹、顺丰、微博/轻享版、小红书、微信公众号、微信读书、腾讯视频、爱奇艺、优酷、芒果TV、湖南卫视、QQ音乐、网易云音乐、携程、红果短剧、特来电、瑞幸咖啡、彩云天气、一汽大众、Pinterest、小蚁摄像机、包子漫画、Talkatone、浩辰CAD看图王、Discord自动翻译。需开启 MITM 并信任证书。
+#!desc=92 个 App + 广告联盟去广告/去开屏：广告联盟、Bilibili、贴吧、知乎、起点、腾讯新闻、YouTube、游戏时光、快手、淘宝、天猫、美团、美团外卖、淘宝闪购（饿了么）、京东、京东外卖、拼多多、闲鱼、大众点评、山姆、盒马、大麦、飞猪、高德地图、百度、百度地图、滴滴出行、12306、菜鸟裹裹、顺丰、微博/轻享版、小红书、微信公众号、微信读书、腾讯视频、爱奇艺、优酷、芒果TV、湖南卫视、QQ音乐、网易云音乐、携程、红果短剧、特来电、瑞幸咖啡、彩云天气、一汽大众、Pinterest、小蚁摄像机、包子漫画、Talkatone、浩辰CAD看图王、Discord自动翻译、豆瓣、虎扑、懂车帝、汽车之家、58同城、贝壳找房、去哪儿旅行、同程旅行、猫眼、淘票票、咪咕视频、喜马拉雅、蜻蜓FM、猫耳FM、番茄小说、七猫小说、快看漫画、皮皮虾、最右、Soul、斗鱼、虎牙直播、全民K歌、美图秀秀、WPS、有道词典、作业帮、央视频、得物、唯品会、苏宁易购、当当、Keep、IT之家、什么值得买、酷安、雪球、酷狗音乐、酷我音乐、AcFun。需开启 MITM 并信任证书。
 # ── 出处与用法（YM 标注规格）──────────────────────────────
 # 原作者（分 App 标注，脚本运行时从各作者仓加载、作者更新自动跟随）：
 #   Bilibili＝kokoryh（Sparkle，https://github.com/kokoryh/Sparkle ）；
@@ -25,7 +25,7 @@
 #   个别 App 在这两平台效果可能弱于 Surge/Loon/小火箭，未真机验。
 # 注意：京东/微博/淘宝闪购/拼多多等条目带 DOMAIN-SUFFIX … DIRECT 规则（作者设计，
 #   保证接口直连可解密、防节点 IP 风控），会覆盖你对这些域名的分流选择；
-#   MITM 名单约 196 个域名全开耗电与风控风险自担，不用的 App 可在模块里删对应段。
+#   MITM 名单约 328 个域名全开耗电与风控风险自担，不用的 App 可在模块里删对应段。
 # 我们仓永久链接：https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/shadowrocket/YM-AdClean.sgmodule
 # 备用域名：https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/shadowrocket/YM-AdClean.sgmodule
 # 怎么用：小火箭 → 配置 → 模块 → 右上角＋ → 粘贴上面链接 → 启用；
@@ -698,6 +698,274 @@ DOMAIN-SUFFIX,smaato.net,REJECT
 DOMAIN-SUFFIX,taboola.com,REJECT
 DOMAIN-SUFFIX,criteo.com,REJECT
 
+# —— 58同城｜原作者 奶思/fmz200（2026-12-16 扩容）
+DOMAIN,track.58.com,REJECT
+DOMAIN,tracklog.58.com,REJECT
+DOMAIN-SUFFIX,58mingri.cn,REJECT
+DOMAIN-SUFFIX,58mingtian.cn,REJECT
+DOMAIN-SUFFIX,sc.58mingtian.cn,REJECT
+DOMAIN-SUFFIX,t1.58cdn.com.cn,REJECT
+DOMAIN-SUFFIX,t2.58cdn.com.cn,REJECT
+DOMAIN-SUFFIX,t3.58cdn.com.cn,REJECT
+DOMAIN-SUFFIX,adshow.58.com,REJECT
+DOMAIN-SUFFIX,brandshow.58.com,REJECT
+DOMAIN-SUFFIX,jing.58.com,REJECT
+DOMAIN-SUFFIX,jumpluna.58.com,REJECT
+DOMAIN-SUFFIX,news.58.com,REJECT
+DOMAIN-SUFFIX,track.58.com,REJECT
+DOMAIN-SUFFIX,tracklog.58.com,REJECT
+DOMAIN-SUFFIX,zzpush.58.com,REJECT
+DOMAIN-SUFFIX,jump.luna.58.com,REJECT
+# —— 当当｜原作者 奶思/fmz200（2026-12-16 扩容）
+DOMAIN-SUFFIX,a.dangdang.com,REJECT
+DOMAIN-SUFFIX,schprompt.dangdang.com,REJECT
+DOMAIN-SUFFIX,t.dangdang.com,REJECT
+# —— 懂车帝｜原作者 奶思/fmz200（2026-12-16 扩容）
+DOMAIN-KEYWORD,p3-pack.byteimg.com,REJECT
+DOMAIN-KEYWORD,p6-pack.byteimg.com,REJECT
+# —— 豆瓣｜原作者 奶思/fmz200（2026-12-16 扩容）
+DOMAIN-SUFFIX,erebor.douban.com,REJECT
+DOMAIN-SUFFIX,ad.doubanio.com,REJECT
+# —— 斗鱼｜原作者 奶思/fmz200（2026-12-16 扩容）
+DOMAIN-SUFFIX,wan.douyu.com,REJECT
+DOMAIN-SUFFIX,g.wan.douyu.com,REJECT
+DOMAIN-SUFFIX,dotcounter.douyutv.com,REJECT
+# —— 番茄小说｜原作者 奶思/fmz200（2026-12-16 扩容）
+DOMAIN,i-lq.snssdk.com,REJECT
+DOMAIN,is-lq.snssdk.com,REJECT
+DOMAIN,ug-sinfonlinea.bytedance.com,REJECT
+DOMAIN,dig.bdurl.net,REJECT
+DOMAIN,activity-ag.awemeughun.com,REJECT
+DOMAIN,mcs.snssdk.com,REJECT
+DOMAIN,tnc3-alisc1.snssdk.com,REJECT
+DOMAIN,security-lq.snssdk.com,REJECT
+DOMAIN,tnc3-aliec2.snssdk.com,REJECT
+DOMAIN,v6-novelapp.ixigua.com,REJECT
+DOMAIN,msync-im1-vip6-std.easemob.com,REJECT
+DOMAIN,apd-pcdnwxlogin.teg.tencent-cloud.net,REJECT
+DOMAIN,api.iegadp.qq.com,REJECT
+DOMAIN-SUFFIX,novelapp.ixigua.com,REJECT
+DOMAIN-SUFFIX,default.ixigua.com,REJECT
+DOMAIN-SUFFIX,byteorge.com,REJECT
+IP-CIDR,49.71.37.101/32,REJECT,no-resolve
+IP-CIDR,117.71.105.23/32,REJECT,no-resolve
+IP-CIDR,218.94.207.205/32,REJECT,no-resolve
+IP-CIDR,117.92.229.188/32,REJECT,no-resolve
+IP-CIDR,101.36.166.16/32,REJECT,no-resolve
+IP-CIDR,180.96.2.114/32,REJECT,no-resolve
+# —— 虎扑｜原作者 奶思/fmz200（2026-12-16 扩容）
+DOMAIN-SUFFIX,adx.hupu.com,REJECT
+DOMAIN-SUFFIX,adx-api.hupu.com,REJECT
+DOMAIN-SUFFIX,goblin.hupu.com,REJECT
+DOMAIN-SUFFIX,orz.hupu.com,REJECT
+DOMAIN-SUFFIX,cc.dace.hupu.com,REJECT
+# —— 虎牙直播｜原作者 奶思/fmz200（2026-12-16 扩容）
+DOMAIN,pp-cdnfile2pcdn.msstatic.com,REJECT
+DOMAIN,livewebbs2pcdn.msstatic.com,REJECT
+DOMAIN,huyafile.msstatic.com,REJECT
+DOMAIN,livewebbs2.msstatic.com,REJECT
+DOMAIN,business.msstatic.com,REJECT
+DOMAIN-SUFFIX,v1d.szbdyd.com,REJECT
+DOMAIN-SUFFIX,3dm.huya.com,REJECT
+# —— Keep｜原作者 奶思/fmz200（2026-12-16 扩容）
+DOMAIN,httpdns.n.netease.com,REJECT
+DOMAIN,httpdns.calorietech.com,REJECT
+DOMAIN,hc-ssp.sm.cn,REJECT
+DOMAIN,apm.gotokeep.com,REJECT
+DOMAIN,kad.gotokeep.com,REJECT
+# —— 酷狗音乐｜原作者 奶思/fmz200（2026-12-16 扩容）
+DOMAIN,adserviceretry.kugou.com,REJECT
+DOMAIN,ads.service.kugou.com,REJECT
+DOMAIN,adsfile.bssdlbig.kugou.com,REJECT
+DOMAIN,g.koowo.com,REJECT
+DOMAIN,kgmobilestat.kugou.com,REJECT
+DOMAIN,kgmobilestatbak.kugou.com,REJECT
+DOMAIN,mobilelog.kugou.com,REJECT
+DOMAIN,pgdt.gtimg.com,REJECT
+DOMAIN,adsmind.gdtimg.com,REJECT
+DOMAIN-KEYWORD,searchrecommend.kugou.com,REJECT
+DOMAIN-KEYWORD,nbcollectretry.kugou.com,REJECT
+DOMAIN-KEYWORD,rtmretry.kugou.com,REJECT
+DOMAIN-KEYWORD,rt-m.kugou.com,REJECT
+DOMAIN-KEYWORD,nbcollect.kugou.com,REJECT
+DOMAIN-KEYWORD,c1img.ali.kugou.com,REJECT
+DOMAIN-KEYWORD,kgstaticdlbssdlbig.tx.kugou.com,REJECT
+DOMAIN-KEYWORD,adsfilebssdlbig.ali.kugou.com,REJECT
+DOMAIN-KEYWORD,splashimgbssdl.yun.kugou.com,REJECT
+DOMAIN-KEYWORD,adservice.kugou.com,REJECT
+DOMAIN-KEYWORD,kgipadstat.kugou.com,REJECT
+DOMAIN-KEYWORD,kgipadstatbak.kugou.com,REJECT
+DOMAIN-KEYWORD,logwebs.kugou.com,REJECT
+DOMAIN-KEYWORD,tracker.kugou.com,REJECT
+DOMAIN-KEYWORD,trackercdnbj.kugou.com,REJECT
+DOMAIN-SUFFIX,oth.eve.mdt.qq.com,REJECT
+DOMAIN-SUFFIX,channel.fanxing.kugou.com,REJECT
+DOMAIN-SUFFIX,d.kugou.com,REJECT
+DOMAIN-SUFFIX,downmobile.kugou.com,REJECT
+DOMAIN-SUFFIX,gad.kugou.com,REJECT
+DOMAIN-SUFFIX,game.kugou.com,REJECT
+DOMAIN-SUFFIX,gamebox.kugou.com,REJECT
+DOMAIN-SUFFIX,gcapi.sy.kugou.com,REJECT
+DOMAIN-SUFFIX,gg.kugou.com,REJECT
+DOMAIN-SUFFIX,install.kugou.com,REJECT
+DOMAIN-SUFFIX,install2.kugou.com,REJECT
+DOMAIN-SUFFIX,minidcsc.kugou.com,REJECT
+DOMAIN-SUFFIX,mo.kugou.com,REJECT
+DOMAIN-SUFFIX,msg.mobile.kugou.com,REJECT
+DOMAIN-SUFFIX,mvads.kugou.com,REJECT
+DOMAIN-SUFFIX,p.kugou.com,REJECT
+DOMAIN-SUFFIX,push.mobile.kugou.com,REJECT
+DOMAIN-SUFFIX,rtmonitor.kugou.com,REJECT
+DOMAIN-SUFFIX,sdn.kugou.com,REJECT
+DOMAIN-SUFFIX,song.fanxing.kugou.com,REJECT
+DOMAIN-SUFFIX,update.mobile.kugou.com,REJECT
+DOMAIN-SUFFIX,youxi.kugou.com,REJECT
+DOMAIN-SUFFIX,adserviceretry.kugou.com,REJECT
+DOMAIN-SUFFIX,ads.service.kugou.com,REJECT
+DOMAIN-SUFFIX,adsfile.bssdlbig.kugou.com,REJECT
+DOMAIN-SUFFIX,log.stat.kugou.com,REJECT
+DOMAIN-SUFFIX,log.web.kugou.com,REJECT
+DOMAIN-SUFFIX,kgmobilestat.kugou.com,REJECT
+DOMAIN-SUFFIX,kgmobilestatbak.kugou.com,REJECT
+DOMAIN-SUFFIX,mobilelog.kugou.com,REJECT
+DOMAIN-SUFFIX,ad.kugou.com,REJECT
+# —— 酷我音乐｜原作者 奶思/fmz200（2026-12-16 扩容）
+DOMAIN,mobilead.kuwo.cn,REJECT
+DOMAIN,rich.kuwo.cn,REJECT
+DOMAIN-KEYWORD,rich.kuwo.cn,REJECT
+DOMAIN-KEYWORD,mobilead.kuwo.cn,REJECT
+DOMAIN-SUFFIX,c.kuwo.cn,REJECT
+DOMAIN-SUFFIX,deliver.kuwo.cn,REJECT
+DOMAIN-SUFFIX,game.kuwo.cn,REJECT
+DOMAIN-SUFFIX,kuwoyy.com,REJECT
+DOMAIN-SUFFIX,kwmsg.kuwo.cn,REJECT
+DOMAIN-SUFFIX,msclick2.kuwo.cn,REJECT
+DOMAIN-SUFFIX,msphoneclick.kuwo.cn,REJECT
+DOMAIN-SUFFIX,updatepage.kuwo.cn,REJECT
+DOMAIN-SUFFIX,wa.kuwo.cn,REJECT
+DOMAIN-SUFFIX,webstat.kuwo.cn,REJECT
+DOMAIN-SUFFIX,mobilead.kuwo.cn,REJECT
+DOMAIN-SUFFIX,rich.kuwo.cn,REJECT
+DOMAIN-SUFFIX,ad.kuwo.cn,REJECT
+# —— 美图秀秀｜原作者 奶思/fmz200（2026-12-16 扩容）
+DOMAIN-SUFFIX,corp.meitu.com,REJECT
+DOMAIN-SUFFIX,gg.meitu.com,REJECT
+DOMAIN-SUFFIX,message.meitu.com,REJECT
+DOMAIN-SUFFIX,tuiguang.meitu.com,REJECT
+DOMAIN-SUFFIX,xiuxiu.android.dl.meitu.com,REJECT
+DOMAIN-SUFFIX,adui.tg.meitu.com,REJECT
+DOMAIN-SUFFIX,rabbit.tg.meitu.com,REJECT
+DOMAIN-SUFFIX,meitubeauty.meitudata.com,REJECT
+DOMAIN-SUFFIX,xiuxiu.mobile.meitudata.com,REJECT
+DOMAIN-SUFFIX,dc.meitustat.com,REJECT
+DOMAIN-SUFFIX,mdc.meitustat.com,REJECT
+DOMAIN-SUFFIX,rabbit.meitustat.com,REJECT
+# —— 咪咕视频｜原作者 奶思/fmz200（2026-12-16 扩容）
+DOMAIN-SUFFIX,ad.cmvideo.cn,REJECT
+DOMAIN,ggc.cmvideo.cn,REJECT
+DOMAIN,ggv.cmvideo.cn,REJECT
+DOMAIN,ggx.cmvideo.cn,REJECT
+DOMAIN,ggx03.miguvideo.com,REJECT
+DOMAIN,ggic03.miguvideo.com,REJECT
+DOMAIN,ggmk.miguvideo.com,REJECT
+DOMAIN,ggadoffline.miguvideo.com,REJECT
+# —— 皮皮虾｜原作者 奶思/fmz200（2026-12-16 扩容）
+DOMAIN-KEYWORD,log-api.pangolin-sdk-toutiao-b.com,REJECT
+DOMAIN-KEYWORD,log-api.pangolin-sdk-toutiao.com,REJECT
+DOMAIN-KEYWORD,api-access.pangolin-sdk-toutiao.com,REJECT
+# —— 汽车之家｜原作者 奶思/fmz200（2026-12-16 扩容）
+DOMAIN-KEYWORD,adm3.autoimg.cn,REJECT
+DOMAIN-KEYWORD,collectionpv.che168.com,REJECT
+DOMAIN-KEYWORD,adproxy.autohome.com,REJECT
+DOMAIN-KEYWORD,applogapi.autohome.com,REJECT
+DOMAIN,adproxy.autohome.com.cn,REJECT
+DOMAIN,rd.autohome.com.cn,REJECT
+DOMAIN,al.autohome.com.cn,REJECT
+DOMAIN,applogapi.autohome.com.cn,REJECT
+DOMAIN,adm0.autoimg.cn,REJECT
+DOMAIN,adm1.autoimg.cn,REJECT
+DOMAIN,adm2.autoimg.cn,REJECT
+DOMAIN,adm3.autoimg.cn,REJECT
+DOMAIN-SUFFIX,adm0.autoimg.cn,REJECT
+DOMAIN-SUFFIX,adm1.autoimg.cn,REJECT
+DOMAIN-SUFFIX,adm2.autoimg.cn,REJECT
+DOMAIN-SUFFIX,adm3.autoimg.cn,REJECT
+DOMAIN-SUFFIX,33.autohome.com.cn,REJECT
+DOMAIN-SUFFIX,adproxy.autohome.com.cn,REJECT
+DOMAIN-SUFFIX,al.autohome.com.cn,REJECT
+DOMAIN-SUFFIX,applogapi.autohome.com.cn,REJECT
+DOMAIN-SUFFIX,c.autohome.com.cn,REJECT
+DOMAIN-SUFFIX,cmx.autohome.com.cn,REJECT
+DOMAIN-SUFFIX,dspmnt.autohome.com.cn,REJECT
+DOMAIN-SUFFIX,pcd.autohome.com.cn,REJECT
+DOMAIN-SUFFIX,pcmx.autohome.com.cn,REJECT
+DOMAIN-SUFFIX,pvx.autohome.com.cn,REJECT
+DOMAIN-SUFFIX,rd.autohome.com.cn,REJECT
+DOMAIN-SUFFIX,rdx.autohome.com.cn,REJECT
+DOMAIN-SUFFIX,pv.alert.autohome.com.cn,REJECT
+DOMAIN-SUFFIX,activity.app.autohome.com.cn,REJECT
+DOMAIN-SUFFIX,public.app.autohome.com.cn,REJECT
+DOMAIN-SUFFIX,push.app.autohome.com.cn,REJECT
+DOMAIN-SUFFIX,h.pcd.autohome.com.cn,REJECT
+# —— 七猫小说｜原作者 奶思/fmz200（2026-12-16 扩容）
+DOMAIN,cdn-new-ad.wtzw.com,REJECT
+DOMAIN,a-remad.qm989.com,REJECT
+DOMAIN,mobads.baidu.com,REJECT
+DOMAIN-SUFFIX,gdt.qq.com,REJECT
+DOMAIN,qzs.gdtimg.com,REJECT
+DOMAIN,mobads-pre-config.cdn.bcebos.com,REJECT
+DOMAIN,pgdt.ugdtimg.com,REJECT
+# —— 蜻蜓FM｜原作者 奶思/fmz200（2026-12-16 扩容）
+DOMAIN,ad.qingting.fm,REJECT
+DOMAIN,adlaunch.qingting.fm,REJECT
+DOMAIN,ad-cdn.qingting.fm,REJECT
+# —— 什么值得买｜原作者 奶思/fmz200（2026-12-16 扩容）
+DOMAIN,aaid.uyunad.com,REJECT
+DOMAIN,acs4baichuan.m.taobao.com,REJECT
+DOMAIN,adashxgc.ut.taobao.com,REJECT
+DOMAIN,analytics-api.smzdm.com,REJECT
+DOMAIN,baichuan-sdk.alicdn.com,REJECT
+DOMAIN,dgstatic.jd.com,REJECT
+DOMAIN,msg.umengcloud.com,REJECT
+DOMAIN,sec.umeng.com,REJECT
+DOMAIN,ulogs.umeng.com,REJECT
+DOMAIN,ynuf.aliapp.org,REJECT
+DOMAIN-SUFFIX,res-ga.smzdm.com,REJECT
+# —— Soul｜原作者 奶思/fmz200（2026-12-16 扩容）
+DOMAIN,soul-ad.soulapp.cn,REJECT
+DOMAIN,ad-r.soulapp.cn,REJECT
+DOMAIN,ad-reward.soulapp.cn,REJECT
+DOMAIN-SUFFIX,cdn.soulapp.cn,REJECT
+IP-CIDR,47.56.131.76/32,REJECT,no-resolve
+IP-CIDR,47.97.215.55/32,REJECT,no-resolve
+IP-CIDR,47.99.42.29/32,REJECT,no-resolve
+IP-CIDR,120.27.235.201/32,REJECT,no-resolve
+IP-CIDR,121.196.197.147/32,REJECT,no-resolve
+# —— 苏宁易购｜原作者 奶思/fmz200（2026-12-16 扩容）
+DOMAIN-SUFFIX,show.suning.beer,REJECT
+DOMAIN-SUFFIX,apm.suning.cn,REJECT
+DOMAIN-SUFFIX,mads.suning.com,REJECT
+DOMAIN-SUFFIX,ssac.suning.com,REJECT
+DOMAIN-SUFFIX,tad.suning.com,REJECT
+# —— 唯品会｜原作者 奶思/fmz200（2026-12-16 扩容）
+DOMAIN-SUFFIX,n-st.vip.com,REJECT
+DOMAIN-SUFFIX,api.union.vip.com,REJECT
+DOMAIN-SUFFIX,ms.vipstatic.com,REJECT
+# —— 喜马拉雅｜原作者 奶思/fmz200（2026-12-16 扩容）
+DOMAIN,adsehera.ximalaya.com,REJECT
+DOMAIN,adse.wsa.ximalaya.com,REJECT
+DOMAIN,adbehavior.ximalaya.com,REJECT
+DOMAIN,adbehavior.wsa.ximalaya.com,REJECT
+DOMAIN-SUFFIX,ad.ximalaya.com,REJECT
+DOMAIN-SUFFIX,adse.ximalaya.com,REJECT
+DOMAIN-SUFFIX,adse-v2.ximalaya.com,REJECT
+DOMAIN-SUFFIX,open.ximalaya.com,REJECT
+DOMAIN-SUFFIX,upos-app.ximalaya.com,REJECT
+# —— 雪球｜原作者 奶思/fmz200（2026-12-16 扩容）
+DOMAIN-SUFFIX,ad.xueqiu.com,REJECT
+# —— 作业帮｜原作者 奶思/fmz200（2026-12-16 扩容）
+DOMAIN-SUFFIX,bu01.zybang.com,REJECT
+DOMAIN-SUFFIX,bu02.zybang.com,REJECT
 [URL Rewrite]
 # —— 广告联盟去广告（穿山甲/快手联盟接口＋腾讯广告，规则型无脚本）｜原作者 奶思/fmz200（腾讯广告清单取其 QX 版活跃条目转写；其 Surge/小火箭版只有 MITM 名单无规则）
 ^https:\/\/(api-access\.pangolin-sdk-toutiao\.com|is\.snssdk\.com)\/api\/ad\/union\/sdk\/get_ads - reject-dict
@@ -805,6 +1073,94 @@ DOMAIN-SUFFIX,criteo.com,REJECT
 ^https?:\/\/api\.xiaoyi\.com\/v5\/app\/(mobile\/ads|config\?userid=) - reject-dict
 ^https?:\/\/static-tw\.baozimh\.com\/bzmhapp-data\/pics\/install_app_bar_baozimhappx\.jpg$ - reject-img
 
+# —— 58同城｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/app\.58\.com\/api\/home\/(advertising|appadv)\/ - reject
+^https?:\/\/app\.58\.com\/api\/log\/ - reject
+# —— AcFun｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/aes\.acfun\.cn\/s\?adzones - reject
+^https?:\/\/api-new\.app\.acfun\.cn\/rest\/app\/flash\/screen\/ - reject
+# —— 贝壳找房｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/apps\.api\.ke\.com\/config\/config\/(bootpage|getactivityconfig) - reject
+# —— 得物｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/app\.dewu\.com\/api\/v1\/app\/advertisement - reject
+# —— 豆瓣｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/img\d\.doubanio\.com\/view\/dale-online\/dale_ad\/ - reject
+^https?:\/\/frodo\.douban\.com\/api\/v2\/movie\/banner - reject
+^https?:\/\/erebor\.douban\.com\/count\/\?ad= - reject
+# —— 斗鱼｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/daoyu\.sdo\.com\/api\/userCommon\/getAppStartAd - reject
+^https?:\/\/staticlive\.douyucdn\.cn\/upload\/signs\/ - reject
+^https?:\/\/staticlive\.douyucdn\.cn\/.+\/getStartSend - reject
+^https?:\/\/capi\.douyucdn\.cn\/lapi\/sign\/app(api)?\/getinfo\?client_sys=ios - reject
+^https?:\/\/douyucdn\.cn\/.+\/appapi\/getinfo - reject
+# —— 番茄小说｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/.+\.pangolin-sdk-toutiao\.com\/api\/ad\/union\/sdk\/(get_ads|stats|settings)\/ - reject
+^https?:\/\/.+\.pglstatp-toutiao\.com\/.+\/toutiao\.mp4 - reject
+^https?:\/\/.+\.(pglstatp-toutiao|pstatp)\.com\/(obj|img)\/(ad-app-package|ad)\/.+ - reject
+^https?:\/\/.+\.(pglstatp-toutiao|pstatp)\.com\/(obj|img)\/web\.business\.image\/.+ - reject
+^https?:\/\/.+\.(pglstatp-toutiao|pstatp)\.com\/obj\/ad-pattern\/renderer - reject
+^https?:\/\/gurd\.snssdk\.com\/src\/server\/v3\/package - reject
+^https?:\/\/.+\.byteimg.com/tos-cn-i-1yzifmftcy\/(.+)-jpeg\.jpeg - reject
+^https?:\/\/.+\.pstatp\.com\/obj\/mosaic-legacy\/.+\?from\=ad - reject
+^https?:\/\/.+\.pstatp\.com\/bytecom\/resource\/track_log\/src\/.+ - reject
+^https?:\/\/.+\.snssdk\.com\/video\/play\/1\/toutiao\/.+\/mp4 - reject
+^https?:\/\/.+\.snssdk.com\/api\/ad\/.+ - reject
+^https?:\/\/.+\.byteimg\.com\/ad-app-package - reject
+^https?:\/\/.+\.byteimg\.com\/web\.business\.image - reject
+# —— 虎扑｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/games\.mobileapi\.hupu\.com\/.+?\/(interfaceAdMonitor|interfaceAd)\/ - reject
+^https?:\/\/games\.mobileapi\.hupu\.com\/.+?\/status\/init - reject
+^https?:\/\/games\.mobileapi\.hupu\.com\/\d\/(?:\d\.){2}\d\/status\/init - reject
+^https?:\/\/goblin\.hupu\.com\/.+\/interfaceAd\/getOther - reject
+# —— 虎牙直播｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/cdn\.wup\.huya\.com\/launch\/queryHttpDns$ - reject
+^https?:\/\/business\.msstatic\.com\/advertiser\/material - reject
+# —— Keep｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/api\.gotokeep\.com\/guide-webapp\/v\d\/popup\/getPopUp - reject
+^https?:\/\/api\.gotokeep\.com\/kprime\/v\d\/popups\/primeGuide - reject
+^https?:\/\/kad\.gotokeep\.com\/op-engine-webapp\/v\d\/ad - reject
+^https?:\/\/api.gotokeep.com/cauchy/growth/init - reject
+^https?:\/\/api\.gotokeep\.com\/search\/v\d\/default\/keyword\/list - reject
+^https?:\/\/api\.gotokeep\.com\/search\/v\d\/hotword\/list - reject
+^https?:\/\/api\.gotokeep\.com\/search\/v\d\/hotCourse\/list - reject
+^https?:\/\/api\.gotokeep\.com\/op-engine-webapp\/v\d\/ad - reject
+^https?:\/\/api\.gotokeep\.com\/ads\/v\d\/ads\/preload - reject
+^https?:\/\/api\.gotokeep\.com\/training\/box\/config - reject
+^https?:\/\/api\.gotokeep\.com\/anno\/v\d\/upgrade\/check - reject
+# —— 猫耳FM｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/app\.missevan\.com\/site\/launch\? - reject
+# —— 美图秀秀｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/mea\.meitudata\.com\/kaiping - reject
+# —— 七猫小说｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/open\.e\.kuaishou\.cn\/rest\/e\/v3\/open\/univ - reject
+^https?:\/\/api-access\.pangolin-sdk-toutiao-b\.com\/api\/ad\/union\/sdk\/get_ads - reject
+^https?:\/\/api-access\.(pangolin-sdk-toutiao|pangolin-sdk-toutiao1)\.com\/api\/ad - reject
+^https?:\/\/dsp\-x\.jd\.com\/adx\/sdk - reject
+^https?:\/\/api\-cfg\.wtzw\.com\/v1\/(adv|reward|operation) - reject
+^https?:\/\/p1\-lm\.adukwai\.com\/bs2\/adUnionVideo - reject
+^https?:\/\/lf\-cdn\-tos\.bytescm\.com\/obj\/static\/ad - reject
+# —— 去哪儿旅行｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/client\.qunar\.com\/pitcher-proxy\?qrt=p_splashAd - reject
+# —— Soul｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/api-global\.soulapp\.me\/app\/open\/get - reject
+# —— 苏宁易购｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/mpcs\.suning\.com\/mpcs\/dm\/getDmInfo - reject
+# —— 淘票票｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.mtopadvertiseapi\.(queryadvertise|queryloadingbanner)\/ - reject
+# —— 同程旅行｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/wx\.17u\.cn\/xcxhomeapi\/((aggregator\/index)|(home\/(screen|banner|converge)))$ - reject
+# —— 有道词典｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/oimage([a-z])([0-9])\.ydstatic\.com\/.+adpublish - reject
+# —— 唯品会｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/b\.appsimg\.com\/upload\/momin - reject
+^https?:\/\/mapi\.appvipshop\.com\/vips-mobile\/rest\/iosAdInfo\/report - reject
+# —— WPS｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/ios\.wps\.cn\/ad-statistics-service - reject
+# —— 央视频｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/cdn\.cmgadx\.com\/sdk\/pool\/\w+\.json - reject
+# —— 最右｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/api\.izuiyou\.com\/ad\/ - reject
+^https?:\/\/adapi\.izuiyou\.com\/ - reject
 [Body Rewrite]
 # —— 知乎搜索推荐词清理｜原作者 奶思/fmz200
 http-response ^https:\/\/api\.zhihu\.com\/search\/recommend_query\/v2\? "recommend_queries":\{.+\} "recommend_queries":{}
@@ -828,6 +1184,16 @@ http-response-jq ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.circle
 # —— 微信公众号｜原作者 奶思/fmz200
 http-response ^https?:\/\/mp\.weixin\.qq\.com\/mp\/getappmsgad advertisement fmz200
 
+# —— 喜马拉雅｜原作者 奶思/fmz200（2026-12-16 扩容）
+http-response-jq ^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/discovery-feed\/v\d\/mix\/ '.heData |= map(select(.item.list[].bizType != "SceneListenCard"))'
+http-response-jq ^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/discovery-category\/customCategories\/ '.categoryList |= map(.itemList |= map(select(.title | test("直播|123狂欢节|SVIP"; "i") | not))) | .customCategoryList |= map(select(.title | test("直播|123狂欢节|SVIP"; "i") | not))'
+http-response-jq ^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/football-portal\/diff2\/batch\? 'delpaths([["json","ad"]])'
+http-response-jq ^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/football-portal\/diff2\/batch\? 'delpaths([["json","toc"]])'
+http-response-jq ^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/nexus-web\/v\d\/tabs\/customTabs\? '.data.feedTabs |= map(select(.name != "大赛"))'
+http-response-jq ^https:\/\/mobwsa\.ximalaya\.com\/mobile-playpage\/playpage\/tabs\/v2\/ 'delpaths([["data","playpage","resourceMap","defaultResource"]])'
+http-response-jq ^https:\/\/mobwsa\.ximalaya\.com\/mobile-playpage\/playpage\/tabs\/v2\/ 'delpaths([["data","playpage","resourceMap","playPageTip"]])'
+http-response-jq ^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/mobile-user\/v\d\/homePage\/ 'delpaths([["data","freeListenV2"]])'
+http-response-jq ^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/mobile-user\/v\d\/homePage\/ '.data.serviceModule.entrances |= map(select(.name == "全部服务"))'
 [Map Local]
 # —— Bilibili 开屏/活动接口本地响应｜原作者 kokoryh（Sparkle）
 ^https:\/\/app\.bilibili\.com\/x\/v2\/splash\/list\? header="content-type: application/json" data-type=text data="{\"code\":0,\"message\":\"OK\",\"ttl\":1,\"data\":{\"max_time\":0,\"min_interval\":31536000,\"pull_interval\":31536000,\"keep_ids\":[],\"show\":[],\"list\":[{}],\"splash_request_id\":\"\"}}"
@@ -1142,6 +1508,123 @@ https?:\/\/(ipv4|interface\d?)\.music\.163.com\/e?api\/ad data-type=text data="{
 # —— 山姆｜原作者 杏九 xingjiu29（Surge 版由 YM 按 Loon 原版转写，参数取作者默认值）
 ^https?:\/\/api-sams\.walmartmobile\.cn\/api\/v\d+\/sams\/goods-sr-portal\/cartRecommend data-type=text data="{}" header="Content-Type:application/json"
 
+# —— 58同城｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/.+?\.58cdn\.com\.cn\/brandads\/ data-type=text data=" "
+^https?:\/\/app\.58\.com\/api\/home\/invite\/popupAdv data-type=text data=" "
+# —— 得物｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/cdn\.poizon\.com\/node-common\/.*.jpg data-type=text data=" "
+# —— 豆瓣｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/api\.douban\.com\/v\d\/app_ads\/ data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/api\.douban\.com\/b.*\/common_ads\?.* data-type=text data="{}" header="Content-Type:application/json"
+# —— 斗鱼｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/rtbapi\.douyucdn\.cn\/japi\/sign\/app\/getinfo data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/staticlive\.douyucdn\.cn\/.+?\/getStartSend data-type=tiny-gif
+^https?:\/\/capi\.douyucdn\.cn\/api\/ios_app\/check_update data-type=tiny-gif
+^https?:\/\/capi\.douyucdn\.cn\/api\/v1\/getStartSend?client_sys=ios data-type=tiny-gif
+^https?:\/\/douyucdn\.cn\/.+?\/appapi\/getinfo data-type=tiny-gif
+# —— 虎扑｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/games\.mobileapi\.hupu\.com\/.+?\/(search|interfaceAdMonitor|status|hupuBbsPm)/(hotkey|init|hupuBbsPm)\. data-type=tiny-gif
+^https?:\/\/du\.hupucdn\.com\/\w+h\d{4} data-type=tiny-gif
+^https?:\/\/i\d\.hoopchina\.com\.cn/blogfile\//d+\//d+\/BbsImg\.(?<=(big.(png|jpg)))$ data-type=tiny-gif
+^https?:\/\/i1\.hoopchina\.com\.cn\/blogfile\/.+_\d{3}x\d{4} data-type=tiny-gif
+# —— 虎牙直播｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/cdnfile1\.msstatic\.com\/cdnfile\/appad\/ data-type=tiny-gif
+^https?://live-ads\.huya\.com/live/getAllEntrance.*$ data-type=text data="{}" header="Content-Type:application/json"
+# —— Keep｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/static1\.keepcdn\.com\/ark_optimus\/202\d\/*\/*\/.*.(png|jpg) data-type=text data=" "
+# —— 快看漫画｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/api\.kkmh\.com\/v\d\/ad\/show data-type=text data=" "
+^https?:\/\/api\.kkmh\.com\/v\d\/advertisement\/ data-type=text data=" "
+# —— 酷我音乐｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/audiobookpay\.kuwo\.cn\/a\.p\?op=get_advertright_endtime data-type=text data="{}" header="Content-Type:application/json"
+# —— 猫眼｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https:\/\/p0\.pipi\.cn\/adAdmin\/\w+\.jpg\?imageMogr2\/quality\/ data-type=text data="{}" header="Content-Type:application/json"
+^https:\/\/p0\.pipi\.cn\/adAdmin\/\w+\.(jpg|png)\?imageMogr2\/thumbnail\/(860x0|!165x165|!1049x1169) data-type=text data="{}" header="Content-Type:application/json"
+# —— 美图秀秀｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/adui\.tg\.meitu\.com data-type=text data="{}" header="Content-Type:application/json"
+# —— 咪咕视频｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/ggc\.miguvideo\.com\/v1\/iflyad\/deliverysystem\/direct\/ data-type=tiny-gif
+^https?:\/\/public-deliver9\.miguvideo\.com\/deliver\/site\/batchMatch\/mergeSpot\/miguvideo\/ data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/recommend-dy\.miguvideo\.com\/recommend-dynamic\/dataSource\/v1\/recommend\/merge data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/app-sc\.miguvideo\.com\/app-management\/v1\/staticcache\/settings\/miguvideo\/SHARE_PIC data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/common-sc\.miguvideo\.com\/videoActivity\/activityList\/ data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/ggx.+\.miguvideo\.com\/request\/sdk.+[^?]*$ data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/ggic\d+.miguvideo\.com\/ad\/ data-type=text data="{}" header="Content-Type:application/json"
+# —— 汽车之家｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/adproxy\.autohome\.com\.cn\/AdvertiseService\/ data-type=tiny-gif
+^https?:\/\/app2\.autoimg\.cn\/apppdfs\/ data-type=tiny-gif
+# —— 全民K歌｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/y\.gtimg\.cn\/music\/common\/\/upload\/kg_ad\/.+?\d{3,4}x\d{4} data-type=text data=" "
+# —— 去哪儿旅行｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/qde\.qunar\.com\/preload data-type=text data=" "
+^https?:\/\/homefront\.qunar\.com\/front\/splash\/ad data-type=text data="{}" header="Content-Type:application/json"
+# —— 什么值得买｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/haojia\.m\.smzdm\.com\/detail_modul\/other_modul\? data-type=text data="{}" header="Content-Type:application/json"
+# —— Soul｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/ssp\.soulapp\.cn\/api\/q data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/ssp\.soulapp\.cn\/api\/ad\/config data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/chat-live\.soulapp\.cn\/live\/planet\/recListV2 data-type=text data=" "
+^https?:\/\/api-chat\.soulapp\.cn\/chat\/entrance\/first data-type=text data="{}" header="Content-Type:application/json"
+# —— 苏宁易购｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/image\.suning\.cn\/uimg\/ma\/ad\/ data-type=text data=" "
+^https?:\/\/luckman\.suning\.com\/luck-web\/policy\/v\d\/msf\/index\.do data-type=text data=" "
+# —— 同程旅行｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/wx\.17u\.cn\/crapi\/query\/getAdImgUrlByCode data-type=text data="{}" header="Content-Type:application/json"
+^https:\/\/tcmobileapi\.17usoft\.com\/appindexnew\/index\/openscreen data-type=text data="{}" header="Content-Type:application/json"
+^https:\/\/tcmobileapi\.17usoft\.com\/appindexnew\/index\/getindexlayoutcelllist data-type=text data="{}" header="Content-Type:application/json"
+^https:\/\/tcmobileapi\.17usoft\.com\/appindexnew\/index\/gethotrecommend data-type=text data="{}" header="Content-Type:application/json"
+^https:\/\/mobileapi\.ly\.com\/wlfrontend\/app\/scenicMain data-type=text data="{}" header="Content-Type:application/json"
+^https:\/\/wx\.17u\.cn\/crapi\/query\/ad data-type=text data="{}" header="Content-Type:application/json"
+^https:\/\/mobilehotelapi\.elong\.com\/appHotel\/adx\/advert\/getAdvert data-type=text data="{}" header="Content-Type:application/json"
+# —— 有道词典｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/dict\.youdao\.com\/course\/tab\/translateTab data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/api-overmind\.youdao\.com\/openapi\/get\/luna\/dict\/dict-mobile\/prod\/dictCommonConfig data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/cdke\.youdao\.com\/course3\/recommend\/dict\/startup data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/dict\.youdao\.com\/commonsearch data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/dict\.youdao\.com\/vip\/activity\/couponinfo data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/dict\.youdao\.com\/dictusertask\/system data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/dictvip-business\.youdao\.com\/home\/ad data-type=text data="{}" header="Content-Type:application/json"
+^https?:\/\/oimage\w\d\.ydstatic\.com\/image\?.+?=adpublish data-type=tiny-gif
+^https?:\/\/dsp-impr2\.youdao\.com\/adload data-type=text data=" "
+^https?:\/\/impservice\.dictapp\.youdao\.com\/imp\/request data-type=tiny-gif
+^https?:\/\/oral\.youdao\.com\/oral\/adInfo data-type=tiny-gif
+# —— 唯品会｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/mapi\.appvipshop\.com\/vips-mobile\/rest\/activity\/advertisement\/get data-type=text data=" "
+^https?:\/\/mapi\.appvipshop\.com\/vips-mobile\/rest\/layout\/productList\/eventData\/v data-type=text data=" "
+^https?:\/\/mapi\.appvipshop\.com\/vips-mobile\/rest\/activity\/coupon\/float_entrance\/get\?api_key data-type=text data=" "
+# —— 喜马拉雅｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https:\/\/(search|searchwsa)\.ximalaya\.com\/hub\/(guideWord|hotWord)V\d\/ data-type=text data="{}" header="Content-Type:application/json"
+^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/discovery-feed\/v\d\/scene\/listen\/refresh\? data-type=text data="{}" header="Content-Type:application/json"
+^https:\/\/(m|mwsa)\.ximalaya\.com\/x-web-activity\/signIn\/getHomePageSignInInfo\/ data-type=text data="{}" header="Content-Type:application/json"
+^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/subscribe\/v\d\/subscribe\/tagAlbumList$ data-type=text data="{}" header="Content-Type:application/json"
+^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/track-feed\/v\d\/chase\/recommend\/ data-type=text data="{}" header="Content-Type:application/json"
+^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/social-web\/follow-stream\/category\/\d+$ data-type=text data="{}" header="Content-Type:application/json"
+^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/mobile-playpage\/playpage\/recommendContentV\d\/ data-type=text data="{}" header="Content-Type:application/json"
+^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/mobile-playpage\/playpage\/recommend\/resource\/allocation\/ data-type=text data="{}" header="Content-Type:application/json"
+^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/firework-portal\/v\d+\/sync\? data-type=text data="{}" header="Content-Type:application/json"
+^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/business-sale-promotion-guide-mobile-web\/popup\/ data-type=text data="{}" header="Content-Type:application/json"
+^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/app-skin-service\/skin\/setting\/info\/ data-type=text data="{}" header="Content-Type:application/json"
+^https:\/\/(live|livewsa)\.ximalaya\.com\/lamia\/v1\/subscribe\/status$ data-type=text data="{}" header="Content-Type:application/json"
+^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/subscribe\/v\d\/subscribe\/recommend\? data-type=text data="{}" header="Content-Type:application/json"
+^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/mobile-user\/v\d\/purchased\/recommend\/ data-type=text data="{}" header="Content-Type:application/json"
+^https:\/\/(m|mwsa)\.ximalaya\.com\/community\/square\/v\d\/stream\? data-type=text data="{"data":{"cards":[{"content":{},"type":"RECOMMENDS"}]},"ret":0}" header="Content-Type:application/json"
+# —— 雪球｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https:\/\/api\.xueqiu\.com\/snowpard\/launch_strategy\/query\.json\?channel=1&height=932 data-type=text data="{}" header="Content-Type:application/json"
+^https:\/\/open\.xueqiu\.com\/mpaas\/config\/content\?.+home_visitor_relation_config data-type=text data="{}" header="Content-Type:application/json"
+^https:\/\/api\.xueqiu\.com\/snowpard\/launch_strategy\/query\.json\?channel=1&location=0&model=6&page=4 data-type=text data="{}" header="Content-Type:application/json"
+^https:\/\/api\.xueqiu\.com\/snowpard\/launch_strategy\/query\.json\?channel=1&location=0&model=1&page=(4|6) data-type=text data="{}" header="Content-Type:application/json"
+^https:\/\/api\.xueqiu\.com\/ucprofile\/api\/user\/batchGetUserBasicInfo\.json data-type=text data="{}" header="Content-Type:application/json"
+^https:\/\/api\.xueqiu\.com\/lightsnow\/launch\/plan\/bee\/query\.json\?channel=1&ip_label=&label_json=.+new_customer=1 data-type=text data="{}" header="Content-Type:application/json"
+^https:\/\/api\.xueqiu\.com\/lightsnow\/optional\/banner\/query\.json data-type=text data="{}" header="Content-Type:application/json"
+^https:\/\/open\.xueqiu\.com\/mpaas\/config\/content\?.+cube_detail_bottom_operation_trade_button data-type=text data="{}" header="Content-Type:application/json"
+^https:\/\/api\.xueqiu\.com\/recommend-proxy\/card\/zj_card\.json\?feed_id=207 data-type=text data="{}" header="Content-Type:application/json"
+^https:\/\/api\.xueqiu\.com\/recommend-proxy\/card\/portfolio_tab_symbol\.json data-type=text data="{}" header="Content-Type:application/json"
+^https:\/\/stock\.xueqiu\.com\/v5\/stock\/group\/recommend\/default\/list\.json data-type=text data="{}" header="Content-Type:application/json"
+^https:\/\/api\.xueqiu\.com\/livestream\/structure\/live\/hotCard\.json data-type=text data="{}" header="Content-Type:application/json"
+# —— 央视频｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/cdn\.cmgadx\.com\/sdk\/pool\/m8uTS50pt3DC0Xd6\.json data-type=text data=" "
+# —— 作业帮｜原作者 奶思/fmz200（2026-12-16 扩容）
+^https?:\/\/(syh|www)\.zybang\.com\/adx\/ data-type=text data=" "
 [Script]
 # —— Bilibili 去广告（开屏/推荐/动态/播放页/直播）｜原作者 kokoryh（Sparkle）
 bilibili.json = type=http-response,pattern=^https:\/\/app\.bilibili\.com\/x\/(?:resource\/show\/tab\/v2|v2\/(?:splash\/(?:show|event\/list2)|feed\/index(?:\/story)?))\?,argument="{\"showCreatorHub\":0,\"optimizeCdn\":\"#\",\"cdnHost\":\"\",\"logLevel\":\"4\"}",requires-body=1,max-size=-1,script-path=https://raw.githubusercontent.com/kokoryh/Sparkle/master/dist/bilibili.json.js,script-update-interval=86400
@@ -1412,6 +1895,52 @@ ym-fawvw = type=http-response,pattern=^https?:\/\/oneapp-api\.faw-vw\.com\/(bene
 ym-baozimh = type=http-response,pattern=^https?:\/\/([a-zA-Z0-9-]+\.)*(baozimhcn|dzmanga)\.com\/.*,requires-body=1,max-size=1048576,timeout=15,script-path=https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/scripts/ym-clean.js,argument=baozimh
 ym-discord-translate = type=http-response,pattern=^https:\/\/(discord|discordapp)\.com\/api\/v\d+\/channels\/\d+\/messages,requires-body=1,max-size=1048576,timeout=15,script-path=https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/scripts/ym-discord-translate.js,argument=50|zh-CN
 
+# —— IT之家｜原作者 奶思/fmz200（2026-12-16 扩容）
+ithome = type=http-response, pattern=^https?:\/\/napi\.ithome\.com\/api\/(news\/index|topmenu\/getfeeds), script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/ithome/ithome.js, requires-body=true, timeout=60
+# —— Keep｜原作者 奶思/fmz200（2026-12-16 扩容）
+keep = type=http-response, pattern=^https?:\/\/api\.gotokeep\.com\/athena\/v\d\/people\/my$, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/keep.js, requires-body=true, timeout=60
+keep-2 = type=http-response, pattern=^https?:\/\/api\.gotokeep\.com\/config\/v\d\/basic, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/keep.js, requires-body=true, timeout=60
+keep-3 = type=http-response, pattern=^https?:\/\/api\.gotokeep\.com\/homepage\/v\d\/tab, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/keep.js, requires-body=true, timeout=60
+keep-4 = type=http-response, pattern=^https?:\/\/api\.gotokeep\.com\/nuocha\/course\/v\d/\w+\/preview, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/keep.js, requires-body=true, timeout=60
+keep-5 = type=http-response, pattern=^https?:\/\/api\.gotokeep\.com\/sportpage\/sport\/v\d\/mysport, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/keep.js, requires-body=true, timeout=60
+# —— 酷安｜原作者 奶思/fmz200（2026-12-16 扩容）
+酷安 = type=http-response, pattern=^https?:\/\/api\.coolapk\.com\/v6\/feed\/(detail|replyList)\?, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/coolapk.js, requires-body=true, timeout=60
+酷安-2 = type=http-response, pattern=^https?:\/\/api\.coolapk\.com\/v6\/main\/(dataList|indexV8|init), script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/coolapk.js, requires-body=true, timeout=60
+酷安-3 = type=http-response, pattern=^https?:\/\/api\.coolapk\.com\/v6\/page\/dataList\?, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/coolapk.js, requires-body=true, timeout=60
+酷安URL重定向 = type=http-request, pattern=^https:\/\/www\.coolapk\.com\/link.*, script-path=https://raw.githubusercontent.com/VenenoSix24/Ivy-Script/refs/heads/main/Loon/script/Coolapk_Redirect.js, timeout=10
+# —— 酷我音乐｜原作者 奶思/fmz200（2026-12-16 扩容）
+# —— 咪咕视频｜原作者 奶思/fmz200（2026-12-16 扩容）
+咪咕视频个人中心去广告 = type=http-response, pattern=^https?:\/\/display-sc\.miguvideo\.com\/display\/v3\/static\/PERSONAL_CENTER$, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/refs/heads/main/Scripts/miguvideo/miguvideo_ads.js, requires-body=true, timeout=60
+# —— 什么值得买｜原作者 奶思/fmz200（2026-12-16 扩容）
+什么值得买去广告 = type=http-response, pattern=^https?:\/\/haojia\.m\.smzdm\.com\/detail_modul\/user_related_modul\?, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/smzdm/smzdm_ads.js, requires-body=true, timeout=60
+什么值得买去广告-2 = type=http-response, pattern=^https?:\/\/haojia-api\.smzdm\.com\/ranking_list\/articles\?, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/smzdm/smzdm_ads.js, requires-body=true, timeout=60
+什么值得买去广告-3 = type=http-response, pattern=^https?:\/\/s-api\.smzdm\.com\/sou\/filter\/tags\/hot_tags\?, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/smzdm/smzdm_ads.js, requires-body=true, timeout=60
+什么值得买去广告-4 = type=http-response, pattern=^https?:\/\/s-api\.smzdm\.com\/sou\/list_v10\?, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/smzdm/smzdm_ads.js, requires-body=true, timeout=60
+什么值得买去广告-5 = type=http-response, pattern=^https?:\/\/user-api\.smzdm\.com\/vip\/creator_user_center, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/smzdm/smzdm_ads.js, requires-body=true, timeout=60
+什么值得买去广告-6 = type=http-response, pattern=^https?:\/\/user-api\.smzdm\.com\/vip$, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/smzdm/Smzdm.js, requires-body=true, timeout=60
+Smzdm = type=http-response, pattern=^https?:\/\/app-api\.smzdm\.com\/util\/loading, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/smzdm/Smzdm.js, requires-body=true, timeout=60
+Smzdm-2 = type=http-response, pattern=^https?:\/\/app-api\.smzdm\.com\/util\/update, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/smzdm/Smzdm.js, requires-body=true, timeout=60
+Smzdm-3 = type=http-response, pattern=^https?:\/\/user-api\.smzdm\.com\/vip\/bottom_card_list, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/smzdm/Smzdm.js, requires-body=true, timeout=60
+Smzdm-4 = type=http-response, pattern=^https?:\/\/haojia-api\.smzdm\.com\/home\/list, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/smzdm/Smzdm.js, requires-body=true, timeout=60
+Smzdm-5 = type=http-response, pattern=^https?:\/\/homepage-api\.smzdm\.com\/v3\/home, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/smzdm/Smzdm.js, requires-body=true, timeout=60
+Smzdm-6 = type=http-response, pattern=^https?:\/\/article-api\.smzdm\.com\/publish\/get_bubble, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/smzdm/Smzdm.js, requires-body=true, timeout=60
+Smzdm-7 = type=http-response, pattern=^https?:\/\/qianbao\.smzdm\.com\/v\d\/app\/home, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/smzdm/Smzdm.js, requires-body=true, timeout=60
+# —— Soul｜原作者 奶思/fmz200（2026-12-16 扩容）
+req_replace_body = type=http-request, pattern=^https:\/\/data-collector\.soulapp\.cn\/api\/data\/report\/v\d, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/template/req_replace_body.js, requires-body=true, timeout=60
+soul_ads = type=http-response, pattern=^https?:\/\/api-account\.soulapp\.cn\/teenager\/config, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/soul/soul_ads.js, requires-body=true, timeout=60
+soul_ads-2 = type=http-response, pattern=^https?:\/\/api-a\.soulapp\.cn\/v2\/post\/gift\/list, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/soul/soul_ads.js, requires-body=true, timeout=60
+soul_ads-3 = type=http-response, pattern=^https?:\/\/api-a\.soulapp\.cn\/official\/scene\/module, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/soul/soul_ads.js, requires-body=true, timeout=60
+soul_ads-4 = type=http-response, pattern=^https?:\/\/api-user\.soulapp\.cn\/furion\/position\/content, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/soul/soul_ads.js, requires-body=true, timeout=60
+soul_ads-5 = type=http-response, pattern=^https?:\/\/api-user\.soulapp\.cn\/v\d\/planet\/config, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/soul/soul_ads.js, requires-body=true, timeout=60
+soul_ads-6 = type=http-response, pattern=^https?:\/\/api-chat\.soulapp\.cn\/chat\/limitInfo, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/soul/soul_ads.js, requires-body=true, timeout=60
+soul_ads-7 = type=http-response, pattern=^https?:\/\/post\.soulapp\.cn\/hot\/soul\/rank, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/soul/soul_ads.js, requires-body=true, timeout=60
+soul_ads-8 = type=http-response, pattern=^https?:\/\/post\.soulapp\.cn\/v\d\/post\/homepage\/guide\/card, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/soul/soul_ads.js, requires-body=true, timeout=60
+soul_ads-9 = type=http-response, pattern=^https?:\/\/post\.soulapp\.cn\/v\d\/post\/recSquare\/subTabs, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/soul/soul_ads.js, requires-body=true, timeout=60
+soul_ads-10 = type=http-response, pattern=^https?:\/\/chat-live\.soulapp\.cn\/chatroom\/chatClassifyRoomList, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/soul/soul_ads.js, requires-body=true, timeout=60
+soul_ads-11 = type=http-response, pattern=^https?:\/\/gateway-mobile-gray\.soulapp\.cn\/mobile\/app\/version\/queryIos, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/soul/soul_ads.js, requires-body=true, timeout=60
+soul_ads-12 = type=http-response, pattern=^https?:\/\/47\.110\.187\.87\/winterfell\/v2\/getIpByDomain, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/soul/soul_ads.js, requires-body=true, timeout=60
+# —— 有道词典｜原作者 奶思/fmz200（2026-12-16 扩容）
+网易有道词典 = type=http-response, pattern=^https?:\/\/dict\.youdao\.com\/(homepage\/promotion|course\/tab\/home|homepage\/tile), script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/youdao/dict-youdao-ad.js, requires-body=true, timeout=60
 [Header Rewrite]
 # —— 淘宝｜原作者 杏九 xingjiu29
 http-request ^https?:\/\/(?:(?:guide-acs|trade-acs)\.m\.taobao\.com|waimai-guide\.ele\.me)\/gw\/ header-replace Accept-Encoding gzip
@@ -1461,4 +1990,4 @@ http-request ^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.(?:taobao\.(?!idle)|(?:t
 *.jddebug.com = 0.0.0.0
 
 [MITM]
-hostname = %APPEND% app.bilibili.com, grpc.biliapi.net, api.bilibili.com, api.live.bilibili.com, line3-h5-mobile-api.biligame.com, tiebac.baidu.com, c.tieba.baidu.com, api.zhihu.com, www.zhihu.com, appcloud2.zhihu.com, m-cloud.zhihu.com, zhuanlan.zhihu.com, link.zhihu.com, page-info.zhihu.com, zhstatic.zhihu.com, qidian.qpic.cn, mage.if.qidian.com, magev6.if.qidian.com, news.ssp.qq.com, r.inews.qq.com, youtubei.googleapis.com, *.googlevideo.com, api-access.pangolin-sdk-toutiao.com, is.snssdk.com, open.e.kuaishou.com, btrace.qq.com, api2.helper.qq.com, *.beacon.qq.com, mi.gdt.qq.com, lives.l.qq.com, imgcache.qq.com, mtteve.beacon.qq.com, vv.video.qq.com, qt.qq.com, 3gimg.qq.com, y.gtimg.cn, splashqqlive.gtimg.com, qzonestyle.gtimg.cn, discuz.gtimg.cn, bla.gtimg.com, mmgr.gtimg.com, bk.bingo.qq.com, az4-api.ksapisrv.com, az4-api-idc.ksapisrv.com, az2-api.ksapisrv.com, az2-api-idc.ksapisrv.com, apissl.gifshow.com, apissl.ksapisrv.com, az2-api-js.gifshow.com, az2-live.ksapisrv.com, acs.m.taobao.com, guide-acs.m.taobao.com, trade-acs.m.taobao.com, waimai-guide.ele.me, poplayer.template.alibaba.com, img.meituan.net, s3plus.meituan.net, flowplus.meituan.net, ai.amap.com, m5.amap.com, m5-zb.amap.com, amap-aos-info-nogw.amap.com, www.baidu.com, fcvbjbcebos.baidu.com, cover.baidu.com, baichuan.baidu.com, api*.tuisong.baidu.com, afd.baidu.com, mobads.baidu.com, issuecdn.baidupcs.com, update.pan.baidu.com, sa*.tuisong.baidu.com, m.baidu.com, sofire.baidu.com, dss0.bdstatic.com, tb1.bdstatic.com, tb2.bdstatic.com, ss0.bdstatic.com, gss0.bdstatic.com, newclient.map.baidu.com, us.l.qq.com, music.y.qq.com, -i.vip.iqiyi.com, *.iqiyi.com, acs.youku.com, push.m.youku.com, un-acs.youku.com, *.mgtv.com, edith.xiaohongshu.com, www.xiaohongshu.com, ci.xiaohongshu.com, rec.xiaohongshu.com, so.xiaohongshu.com, edith.rnote.com, www.rnote.com, ci.rnote.com, so.rnote.com, rec.rnote.com, acs.m.goofish.com, g-acs.m.goofish.com, ad.12306.cn, cn-acs.m.cainiao.com, amdc.m.taobao.com, ccsp-egmas.sf-express.com, ucmp.sf-express.com, res.xiaojukeji.com, common.diditaxi.com.cn, hd.xiaojukeji.com, freight.xiaojukeji.com, daijia.kuaidadi.com, ct.xiaojukeji.com, conf.diditaxi.com.cn, mp.weixin.qq.com, api.weibo.cn, mapi.weibo.com, weibointl.api.weibo.cn, dp.im.weibo.cn, m.weibo.cn, *.uve.weibo.com, tqt.weibo.cn, new.vip.weibo.cn, ai.s.weibo.com, sdkmonitor.biz.weibo.com, api.m.jd.com, beta-api.m.jd.com, api-ai.jd.com, color.jddj.com, pro.m.jd.com, h5static.m.jd.com, storage.jd.com, storage.360buyimg.com, mars.jd.com, sh.jd.com, ccc-x.jd.com, uranus.jd.com, saturn.jd.com, perf.m.jd.com, perf-lite.m.jd.com, ex.m.jd.com, cactus.jd.com, h5speed.m.jd.com, cltm.jd.com, anti-sdk-report.m.jd.com, dsap.jd.com, mllog.jd.com, policy.jd.com, sgm-w.jd.com, talos-transfer.jd.com, api.pinduoduo.com, api.yangkeduo.com, mobile.yangkeduo.com, m.pinduoduo.net, ipv4.music.163.com, interface.music.163.com, interface3.music.163.com, interface9.music.163.com, i.video.qq.com, iacc.qq.com, config.ab.qq.com, rdelivery.qq.com, mtop.ele.me, shopping.ele.me, alsc-buy2.ele.me, trade.ele.me, rsc-api.ele.me, alsc-config.ele.me, ele-jarvis.oss-cn-shanghai.aliyuncs.com, cube.elemecdn.com, fuss10.elemecdn.com, nr-op.elemecdn.com, elemecdn.com, app-monitor.ele.me, *.app-monitor.ele.me, mapi.dianping.com, api-sams.walmartmobile.cn, i.weread.qq.com, *.gds.alibabadns.com, acs-m.freshippo.com, wmapi.meituan.com, als.baidu.com, m.ctrip.com, sgi.teld.cn, sgi.teld.cc, capi.lkcoffee.com, ecapi.lkcoffee.com, starplucker.cyapi.cn, wrapper.cyapi.cn, oneapp-api.faw-vw.com, api.pinterest.com, api.xiaoyi.com, static-tw.baozimh.com, *.baozimhcn.com, *.dzmanga.com, discord.com, discordapp.com, engsapi.dwgfastview.com
+hostname = %APPEND% app.bilibili.com, grpc.biliapi.net, api.bilibili.com, api.live.bilibili.com, line3-h5-mobile-api.biligame.com, tiebac.baidu.com, c.tieba.baidu.com, api.zhihu.com, www.zhihu.com, appcloud2.zhihu.com, m-cloud.zhihu.com, zhuanlan.zhihu.com, link.zhihu.com, page-info.zhihu.com, zhstatic.zhihu.com, qidian.qpic.cn, mage.if.qidian.com, magev6.if.qidian.com, news.ssp.qq.com, r.inews.qq.com, youtubei.googleapis.com, *.googlevideo.com, api-access.pangolin-sdk-toutiao.com, is.snssdk.com, open.e.kuaishou.com, btrace.qq.com, api2.helper.qq.com, *.beacon.qq.com, mi.gdt.qq.com, lives.l.qq.com, imgcache.qq.com, mtteve.beacon.qq.com, vv.video.qq.com, qt.qq.com, 3gimg.qq.com, y.gtimg.cn, splashqqlive.gtimg.com, qzonestyle.gtimg.cn, discuz.gtimg.cn, bla.gtimg.com, mmgr.gtimg.com, bk.bingo.qq.com, az4-api.ksapisrv.com, az4-api-idc.ksapisrv.com, az2-api.ksapisrv.com, az2-api-idc.ksapisrv.com, apissl.gifshow.com, apissl.ksapisrv.com, az2-api-js.gifshow.com, az2-live.ksapisrv.com, acs.m.taobao.com, guide-acs.m.taobao.com, trade-acs.m.taobao.com, waimai-guide.ele.me, poplayer.template.alibaba.com, img.meituan.net, s3plus.meituan.net, flowplus.meituan.net, ai.amap.com, m5.amap.com, m5-zb.amap.com, amap-aos-info-nogw.amap.com, www.baidu.com, fcvbjbcebos.baidu.com, cover.baidu.com, baichuan.baidu.com, api*.tuisong.baidu.com, afd.baidu.com, mobads.baidu.com, issuecdn.baidupcs.com, update.pan.baidu.com, sa*.tuisong.baidu.com, m.baidu.com, sofire.baidu.com, dss0.bdstatic.com, tb1.bdstatic.com, tb2.bdstatic.com, ss0.bdstatic.com, gss0.bdstatic.com, newclient.map.baidu.com, us.l.qq.com, music.y.qq.com, -i.vip.iqiyi.com, *.iqiyi.com, acs.youku.com, push.m.youku.com, un-acs.youku.com, *.mgtv.com, edith.xiaohongshu.com, www.xiaohongshu.com, ci.xiaohongshu.com, rec.xiaohongshu.com, so.xiaohongshu.com, edith.rnote.com, www.rnote.com, ci.rnote.com, so.rnote.com, rec.rnote.com, acs.m.goofish.com, g-acs.m.goofish.com, ad.12306.cn, cn-acs.m.cainiao.com, amdc.m.taobao.com, ccsp-egmas.sf-express.com, ucmp.sf-express.com, res.xiaojukeji.com, common.diditaxi.com.cn, hd.xiaojukeji.com, freight.xiaojukeji.com, daijia.kuaidadi.com, ct.xiaojukeji.com, conf.diditaxi.com.cn, mp.weixin.qq.com, api.weibo.cn, mapi.weibo.com, weibointl.api.weibo.cn, dp.im.weibo.cn, m.weibo.cn, *.uve.weibo.com, tqt.weibo.cn, new.vip.weibo.cn, ai.s.weibo.com, sdkmonitor.biz.weibo.com, api.m.jd.com, beta-api.m.jd.com, api-ai.jd.com, color.jddj.com, pro.m.jd.com, h5static.m.jd.com, storage.jd.com, storage.360buyimg.com, mars.jd.com, sh.jd.com, ccc-x.jd.com, uranus.jd.com, saturn.jd.com, perf.m.jd.com, perf-lite.m.jd.com, ex.m.jd.com, cactus.jd.com, h5speed.m.jd.com, cltm.jd.com, anti-sdk-report.m.jd.com, dsap.jd.com, mllog.jd.com, policy.jd.com, sgm-w.jd.com, talos-transfer.jd.com, api.pinduoduo.com, api.yangkeduo.com, mobile.yangkeduo.com, m.pinduoduo.net, ipv4.music.163.com, interface.music.163.com, interface3.music.163.com, interface9.music.163.com, i.video.qq.com, iacc.qq.com, config.ab.qq.com, rdelivery.qq.com, mtop.ele.me, shopping.ele.me, alsc-buy2.ele.me, trade.ele.me, rsc-api.ele.me, alsc-config.ele.me, ele-jarvis.oss-cn-shanghai.aliyuncs.com, cube.elemecdn.com, fuss10.elemecdn.com, nr-op.elemecdn.com, elemecdn.com, app-monitor.ele.me, *.app-monitor.ele.me, mapi.dianping.com, api-sams.walmartmobile.cn, i.weread.qq.com, *.gds.alibabadns.com, acs-m.freshippo.com, wmapi.meituan.com, als.baidu.com, m.ctrip.com, sgi.teld.cn, sgi.teld.cc, capi.lkcoffee.com, ecapi.lkcoffee.com, starplucker.cyapi.cn, wrapper.cyapi.cn, oneapp-api.faw-vw.com, api.pinterest.com, api.xiaoyi.com, static-tw.baozimh.com, *.baozimhcn.com, *.dzmanga.com, discord.com, discordapp.com, engsapi.dwgfastview.com, api.douban.com, games.mobileapi.hupu.com, du.hupucdn.com, i*.hoopchina.com.cn, goblin.hupu.com, adproxy.autohome.com.cn, app2.autoimg.cn, *.58cdn.com.cn, app.58.com, apps.api.ke.com, qde.qunar.com, homefront.qunar.com, client.qunar.com, *.ly.com, *.17usoft.com, *.17u.cn, mobilehotelapi.elong.com, quic-tcmapi.elong.com, p0.pipi.cn, ggc.miguvideo.com, public-deliver9.miguvideo.com, display*-sc.miguvideo.com, recommend-dy.miguvideo.com, app-sc.miguvideo.com, common-sc.miguvideo.com, ggx*.miguvideo.com, ggic*.miguvideo.com, gslbali.ximalaya.com, search.ximalaya.com, searchwsa.ximalaya.com, mobile.ximalaya.com, mobilehera.ximalaya.com, mobwsa.ximalaya.com, m.ximalaya.com, mwsa.ximalaya.com, app.missevan.com, *.pangolin-sdk-toutiao.com, *.pangolin-sdk-toutiao.*, *.pstatp.com, *.pstatp.com.*, *.pglstatp-toutiao.com.*, *.pglstatp-toutiao.com, gurd.snssdk.com, gurd.snssdk.com.*, i-lq.snssdk.com, i-lq.snssdk.com.*, *default.ixigua.com, open.e.kuaishou.cn, api-access.pangolin-sdk-toutiao-b.com, api-access.pangolin-sdk-toutiao1.com, dsp-x.jd.com, api-cfg.wtzw.com, p1-lm.adukwai.com, lf-cdn-tos.bytescm.com, api.kkmh.com, api.izuiyou.com, adapi.izuiyou.com, 47.110.187.87, ssp.soulapp.cn, chat-live.soulapp.cn, api-chat.soulapp.cn, api-account.soulapp.cn, api-global.soulapp.me, api-a.soulapp.cn, api-pay.soulapp.cn, gateway-mobile-gray.soulapp.cn, post.soulapp.cn, api-user.soulapp.cn, daoyu.sdo.com, rtbapi.douyucdn.cn, staticlive.douyucdn.cn, capi.douyucdn.cn, douyucdn.cn, cdn.wup.huya.com, business.msstatic.com, cdnfile1.msstatic.com, live-ads.huya.com, mea.meitudata.com, adui.tg.meitu.com, ios.wps.cn, mobile-pic.cache.iciba.com, dict.youdao.com, api-overmind.youdao.com, cdke.youdao.com, dictvip-business.youdao.com, dsp-impr2.youdao.com, impservice.dictapp.youdao.com, oral.youdao.com, oimage*.ydstatic.com, syh.zybang.com, www.zybang.com, cdn.cmgadx.com, app.dewu.com, cdn.poizon.com, b.appsimg.com, mapi.appvipshop.com, mpcs.suning.com, image.suning.com, luckman.suning.com, api.gotokeep.com, kad.gotokeep.com, static1.keepcdn.com, napi.ithome.com, homepage-api.smzdm.com, haojia-api.smzdm.com, app-api.smzdm.com, user-api.smzdm.com, article-api.smzdm.com, qianbao.smzdm.com, s-api.smzdm.com, haojia.m.smzdm.com, api.coolapk.com, www.coolapk.com, api.xueqiu.com, open.xueqiu.com, stock.xueqiu.com, 39.103.79.14, 39.106.97.84, 47.95.49.75, 101.201.62.20, 101.201.62.26, 101.201.175.228, 124.250.48.3, 182.92.145.50, 182.92.251.113, audiobookpay.kuwo.cn, mgxhtj.kuwo.cn, nmobi.kuwo.cn, searchrecterm.kuwo.cn, musicpay.kuwo.cn, aes.acfun.cn, api-new.app.acfun.cn

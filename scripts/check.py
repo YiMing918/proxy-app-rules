@@ -15,7 +15,7 @@
    远区 tolerance / 故障转移与 iOS 顺位 interval / Bettbox GUI 开关声明 /
    Surfboard 专用版形态 / upstreams.json watch 登记与防误跟随，逐项数清，
    手工改漏一个家族当场判失败；
-6. 净化模块对账（2026-12-15 扩容 53 App）：五平台 App 清单齐全、desc 计数一致、
+6. 净化模块对账（2026-12-16 扩容 92 App）：五平台 App 清单齐全、desc 计数一致、
    pattern 条目数同量级、hostname 数对齐、合规剔除（网易云伪 VIP 脚本/小红书
    去水印触发行）不回潮、占位符不残留、Surge 脚本名不重名。
 
@@ -545,8 +545,9 @@ MODULE_FILES = {
     "loon": "modules/loon/YM-AdClean.plugin",
     "quantumultx": "modules/quantumultx/YM-AdClean.conf",
     "stash": "modules/stash/YM-AdClean.stoverride",
+    "clash": "modules/clash/YM-AdClean.sgmodule",
 }
-# 53 App + 广告联盟（2026-12-15 扩容）：每平台文件头 desc 与段落标注都必须齐全
+# 92 App + 广告联盟（2026-12-15 扩容）：每平台文件头 desc 与段落标注都必须齐全
 MODULE_APPS = ["广告联盟", "Bilibili", "贴吧", "知乎", "起点", "腾讯新闻", "YouTube",
                "游戏时光", "快手", "淘宝", "天猫", "美团", "美团外卖", "淘宝闪购",
                "京东", "京东外卖", "拼多多", "闲鱼", "大众点评", "山姆", "盒马",
@@ -554,14 +555,15 @@ MODULE_APPS = ["广告联盟", "Bilibili", "贴吧", "知乎", "起点", "腾讯
                "顺丰", "微博", "小红书", "微信公众号", "微信读书", "腾讯视频",
                "爱奇艺", "优酷", "芒果TV", "湖南卫视", "QQ音乐", "网易云",
                "携程", "红果短剧", "特来电", "瑞幸咖啡", "彩云天气", "一汽大众",
-               "Pinterest", "小蚁摄像机", "包子漫画", "Talkatone", "浩辰CAD看图王", "Discord"]
+               "Pinterest", "小蚁摄像机", "包子漫画", "Talkatone", "浩辰CAD看图王", "Discord",
+               "豆瓣", "虎扑", "懂车帝", "汽车之家", "58同城", "贝壳找房", "去哪儿旅行", "同程旅行", "猫眼", "淘票票", "咪咕视频", "喜马拉雅", "蜻蜓FM", "猫耳FM", "番茄小说", "七猫小说", "快看漫画", "皮皮虾", "最右", "Soul", "斗鱼", "虎牙直播", "全民K歌", "美图秀秀", "WPS", "有道词典", "作业帮", "央视频", "得物", "唯品会", "苏宁易购", "当当", "Keep", "IT之家", "什么值得买", "酷安", "雪球", "酷狗音乐", "酷我音乐", "AcFun"]
 
 
 def check_modules_parity():
     for _p in ['modules/surge/YM-AdClean.sgmodule','modules/shadowrocket/YM-AdClean.sgmodule','modules/stash/YM-AdClean.stoverride','modules/quantumultx/YM-AdClean.conf']:
         _t=open(_p,encoding='utf-8').read()
         assert 'request if' not in _t and 'reject_dict(' not in _t, _p+' 误植Loon新语法'
-    """净化模块五平台对账（2026-12-15 扩容）：App 数/条目对齐，手工改漏一平台当场失败。"""
+    """净化模块六平台对账（2026-12-16 扩容）：App 数/条目对齐，手工改漏一平台当场失败。"""
     bad = []
     texts = {}
     for plat, path in MODULE_FILES.items():
@@ -570,8 +572,8 @@ def check_modules_parity():
             bad.append(f"{path} 缺失")
             continue
         texts[plat] = text
-        if "53 个 App" not in text:
-            bad.append(f"{path} desc 未标 53 个 App（扩容计数对不上）")
+        if "92 个 App" not in text:
+            bad.append(f"{path} desc 未标 92 个 App（扩容计数对不上）")
         for app in MODULE_APPS:
             if app not in text:
                 bad.append(f"{path} 缺 App 条目 {app}")
@@ -593,11 +595,11 @@ def check_modules_parity():
     counts = {}
     for plat, text in texts.items():
         counts[plat] = len(re.findall(
-            r"(?:^\s*-?\s*\^https?|pattern=\^https?|~=\s*/\^https?|"
+            r"(?:^\s*-?\s*(?:\(\?i\))?\^https?|pattern=(?:\(\?i\))?\^https?|~=\s*/\^https?|"
             r"match:\s*\^https?|^http-(?:request|response)\s+\^https?)",
             text, re.M))
     if counts and max(counts.values()) - min(counts.values()) > 80:
-        bad.append(f"模块 pattern 条目数五平台差太多：{counts}")
+        bad.append(f"模块 pattern 条目数六平台差太多：{counts}")
     # hostname 数对齐（QX 含规则域名登记，允许多；其余四平台必须相等）
     hosts = {}
     for plat, text in texts.items():
@@ -606,9 +608,9 @@ def check_modules_parity():
             hosts[plat] = len([h for h in m.group(1).split(",") if h.strip()])
     if "stash" in texts:
         hosts["stash"] = len(re.findall(r"^\s+- '[^']+'$", texts["stash"], re.M))
-    core = [hosts.get(p) for p in ("surge", "shadowrocket", "loon", "stash")]
+    core = [hosts.get(p) for p in ("surge", "shadowrocket", "loon", "stash", "clash")]
     if len(set(core)) != 1:
-        bad.append(f"模块 hostname 数四平台不一致：{hosts}")
+        bad.append(f"模块 hostname 数五平台不一致：{hosts}")
     if hosts.get("quantumultx", 0) < (core[0] or 0):
         bad.append(f"QX hostname 数少于其余平台：{hosts}")
     # Surge/小火箭脚本名不重名（重名会互相覆盖）
@@ -620,7 +622,7 @@ def check_modules_parity():
     if bad:
         FAILURES.append("净化模块对账失败：\n  - " + "\n  - ".join(bad[:40]))
     else:
-        print(f"净化模块对账 OK：53 App 五平台齐全，pattern 条目 {counts}，"
+        print(f"净化模块对账 OK：92 App 六平台齐全，pattern 条目 {counts}，"
               f"hostname {hosts}，合规剔除未回潮")
 
 
