@@ -202,7 +202,13 @@ def check_pin_only_diff(files):
     for path in files:
         if path.startswith(("scripts/", ".github/")) or path in (
                 "update-summary.json", "module-summary.json",
-                "purge-summary.json", "check.log"):
+                "purge-summary.json", "gen.log", "check.log"):
+            continue
+        if path.endswith((".zip", ".png", ".jpg", ".jpeg", ".gif", ".ico")):
+            # 二进制生成件（Karing 备份包 zip 每轮重打包字节必变）：
+            # 内容由 gen 脚本从已对账的源配置生成，文本逐字比对不适用，
+            # 且 git_show 文本解码会直接崩（2026-12-16 issue #19）
+            print(f"二进制生成件自动发布（豁免钉版外零改动）：{path}")
             continue
         if path.startswith("modules/") and os.path.exists(
                 os.path.join(ROOT, "module-summary.json")):
