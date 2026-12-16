@@ -3080,9 +3080,6 @@ http:
       require-body: true
       timeout: 5
       argument: '隐藏顶栏推荐=0&锁定推荐频道=0&屏蔽投票微博=1&热搜改单列=0&精简评论区=1&我的页宫格=8&精简我的页=1&精简消息页=1&去除AI智搜=1&轻享消息动态=1'
-    - match: ^https?:\/\/(?:weibointl\.api\.weibo\.c(?:n|om)\/portal\.php\?(?:.*&)?a=(?!(?:get_coopen_ads|get_searching_info|hot_search_users|treehole|get_feedback|show|user_footprint_new|forbid_footprint)(?:&|$))\w+|new\.vip\.weibo\.cn\/(?:aj\/(?:appicon|iconstyle)\/\w+|littleskin\/preview)|dp\.im\.weibo\.cn\/entrance(?:\?|$))
-      name: ym_weibo_weibopure_intlandvip
-      type: response
       require-body: true
       timeout: 5
       argument: '隐藏顶栏推荐=0&锁定推荐频道=0&屏蔽投票微博=1&热搜改单列=0&精简评论区=1&我的页宫格=8&精简我的页=1&精简消息页=1&去除AI智搜=1&轻享消息动态=1'
@@ -3690,9 +3687,7 @@ script-providers:
     url: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js
     interval: 86400
 # [module-sync] 已自动剔除一条失效/违规上游脚本引用（详见 issue 留痕）
-  ym_weibo_weibopure_intlandvip:
-    url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Weibo/WeiboPure.v28.js
-    interval: 86400
+# [module-sync] 已自动剔除一条失效/违规上游脚本引用（详见 issue 留痕）
   ym_weibo_weibopure_splash:
     url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Weibo/WeiboPure.v28.js
     interval: 86400
