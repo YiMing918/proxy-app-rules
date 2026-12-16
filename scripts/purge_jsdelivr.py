@@ -73,21 +73,29 @@ def is_user_file(path):
 def fallback_files():
     """最近一次改动用户面文件的提交所改的文件（清单为空时自愈用）。"""
     try:
-        sha = subprocess.run(
-            ["git", "log", "-1", "--format=%H", "--"] + USER_PATHS,
+        # 最近 5 次用户面提交的文件并集：只回退最近一次时，更早一轮
+        # 没清干净的文件（如限流期间的模块六平台）永远等不到再 purge，
+        # 只能等 12 小时 TTL（2026-12-16 限流实证）
+        shas = subprocess.run(
+            ["git", "log", "-5", "--format=%H", "--"] + USER_PATHS,
             capture_output=True, text=True, timeout=60,
-        ).stdout.strip()
-        if not sha:
+        ).stdout.split()
+        if not shas:
             return []
-        out = subprocess.run(
-            ["git", "-c", "core.quotepath=false", "diff-tree",
-             "--no-commit-id", "--name-only", "-r", sha],
-            capture_output=True, text=True, timeout=60,
-        ).stdout
-        files = [p.strip() for p in out.splitlines() if is_user_file(p.strip())]
+        files = []
+        for sha in shas:
+            out = subprocess.run(
+                ["git", "-c", "core.quotepath=false", "diff-tree",
+                 "--no-commit-id", "--name-only", "-r", sha],
+                capture_output=True, text=True, timeout=60,
+            ).stdout
+            for p in out.splitlines():
+                p = p.strip()
+                if is_user_file(p) and p not in files:
+                    files.append(p)
         if files:
-            print(f"清单无用户面文件，回退 purge 最近一次用户面提交 "
-                  f"{sha[:12]} 的 {len(files)} 个文件（自愈上轮可能没清干净的 CDN）")
+            print(f"清单无用户面文件，回退 purge 最近 {len(shas)} 次用户面提交"
+                  f"的 {len(files)} 个文件（自愈此前没清干净的 CDN）")
         return files
     except Exception as e:  # noqa: BLE001 - 回退失败不该卡死发布
         print(f"回退查找最近用户面提交失败（跳过）：{e}")
