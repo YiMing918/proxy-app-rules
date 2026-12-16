@@ -1198,7 +1198,7 @@ rules:
       match: "squareup.com"
       policy: "💰 支付平台"
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@19f2fec5a461/egern/adrules.yaml"
+      match: "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@19f2fec5a461/egern/adrules.yaml"
       policy: "🛑 广告拦截"
       update_interval: 86400
   - domain_suffix:
@@ -1688,19 +1688,19 @@ rules:
       match: "todesk.com"
       policy: "🖥️ 远控工具"
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@19f2fec5a461/egern/ai.yaml"
+      match: "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@19f2fec5a461/egern/ai.yaml"
       policy: "🤖 AI服务"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@19f2fec5a461/egern/youtube.yaml"
+      match: "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@19f2fec5a461/egern/youtube.yaml"
       policy: "📺 YouTube"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@19f2fec5a461/egern/google.yaml"
+      match: "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@19f2fec5a461/egern/google.yaml"
       policy: "🔍 Google服务"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@19f2fec5a461/egern/googlefcm.yaml"
+      match: "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@19f2fec5a461/egern/googlefcm.yaml"
       policy: "🔔 FCM推送"
       update_interval: 86400
   - domain_suffix:
@@ -1756,69 +1756,72 @@ rules:
       policy: "✈️ Telegram"
       no_resolve: true
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@19f2fec5a461/egern/netflix.yaml"
+      match: "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@19f2fec5a461/egern/netflix.yaml"
       policy: "🎬 流媒体"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@19f2fec5a461/egern/disney.yaml"
+      match: "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@19f2fec5a461/egern/disney.yaml"
       policy: "🎬 流媒体"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@19f2fec5a461/egern/hbo.yaml"
+      match: "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@19f2fec5a461/egern/hbo.yaml"
       policy: "🎬 流媒体"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@19f2fec5a461/egern/spotify.yaml"
+      match: "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@19f2fec5a461/egern/spotify.yaml"
       policy: "🎬 流媒体"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@19f2fec5a461/egern/gits.yaml"
+      match: "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@19f2fec5a461/egern/gits.yaml"
       policy: "🐙 GitHub"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@19f2fec5a461/egern/games.yaml"
+      match: "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@19f2fec5a461/egern/games.yaml"
       policy: "🎮 游戏平台"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@19f2fec5a461/egern/socialmedia.yaml"
+      match: "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@19f2fec5a461/egern/socialmedia.yaml"
       policy: "📱 社交媒体"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@19f2fec5a461/egern/tiktok.yaml"
+      match: "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@19f2fec5a461/egern/tiktok.yaml"
       policy: "📱 社交媒体"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@19f2fec5a461/egern/paypal.yaml"
+      match: "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@19f2fec5a461/egern/paypal.yaml"
       policy: "💰 支付平台"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@19f2fec5a461/egern/crypto.yaml"
+      match: "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@19f2fec5a461/egern/crypto.yaml"
       policy: "₿ 加密货币"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@19f2fec5a461/egern/speedtest.yaml"
+      match: "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@19f2fec5a461/egern/speedtest.yaml"
       policy: "⏩ 测速"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@19f2fec5a461/egern/bilibili.yaml"
+      match: "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@19f2fec5a461/egern/bilibili.yaml"
       policy: "📺 哔哩哔哩"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@19f2fec5a461/egern/apple.yaml"
+      match: "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@19f2fec5a461/egern/apple.yaml"
       policy: "🍎 苹果服务"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@19f2fec5a461/egern/microsoft.yaml"
+      match: "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@19f2fec5a461/egern/microsoft.yaml"
       policy: "Ⓜ️ 微软服务"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@19f2fec5a461/egern/cn.yaml"
+      match: "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@19f2fec5a461/egern/cn.yaml"
       policy: "DIRECT"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@19f2fec5a461/egern/proxy.yaml"
+      match: "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@19f2fec5a461/egern/proxy.yaml"
       policy: "🚀 节点选择"
       update_interval: 86400
+  - domain_suffix:
+      match: "jsdelivr.net"
+      policy: "🐙 GitHub"
   - geoip:
       match: CN
       policy: "DIRECT"
