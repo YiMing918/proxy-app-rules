@@ -31,7 +31,7 @@ concurrency:
 jobs:
   purge:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       # fetch-depth: 0：要拿 push 前后两个提交算变更文件清单
       - uses: actions/checkout@v7
@@ -59,12 +59,29 @@ jobs:
           echo "变更文件清单："
           cat changed-files.txt
 
+      # 排队期间已有更新推送时，本轮 checkout 的是旧版，拿它比 CDN 只会假红
+      # 开 issue（2026-12-16 实证：连推时旧轮次 purge 全红、issue 刷屏）。
+      # 已被新提交取代的轮次直接跳过，新轮次会 purge 最新版。
+      - name: 过期轮次跳过（已被更新推送取代）
+        id: obsolete
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          head=$(gh api "repos/${{ github.repository }}/branches/main" --jq .commit.sha)
+          if [ "$head" != "${{ github.sha }}" ]; then
+            echo "obsolete=true" >> "$GITHUB_OUTPUT"
+            echo "main 已前移到 $head，本轮 ${{ github.sha }} 已过期，跳过 purge（新轮次会清最新版）"
+          else
+            echo "obsolete=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: purge jsDelivr 并回读比对
         id: purge
+        if: steps.obsolete.outputs.obsolete != 'true'
         run: python3 scripts/purge_jsdelivr.py --files-from changed-files.txt
 
       - name: 恢复留痕（关掉挂着的 purge 失败 issue）
-        if: success()
+        if: success() && steps.obsolete.outputs.obsolete != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

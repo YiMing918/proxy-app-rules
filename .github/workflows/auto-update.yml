@@ -4,7 +4,11 @@ name: auto-update-rules
 # 登记分支的最新提交。只动引用版本，分组/结构/命名/规则取舍一概不动
 # （口径见 scripts/update_pins.py 与 scripts/check.py）。
 # 坏上游自动跳过保旧钉版、其余照常发布并开 issue 留痕，次日自动重试；
-# 自检不过不发布。发布后同轮 purge jsDelivr 并回读逐字节比对
+# 自检不过不发布。净化模块（92 App）外部脚本引用同轮由 module_sync.py
+# 清点对登记表、实拉验活、合规扫描（解锁/伪VIP/去水印命中自动剔除）、
+# 确认 404 自动剔除、版本化文件名自动跟新版，剔除/升级/无法确认开
+# issue 留痕（2026-12-16 全自动审计补，此前只有每周探活报警）。
+# 发布后同轮 purge jsDelivr 并回读逐字节比对
 # （@main 分支缓存 12 小时，不清用户拉到的还是旧版；细节见
 # scripts/purge_jsdelivr.py。本工作流用 GITHUB_TOKEN 推送不会触发
 # jsdelivr-purge.yml，所以必须在这里同轮清，不能指望那个工作流。）
@@ -25,7 +29,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       # fetch-depth: 0：purge 回退自愈要查最近一次用户面提交，浅克隆查不到
       - uses: actions/checkout@v7
@@ -53,10 +57,22 @@ jobs:
           echo "exit_code=$?" >> "$GITHUB_OUTPUT"
           set -e
 
+      - name: 净化模块上游同步（验活/合规剔除/失效剔除/版本化跟新版）
+        id: module
+        if: steps.update.outputs.exit_code == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SUMMARY_OUT: ${{ github.workspace }}/module-summary.json
+        run: |
+          set +e
+          python3 scripts/module_sync.py
+          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
+          set -e
+
       # Egern / mrs / Surfboard 三份是机械生成件：钉版前移后同轮重生成，
       # 保证它们跟 Surge / 通用版结构一致、钉版跟上游，不漂移
       - name: 重生成 Egern、mrs 与 Surfboard 版
-        if: steps.update.outputs.exit_code == '0'
+        if: steps.update.outputs.exit_code == '0' && steps.module.outputs.exit_code == '0'
         run: |
           python3 scripts/gen_egern.py
           python3 scripts/gen_mrs.py
@@ -67,7 +83,7 @@ jobs:
 
       - name: 发布前自检（逐组对账等）
         id: check
-        if: steps.update.outputs.exit_code == '0'
+        if: steps.update.outputs.exit_code == '0' && steps.module.outputs.exit_code == '0'
         run: |
           set +e
           python3 scripts/check.py 2>&1 | tee check.log
@@ -76,7 +92,7 @@ jobs:
 
       - name: 提交并推送
         id: commit
-        if: steps.update.outputs.exit_code == '0' && steps.check.outputs.exit_code == '0'
+        if: steps.update.outputs.exit_code == '0' && steps.module.outputs.exit_code == '0' && steps.check.outputs.exit_code == '0'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -85,7 +101,7 @@ jobs:
           import subprocess
           out = subprocess.run(
               ["git", "-c", "core.quotepath=false", "status", "--porcelain",
-               "--", ".", ":!update-summary.json", ":!check.log",
+               "--", ".", ":!update-summary.json", ":!module-summary.json", ":!purge-summary.json", ":!check.log",
                ":!changed-files.txt"],
               capture_output=True, text=True).stdout
           files = []
@@ -126,12 +142,18 @@ jobs:
                   lines.append(f"- {u['repo']}：{u['old']} → {u['new']}（可数条目 {oe} → {ne}，{ne - oe:+d}；体积 {ob} → {nb} 字节）")
               else:
                   lines.append(f"- {u['repo']}：{u['old']} → {u['new']}（二进制规则集，体积 {ob} → {nb} 字节）")
+          try:
+              ms = json.load(open("module-summary.json", encoding="utf-8"))
+              for n in ms.get("notes", []):
+                  lines.append(f"- 模块上游：{n}")
+          except Exception:
+              pass
           lines.append("")
-          lines.append("分组集合与上轮逐组对账一致，仅引用版本前移（自检通过）。")
+          lines.append("分组集合与上轮逐组对账一致；分流仅引用版本前移，模块仅外部引用存废/版本化文件名（自检通过）。")
           print("\n".join(lines))
           PYEOF
           )
-          git add -A -- . ':!update-summary.json' ':!check.log' ':!changed-files.txt'
+          git add -A -- . ':!update-summary.json' ':!module-summary.json' ':!purge-summary.json' ':!check.log' ':!changed-files.txt'
           git commit -m "$msg"
           git push || { git pull --rebase origin main && git push; }
           echo "published=true" >> "$GITHUB_OUTPUT"
@@ -144,7 +166,7 @@ jobs:
       # 脚本自动回退到最近一次用户面提交的文件再清+回读（自愈上轮没清干净的）
       - name: 发布后 purge jsDelivr 并回读比对
         id: purge
-        if: steps.update.outputs.exit_code == '0' && steps.check.outputs.exit_code == '0' && steps.commit.outcome == 'success'
+        if: steps.update.outputs.exit_code == '0' && steps.module.outputs.exit_code == '0' && steps.check.outputs.exit_code == '0' && steps.commit.outcome == 'success'
         run: python3 scripts/purge_jsdelivr.py --files-from changed-files.txt
 
       - name: purge 恢复留痕（关掉挂着的 purge 失败 issue）
@@ -171,10 +193,24 @@ jobs:
             gh issue close "$num" --comment "本轮无自动跳过，上游已恢复并跟上，自动关闭。"
           fi
 
+      - name: 模块上游同步留痕（剔除/升级/无法确认开 issue，恢复自动关）
+        if: success() && steps.module.outputs.exit_code == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes=$(python3 -c "import json;s=json.load(open('module-summary.json'));print('\n'.join('- '+n for n in s.get('notes',[]) if n.startswith(('自动剔除','版本化脚本自动升级','无法确认'))))" 2>/dev/null || true)
+          num=$(gh issue list --search "净化模块上游同步留痕 in:title state:open" --json number --jq '.[0].number // empty')
+          if [ -n "$notes" ]; then
+            body=$(printf '## 净化模块上游同步留痕（92 App 六平台）\n\n%s\n\n口径：确认 404/合规命中（解锁/伪VIP/去水印）自动剔除引用；版本化文件名自动跟新版；无法确认不剔除、次日自动重试。运行：%s/%s/actions/runs/%s\n' "$notes" "${{ github.server_url }}" "${{ github.repository }}" "${{ github.run_id }}")
+            if [ -n "$num" ]; then gh issue comment "$num" --body "$body"; else gh issue create --title "⚠️ 净化模块上游同步留痕（剔除/升级/待重试）" --body "$body"; fi
+          elif [ -n "$num" ]; then
+            gh issue close "$num" --comment "本轮模块上游全部存活合规、无剔除升级，自动关闭。"
+          fi
+
       # purge 失败单独留痕（见下一步），不许误报成「未发布」：那时其实已发布、
       # 只是 CDN 没跟上
       - name: 失败留痕（开 issue，不发布）
-        if: ${{ (failure() || steps.update.outputs.exit_code != '0' || steps.check.outputs.exit_code != '0') && steps.purge.outcome != 'failure' }}
+        if: ${{ (failure() || steps.update.outputs.exit_code != '0' || steps.module.outputs.exit_code != '0' || steps.check.outputs.exit_code != '0') && steps.purge.outcome != 'failure' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

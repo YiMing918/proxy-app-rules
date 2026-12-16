@@ -46,6 +46,8 @@ EXCLUDE_FILES = {
     ".heartbeat",
     "LICENSE",
     "update-summary.json",
+    "module-summary.json",
+    "purge-summary.json",
     "check.log",
     "changed-files.txt",
     "issue-body.md",
@@ -139,8 +141,9 @@ def main():
     ap.add_argument("--repo", default=os.environ.get(
         "GITHUB_REPOSITORY", "YiMing918/proxy-app-rules"))
     ap.add_argument("--branch", default="main")
-    ap.add_argument("--attempts", type=int, default=6,
-                    help="purge+回读整轮重试次数")
+    ap.add_argument("--attempts", type=int, default=10,
+                    help="purge+回读整轮重试次数（2026-12-16 起 10 轮、退避拉长到约 10 分钟："
+                         "Fastly 传播实测可滞后十几分钟，6 轮约 3 分钟常假红开 issue）")
     args = ap.parse_args()
 
     files = list(args.files)
@@ -169,18 +172,25 @@ def main():
             print(f"{path}：本地已删除，期望 CDN 回读 404")
 
     pending = list(files)
-    delays = [5, 10, 20, 30, 45, 60]
+    throttled_paths = set()  # 被 purge 接口限流的路径下一轮只回读、不再 purge  hammer
+    delays = [5, 10, 20, 40, 60, 90, 120, 120, 120]
     for attempt in range(1, args.attempts + 1):
         still = []
         for path in pending:
-            try:
-                status, pstatus, throttled, providers = purge_one(
-                    args.repo, args.branch, path)
-                print(f"[第{attempt}轮] purge {path}：HTTP {status} "
-                      f"status={pstatus} throttled={throttled} "
-                      f"providers={providers}")
-            except Exception as e:  # noqa: BLE001
-                print(f"[第{attempt}轮] purge {path} 异常：{e}")
+            if path in throttled_paths:
+                print(f"[第{attempt}轮] {path} 上轮 purge 被限流，本轮只回读等传播")
+                throttled_paths.discard(path)
+            else:
+                try:
+                    status, pstatus, throttled, providers = purge_one(
+                        args.repo, args.branch, path)
+                    print(f"[第{attempt}轮] purge {path}：HTTP {status} "
+                          f"status={pstatus} throttled={throttled} "
+                          f"providers={providers}")
+                    if throttled:
+                        throttled_paths.add(path)
+                except Exception as e:  # noqa: BLE001
+                    print(f"[第{attempt}轮] purge {path} 异常：{e}")
             exp_sha, exp_len = expected[path]
             ok = True
             for host in HARD_HOSTS:
@@ -230,6 +240,9 @@ def main():
             except Exception as e:  # noqa: BLE001
                 print(f"状态报告 {host} {path}：回读异常 {e}")
 
+    with open("purge-summary.json", "w", encoding="utf-8") as fh:
+        json.dump({"files": files, "pending": pending,
+                   "attempts": args.attempts}, fh, ensure_ascii=False, indent=1)
     if pending:
         print(f"::error::jsDelivr purge 后回读仍不一致：{pending}")
         return 1

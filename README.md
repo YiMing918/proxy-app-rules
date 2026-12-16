@@ -128,7 +128,7 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 | [quantumultx/](quantumultx/README.md) | 圈 X 完整配置（预置去广告分流 + 重写） |
 | [xray/](xray/README.md) | v2rayNG / V2rayN 路由 + 完整 Xray 配置（FoXray/Streisand）+ Exclave 两件套 |
 | [egern/](egern/README.md) | Egern 完整配置（2026-12-12 新增家族）：分组/规则与 Surge 逐项一致，规则集引 Surge 格式 .list，每日自动更新同轮机械重生成 |
-| [modules/](modules/README.md) | **YM 模块集（净化层）**：Surge/Loon/Quantumult X/Shadowrocket/Stash 各一份去广告合集模块（92 个 App 的开屏/信息流广告净化，原作者 kokoryh/fmz200/Maasea/app2smile 分 App 标注（2026-12-15 换源），YM 整理）；主配置管分流、模块管净化，需开 MITM 证书 |
+| [modules/](modules/README.md) | **YM 模块集（净化层）**：Surge/Loon/Quantumult X/Shadowrocket/Stash/Clash 各一份去广告合集模块（92 个 App 的开屏/信息流广告净化，原作者 kokoryh/fmz200/Hey-sayiwanna/xingjiu29/Maasea/app2smile 等分 App 标注，YM 整理）；主配置管分流、模块管净化，需开 MITM 证书 |
 
 ## 📏 三条硬规矩（全套统一）
 
@@ -193,7 +193,8 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 
 - 配置里引用的规则集（分流/去广告）都是**远程引用**：APP 会按配置里写的周期（一般每天）自己去来源站拉新，不用你管。
 - 本仓库里**钉住的引用版本会自动跟随上游**：每天 06:40（北京时间）自动检查一轮，把各配置文件里以提交号钉住的上游规则引用（ACL4SSR、秋风去广告、QuixoticHeart、SagerNet 等）前移到其登记分支的最新版。自动同步只动引用版本，**分组、结构、命名、规则取舍一律不动**，且发布前要过自检（分组逐组对账、引用文件逐个验活、格式抽查）；某个上游坏了（文件没了/条目骤降/格式变）自动跳过保旧钉版、其余照常发布并开 issue，次日自动重试，上游修好自动跟上；自检不过不发布。上游清单与同步脚本在 `scripts/` 里。
-- **上游健康每周自动检查**（2026-12-15 新增）：每周一 07:17 查登记表全部上游（在用源 + watch 观察源）是否归档、404、登记分支消失、超过 180 天未更新，并验配置内外部 URL 死链；发现问题自动开 issue 去重留痕，恢复后自动关闭。watch 源只报警、**不自动跟随、不自动替换**配置引用——新同类源先报警、人工确认后才收。
+- **净化模块上游每日自动同步**（2026-12-16 新增）：模块脚本运行时直连作者仓分支，作者更新自动跟随；每天 06:40 同轮清点六平台全部外部脚本引用对登记表、逐条实拉验活并做合规扫描——确认失效（404）或命中解锁/伪 VIP/去水印的引用自动剔除、版本化文件名（如 WeiboPure.v28.js）自动跟新版，剔除/升级/无法确认都开 issue 留痕，次日自动重试。未登记的上游仓一律不跟随、判失败不发布。
+- **上游健康每周自动检查**（2026-12-15 新增）：每周一 07:17 查登记表全部上游（在用源 + watch 观察源）是否归档、404、登记分支消失、超过 180 天未更新，并验配置内外部 URL 死链；发现问题自动开 issue 去重留痕，恢复后自动关闭。watch 观察源只报警、**不自动替换**配置引用——新同类源先报警、人工确认后才收（模块在用脚本的存废/版本由上一条每日同步处置）。
 - 除引用版本外，本仓库的文件有更新时：在 APP 里对这份配置点一次「更新 / 重新导入」即可；FlClash 覆写脚本点一次「通过URL重新获取」。
 - 本仓库的每份配置都经过对应内核或结构校验才发布（mihomo / sing-box / Xray 官方内核实测，其余做分组引用闭环核对）。
 
@@ -226,7 +227,7 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 | 同上分类（域名+IP） | MetaCubeX meta-rules-dat（.mrs 二进制） | mihomo mrs 版 |
 | 同上分类 | v2fly domain-list-community（geosite 分类） | Xray |
 | 国内直连 | QuixoticHeart cn / SagerNet geosite-cn+geoip-cn / MetaCubeX cn.mrs / Loyalsoldier GeoIP | 各家族对应形态 |
-| 应用净化脚本 | kokoryh（B站）+ fmz200（知乎/起点/广告联盟）+ Maasea（YouTube）+ app2smile（贴吧/腾讯新闻/游戏时光，已知停更保留） | modules/ 五平台 |
+| 应用净化脚本 | fmz200（92 App 主力单 App 条目）+ kokoryh（B站/12306）+ Hey-sayiwanna（微博/京东/拼多多/腾讯视频/淘宝闪购/高德）+ xingjiu29（淘宝/天猫/大众点评/山姆/大麦/盒马/飞猪）+ Maasea（YouTube/微信读书）+ ishowshu（闲鱼）+ VenenoSix24（酷安重定向）+ app2smile（贴吧/腾讯新闻/游戏时光，已知停更保留） | modules/ 六平台 |
 
 ## 🌐 生态清单（大佬规则 / 模块全量表，2026-12-15 整理）
 
@@ -280,7 +281,9 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 | 事项 | 状态 | 说明 |
 |---|---|---|
 | 在用上游钉版同步 | ✅ 已自动 | 每天 06:40 前移钉版、重生成 Egern/mrs/Surfboard、发布前自检（分组/调优/登记逐项对账）、失败开 issue 不发布 |
+| 净化模块上游同步（92 App） | ✅ 已自动 | 每天 06:40 清点外部脚本引用对登记表、实拉验活、合规扫描（解锁/伪VIP/去水印命中自动剔除）、确认 404 自动剔除、版本化文件名自动跟新版；剔除/升级/无法确认开 issue 留痕 |
 | 上游归档/404/停更/死链报警 | ✅ 已自动 | 每周一健康检查，含 watch 观察源；异常开 issue 去重，恢复自动关 |
+| 发布后 CDN purge | ✅ 已自动 | 推送/auto-update 发布后 purge jsDelivr（cdn/fastly）并回读逐字节比对，退避重试约 10 分钟；过期排队轮次自动跳过防假红；仍不一致开 issue、次日自愈。gcore purge 清不到、最长 12 小时自然过期，只报状态 |
 | 新同类源发现 | ⚠️ 半自动 | watch 名单靠人工登记、健康检查只报警；新源是否收需人工确认后才动配置（blackmatrix7→QuixoticHeart 已于 2026-12-15 换完） |
 | 配置真机验证 | ❌ 做不到 | Actions 里只能做语法/结构/对账校验；各 APP 真机导入与播放效果靠站长手机实测，未验项在各家族 README 标注 |
 | 客户端内更新 | ⚠️ 半自动 | 远程规则集 APP 自己拉新；配置文件本身有新版时需在 APP 里点一次更新/重新导入（FlClash/Bettbox 脚本同理） |

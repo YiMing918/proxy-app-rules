@@ -17,7 +17,11 @@
    手工改漏一个家族当场判失败；
 6. 净化模块对账（2026-12-16 扩容 92 App）：五平台 App 清单齐全、desc 计数一致、
    pattern 条目数同量级、hostname 数对齐、合规剔除（网易云伪 VIP 脚本/小红书
-   去水印触发行）不回潮、占位符不残留、Surge 脚本名不重名。
+   去水印触发行）不回潮、占位符不残留、Surge 脚本名不重名；
+7. 模块上游登记全覆盖（2026-12-16）：六平台模块里每条外部脚本/规则引用
+   的上游仓必须在 upstreams.json 登记（watch/branch-ref）且分支一致，
+   未登记即失败——每日 module_sync.py 据此实拉验活/合规扫描/失效剔除/
+   版本化文件名跟新版，登记漏一个就等于那条引用没人管。
 
 任一项失败：退出码 3，工作流不提交、开 issue 留痕。
 """
@@ -197,7 +201,14 @@ def check_groups():
 def check_pin_only_diff(files):
     for path in files:
         if path.startswith(("scripts/", ".github/")) or path in (
-                "update-summary.json", "check.log"):
+                "update-summary.json", "module-summary.json",
+                "purge-summary.json", "check.log"):
+            continue
+        if path.startswith("modules/") and os.path.exists(
+                os.path.join(ROOT, "module-summary.json")):
+            # module_sync 本轮剔除失效/违规引用或前移版本化文件名：
+            # 它只动外部引用条目（脚本内口径），且随后有模块六平台对账兜底
+            print(f"模块上游同步改动（module_sync 口径内）：{path}")
             continue
         if path in ("egern/Egern.yaml", "surfboard/Surfboard.conf",
                     "mihomo/mihomo-mrs.yaml"):
@@ -398,7 +409,7 @@ WATCH_REPOS = ["DustinWin/ruleset_geodata",
                "xingjiu29/Taobao", "xingjiu29/Tmall", "xingjiu29/Dianping",
                "xingjiu29/SamsClub", "xingjiu29/Damai", "xingjiu29/Freshippo",
                "xingjiu29/Fliggy",
-               "limbopro/Adblock4limbo", "SukkaW/Surge",
+               "limbopro/Adblock4limbo", "SukkaW/Surge", "VenenoSix24/Ivy-Script",
                "sub-store-org/Sub-Store", "Script-Hub-Org/Script-Hub"]
 
 
@@ -533,10 +544,37 @@ def check_registry():
                 if re.search(r"gh/" + re.escape(repo) + r"@[0-9a-f]{12}/", text):
                     bad.append(f"{os.path.relpath(os.path.join(dirpath, name), ROOT)} "
                                f"钉版引用了 watch 源 {repo}（watch 只报警不跟随）")
+    # 模块外部引用登记全覆盖：六平台每条外部脚本/规则 URL 的仓+分支必须登记
+    ext_re = re.compile(
+        r"https://(?:raw\.githubusercontent\.com/([^/]+/[^/]+)/(?:refs/heads/)?([^/]+)/"
+        r"|github\.com/([^/]+/[^/]+)/raw/([^/]+)/"
+        r"|(?:cdn|fastly|testingcf|gcore)\.jsdelivr\.net/gh/([^/]+/[^/]+)@([^/]+)/)")
+    seen_ext = set()
+    for rel in ("modules/surge/YM-AdClean.sgmodule",
+                "modules/shadowrocket/YM-AdClean.sgmodule",
+                "modules/clash/YM-AdClean.sgmodule",
+                "modules/loon/YM-AdClean.plugin",
+                "modules/quantumultx/YM-AdClean.conf",
+                "modules/stash/YM-AdClean.stoverride"):
+        text = read_work(rel) or ""
+        for m in ext_re.finditer(text):
+            repo = m.group(1) or m.group(3) or m.group(5)
+            branch = m.group(2) or m.group(4) or m.group(6)
+            if repo == "YiMing918/proxy-app-rules":
+                continue
+            seen_ext.add(repo)
+            meta = by_repo.get(repo)
+            if meta is None:
+                bad.append(f"{rel} 外部引用上游 {repo} 未登记（module_sync 管不到它）")
+            elif meta.get("mode") not in ("watch", "branch-ref"):
+                bad.append(f"{rel} 外部引用上游 {repo} 模式应为 watch/branch-ref，实为 {meta.get('mode')}")
+            elif meta.get("branch") != branch:
+                bad.append(f"{rel} 外部引用 {repo} 分支 {branch} 与登记 {meta.get('branch')} 不符")
     if bad:
         FAILURES.append("登记表对账失败：\n  - " + "\n  - ".join(bad[:40]))
     else:
-        print(f"登记表对账 OK：{len(manifest)} 个上游，watch {len(WATCH_REPOS)} 源齐全且未被误跟随")
+        print(f"登记表对账 OK：{len(manifest)} 个上游，watch {len(WATCH_REPOS)} 源齐全且未被误跟随；"
+              f"模块外部引用 {len(seen_ext)} 个上游仓全部登记且分支一致")
 
 
 MODULE_FILES = {
@@ -560,9 +598,11 @@ MODULE_APPS = ["广告联盟", "Bilibili", "贴吧", "知乎", "起点", "腾讯
 
 
 def check_modules_parity():
-    for _p in ['modules/surge/YM-AdClean.sgmodule','modules/shadowrocket/YM-AdClean.sgmodule','modules/stash/YM-AdClean.stoverride','modules/quantumultx/YM-AdClean.conf']:
-        _t=open(_p,encoding='utf-8').read()
-        assert 'request if' not in _t and 'reject_dict(' not in _t, _p+' 误植Loon新语法'
+    for _p in ('modules/surge/YM-AdClean.sgmodule', 'modules/shadowrocket/YM-AdClean.sgmodule',
+               'modules/stash/YM-AdClean.stoverride', 'modules/quantumultx/YM-AdClean.conf'):
+        _t = read_work(_p) or ''
+        if 'request if' in _t or 'reject_dict(' in _t:
+            FAILURES.append(_p + ' 误植 Loon 新语法（request if/reject_dict）')
     """净化模块六平台对账（2026-12-16 扩容）：App 数/条目对齐，手工改漏一平台当场失败。"""
     bad = []
     texts = {}
@@ -584,6 +624,14 @@ def check_modules_parity():
         # 合规剔除不回潮：网易云伪 VIP 脚本、小红书去水印触发接口
         if "wyy.js" in text:
             bad.append(f"{path} 网易云脚本 wyy.js 回潮（伪 VIP 在脚本内，只许规则）")
+        for ln in text.splitlines():
+            s = ln.strip()
+            if s.startswith(("#", "//")):
+                continue
+            if re.search(r"bought_vip\s*[:=]|解锁.{0,12}(会员|VIP|付费)|去水印|无水印下载", s) \
+                    and not re.search(r"不解锁|未解锁|禁止|不收|未收|不做", s):
+                bad.append(f"{path} 合规强信号回潮（解锁/伪VIP/去水印不收）：{s[:80]}")
+                break
         for ln in text.splitlines():
             if ln.strip().startswith("#"):
                 continue

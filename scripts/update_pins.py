@@ -25,7 +25,7 @@ import urllib.error
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST = os.path.join(ROOT, "scripts", "upstreams.json")
 SUMMARY_OUT = os.environ.get("SUMMARY_OUT", os.path.join(ROOT, "update-summary.json"))
-REF_RE = re.compile(r"https://(?:cdn|testingcf)\.jsdelivr\.net/gh/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)@([0-9a-f]{12})/([^\s\"'\)\],\}#]+)")
+REF_RE = re.compile(r"https://(?:cdn|fastly|testingcf|gcore)\.jsdelivr\.net/gh/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)@([0-9a-f]{12})/([^\s\"'\)\],\}#]+)")
 SKIP_DIRS = {".git", ".github"}
 DROP_LIMIT = 0.30
 

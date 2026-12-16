@@ -139,7 +139,7 @@ def check_config_urls():
         if status == 200:
             return None
         # jsDelivr 限流会回 403：用 raw 兜底判文件是否真实存在（同 check.py 口径）
-        m = re.match(r"https://(?:cdn|gcore|fastly)\.jsdelivr\.net/gh/([^/]+/[^/]+)@([^/]+)/(.+)", url)
+        m = re.match(r"https://(?:cdn|gcore|fastly|testingcf)\.jsdelivr\.net/gh/([^/]+/[^/]+)@([^/]+)/(.+)", url)
         if m:
             raw = f"https://raw.githubusercontent.com/{m.group(1)}/{m.group(2)}/{m.group(3)}"
             rstatus, _ = http_status(raw, tries=2)

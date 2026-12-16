@@ -16,7 +16,7 @@
 备用域名把链接里的 `cdn.jsdelivr.net` 换成 `gcore.jsdelivr.net` 即可，同一份文件。
 
 **内容（六份一致，92 App 覆盖一致、实现强度个别平台有差异见文件头）**：92 个 App + 广告联盟的去广告/去开屏条目——广告联盟、Bilibili、贴吧、知乎、起点、腾讯新闻、YouTube、游戏时光、快手、淘宝、天猫、美团、美团外卖、淘宝闪购（饿了么）、京东、京东外卖、拼多多、闲鱼、大众点评、山姆、盒马、大麦、飞猪、高德地图、百度、百度地图、滴滴出行、12306、菜鸟裹裹、顺丰、微博/轻享版、小红书、微信公众号、微信读书、腾讯视频、爱奇艺、优酷、芒果TV、湖南卫视、QQ音乐、网易云音乐、携程、红果短剧、特来电、瑞幸咖啡、彩云天气、一汽大众、Pinterest、小蚁摄像机、包子漫画、Talkatone、浩辰CAD看图王、Discord自动翻译。每平台 pattern 约 360–410 条（Surge/小火箭 407、Loon 406、QX 383、Stash 363，含规则/重写/本地响应/脚本），MITM hostname 约 196 个（QX 约 242 个，含规则域名登记）。
-**原作者（分 App）**：Bilibili＝kokoryh（Sparkle）；知乎/起点/广告联盟/快手/美团/美团外卖/百度/百度地图/QQ音乐/爱奇艺/优酷/芒果TV/湖南卫视/小红书/闲鱼（信息流脚本 ishowshu）/12306（脚本 kokoryh）/菜鸟/顺丰/滴滴/微信公众号/网易云（仅规则）＝奶思/fmz200（wool_scripts）；微博/京东（含京东外卖）/拼多多/腾讯视频/淘宝闪购/高德＝Hey-sayiwanna（Surge-Modules）；淘宝/天猫/大众点评/山姆/大麦/盒马/飞猪＝杏九 xingjiu29；YouTube/微信读书＝Maasea（sgmodule）；贴吧/腾讯新闻/游戏时光＝app2smile（2026-03-04 后未更新、全网无活跃替代，暂保留，接口一改可能失效）。来源仓：https://github.com/kokoryh/Sparkle 、https://github.com/fmz200/wool_scripts 、https://github.com/Hey-sayiwanna/Surge-Modules 、https://github.com/xingjiu29 、https://github.com/Maasea/sgmodule 、https://github.com/app2smile/rules（贴吧/腾讯新闻/游戏时光）；脚本运行时从各作者仓加载，作者更新自动跟随。YM 只做整理合并、缺失平台的格式转换与出处标注。
+**原作者（分 App）**：Bilibili＝kokoryh（Sparkle）；知乎/起点/广告联盟/快手/美团/美团外卖/百度/百度地图/QQ音乐/爱奇艺/优酷/芒果TV/湖南卫视/小红书/闲鱼（信息流脚本 ishowshu）/12306（脚本 kokoryh）/菜鸟/顺丰/滴滴/微信公众号/网易云（仅规则）＝奶思/fmz200（wool_scripts）；微博/京东（含京东外卖）/拼多多/腾讯视频/淘宝闪购/高德＝Hey-sayiwanna（Surge-Modules）；淘宝/天猫/大众点评/山姆/大麦/盒马/飞猪＝杏九 xingjiu29；YouTube/微信读书＝Maasea（sgmodule）；贴吧/腾讯新闻/游戏时光＝app2smile（2026-03-04 后未更新、全网无活跃替代，暂保留，接口一改可能失效）。来源仓：https://github.com/kokoryh/Sparkle 、https://github.com/fmz200/wool_scripts 、https://github.com/Hey-sayiwanna/Surge-Modules 、https://github.com/xingjiu29 、https://github.com/Maasea/sgmodule 、https://github.com/app2smile/rules（贴吧/腾讯新闻/游戏时光）；脚本运行时从各作者仓加载，作者更新自动跟随；酷安 URL 重定向脚本为 VenenoSix24（Ivy-Script）。YM 只做整理合并、缺失平台的格式转换与出处标注。
 **换源取舍（如实写）**：app2smile 仓 2026-03-04 后未更新，原 8 个 App 全部靠它一家；2026-12-15 起 5 个换活跃源、3 个（贴吧/腾讯新闻/游戏时光）全网无活跃替代保留原脚本并在健康检查登记已知停更。B站 Sparkle 未整包收：伪造大会员条目（account/mine、myinfo 的 vip 改写）一律剔除、json 脚本匹配范围避开这两个接口，空降助手默认关（不向第三方 bsb.prts.cc 发请求，QX 版无法传参、该条为上游默认开，文件头已明写），CDN 改写关。广告联盟改规则型：fmz200 腾讯广告在其 Surge/小火箭/Stash 版只有 MITM 名单、Loon 版条目全被注释，只有 QX 版是活跃规则清单，五平台按 QX 清单转写。起点用 fmz200 奶思无脚本规则（其 QX 版残留的 app2smile 脚本行已剔除）。知乎补了原模块漏写的 page-info/zhstatic 两个 MITM 域名，重复规则去重。
 **使用前提**：这类净化要解密 HTTPS，必须在 App 里开 MITM 并信任证书；不开证书只有规则层去广告（主配置里已有）。每平台的点击级步骤在各自目录的 README 里。
 
@@ -66,3 +66,12 @@
 对照同类（2026-12-16 实查）：fmz200/wool_scripts 去广告合集约 730 款 App/小程序（split 单 App 728 份、五平台原生，GPL-3.0，活跃）；LOWERTOP/ShadowRule 规则文件 5229 个（blackmatrix7 续作，分流为主）；可莉 luestr/ProxyResource + hub.kelee.one 插件中心（闭源不可审计，未收）；Maasea/sgmodule（YouTube 增强，已收）；limbopro/Adblock4limbo（网页去广告/内容农场，MIT，已登记 watch、未整包收）；Johnshall/Shadowrocket-ADBlock-Rules-Forever（小火箭规则层，主配置已覆盖）。差距如实说：我们 92 App 对 fmz200 约 730 款，仍差约 638 款——长尾小众 App/银行/小程序未收，整包收会带来 700+ MITM 域名与误杀，不做。
 
 本轮从 fmz200 合集按主流 App 补 40 个：豆瓣、虎扑、懂车帝、汽车之家、58同城、贝壳找房、去哪儿旅行、同程旅行、猫眼、淘票票、咪咕视频、喜马拉雅、蜻蜓FM、猫耳FM、番茄小说、七猫小说、快看漫画、皮皮虾、最右、Soul、斗鱼、虎牙直播、全民K歌、美图秀秀、WPS、有道词典、作业帮、央视频、得物、唯品会、苏宁易购、当当、Keep、IT之家、什么值得买、酷安、雪球、酷狗音乐、酷我音乐、AcFun。六平台同步（Surge/小火箭/Loon/QX/Stash/Clash），MITM hostname 196 → 328。合规剔除：酷我脚本含伪 VIP（bought_vip）整段不收、只留规则/重写；解锁/去水印类条目未收。Loon 新语法已转旧语法兼容 3.3.5。未真机逐 App 验证。
+
+
+## 自动化（2026-12-16 全自动审计补齐）
+
+- **每日同步**：`scripts/module_sync.py` 在每天 06:40 的 auto-update 轮次里、发布前自检之前跑——清点六平台全部外部脚本/规则引用（当前 48 条、15 个上游仓）逐条对 `scripts/upstreams.json` 登记表（未登记/分支不符判失败不发布，`check.py` 同口径守登记全覆盖），逐条实拉验活并做合规扫描。
+- **失效剔除**：确认 404（原通道与 raw 都 404）的引用自动从六平台剔除（Stash 连 provider 与 script 条目一起剔），留标记注释并开 issue 留痕；网络抖动无法确认的不剔除、留痕次日重试，防误剔。
+- **合规剔除**：脚本内容命中解锁付费/伪 VIP/去水印/RevenueCat 解锁等强信号自动剔除并留痕——上游后加也不许无声跟随。唯一登记豁免：小红书脚本本体含去水印逻辑但触发行已全剔（自检守触发行不回潮），只豁免该项。
+- **版本化跟新版**：WeiboPure.v28.js 这类版本化文件名每日查上游目录，同前缀更高版本实拉 200 且合规干净才前移引用；故意滞后的引用（Loon 版腾讯视频 v1.21）不擅自拉齐。
+- **差在哪（如实）**：转写进仓的规则/重写本体（pattern/hostname）仍是静态快照，上游改了接口形态不会自动转写跟进，只能靠脚本层更新与失效剔除兜底；新 App/新同类源发现仍靠人工对照收录（fmz200 约 730 款对我们 92 App，长尾未收）；真机逐 App 生效未验。

@@ -1,5 +1,5 @@
 {
- "comment": "规则上游登记表。update_pins.py 只跟随这里登记的仓库与分支；配置里出现未登记的上游引用会直接判失败并开 issue，不擅自跟随。branch 是引用文件所在分支（SagerNet 两仓的 .srs 在 rule-set 分支，该分支为整仓重建式发布，无共同祖先，只认分支头）。Loyalsoldier/geoip 是分支引用（@release），文件里没有提交号可顶，只做可达性检查。Orz-3/QuantumultX 只出现在 quantumultx/README.md 的可选重写推荐链接里（不在配置内），一并登记跟随，防文档链接过期。MetaCubeX/meta-rules-dat 是 mihomo mrs 版的二进制规则集来源（meta 分支整仓重建式发布，只认分支头，2026-12-12 登记）。app2smile/rules 自 2026-03-04 后未更新（已知停更）：2026-12-15 净化模块 5 个 App 已换活跃源（B站 kokoryh/Sparkle、知乎/起点/广告联盟 fmz200、YouTube Maasea），只剩贴吧/腾讯新闻/游戏时光无活跃替代、保留 app2smile 原脚本并在 upstream_health 登记已知停更（不再每周误报，404/归档仍报警）。fmz200/kokoryh/Maasea 为净化脚本在用源，登记 watch 探活（脚本运行时直连作者仓分支，不钉版）。 2026-12-15 补 watch 模式：只探活/归档/长期未更新报警（scripts/upstream_health.py 每周跑），不自动跟随、不自动替换配置引用；watch 仓出现在配置钉版引用里会被 check.py 判失败（防误跟随）。2026-12-15 站长拍板换源：iOS 四端+Egern+Surfboard 分流规则源由已归档的 blackmatrix7 换 QuixoticHeart/rule-set（ruleset 分支每日构建、pin 跟随）；blackmatrix7 仅剩圈X 默认关的 AllInOne 重写与 README 可选模块链接，继续 pin 登记防死链。QH 无 Telegram/Emby/TeamViewer 集：Telegram 改配置内显式域名+网段，Emby/TeamViewer 只留显式域名。 2026-12-15 净化模块扩容至 41 App：新增 Hey-sayiwanna（微博/京东/拼多多/腾讯视频/淘宝闪购/高德）、杏九 xingjiu29 七仓（淘宝/天猫/大众点评/山姆/大麦/盒马/飞猪）、ishowshu/qx（闲鱼脚本）、kokoryh/Script（12306 脚本）watch 登记；fmz200 扩至十余个单 App 拆分、Maasea 新增微信读书。合规剔除：网易云伪 VIP 脚本整段不收、小红书去水印触发行剔除。",
+ "comment": "规则上游登记表。update_pins.py 只跟随这里登记的仓库与分支；配置里出现未登记的上游引用会直接判失败并开 issue，不擅自跟随。branch 是引用文件所在分支（SagerNet 两仓的 .srs 在 rule-set 分支，该分支为整仓重建式发布，无共同祖先，只认分支头）。Loyalsoldier/geoip 是分支引用（@release），文件里没有提交号可顶，只做可达性检查。Orz-3/QuantumultX 只出现在 quantumultx/README.md 的可选重写推荐链接里（不在配置内），一并登记跟随，防文档链接过期。MetaCubeX/meta-rules-dat 是 mihomo mrs 版的二进制规则集来源（meta 分支整仓重建式发布，只认分支头，2026-12-12 登记）。app2smile/rules 自 2026-03-04 后未更新（已知停更）：2026-12-15 净化模块 5 个 App 已换活跃源（B站 kokoryh/Sparkle、知乎/起点/广告联盟 fmz200、YouTube Maasea），只剩贴吧/腾讯新闻/游戏时光无活跃替代、保留 app2smile 原脚本并在 upstream_health 登记已知停更（不再每周误报，404/归档仍报警）。fmz200/kokoryh/Maasea 为净化脚本在用源，登记 watch 探活（脚本运行时直连作者仓分支，不钉版）。 2026-12-15 补 watch 模式：只探活/归档/长期未更新报警（scripts/upstream_health.py 每周跑），不自动跟随、不自动替换配置引用；watch 仓出现在配置钉版引用里会被 check.py 判失败（防误跟随）。2026-12-15 站长拍板换源：iOS 四端+Egern+Surfboard 分流规则源由已归档的 blackmatrix7 换 QuixoticHeart/rule-set（ruleset 分支每日构建、pin 跟随）；blackmatrix7 仅剩圈X 默认关的 AllInOne 重写与 README 可选模块链接，继续 pin 登记防死链。QH 无 Telegram/Emby/TeamViewer 集：Telegram 改配置内显式域名+网段，Emby/TeamViewer 只留显式域名。 2026-12-15 净化模块扩容至 41 App、2026-12-16 扩容至 92 App（新增 40 个主流 App 主要为 fmz200 单 App 条目转写，脚本引用仍以 fmz200 等在用源为主）：新增 Hey-sayiwanna（微博/京东/拼多多/腾讯视频/淘宝闪购/高德）、杏九 xingjiu29 七仓（淘宝/天猫/大众点评/山姆/大麦/盒马/飞猪）、ishowshu/qx（闲鱼脚本）、kokoryh/Script（12306 脚本）watch 登记；fmz200 扩至十余个单 App 拆分、Maasea 新增微信读书。合规剔除：网易云伪 VIP 脚本整段不收、小红书去水印触发行剔除。 2026-12-16 全自动审计补：VenenoSix24/Ivy-Script（酷安 URL 重定向脚本，六平台在用）此前未登记、补 watch 登记；模块外部脚本引用改为每日 module_sync.py 清点对登记表、实拉验活、合规扫描（解锁/伪VIP/去水印命中自动剔除）、确认 404 自动剔除、版本化文件名自动跟新版，失败/剔除开 issue 留痕。",
  "upstreams": [
   {
    "branch": "master",
@@ -83,7 +83,7 @@
    "repo": "fmz200/wool_scripts",
    "branch": "main",
    "mode": "watch",
-   "note": "净化模块在用源（2026-12-15 扩容至 41 App：知乎/起点/广告联盟/快手/美团/百度/QQ音乐/爱奇艺/优酷/芒果TV/湖南卫视/小红书/闲鱼/12306/菜鸟/顺丰/滴滴/微信公众号/网易云规则等单 App 拆分）；watch 探活，脚本运行时直连 main 分支，不整包收（含破解会员类内容不收，网易云伪 VIP 脚本与小红书去水印触发行已剔）。"
+   "note": "净化模块在用源（2026-12-16 扩容至 92 App：知乎/起点/广告联盟/快手/美团/百度/QQ音乐/爱奇艺/优酷/芒果TV/湖南卫视/小红书/闲鱼/12306/菜鸟/顺丰/滴滴/微信公众号/网易云规则，及豆瓣/虎扑/懂车帝/汽车之家/58同城/贝壳/去哪儿/同程/猫眼/淘票票/咪咕/喜马拉雅/蜻蜓FM/猫耳FM/番茄/七猫/快看/皮皮虾/最右/Soul/斗鱼/虎牙/全民K歌/美图/WPS/有道/作业帮/央视频/得物/唯品会/苏宁/当当/Keep/IT之家/什么值得买/酷安/雪球/酷狗/酷我/AcFun 等单 App 拆分）；watch 登记、每日 module_sync 实拉验活+合规扫描，脚本运行时直连 main 分支，不整包收（含破解会员类内容不收，网易云伪 VIP 脚本、小红书去水印触发行、酷我伪 VIP 脚本已剔）。"
   },
   {
    "repo": "Maasea/sgmodule",
@@ -125,7 +125,7 @@
    "repo": "Hey-sayiwanna/Surge-Modules",
    "branch": "main",
    "mode": "watch",
-   "note": "净化模块在用源（2026-12-15 扩容：微博/京东含京东外卖/拼多多/腾讯视频/淘宝闪购/高德专项，适配新版 App）；watch 探活，脚本运行时直连 main 分支，版本化脚本文件名（v28/v20 等）上游发新版需人工跟进模块引用。"
+   "note": "净化模块在用源（微博/京东含京东外卖/拼多多/腾讯视频/淘宝闪购/高德专项，适配新版 App）；watch 登记、每日 module_sync 实拉验活+合规扫描；版本化脚本文件名（v28/v20 等）由 module_sync 每日查上游目录自动跟新版（只前移已在追最新版的引用，故意滞后的 Loon 腾讯视频 v1.21 不擅自拉齐）。"
   },
   {
    "repo": "xingjiu29/Taobao",
@@ -180,6 +180,12 @@
    "branch": "master",
    "mode": "watch",
    "note": "净化模块 12306 脚本原作者（经 fmz200 拆分引用，2026-12-15 扩容）；watch 探活。"
+  },
+  {
+   "repo": "VenenoSix24/Ivy-Script",
+   "branch": "main",
+   "mode": "watch",
+   "note": "净化模块酷安 URL 重定向脚本在用源（2026-12-16 扩容 92 App 时进六平台，此前漏登记、2026-12-16 全自动审计补登记）；watch 登记、每日 module_sync 实拉验活+合规扫描，脚本运行时直连 main 分支。"
   }
  ]
 }
