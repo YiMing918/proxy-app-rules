@@ -335,7 +335,8 @@ def check_reachable():
 
 def check_family_parity():
     """跨家族分组一致性（2026-12-12）：mrs 版分组须与通用版逐组相同；
-    Egern 分组须与 Surge 逐组相同（多一个订阅入口组是其形态必需）。"""
+    Surge/Egern 都有「📥 订阅节点」占位组、须逐组相同；Surfboard 在 App
+    里加订阅、不带占位组，除它外须与 Surge 逐组相同。"""
     try:
         uni = set(groups_mihomo_yaml(read_work("mihomo/mihomo-universal.yaml")))
         mrs = set(groups_mihomo_yaml(read_work("mihomo/mihomo-mrs.yaml")))
@@ -349,16 +350,16 @@ def check_family_parity():
         FAILURES.append(f"mrs 版与通用版分组不一致：多 {sorted(mrs-uni)} 少 {sorted(uni-mrs)}")
     else:
         print(f"跨家族对账 OK：mihomo 通用版 = mrs 版，共 {len(uni)} 组")
-    if surfboard != surge:
+    if surfboard != surge - {"📥 订阅节点"}:
         FAILURES.append("Surfboard 与 Surge 分组不一致："
-                        f"多 {sorted(surfboard-surge)} 少 {sorted(surge-surfboard)}")
+                        f"多 {sorted(surfboard-surge)} 少 {sorted(surge-{'📥 订阅节点'}-surfboard)}")
     else:
-        print(f"跨家族对账 OK：Surfboard = Surge，共 {len(surge)} 组")
-    if egern - {"📥 订阅节点"} != surge:
+        print(f"跨家族对账 OK：Surfboard = Surge {len(surge)} 组 - 订阅占位组")
+    if egern != surge:
         FAILURES.append("Egern 与 Surge 分组不一致："
-                        f"多 {sorted(egern-surge-{'📥 订阅节点'})} 少 {sorted(surge-egern)}")
+                        f"多 {sorted(egern-surge)} 少 {sorted(surge-egern)}")
     else:
-        print(f"跨家族对账 OK：Egern = Surge {len(surge)} 组 + 订阅入口组")
+        print(f"跨家族对账 OK：Egern = Surge，共 {len(surge)} 组（含订阅占位组）")
 
 
 AI_FOREIGN = ["openai.com","chatgpt.com","anthropic.com","claude.ai","meta.ai","metaaivm.com","ai.meta.com","perplexity.ai","x.ai","grok.com","poe.com","gemini.google.com","copilot.microsoft.com","mistral.ai","cohere.com","huggingface.co","groq.com","openrouter.ai","character.ai","cursor.com","sora.com","pplx.ai","hf.co","cursor.sh","manus.im","devin.ai","genspark.ai","kagi.com","cohere.ai","llama.com","muse.ai","copilot.com","ai.google.dev","cerebras.ai","livekit.cloud","cursor-cdn.com","cursorapi.com","generativeai.google","makersuite.google.com","deepmind.google","deepmind.com","chat.com","smoot.apple.com","guzzoni.apple.com","gateway.ai.cloudflare.com","proactivebackend-pa.googleapis.com"]
@@ -506,6 +507,14 @@ def check_tuning_parity():
         bad.append("surfboard/Surfboard.conf 含 Surfboard 不认的 [MITM]/https 测速/RULE-SET,LAN")
     if surf.count("include-all-proxies=true") < 31:
         bad.append("surfboard/Surfboard.conf include-all-proxies 组数不足（地区组会空）")
+    # Surge 形态（2026-12-16 真机空组修复）：正则只过滤来源成员，30 个正则组
+    # 必须 include-other-group 引用订阅占位组，且占位组 policy-path 在位，
+    # 否则导入后代理 0、地区组全空。
+    surge_conf = read_work("surge/Surge.conf") or ""
+    if surge_conf.count('include-other-group="📥 订阅节点"') < 30:
+        bad.append("surge/Surge.conf 正则组未全引用订阅占位组（地区组会空）")
+    if "📥 订阅节点 = select,policy-path=https://example.com/把这里换成你的订阅链接" not in surge_conf:
+        bad.append("surge/Surge.conf 缺订阅占位组 policy-path 占位链接")
     if bad:
         FAILURES.append("调优对账失败：\n  - " + "\n  - ".join(bad[:40]))
     else:
