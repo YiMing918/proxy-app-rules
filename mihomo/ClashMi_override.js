@@ -1,4 +1,5 @@
-// Clash Mi 专用版: 与 FlClash 版同一套全功能逻辑 (分组/分流/去广告/DNS/自动测速)
+// Clash Mi 专用版: iOS 精简版 (分组/分流/去广告/DNS/自动测速)
+// iOS 网络扩展内存上限低: 不带 BanEasyList(4.4万条 classical) 与 category-ads-all/geolocation-!cn 等大表, 关 sniffer, 删订阅 tun/listeners, 防开就被系统杀。
 // 用法: Clash Mi 核心设置 → 覆写 → 右上角 + → 添加配置链接 → 选 JS 类型粘贴本文件链接
 //       保存后把覆写方式改成「内置-覆写」, 再在配置里选上这个覆写, 重开连接生效。
 // 只用当前配置里的节点, 不混池子; 订阅更新后覆写自动重新套用。
@@ -336,7 +337,6 @@ function main(config) {
     UnBan: adProvider("https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@ecd741b702ad/Clash/UnBan.list", "UnBan.list"),
     BanAD: adProvider("https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@ecd741b702ad/Clash/BanAD.list", "BanAD.list"),
     BanProgramAD: adProvider("https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@ecd741b702ad/Clash/BanProgramAD.list", "BanProgramAD.list"),
-    BanEasyList: adProvider("https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@ecd741b702ad/Clash/BanEasyList.list", "BanEasyList.list"),
     // 秋风去广告(AWAvenue): 与 YAML 版 rule-provider 同名/同 behavior/同 interval,
     // format 为 yaml(与 YAML 版一致), 规则位置见下面 rules(白名单之后、服务分流之前)。
     AWAvenue: adProvider("https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@b70d71b65b83/Filters/AWAvenue-Ads-Rule-Clash-Classical.yaml", "AWAvenue.yaml", "yaml")
@@ -351,8 +351,6 @@ function main(config) {
     "DOMAIN-SUFFIX,squareup.com,💰 支付平台",
     "RULE-SET,AWAvenue,🍃 应用净化",
     "RULE-SET,BanAD,🛑 广告拦截",
-    "RULE-SET,BanEasyList,🛑 广告拦截",
-    "GEOSITE,category-ads-all,🛑 广告拦截",
     // 局域网/私有直连
     "GEOIP,private,DIRECT,no-resolve",
     "GEOSITE,private,DIRECT",
@@ -462,7 +460,6 @@ function main(config) {
     "DOMAIN-SUFFIX,isnssdk.com,DIRECT",
     "DOMAIN-SUFFIX,stepfun.ai,DIRECT",
     "GEOSITE,openai,🤖 AI服务",
-    "GEOSITE,category-ai-!cn,🤖 AI服务",
     // 常用国外服务
     "GEOSITE,youtube,📺 YouTube",
     "DOMAIN,mtalk.google.com,🔔 FCM推送",
@@ -532,7 +529,6 @@ function main(config) {
     "GEOSITE,instagram,📱 社交媒体",
     "GEOSITE,tiktok,📱 社交媒体",
     "GEOSITE,paypal,💰 支付平台",
-    "GEOSITE,category-cryptocurrency,₿ 加密货币",
     "DOMAIN-SUFFIX,speedtest.net,⏩ 测速",
     "DOMAIN-SUFFIX,ookla.com,⏩ 测速",
     // 国内服务(默认直连, 组里可改)
@@ -545,12 +541,11 @@ function main(config) {
     // 国内外分流兜底
     "GEOSITE,cn,DIRECT",
     "GEOIP,CN,DIRECT",
-    "GEOSITE,geolocation-!cn,🚀 节点选择",
     "MATCH,🐟 漏网之鱼"
   ];
 
   // ---------- 网速/连接优化 ----------
-  config["tcp-concurrent"] = true;
+  config["tcp-concurrent"] = false;
   config["unified-delay"] = true;
   // 内核已移除 global-client-fingerprint: 删掉, 改逐节点 client-fingerprint
   delete config["global-client-fingerprint"];
@@ -558,19 +553,9 @@ function main(config) {
     if (p && (p.type === "vless" || p.type === "vmess" || p.type === "trojan") && !p["client-fingerprint"]) p["client-fingerprint"] = "chrome";
   });
   // 删订阅自带端口/控制字段: 客户端自己管, 留着会 7890 占用起不来
-  ["port","socks-port","mixed-port","redir-port","tproxy-port","external-controller","external-ui","secret","allow-lan","bind-address"].forEach(function (k) { delete config[k]; });
-  config.profile = { "store-selected": true, "store-fake-ip": true };
-  config.sniffer = {
-    enable: true,
-    "force-dns-mapping": true,
-    "parse-pure-ip": true,
-    "override-destination": false,
-    sniff: {
-      HTTP: { ports: [80, "8080-8880"] },
-      TLS: { ports: [443, 8443] },
-      QUIC: { ports: [443, 8443] }
-    }
-  };
+  ["port","socks-port","mixed-port","redir-port","tproxy-port","external-controller","external-ui","secret","allow-lan","bind-address","tun","listeners","interface-name","routing-mark"].forEach(function (k) { delete config[k]; });
+  config.profile = { "store-selected": true, "store-fake-ip": false };
+  config.sniffer = { enable: false };
 
   // ---------- DNS: 国内/国外分开解析防污染, fake-ip 兼容名单 ----------
   config.ipv6 = false;
@@ -590,13 +575,12 @@ function main(config) {
       "*.music.163.com", "*.126.net"
     ],
     "use-hosts": true,
-    "respect-rules": true,
+    "respect-rules": false,
     "default-nameserver": ["223.5.5.5", "119.29.29.29"],
     nameserver: ["https://dns.alidns.com/dns-query", "https://doh.pub/dns-query"],
     "proxy-server-nameserver": ["https://dns.alidns.com/dns-query", "https://doh.pub/dns-query"],
     "nameserver-policy": {
-      "geosite:cn,private": ["https://dns.alidns.com/dns-query", "https://doh.pub/dns-query"],
-      "geosite:geolocation-!cn": ["https://dns.cloudflare.com/dns-query", "https://dns.google/dns-query"]
+      "geosite:cn,private": ["https://dns.alidns.com/dns-query", "https://doh.pub/dns-query"]
     }
   };
 
