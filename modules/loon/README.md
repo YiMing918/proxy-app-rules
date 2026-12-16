@@ -8,6 +8,10 @@
   - 备用：`https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/loon/YM-AdClean.plugin`
 - **怎么用**：见下面步骤。本文件由 YM 按各作者原版条目整理合并（取舍见 modules/README.md：破解会员/伪 VIP/去水印行已剔，网易云只留规则）。
 
+## 版本兼容
+
+全文件旧语法（Rewrite/Script legacy），Loon 3.3.5 及以上都能用，不用更新到 3.5.1；新版 Loon 同样可解析。
+
 ## 装（三步）
 
 1. Loon →「配置」→「插件」→ 右上角「＋」→ 粘贴上面的链接 → 保存。
