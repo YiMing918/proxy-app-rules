@@ -192,6 +192,18 @@
    "branch": "main",
    "mode": "watch",
    "note": "净化模块哔哩哔哩漫画/叮咚买菜/途虎养车/马蜂窝/中国国航脚本原作者（经 fmz200 拆分引用，2026-12-16 扩容二 176 App）；watch 登记、每日 module_sync 实拉验活+合规扫描，脚本运行时直连 main 分支。"
+  },
+  {
+   "branch": "master",
+   "mode": "watch",
+   "repo": "LOWERTOP/ShadowRule",
+   "note": "watch：blackmatrix7 续作规则集（5229 个规则文件），只探活报警、不自动跟随；分流分类对照候选。"
+  },
+  {
+   "branch": "main",
+   "mode": "watch",
+   "repo": "luestr/ProxyResource",
+   "note": "watch：可莉 Loon 插件索引（约191插件，插件本体在 hub.kelee.one 闭源不可审计），只探活报警、不自动跟随、不整包收。"
   }
  ]
 }
