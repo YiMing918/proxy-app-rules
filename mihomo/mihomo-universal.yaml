@@ -19,8 +19,6 @@
 # ============================================================
 
 
-mixed-port: 7890
-allow-lan: false
 mode: rule
 log-level: info
 ipv6: false
