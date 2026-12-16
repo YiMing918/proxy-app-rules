@@ -172,7 +172,7 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 | 🛑 广告拦截 / 🍃 应用净化 | 拒绝（REJECT） | 想临时放行广告就把分组改成 DIRECT |
 | 🐟 漏网之鱼 | 跟「🚀 节点选择」一样 | 没被任何规则认领的流量 |
 
-测速节奏按家族列明（2026-12-16 改：iOS 六家族 Loon/Surge/Shadowrocket/Quantumult X/Egern/Surfboard 间隔 120 秒、容差 20 毫秒真选最快，故障转移与顺位 fallback 同为 120 秒，更耗节点额度；其余家族仍一般间隔 600 秒、近区容差 50 毫秒、远区容差 100 毫秒、故障转移间隔 300 秒；mihomo 故障转移 max-failed-times=2、顺位 fallback 与 provider 健康检查带 expected-status: 204、use/filter 组带 empty-fallback: REJECT 防空组悄悄直连，Stash 官方未列后两字段故 Stash 版不写；“懒测速”不是全套都有）：mihomo 两份（FlClash 覆写脚本、通用 YAML）有 lazy: true，只测在用的组；Quantumult X 靠 alive-checking=false 等价实现（没在用的自动组不测速）；Loon、Surge、Shadowrocket、sing-box 的 url-test 组没有任何懒测速参数，是全量定时测速——全主动测速一天能烧掉自建节点的大半免费额度，用这几个家族时请留意。
+测速节奏按家族列明（2026-12-16 改：iOS 六家族 Loon/Surge/Shadowrocket/Quantumult X/Egern/Surfboard 间隔 300 秒、容差 20 毫秒真选最快，故障转移与顺位 fallback 同为 300 秒（5 分钟一轮，防节点多测速刷爆自建 CF 额度；原 120 秒太勤）；其余家族仍一般间隔 600 秒、近区容差 50 毫秒、远区容差 100 毫秒、故障转移间隔 300 秒；mihomo 故障转移 max-failed-times=2、顺位 fallback 与 provider 健康检查带 expected-status: 204、use/filter 组带 empty-fallback: REJECT 防空组悄悄直连，Stash 官方未列后两字段故 Stash 版不写；“懒测速”不是全套都有）：mihomo 两份（FlClash 覆写脚本、通用 YAML）有 lazy: true，只测在用的组；Quantumult X 靠 alive-checking=false 等价实现（没在用的自动组不测速）；Loon、Surge、Shadowrocket、sing-box 的 url-test 组没有任何懒测速参数，是全量定时测速——全主动测速一天能烧掉自建节点的大半免费额度，用这几个家族时请留意。
 
 ## ⚖️ 各家族出入（如实说明）
 
