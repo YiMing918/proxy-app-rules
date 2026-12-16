@@ -522,6 +522,12 @@ def check_tuning_parity():
                    "domain-reject-mode = DNS", "dns-reject-mode = NXDOMAIN"):
         if needle not in loon_conf:
             bad.append(f"loon/Loon.conf [General] 缺 {needle}")
+    # Loon 内置净化插件必须走 cdn 域名（testingcf 缓存停在 53 旧版且带
+    # 3.5.1 版本门槛，3.3.5 真机报版本过旧，2026-12-16 实测）。
+    if "https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/loon/YM-AdClean.plugin" not in loon_conf:
+        bad.append("loon/Loon.conf 内置净化插件链接不是 cdn 新版链接")
+    if "testingcf.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/loon/YM-AdClean.plugin" in loon_conf:
+        bad.append("loon/Loon.conf 内置净化插件仍走 testingcf 旧缓存")
     if bad:
         FAILURES.append("调优对账失败：\n  - " + "\n  - ".join(bad[:40]))
     else:
