@@ -227,7 +227,7 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 | 同上分类（域名+IP） | MetaCubeX meta-rules-dat（.mrs 二进制） | mihomo mrs 版 |
 | 同上分类 | v2fly domain-list-community（geosite 分类） | Xray |
 | 国内直连 | QuixoticHeart cn / SagerNet geosite-cn+geoip-cn / MetaCubeX cn.mrs / Loyalsoldier GeoIP | 各家族对应形态 |
-| 应用净化脚本 | fmz200（92 App 主力单 App 条目）+ kokoryh（B站/12306）+ Hey-sayiwanna（微博/京东/拼多多/腾讯视频/淘宝闪购/高德）+ xingjiu29（淘宝/天猫/大众点评/山姆/大麦/盒马/飞猪）+ Maasea（YouTube/微信读书）+ ishowshu（闲鱼）+ VenenoSix24（酷安重定向）+ app2smile（贴吧/腾讯新闻/游戏时光，已知停更保留） | modules/ 六平台 |
+| 应用净化脚本 | fmz200（176 App 主力单 App 条目）+ kokoryh（B站/12306）+ Hey-sayiwanna（微博/京东/拼多多/腾讯视频/淘宝闪购/高德）+ xingjiu29（淘宝/天猫/大众点评/山姆/大麦/盒马/飞猪）+ Maasea（YouTube/微信读书）+ ishowshu（闲鱼）+ VenenoSix24（酷安重定向）+ app2smile（贴吧/腾讯新闻/游戏时光，已知停更保留） | modules/ 六平台 |
 
 ## 🌐 生态清单（大佬规则 / 模块全量表，2026-12-15 整理）
 
@@ -281,7 +281,7 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 | 事项 | 状态 | 说明 |
 |---|---|---|
 | 在用上游钉版同步 | ✅ 已自动 | 每天 06:40 前移钉版、重生成 Egern/mrs/Surfboard、发布前自检（分组/调优/登记逐项对账）、失败开 issue 不发布 |
-| 净化模块上游同步（92 App） | ✅ 已自动 | 每天 06:40 清点外部脚本引用对登记表、实拉验活、合规扫描（解锁/伪VIP/去水印命中自动剔除）、确认 404 自动剔除、版本化文件名自动跟新版；剔除/升级/无法确认开 issue 留痕 |
+| 净化模块上游同步（176 App） | ✅ 已自动 | 每天 06:40 清点外部脚本引用对登记表、实拉验活、合规扫描（解锁/伪VIP/去水印命中自动剔除）、确认 404 自动剔除、版本化文件名自动跟新版；剔除/升级/无法确认开 issue 留痕 |
 | 上游归档/404/停更/死链报警 | ✅ 已自动 | 每周一健康检查，含 watch 观察源；异常开 issue 去重，恢复自动关 |
 | 发布后 CDN purge | ✅ 已自动 | 推送/auto-update 发布后 purge jsDelivr（cdn/fastly）并回读逐字节比对，退避重试约 10 分钟；过期排队轮次自动跳过防假红；仍不一致开 issue、次日自愈。gcore purge 清不到、最长 12 小时自然过期，只报状态 |
 | 新同类源发现 | ⚠️ 半自动 | watch 名单靠人工登记、健康检查只报警；新源是否收需人工确认后才动配置（blackmatrix7→QuixoticHeart 已于 2026-12-15 换完） |
