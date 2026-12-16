@@ -6,11 +6,18 @@
 （2026-12-15 实测：手动 purge 前 Loon 的 CDN 仍是旧版）。
 
 做法：对每个变更的用户面文件
-  1. GET https://purge.jsdelivr.net/gh/<repo>@main/<path> 清缓存；
-  2. 回读 https://cdn.jsdelivr.net/... 与 https://fastly.jsdelivr.net/...
+  1. 先回读 https://cdn.jsdelivr.net/... 与 https://fastly.jsdelivr.net/...
      两家可 purge 的提供商，逐字节（sha256）与本地文件比对；
-  3. 对不上就退避重试（purge+回读整轮），多轮仍对不上退出码 1，
-     由工作流开 issue 留痕，次日自动同步轮次会再次 purge 自愈。
+     已一致的文件不 purge（2026-12-16 实证：盲目每轮全量 purge，
+     4-5 轮就把 purge 接口打进约 1 小时限流，fastly 还没传播完
+     就再也清不动，连推/每日同步轮轮假红开 issue）；
+  2. 只对仍不一致的文件 GET purge 接口清缓存，同一文件两次 purge
+     至少间隔 180 秒，中间只回读等传播；
+  3. purge 接口报限流（throttled）时按 throttlingReset 在本轮内
+     睡到重置后继续（累计上限 90 分钟，工作流超时已相应放宽），
+     而不是立刻判失败等下一轮——GitHub schedule 实测可延迟十几
+     小时，指望它按时重试自愈不可靠；睡满上限仍限流才退出码 1，
+     由工作流开 issue 留痕，每小时定时重试与每日同步再自愈。
 
 gcore.jsdelivr.net 只报状态不判失败：purge 接口只清 Cloudflare（CF）
 与 Fastly（FY）两家（回执 providers 只有 CF/FY），gcore 不在 purge
@@ -180,59 +187,92 @@ def main():
             expected[path] = (None, 0)
             print(f"{path}：本地已删除，期望 CDN 回读 404")
 
+    def check_path(path, attempt):
+        """回读两家硬性提供商并逐字节比对，打印明细，返回是否一致。"""
+        exp_sha, exp_len = expected[path]
+        ok = True
+        for host in HARD_HOSTS:
+            try:
+                code, sha, length = fetch_sha(
+                    host, args.repo, args.branch, path)
+            except Exception as e:  # noqa: BLE001
+                print(f"  回读 {host} 异常：{e}")
+                ok = False
+                continue
+            if exp_sha is None:
+                match = code == 404
+                print(f"  回读 {host}：HTTP {code}，"
+                      f"{'已是 404，一致' if match else '仍能拉到旧文件，不一致'}")
+            else:
+                match = code == 200 and sha == exp_sha
+                print(f"  回读 {host}：HTTP {code} {length} 字节 "
+                      f"sha256={sha[:12]}… 本地 {exp_len} 字节 "
+                      f"sha256={exp_sha[:12]}… "
+                      f"{'逐字节一致' if match else '不一致（CDN 仍是旧版）'}")
+            ok = ok and match
+        return ok
+
     pending = list(files)
-    throttled_paths = set()  # 被 purge 接口限流的路径下一轮只回读、不再 purge  hammer
-    throttled_reset_max = 0  # 限流重置秒数（2026-12-16 实测 throttled=true/reset=2256：
-    # 连推+多轮 purge 把接口打进限流，继续 hammer 只会延长，须停手等重置）
+    last_purge_at = {}  # path -> 上次 purge 的单调时钟，同文件间隔下限见下
+    PURGE_MIN_INTERVAL = 180  # 秒；fastly 传播以分钟计，秒级重 purge 只烧限流额度
+    throttled_until = 0.0  # purge 接口限流重置的单调时钟时刻
+    throttled_reset_max = 0  # 本轮见过的最大 throttlingReset（秒，摘要留痕）
+    throttle_wait_total = 0  # 已为等限流重置睡掉的秒数（累计上限见下）
+    THROTTLE_WAIT_CAP = 5400  # 90 分钟；工作流 timeout-minutes 已放宽到 120
+    purge_calls = 0
     delays = [5, 10, 20, 40, 60, 90, 120, 120, 120]
-    for attempt in range(1, args.attempts + 1):
+    attempt = 0
+    while attempt < args.attempts:
+        attempt += 1
         still = []
         for path in pending:
-            if path in throttled_paths:
-                print(f"[第{attempt}轮] {path} 上轮 purge 被限流，本轮只回读等传播")
-                throttled_paths.discard(path)
-            else:
-                try:
-                    status, pstatus, throttled, providers, reset = purge_one(
-                        args.repo, args.branch, path)
-                    print(f"[第{attempt}轮] purge {path}：HTTP {status} "
-                          f"status={pstatus} throttled={throttled} "
-                          f"throttlingReset={reset} providers={providers}")
-                    if throttled:
-                        throttled_paths.add(path)
-                        if reset:
-                            throttled_reset_max = max(throttled_reset_max, reset)
-                except Exception as e:  # noqa: BLE001
-                    print(f"[第{attempt}轮] purge {path} 异常：{e}")
-            exp_sha, exp_len = expected[path]
-            ok = True
-            for host in HARD_HOSTS:
-                try:
-                    code, sha, length = fetch_sha(
-                        host, args.repo, args.branch, path)
-                except Exception as e:  # noqa: BLE001
-                    print(f"  回读 {host} 异常：{e}")
-                    ok = False
-                    continue
-                if exp_sha is None:
-                    match = code == 404
-                    print(f"  回读 {host}：HTTP {code}，"
-                          f"{'已是 404，一致' if match else '仍能拉到旧文件，不一致'}")
-                else:
-                    match = code == 200 and sha == exp_sha
-                    print(f"  回读 {host}：HTTP {code} {length} 字节 "
-                          f"sha256={sha[:12]}… 本地 {exp_len} 字节 "
-                          f"sha256={exp_sha[:12]}… "
-                          f"{'逐字节一致' if match else '不一致（CDN 仍是旧版）'}")
-                ok = ok and match
-            if not ok:
+            # 先回读：已一致的不 purge（见模块说明，盲目全量 purge 是限流根源）
+            if check_path(path, attempt):
+                continue
+            now = time.monotonic()
+            if now < throttled_until:
+                print(f"[第{attempt}轮] {path} purge 接口限流中"
+                      f"（约 {int(throttled_until - now)} 秒后重置），本轮不 purge")
                 still.append(path)
+                continue
+            if now - last_purge_at.get(path, -PURGE_MIN_INTERVAL) < PURGE_MIN_INTERVAL:
+                print(f"[第{attempt}轮] {path} 距上次 purge 不足 "
+                      f"{PURGE_MIN_INTERVAL} 秒，只回读等传播")
+                still.append(path)
+                continue
+            last_purge_at[path] = now
+            purge_calls += 1
+            try:
+                status, pstatus, throttled, providers, reset = purge_one(
+                    args.repo, args.branch, path)
+                print(f"[第{attempt}轮] purge {path}：HTTP {status} "
+                      f"status={pstatus} throttled={throttled} "
+                      f"throttlingReset={reset} providers={providers}")
+                if throttled and reset:
+                    throttled_until = max(throttled_until,
+                                          time.monotonic() + reset)
+                    throttled_reset_max = max(throttled_reset_max, reset)
+            except Exception as e:  # noqa: BLE001
+                print(f"[第{attempt}轮] purge {path} 异常：{e}")
+            still.append(path)
         pending = still
         if not pending:
             break
-        if throttled_reset_max > 180:
-            print(f"purge 接口限流中（throttlingReset 最高 {throttled_reset_max} 秒），"
-                  "停手不再 hammer，等限流重置后由下轮推送/每日同步自愈")
+        now = time.monotonic()
+        if now < throttled_until:
+            wait_needed = int(throttled_until - now) + 30
+            if throttle_wait_total + wait_needed <= THROTTLE_WAIT_CAP:
+                print(f"purge 接口限流（throttlingReset 最高 "
+                      f"{throttled_reset_max} 秒），在本轮内睡 {wait_needed} 秒"
+                      "等重置后继续 purge+回读，不判失败")
+                time.sleep(wait_needed)
+                throttle_wait_total += wait_needed
+                throttled_until = 0.0
+                attempt -= 1  # 等限流不消耗回读轮次
+                continue
+            print(f"purge 接口限流中（throttlingReset 最高 {throttled_reset_max} 秒，"
+                  f"已等 {throttle_wait_total} 秒达上限），停手不再 hammer，"
+                  "等每小时定时重试/每日同步自愈")
             break
         if attempt < args.attempts:
             wait = delays[min(attempt - 1, len(delays) - 1)]
@@ -260,6 +300,8 @@ def main():
     with open("purge-summary.json", "w", encoding="utf-8") as fh:
         json.dump({"files": files, "pending": pending,
                    "attempts": args.attempts,
+                   "purge_calls": purge_calls,
+                   "throttle_wait_total": throttle_wait_total,
                    "throttled_reset_max": throttled_reset_max},
                   fh, ensure_ascii=False, indent=1)
     if pending:

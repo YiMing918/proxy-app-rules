@@ -29,7 +29,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 120 # 含发布后 purge 限流时睡到重置（上限 90 分钟）
     steps:
       # fetch-depth: 0：purge 回退自愈要查最近一次用户面提交，浅克隆查不到
       - uses: actions/checkout@v7
@@ -254,7 +254,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          body=$(printf '## 发布后 jsDelivr purge/回读失败\n\n本轮已发布到 main，但 CDN（cdn/fastly）多轮 purge+回读仍与仓库逐字节不一致，用户可能仍拉到旧版。\n\n- 时间：%s\n- 运行：%s/%s/actions/runs/%s\n\n处理口径：全自动——明天 06:40 自动同步轮次（哪怕无上游变化）会再次 purge 自愈；恢复后本 issue 自动关闭。gcore 不在 purge 覆盖内（最长 12 小时自然过期），不算本失败。\n' "$(date -u '+%Y-%m-%d %H:%M UTC')" "${{ github.server_url }}" "${{ github.repository }}" "${{ github.run_id }}")
+          body=$(printf '## 发布后 jsDelivr purge/回读失败\n\n本轮已发布到 main，但 CDN（cdn/fastly）多轮 purge+回读仍与仓库逐字节不一致，用户可能仍拉到旧版。\n\n- 时间：%s\n- 运行：%s/%s/actions/runs/%s\n\n处理口径：全自动——每小时定时重试、明天 06:40 自动同步轮次（哪怕无上游变化）会再次 purge 自愈；恢复后本 issue 自动关闭。gcore 不在 purge 覆盖内（最长 12 小时自然过期），不算本失败。\n' "$(date -u '+%Y-%m-%d %H:%M UTC')" "${{ github.server_url }}" "${{ github.repository }}" "${{ github.run_id }}")
           num=$(gh issue list --search "jsDelivr purge/回读失败 in:title state:open" --json number --jq '.[0].number // empty')
           if [ -n "$num" ]; then
             gh issue comment "$num" --body "$body"
