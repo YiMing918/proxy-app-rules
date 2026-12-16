@@ -3077,9 +3077,6 @@ http:
       type: response
       require-body: true
       timeout: 60
-    - match: ^https?:\/\/m?api\.weibo\.c(?:n|om)\/2\/(?:push\/active|account\/login|users\/show|device\/get|remind\/unread_count|client\/(?:publisher_list|abserver_list|get_grayfeature|interrupt|skin)|!\/client\/light_skin|checkin\/[\w\/]*|groups\/(?:allgroups(?:\/v\d+)?|timeline)|cardlist|page|0?flowpage|flowlist|searchall|search\/(?:finder|container_discover|container_timeline)|!\/huati\/discovery_home_bottom_channels|container\/(?:asyn|get_item)|statuses\/(?:(?!.*[?&]c=weicoabroad)(?:container_detail(?=\?|$)|extend|show|longtext_show_batch)|container_detail_(?:comment|mix|forward)|container_timeline(?:_hot|_topic|_topicpage|_unread)?|unread_hot_timeline|unread_friends_timeline|unread_topic_timeline|friends\/timeline|friends_timeline|repost_timeline|video_mixtimeline)|\w{5}\/(?:statuses_unread_hot_timeline|timeline|cardlist)|comments\/(?:build_comments|mix_comments)|(?!.*[?&]c=weicoabroad)profile\/(?:me|userinfo|container_timeline|statuses\/tab|dealatt)|(?!.*[?&]c=weicoabroad)like\/set_like|friendships\/(?:create|destroy)|direct_messages\/user_list|messageflow\/notice|video\/(?:remind_info|home_channels|detail_frame|comment_half_screen|flow_video_list|flow_stream|flow_stream_cache|tiny_stream_video_list|full_screen_stream|tiny_stream_mid_detail|community_tab))(?:\?|$)
-      name: ym_weibo_weibopure_main
-      type: response
       require-body: true
       timeout: 5
       argument: '隐藏顶栏推荐=0&锁定推荐频道=0&屏蔽投票微博=1&热搜改单列=0&精简评论区=1&我的页宫格=8&精简我的页=1&精简消息页=1&去除AI智搜=1&轻享消息动态=1'
@@ -3692,9 +3689,7 @@ script-providers:
   滴滴出行_13:
     url: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js
     interval: 86400
-  ym_weibo_weibopure_main:
-    url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Weibo/WeiboPure.v28.js
-    interval: 86400
+# [module-sync] 已自动剔除一条失效/违规上游脚本引用（详见 issue 留痕）
   ym_weibo_weibopure_intlandvip:
     url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Weibo/WeiboPure.v28.js
     interval: 86400
@@ -3705,19 +3700,19 @@ script-providers:
     url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Weibo/WeiboPure.v28.js
     interval: 86400
   ym_jd_jdpure_core:
-    url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v20.js
+    url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v22.js
     interval: 86400
   ym_jd_jdpure_settings:
-    url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v20.js
+    url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v22.js
     interval: 86400
   ym_jd_jdpure_h5:
-    url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v20.js
+    url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v22.js
     interval: 86400
   ym_pdd_pddpure_settings:
-    url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v13.js
+    url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v14.js
     interval: 86400
   ym_pdd_pddpure_core:
-    url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v13.js
+    url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v14.js
     interval: 86400
   ym_tencentvideo_txvideo_trpc_req:
     url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.31.js

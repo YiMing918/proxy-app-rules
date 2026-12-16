@@ -8,9 +8,7 @@
         "speed.cloudflare.com",
         "speedtest.net",
         "ookla.com"
-      ]
-    },
-    {
+      ],
       "domain_keyword": [
         "speedtest"
       ]
