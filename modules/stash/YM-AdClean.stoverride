@@ -3083,14 +3083,8 @@ http:
       require-body: true
       timeout: 5
       argument: '隐藏顶栏推荐=0&锁定推荐频道=0&屏蔽投票微博=1&热搜改单列=0&精简评论区=1&我的页宫格=8&精简我的页=1&精简消息页=1&去除AI智搜=1&轻享消息动态=1'
-    - match: ^https?:\/\/(?:bootpreload\.uve\.weibo\.com\/v\d+\/ad\/preload|sdkapp\.uve\.weibo\.com\/interface\/sdk\/sdkad\.php|wbapp\.uve\.weibo\.com\/(?:preload\/get_ad|wbapplua\/wbpullad\.lua))(?:\?|$)
-      name: ym_weibo_weibopure_splash
-      type: response
       require-body: true
       timeout: 5
-    - match: ^https?:\/\/m\.weibo\.cn\/c\/(?:checkin\/ug\/v2\/signin\/signin|mecard\/cardv3)
-      name: ym_weibo_weibopure_taskcenter
-      type: response
       require-body: true
       timeout: 5
     - match: ^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com|color\.jddj\.com)\/(?:client\.action|api)?\?(?:[^#]*&)?functionId=(?:basicConfig|start|welcomeHome|personinfoBusiness|myOrderInfo|deliverLayer|orderTrackBusiness|getTabHomeInfo|queryFloorDataForColor|hours_home|hours_feeds_\d+|hours_feeds_page|wmHome|dp\w*|dianping\w*|uniformRecommend\w*|payFinish\w*|getPayFinish\w*|queryMessages\w*|accountButtonV714|msgConfig|cart|qryAppBabelFloors|queryUpgradeMultiTab|myjdSetBusiness|jdDiscoveryFloorWithList|videoHb_newCustomerHbLayer|hotSearchTerms|wareBusiness|queryWechatDomainActivity_jsf|queryListAsyncInfo)(?:&|$)
@@ -3688,12 +3682,8 @@ script-providers:
     interval: 86400
 # [module-sync] 已自动剔除一条失效/违规上游脚本引用（详见 issue 留痕）
 # [module-sync] 已自动剔除一条失效/违规上游脚本引用（详见 issue 留痕）
-  ym_weibo_weibopure_splash:
-    url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Weibo/WeiboPure.v28.js
-    interval: 86400
-  ym_weibo_weibopure_taskcenter:
-    url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Weibo/WeiboPure.v28.js
-    interval: 86400
+# [module-sync] 已自动剔除一条失效/违规上游脚本引用（详见 issue 留痕）
+# [module-sync] 已自动剔除一条失效/违规上游脚本引用（详见 issue 留痕）
   ym_jd_jdpure_core:
     url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v22.js
     interval: 86400
