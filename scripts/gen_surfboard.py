@@ -12,6 +12,9 @@
 - 带 policy-regex-filter 的组补 include-all-proxies=true：Surfboard 的
   filter 只过滤 policy-path / include-all-proxies / include-other-group
   带进来的成员，不补这句地区组会是空的；
+- Surge 的「📥 订阅节点」占位组（policy-path 填订阅链接）与各组的
+  include-other-group 引用不带进 Surfboard：Surfboard 在 App 里加订阅、
+  靠 include-all-proxies 进组，带进来会与 App 订阅重复；
 - load-balance 在 Surfboard 只有 persistent 参数，url/interval/timeout
   删（其余组 interval/tolerance/timeout 照 Surge）；
 - RULE-SET,LAN Surfboard 不支持，换成本地网段 IP-CIDR 直连四条；
@@ -36,7 +39,8 @@ HEAD = """# ============================================================
 # 分组/默认/顺位链/地区识别/规则顺序/兜底与 Surge 家族逐项一致。
 # 与 Surge 版的差别只有 Surfboard 官方语法适配：测速 URL 用 http://
 # （Surfboard 要求，https 不合规）、地区组补 include-all-proxies=true
-# （不补 filter 过滤不到成员、组会空）、load-balance 只留 persistent、
+# （不补 filter 过滤不到成员、组会空；Surge 的订阅占位组不带进来，
+# Surfboard 在 App 里加订阅）、load-balance 只留 persistent、
 # RULE-SET,LAN 换本地网段 IP-CIDR 直连、删 [MITM] 段与不认的
 # [General] 键。Surfboard 不支持模块/脚本，去广告靠本配置域名规则。
 # 测速 interval=300 秒、tolerance=20 毫秒（2026-12-16 改，真选最快；
@@ -77,6 +81,9 @@ def convert(text):
             line = line.replace("https://www.gstatic.com/generate_204",
                                 "http://www.gstatic.com/generate_204")
         elif section == "[proxy group]" and s and not s.startswith("#"):
+            if s.startswith("📥 订阅节点"):
+                continue
+            line = line.replace(',include-other-group="📥 订阅节点"', "")
             line = line.replace("url=https://www.gstatic.com/generate_204",
                                 "url=http://www.gstatic.com/generate_204")
             if "= load-balance," in line:
@@ -99,7 +106,8 @@ def main():
     with open(SRC, encoding="utf-8") as fh:
         src = fh.read()
     text = convert(src)
-    assert group_names(text) == group_names(src), "Surfboard 与 Surge 分组不一致"
+    assert group_names(text) == [n for n in group_names(src) if n != "📥 订阅节点"], \
+        "Surfboard 与 Surge 分组不一致（除订阅占位组外应逐组相同）"
     assert "\n[MITM]" not in text, "Surfboard 版不应含 [MITM]"
     assert "url=https://" not in text and "test-url = https://" not in text, \
         "Surfboard 测速 URL 必须 http://"
