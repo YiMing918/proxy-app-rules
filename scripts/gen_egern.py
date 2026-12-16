@@ -153,7 +153,7 @@ def main():
             url, policy = parts[1].strip(), parts[2].strip()
             if url == "LAN":
                 continue
-            m_qh = re.match(r"(https://cdn\.jsdelivr\.net/gh/QuixoticHeart/rule-set@[0-9a-f]{12}/)surge/([a-z0-9-]+)\.list$", url)
+            m_qh = re.match(r"(https://(?:cdn|testingcf)\.jsdelivr\.net/gh/QuixoticHeart/rule-set@[0-9a-f]{12}/)surge/([a-z0-9-]+)\.list$", url)
             if m_qh:
                 url = f"{m_qh.group(1)}egern/{m_qh.group(2)}.yaml"
             out.append("  - rule_set:" if kind == "RULE-SET" else "  - domain_set:")
