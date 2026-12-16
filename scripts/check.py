@@ -217,8 +217,12 @@ def check_pin_only_diff(files):
             print(f"模块上游同步改动（module_sync 口径内）：{path}")
             continue
         if path in ("egern/Egern.yaml", "surfboard/Surfboard.conf",
-                    "mihomo/mihomo-mrs.yaml"):
-            # 机械生成件：源配置已过钉版外零改动+分组对账，生成器输出
+                    "mihomo/mihomo-mrs.yaml",
+                    "xray/YM-Exclave-rules-backup.json") \
+                or path.startswith("karing/rulesets/"):
+            # 机械生成件（Egern/mrs/Surfboard/Karing 规则集/Exclave 备份，
+            # 2026-12-16 补齐后两类，此前漏豁免卡死发布）：源配置已过
+            # 钉版外零改动+分组对账，生成器输出
             # 自动发布（生成器改版/源结构变化同轮跟上，不卡发布等人）
             print(f"生成件自动发布（豁免钉版外零改动）：{path}")
             continue
