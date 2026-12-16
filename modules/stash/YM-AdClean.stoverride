@@ -3709,10 +3709,10 @@ script-providers:
     url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.31.js
     interval: 86400
   ym_taobaoflash_taobaoflashpure_settings:
-    url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v20.js
+    url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v22.js
     interval: 86400
   ym_taobaoflash_taobaoflashpure_core:
-    url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v20.js
+    url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v22.js
     interval: 86400
   ym_tmall__0ms:
     url: https://raw.githubusercontent.com/xingjiu29/Tmall/refs/heads/main/Tmall.js
