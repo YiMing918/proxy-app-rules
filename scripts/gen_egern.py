@@ -74,7 +74,7 @@ def main():
     out.append("# 由 scripts/gen_egern.py 从 surge/Surge.conf 机械生成，勿手改：")
     out.append("# 分组/默认/顺位链/地区识别/规则顺序/兜底与 Surge 家族逐项一致。")
     out.append("# QuixoticHeart 规则集引 Egern 原生 .yaml（Surge .list 路径机械映射），钉版同 Surge，")
-    out.append("# 每日自动更新同轮前移。测速 interval=300 秒、tolerance=20 毫秒（2026-12-16 改，真选最快；更耗节点额度）。")
+    out.append("# 每日自动更新同轮前移。测速 interval=900 秒（15 分钟）、tolerance=20 毫秒（2026-12-17 改 15 分钟一轮省额度，容差 20 毫秒真选最快）。")
     out.append("# 用法：把下面「📥 订阅节点」的 url 换成你自己的订阅链接，其余不用动。")
     out.append("# 导入步骤与各家族出入见本文件夹 README.md。")
     out.append("# ============================================================")
@@ -136,7 +136,7 @@ def main():
             for m in members:
                 out.append(f"        - {q(m)}")
         if etype in ("auto_test", "fallback", "load_balance"):
-            out.append(f"      interval: {g['opts'].get('interval', '300')}")
+            out.append(f"      interval: {g['opts'].get('interval', '900')}")
             if etype == "auto_test":
                 out.append(
                     f"      tolerance: {g['opts'].get('tolerance', '20')}")
