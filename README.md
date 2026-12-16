@@ -68,7 +68,7 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 
 | APP | 用哪个文件 | 一键链接 | 详细说明 |
 |---|---|---|---|
-| Clash（蓝猫，iOS/Mac） | B 覆写脚本 mihomo/FlClash_override.js（套现有订阅）+ 净化模块 modules/clash/YM-AdClean.sgmodule | https://testingcf.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/FlClash_override.js | [modules/clash/README.md](modules/clash/README.md) |
+| Clash（蓝猫，iOS/Mac） | B 覆写脚本 mihomo/FlClash_override.js（套现有订阅）+ 净化模块 modules/clash/YM-AdClean.sgmodule | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/FlClash_override.js | [modules/clash/README.md](modules/clash/README.md) |
 | Shadowrocket（小火箭） | shadowrocket/Shadowrocket.conf | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/shadowrocket/Shadowrocket.conf | [shadowrocket/README.md](shadowrocket/README.md) |
 | Loon | loon/Loon.conf | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/loon/Loon.conf | [loon/README.md](loon/README.md) |
 | Quantumult X（圈 X） | quantumultx/QuantumultX.conf | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/quantumultx/QuantumultX.conf | [quantumultx/README.md](quantumultx/README.md) |
