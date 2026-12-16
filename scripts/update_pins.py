@@ -25,7 +25,7 @@ import urllib.error
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST = os.path.join(ROOT, "scripts", "upstreams.json")
 SUMMARY_OUT = os.environ.get("SUMMARY_OUT", os.path.join(ROOT, "update-summary.json"))
-REF_RE = re.compile(r"https://cdn\.jsdelivr\.net/gh/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)@([0-9a-f]{12})/([^\s\"'\)\],\}#]+)")
+REF_RE = re.compile(r"https://(?:cdn|testingcf)\.jsdelivr\.net/gh/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)@([0-9a-f]{12})/([^\s\"'\)\],\}#]+)")
 SKIP_DIRS = {".git", ".github"}
 DROP_LIMIT = 0.30
 
@@ -41,7 +41,7 @@ def http_get(url, token=None):
 
 def fetch_rule(repo, ref, path, retries=3):
     """先 jsDelivr（APP 实际拉取的通道），不行再用 raw 兜底判存在性。"""
-    jsd = f"https://cdn.jsdelivr.net/gh/{repo}@{ref}/{path}"
+    jsd = f"https://testingcf.jsdelivr.net/gh/{repo}@{ref}/{path}"
     raw = f"https://raw.githubusercontent.com/{repo}/{ref}/{path}"
     last = None
     for attempt in range(retries):
