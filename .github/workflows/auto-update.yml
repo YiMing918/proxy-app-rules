@@ -4,7 +4,7 @@ name: auto-update-rules
 # 登记分支的最新提交。只动引用版本，分组/结构/命名/规则取舍一概不动
 # （口径见 scripts/update_pins.py 与 scripts/check.py）。
 # 坏上游自动跳过保旧钉版、其余照常发布并开 issue 留痕，次日自动重试；
-# 自检不过不发布。净化模块（92 App）外部脚本引用同轮由 module_sync.py
+# 自检不过不发布。净化模块（176 App）外部脚本引用同轮由 module_sync.py
 # 清点对登记表、实拉验活、合规扫描（解锁/伪VIP/去水印命中自动剔除）、
 # 确认 404 自动剔除、版本化文件名自动跟新版，剔除/升级/无法确认开
 # issue 留痕（2026-12-16 全自动审计补，此前只有每周探活报警）。
@@ -201,7 +201,7 @@ jobs:
           notes=$(python3 -c "import json;s=json.load(open('module-summary.json'));print('\n'.join('- '+n for n in s.get('notes',[]) if n.startswith(('自动剔除','版本化脚本自动升级','无法确认'))))" 2>/dev/null || true)
           num=$(gh issue list --search "净化模块上游同步留痕 in:title state:open" --json number --jq '.[0].number // empty')
           if [ -n "$notes" ]; then
-            body=$(printf '## 净化模块上游同步留痕（92 App 六平台）\n\n%s\n\n口径：确认 404/合规命中（解锁/伪VIP/去水印）自动剔除引用；版本化文件名自动跟新版；无法确认不剔除、次日自动重试。运行：%s/%s/actions/runs/%s\n' "$notes" "${{ github.server_url }}" "${{ github.repository }}" "${{ github.run_id }}")
+            body=$(printf '## 净化模块上游同步留痕（176 App 六平台）\n\n%s\n\n口径：确认 404/合规命中（解锁/伪VIP/去水印）自动剔除引用；版本化文件名自动跟新版；无法确认不剔除、次日自动重试。运行：%s/%s/actions/runs/%s\n' "$notes" "${{ github.server_url }}" "${{ github.repository }}" "${{ github.run_id }}")
             if [ -n "$num" ]; then gh issue comment "$num" --body "$body"; else gh issue create --title "⚠️ 净化模块上游同步留痕（剔除/升级/待重试）" --body "$body"; fi
           elif [ -n "$num" ]; then
             gh issue close "$num" --comment "本轮模块上游全部存活合规、无剔除升级，自动关闭。"
