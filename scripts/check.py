@@ -31,7 +31,7 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PIN_RE = re.compile(r"@[0-9a-f]{12}")
-REF_RE = re.compile(r"https://(?:cdn|fastly)\.jsdelivr\.net/gh/"
+REF_RE = re.compile(r"https://(?:cdn|fastly|testingcf|gcore)\.jsdelivr\.net/gh/"
                     r"[^\s\"'\)\],\}#`\u0080-\uffff]+")  # 中文标点/汉字紧贴链接时不吞进 URL（2026-12-16 误判不可达）
 FAILURES = []
 
@@ -275,7 +275,7 @@ def fetch_status(url, tries=3):
         except Exception as e:  # noqa: BLE001
             last = str(e)
         time.sleep(2 * (attempt + 1))
-    m = re.match(r"https://(?:cdn|fastly)\.jsdelivr\.net/gh/([^/]+/[^/]+)@([^/]+)/(.+)", url)
+    m = re.match(r"https://(?:cdn|fastly|testingcf|gcore)\.jsdelivr\.net/gh/([^/]+/[^/]+)@([^/]+)/(.+)", url)
     if m:
         raw = f"https://raw.githubusercontent.com/{m.group(1)}/{m.group(2)}/{m.group(3)}"
         try:
