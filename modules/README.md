@@ -10,7 +10,7 @@
 | Loon | [loon/YM-AdClean.plugin](loon/YM-AdClean.plugin) | .plugin | `https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/loon/YM-AdClean.plugin` | 同上 |
 | Quantumult X | [quantumultx/YM-AdClean.conf](quantumultx/YM-AdClean.conf) | rewrite .conf | `https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/quantumultx/YM-AdClean.conf` | 同上 |
 | Shadowrocket | [shadowrocket/YM-AdClean.sgmodule](shadowrocket/YM-AdClean.sgmodule) | .sgmodule（小火箭吃 Surge 格式，已核实） | `https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/shadowrocket/YM-AdClean.sgmodule` | 同上 |
-| Clash（蓝猫） | [clash/YM-AdClean.sgmodule](clash/YM-AdClean.sgmodule) | .sgmodule（Clash 兼容 Surge 模块格式，官方文档核实） | `https://testingcf.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/clash/YM-AdClean.sgmodule` | 语法自检，真机待验 |
+| Clash（蓝猫） | [clash/YM-AdClean.sgmodule](clash/YM-AdClean.sgmodule) | .sgmodule（Clash 兼容 Surge 模块格式，官方文档核实） | `https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/clash/YM-AdClean.sgmodule` | 语法自检，真机待验 |
 | Stash | [stash/YM-AdClean.stoverride](stash/YM-AdClean.stoverride) | .stoverride | `https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/stash/YM-AdClean.stoverride` | YAML 真解析＋结构核对 |
 
 备用域名把链接里的 `cdn.jsdelivr.net` 换成 `gcore.jsdelivr.net` 即可，同一份文件。
@@ -30,10 +30,10 @@
 |---|---|---|---|
 | Quantumult X | blackmatrix7/ios_rule_script 的 rewrite/QuantumultX（Advertising 全家桶） | 规则型去广告＋重写，覆盖最全 | 未整包收：其 Advertising 与主配置规则集重复；作 README 推荐备选 |
 | Quantumult X | KOP-XIAO/QuantumultX（resource-parser.js 资源解析器） | 订阅资源解析基础设施 | 已在主配置里用（钉版跟随中） |
-| Loon 等五平台 | fmz200/wool_scripts（奶思 split 单 App 模块） | 去广告聚合 | **已收知乎/起点/广告联盟单 App 条目**（2026-12-15 换源）；blockAds 整包未收：体量巨大且与主配置规则大量重叠，作备选 |
+| Loon 等五平台 | fmz200/wool_scripts（奶思 split 单 App 模块） | 去广告聚合 | **已收 176 App 主力单 App 条目**（2026-12-15 换源、12-16 两轮扩容）；blockAds 整包未收：体量巨大且与主配置规则大量重叠，作备选 |
 | Loon/Surge/QX/Stash | app2smile/rules（单 App 深度去广告） | 单 App 脚本净化 | **部分保留**：2026-03-04 后停更，2026-12-15 起只剩贴吧/腾讯新闻/游戏时光三条（无活跃替代），其余换活跃源 |
 | Surge | Maasea/sgmodule（YouTube.Enhance） | YouTube 增强 | **已收 YouTube 条目**（2026-12-15 换源，五平台同步）；仓最后推送 2026-07-19 偏旧，watch 探活 |
-| 全 iOS 端 | blackmatrix7/ios_rule_script 的 rule/（分流规则全集） | 分流＋去广告规则源 | 主配置已在引用（钉版跟随中） |
+| 全 iOS 端 | blackmatrix7/ios_rule_script 的 rule/（分流规则全集） | 分流＋去广告规则源 | ⚠️ 已归档（2026-10-27）：分流已换 QuixoticHeart，仅圈X默认关 AllInOne 与可选链接保留钉版防死链 |
 | 全 iOS 端 | kokoryh/Sparkle（Bilibili json/protobuf 脚本） | B站净化 | **已收净化核心条目**（2026-12-15 换源；伪造大会员/空降助手/CDN 改写未收） |
 | Shadowrocket | blackmatrix7 的 rewrite/Shadowrocket（直接放 .sgmodule） | 证明小火箭吃 Surge 格式模块 | 格式依据来源 |
 | mihomo 规则层 | MetaCubeX/meta-rules-dat（.mrs/.srs 双线，日更） | geosite/geoip 数据 | 主配置生态内 |
