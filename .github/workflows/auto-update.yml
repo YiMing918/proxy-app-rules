@@ -180,7 +180,7 @@ jobs:
           fi
 
       - name: 坏上游自动跳过留痕（已保旧版发布，次日自动重试）
-        if: success() && steps.update.outputs.exit_code == '0'
+        if: ${{ !cancelled() && steps.update.outputs.exit_code == '0' && steps.commit.outcome == 'success' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -194,7 +194,7 @@ jobs:
           fi
 
       - name: 模块上游同步留痕（剔除/升级/无法确认开 issue，恢复自动关）
-        if: success() && steps.module.outputs.exit_code == '0'
+        if: ${{ !cancelled() && steps.module.outputs.exit_code == '0' && steps.commit.outcome == 'success' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
