@@ -76,7 +76,9 @@ def main():
                         '"rule-set:geosite-cn,geosite-private":')
     text = text.replace('"geosite:geolocation-!cn":',
                         '"rule-set:geosite-geolocation-not-cn":')
-    head_end = text.index("\nmixed-port:")
+    # 通用版已删 mixed-port/allow-lan（防 7890 占用，2026-12-16），
+    # 头注释锚点改第一个真实配置键 mode:，不再写死 mixed-port
+    head_end = text.index("\nmode:")
     head = ("# ============================================================\n"
             "# mihomo mrs 二进制规则版（2026-12-12 新增）\n"
             "# 由 scripts/gen_mrs.py 从 mihomo-universal.yaml 机械生成，勿手改：\n"

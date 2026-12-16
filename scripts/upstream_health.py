@@ -133,7 +133,10 @@ def check_config_urls():
                 url = url.rstrip(".,;")
                 host = re.sub(r"^https://([^/]+)/.*$", r"\1", url)
                 if host in SKIP_HOSTS or "把这里换成" in url or "你的" in url \
-                        or url.endswith("/main/") or url.endswith("/master/"):
+                        or url.endswith("/main/") or url.endswith("/master/") \
+                        or "\\" in url or "(?:" in url or ".*" in url:
+                    # 模块 pattern 里的接口正则（…get\\?(?:…）不是可拉取的
+                    # 文件链接，GET 必 404，跳过不误报死链（2026-12-16）
                     skipped += 1
                     continue
                 urls.add(url)
