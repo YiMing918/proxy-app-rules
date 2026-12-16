@@ -55,7 +55,7 @@
 
 // 2026-12-15 分组调优：远区地区自动 tolerance 50→100（印/澳/美/加/英/德/法/荷/俄/土/巴西/其他），
 // 🛡️ 故障转移 interval 600→300、max-failed-times 3→2，顺位 fallback 补 expected-status: 204；
-// 其余 interval=600、generate_204、consistent-hashing、默认分组与兜底全不动。
+// 其余 interval=300、generate_204、consistent-hashing、默认分组与兜底全不动。
 function main(config) {
   if (!config || !Array.isArray(config.proxies) || config.proxies.length === 0) {
     return config;
@@ -89,7 +89,7 @@ function main(config) {
   function autoGroup(name, members, tolerance) {
     return {
       name: name, type: "url-test", proxies: members,
-      url: TEST_URL, interval: 600, tolerance: tolerance || 50,
+      url: TEST_URL, interval: 300, tolerance: tolerance || 50,
       lazy: true, timeout: 5000, "max-failed-times": 3
     };
   }
@@ -212,7 +212,7 @@ function main(config) {
   });
   groups.push({
     name: LB, type: "load-balance", strategy: "consistent-hashing", proxies: autoMembers.slice(),
-    url: TEST_URL, interval: 600, lazy: true, timeout: 5000
+    url: TEST_URL, interval: 300, lazy: true, timeout: 5000
   });
   groups.push({ name: MANUAL, type: "select", proxies: pool.slice() });
 
@@ -258,7 +258,7 @@ function main(config) {
     members.push(AUTO);
     return {
       name: svcName + "·顺位", type: "fallback", proxies: members,
-      url: TEST_URL, interval: 600, lazy: true, timeout: 5000, "max-failed-times": 3, "expected-status": 204
+      url: TEST_URL, interval: 300, lazy: true, timeout: 5000, "max-failed-times": 3, "expected-status": 204
     };
   }
   var serviceGroups = [
