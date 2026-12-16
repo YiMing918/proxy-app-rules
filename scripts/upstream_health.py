@@ -36,7 +36,9 @@ SUMMARY_OUT = os.environ.get(
 STALE_DAYS = 180
 KNOWN_ARCHIVED = {"blackmatrix7/ios_rule_script"}
 KNOWN_STALE = {"app2smile/rules"}  # 已知停更、无替代保留（见上），只豁免长期未更新一项
-URL_RE = re.compile(r"https://[^\s\"'\)\],\}#`<>]+")
+# 非 ASCII 处截断：中文注释紧贴链接（…yaml（⚠️需换订阅））不吞进 URL，
+# 否则 ascii 编码报错被误判死链（2026-12-16 issue #18 七条假死链）
+URL_RE = re.compile(r"https://[^\s\"'\)\],\}#`<>\u0080-\uffff]+")
 SKIP_HOSTS = ("example.com", "www.gstatic.com", "dns.alidns.com", "doh.pub",
               "dns.google", "dns.cloudflare.com", "cloudflare-dns.com",
               "img.shields.io")
@@ -130,7 +132,8 @@ def check_config_urls():
             for url in URL_RE.findall(text):
                 url = url.rstrip(".,;")
                 host = re.sub(r"^https://([^/]+)/.*$", r"\1", url)
-                if host in SKIP_HOSTS or "把这里换成" in url:
+                if host in SKIP_HOSTS or "把这里换成" in url or "你的" in url \
+                        or url.endswith("/main/") or url.endswith("/master/"):
                     skipped += 1
                     continue
                 urls.add(url)

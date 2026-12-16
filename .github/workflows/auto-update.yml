@@ -72,14 +72,14 @@ jobs:
       # Egern / mrs / Surfboard 三份是机械生成件：钉版前移后同轮重生成，
       # 保证它们跟 Surge / 通用版结构一致、钉版跟上游，不漂移
       - name: 重生成 Egern、mrs 与 Surfboard 版
+        id: gen
         if: steps.update.outputs.exit_code == '0' && steps.module.outputs.exit_code == '0'
         run: |
-          python3 scripts/gen_egern.py
-          python3 scripts/gen_mrs.py
-          python3 scripts/gen_surfboard.py
-          python3 scripts/gen_karing.py
-          python3 scripts/gen_karing_backup.py
-          python3 scripts/gen_exclave_backup.py
+          set -o pipefail
+          for s in gen_egern gen_mrs gen_surfboard gen_karing gen_karing_backup gen_exclave_backup; do
+            echo "== $s" | tee -a gen.log
+            python3 "scripts/$s.py" 2>&1 | tee -a gen.log
+          done
 
       - name: 发布前自检（逐组对账等）
         id: check
@@ -101,7 +101,7 @@ jobs:
           import subprocess
           out = subprocess.run(
               ["git", "-c", "core.quotepath=false", "status", "--porcelain",
-               "--", ".", ":!update-summary.json", ":!module-summary.json", ":!purge-summary.json", ":!check.log",
+               "--", ".", ":!update-summary.json", ":!module-summary.json", ":!purge-summary.json", ":!gen.log", ":!check.log",
                ":!changed-files.txt"],
               capture_output=True, text=True).stdout
           files = []
@@ -153,7 +153,7 @@ jobs:
           print("\n".join(lines))
           PYEOF
           )
-          git add -A -- . ':!update-summary.json' ':!module-summary.json' ':!purge-summary.json' ':!check.log' ':!changed-files.txt'
+          git add -A -- . ':!update-summary.json' ':!module-summary.json' ':!purge-summary.json' ':!gen.log' ':!check.log' ':!changed-files.txt'
           git commit -m "$msg"
           git push || { git pull --rebase origin main && git push; }
           echo "published=true" >> "$GITHUB_OUTPUT"
@@ -225,6 +225,15 @@ jobs:
             cat update-summary.json 2>/dev/null || echo '（无摘要，同步脚本异常退出）'
             echo '```'
             echo
+            echo "模块上游摘要（module-summary.json）："
+            echo '```json'
+            cat module-summary.json 2>/dev/null || echo '（无模块摘要）'
+            echo '```'
+            echo
+            echo "重生成日志尾（gen.log）："
+            echo '```'
+            tail -40 gen.log 2>/dev/null || echo '（无重生成日志）'
+            echo '```'
             echo
             echo "自检日志尾（check.log）："
             echo '```'
