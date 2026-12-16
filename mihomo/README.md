@@ -5,7 +5,6 @@
 这一家都用同一个内核（mihomo，原 Clash.Meta），所以一份文件全家通用：
 
 - **文件 1**：`FlClash_override.js` —— FlClash 覆写脚本（v3.9，已落实两条硬规矩与 2026-12-08 新默认口径）。入口约定是 `main(config)`：**FlClash 专用**；另外 **Clash Verge Rev、Mihomo Party 的 JS 扩展脚本吃的是同一套约定，这份脚本在它们里也原样能跑**（已实跑验证，见下面各自的小节）。
-- **文件 1c**：`ClashMi_override.js` —— **Clash Mi 专用版**（2026-12-16 新增）：与 FlClash 版同一套全功能逻辑。用法：先导入自己的订阅，核心设置→覆写→右上角 +→添加配置链接→选 JS 粘贴链接 `https://testingcf.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/ClashMi_override.js`，覆写方式改「内置-覆写」，配置里选上覆写后重开连接。只用当前配置节点、不混池子。
 - **文件 1b**：`Bettbox_override.js` —— **Bettbox 专用版**。Bettbox 不认 FlClash 那份脚本的写法，所以单独出了一份：内容（分组/规则/默认口径/两条硬规矩）与 FlClash 版逐项一致，形式按 Bettbox 的约定写，已在 Bettbox 的脚本引擎里实测可跑。**Bettbox 只能用这份，别拿 FlClash 那份去导。**
 - **文件 2**：`mihomo-universal.yaml` —— 把 v3.9 的全部分组、规则、DNS、网速设置翻译成的通用配置，**下面这些 APP 都能用**：
   - **FlClash**（安卓/电脑）：优先用文件 1；也可以用文件 2。
