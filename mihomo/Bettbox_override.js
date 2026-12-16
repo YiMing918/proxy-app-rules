@@ -512,6 +512,7 @@ function main(config) {
   config["unified-delay"] = true;
   // 内核已移除 global-client-fingerprint: 删掉, 改逐节点 client-fingerprint
   delete config["global-client-fingerprint"];
+  delete config.tun; delete config.listeners; delete config.inbounds; config.mode = 'rule';
   config.proxies.forEach(function (p) {
     if (p && (p.type === "vless" || p.type === "vmess" || p.type === "trojan") && !p["client-fingerprint"]) p["client-fingerprint"] = "chrome";
   });

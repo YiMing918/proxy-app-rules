@@ -62,9 +62,9 @@ buf=io.BytesIO()
 with zipfile.ZipFile(buf,"w",zipfile.ZIP_DEFLATED) as z:
     for fn,obj in files.items():
         z.writestr(fn,json.dumps(obj,ensure_ascii=False,indent=1))
-open("/tmp/YM-Karing.backup.zip","wb").write(buf.getvalue())
+open("karing/YM-Karing.backup.zip","wb").write(buf.getvalue())
 # validate
-with zipfile.ZipFile("/tmp/YM-Karing.backup.zip") as z:
+with zipfile.ZipFile("karing/YM-Karing.backup.zip") as z:
     print(z.namelist())
     for fn in z.namelist():
         d=json.loads(z.read(fn)); print(fn,"ok",list(d))

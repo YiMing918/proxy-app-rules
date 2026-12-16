@@ -2,7 +2,7 @@
 
 **一套分流规则，全平台代理 APP 通用。** 分组默认、去广告、网速优化全部预置好——按你的 APP 挑一份文件导入，再导入你自己的节点订阅，就能用。不用懂规则语法，不用自己拼配置。
 
-![覆盖 APP](https://img.shields.io/badge/覆盖_APP-37-blue)（计数口径：按软件去重 36 个，sing-box 安卓/苹果两端分开算 37；跨平台同一软件只算一次，合并行如 Throne/NekoRay、PassWall/SSR-Plus 拆开算） ![家族](https://img.shields.io/badge/家族-10-green) ![规则来源](https://img.shields.io/badge/规则来源-官方_+_知名维护源-orange)
+![覆盖 APP](https://img.shields.io/badge/覆盖_APP-38-blue)（计数口径：按软件去重 37 个，sing-box 安卓/苹果两端分开算 38；跨平台同一软件只算一次，合并行如 Throne/NekoRay、PassWall/SSR-Plus 拆开算） ![家族](https://img.shields.io/badge/家族-10-green) ![规则来源](https://img.shields.io/badge/规则来源-官方_+_知名维护源-orange)
 
 > 本仓库只提供**配置文件**，不提供任何节点、订阅或账号。节点请用你自己的订阅。
 
@@ -14,7 +14,7 @@
 
 - **FlClash**：用下面「⭐ FlClash 永久链接」那条，填到 FlClash → 覆写 → 通过 URL 导入。
 - **Bettbox**：用下面「⭐ Bettbox 永久链接」那条（专用版，别和 FlClash 的混用），导入步骤见 mihomo/README.md 的 Bettbox 小节。
-- **其他 APP**（Clash Meta、sing-box、Surge、Shadowrocket、Loon、Quantumult X 等共 37 个）：在下面「📦 全家总表」里按 APP 名找它的一键链接，每个家族文件夹的 README 里有点击级导入步骤。
+- **其他 APP**（Clash Meta、sing-box、Surge、Shadowrocket、Loon、Quantumult X 等共 38 个）：在下面「📦 全家总表」里按 APP 名找它的一键链接，每个家族文件夹的 README 里有点击级导入步骤。
 
 ## ⭐ FlClash 永久链接（站长主入口）
 
@@ -68,6 +68,7 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 
 | APP | 用哪个文件 | 一键链接 | 详细说明 |
 |---|---|---|---|
+| Clash（蓝猫，iOS/Mac） | B 覆写脚本 mihomo/FlClash_override.js（套现有订阅）+ 净化模块 modules/clash/YM-AdClean.sgmodule | https://testingcf.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/FlClash_override.js | [modules/clash/README.md](modules/clash/README.md) |
 | Shadowrocket（小火箭） | shadowrocket/Shadowrocket.conf | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/shadowrocket/Shadowrocket.conf | [shadowrocket/README.md](shadowrocket/README.md) |
 | Loon | loon/Loon.conf | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/loon/Loon.conf | [loon/README.md](loon/README.md) |
 | Quantumult X（圈 X） | quantumultx/QuantumultX.conf | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/quantumultx/QuantumultX.conf | [quantumultx/README.md](quantumultx/README.md) |
@@ -127,7 +128,7 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 | [quantumultx/](quantumultx/README.md) | 圈 X 完整配置（预置去广告分流 + 重写） |
 | [xray/](xray/README.md) | v2rayNG / V2rayN 路由 + 完整 Xray 配置（FoXray/Streisand）+ Exclave 两件套 |
 | [egern/](egern/README.md) | Egern 完整配置（2026-12-12 新增家族）：分组/规则与 Surge 逐项一致，规则集引 Surge 格式 .list，每日自动更新同轮机械重生成 |
-| [modules/](modules/README.md) | **YM 模块集（净化层）**：Surge/Loon/Quantumult X/Shadowrocket/Stash 各一份去广告合集模块（8 个 App 的开屏/信息流广告净化，原作者 kokoryh/fmz200/Maasea/app2smile 分 App 标注（2026-12-15 换源），YM 整理）；主配置管分流、模块管净化，需开 MITM 证书 |
+| [modules/](modules/README.md) | **YM 模块集（净化层）**：Surge/Loon/Quantumult X/Shadowrocket/Stash 各一份去广告合集模块（53 个 App 的开屏/信息流广告净化，原作者 kokoryh/fmz200/Maasea/app2smile 分 App 标注（2026-12-15 换源），YM 整理）；主配置管分流、模块管净化，需开 MITM 证书 |
 
 ## 📏 三条硬规矩（全套统一）
 

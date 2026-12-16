@@ -54,6 +54,7 @@
         "server": "doh-remote"
       },
       {
+        "server": "doh-cn",
         "domain_suffix": [
           "msftconnecttest.com",
           "msftncsi.com",
@@ -69,12 +70,14 @@
           "time.google.com",
           "time.nist.gov",
           "pool.ntp.org"
-        ],
+        ]
+      },
+      {
+        "server": "doh-cn",
         "domain_keyword": [
           "stun",
           "ntp"
-        ],
-        "server": "doh-cn"
+        ]
       },
       {
         "query_type": [
@@ -110,7 +113,7 @@
       "outbounds": [
         "🇭🇰 香港·示例节点（请替换）"
       ],
-      "interval": "10m",
+      "interval": "5m",
       "tolerance": 50
     },
     {
@@ -128,7 +131,7 @@
       "outbounds": [
         "🇹🇼 台湾·示例节点（请替换）"
       ],
-      "interval": "10m",
+      "interval": "5m",
       "tolerance": 50
     },
     {
@@ -146,7 +149,7 @@
       "outbounds": [
         "🇯🇵 日本·示例节点（请替换）"
       ],
-      "interval": "10m",
+      "interval": "5m",
       "tolerance": 50
     },
     {
@@ -164,7 +167,7 @@
       "outbounds": [
         "🇰🇷 韩国·示例节点（请替换）"
       ],
-      "interval": "10m",
+      "interval": "5m",
       "tolerance": 50
     },
     {
@@ -182,7 +185,7 @@
       "outbounds": [
         "🇸🇬 新加坡·示例节点（请替换）"
       ],
-      "interval": "10m",
+      "interval": "5m",
       "tolerance": 50
     },
     {
@@ -200,7 +203,7 @@
       "outbounds": [
         "🇺🇸 美国·示例节点（请替换）"
       ],
-      "interval": "10m",
+      "interval": "5m",
       "tolerance": 100
     },
     {
@@ -218,7 +221,7 @@
       "outbounds": [
         "🇬🇧 英国·示例节点（请替换）"
       ],
-      "interval": "10m",
+      "interval": "5m",
       "tolerance": 100
     },
     {
@@ -236,7 +239,7 @@
       "outbounds": [
         "🇩🇪 德国·示例节点（请替换）"
       ],
-      "interval": "10m",
+      "interval": "5m",
       "tolerance": 100
     },
     {
@@ -254,7 +257,7 @@
       "outbounds": [
         "🌍 其他·示例节点（请替换）"
       ],
-      "interval": "10m",
+      "interval": "5m",
       "tolerance": 100
     },
     {
@@ -280,7 +283,7 @@
         "🇩🇪 德国·示例节点（请替换）",
         "🌍 其他·示例节点（请替换）"
       ],
-      "interval": "10m",
+      "interval": "5m",
       "tolerance": 50
     },
     {
@@ -807,7 +810,7 @@
           "wmsj.cn",
           "steamusercontent.com"
         ],
-        "outbound": "direct"
+        "outbound": "bypass"
       },
       {
         "domain_suffix": [
@@ -978,13 +981,16 @@
         "outbound": "📺 YouTube"
       },
       {
+        "outbound": "🔔 FCM推送",
         "domain": [
           "mtalk.google.com"
-        ],
+        ]
+      },
+      {
+        "outbound": "🔔 FCM推送",
         "domain_suffix": [
           "fcm.googleapis.com"
-        ],
-        "outbound": "🔔 FCM推送"
+        ]
       },
       {
         "rule_set": [
@@ -1041,14 +1047,17 @@
         "outbound": "₿ 加密货币"
       },
       {
+        "outbound": "⏩ 测速",
         "domain_suffix": [
           "speedtest.net",
           "ookla.com"
-        ],
+        ]
+      },
+      {
+        "outbound": "⏩ 测速",
         "domain_keyword": [
           "speedtest"
-        ],
-        "outbound": "⏩ 测速"
+        ]
       },
       {
         "rule_set": [

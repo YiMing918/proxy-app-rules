@@ -1219,57 +1219,57 @@ http:
     - >-
       ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.alibaba\.tmall\.app\.ad\.event\.report\/ - reject-dict
     - >-
-      request if ${url} ~= /^https?:\/\/mapi\.dianping\.com\/mapi\/operating\/loadsplashconfig\.bin/i then reject(404)
+      (?i)^https?:\/\/mapi\.dianping\.com\/mapi\/operating\/loadsplashconfig\.bin - reject
     - >-
       ^https?:\/\/api-sams\.walmartmobile\.cn\/api\/v\d+\/sams\/goods-sr-portal\/cartRecommend - reject-dict
     - >-
-      request if ${url} ~= /mtop\.fliggy\.crm\.pageresources/ then reject_dict(200)
+      ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.fliggy\.crm\.pageresources - reject-dict
     - >-
-      request if ${url} ~= /mtop\.fliggy\.crm\.popresource/ then reject_dict(200)
+      ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.fliggy\.crm\.popresource - reject-dict
     - >-
-      request if ${url} ~= /mtop\.fliggy\.crm\.screen\.predict/ then reject_dict(200)
+      ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.fliggy\.crm\.screen\.predict - reject-dict
     - >-
-      request if ${url} ~= /mtop\.trip\.my\.recommendcard/ then reject_dict(200)
+      ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.my\.recommendcard - reject-dict
     - >-
-      request if ${url} ~= /mtop\.fliggy\.tripzoo\.newcrowd\.couponlist/ then reject_dict(200)
+      ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.fliggy\.tripzoo\.newcrowd\.couponlist - reject-dict
     - >-
-      request if ${url} ~= /mtop\.trip\.marketing\.section/ then reject_dict(200)
+      ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.marketing\.section - reject-dict
     - >-
-      request if ${url} ~= /mtop\.trip\.hotel\.bnbguessyoulikev2/ then reject_dict(200)
+      ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.hotel\.bnbguessyoulikev2 - reject-dict
     - >-
-      request if ${url} ~= /mtop\.trip\.hotel\.guess\.recommend/ then reject_dict(200)
+      ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.hotel\.guess\.recommend - reject-dict
     - >-
-      request if ${url} ~= /mtop\.trip\.hotel\.homerecommend/ then reject_dict(200)
+      ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.hotel\.homerecommend - reject-dict
     - >-
-      request if ${url} ~= /mtop\.trip\.hotel\.hotelhome/ then reject_dict(200)
+      ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.hotel\.hotelhome - reject-dict
     - >-
-      request if ${url} ~= /mtop\.trip\.train\.coupon/ then reject_dict(200)
+      ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.train\.coupon - reject-dict
     - >-
-      request if ${url} ~= /mtop\.trip\.train\.queryrecommendroute/ then reject_dict(200)
+      ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.train\.queryrecommendroute - reject-dict
     - >-
-      request if ${url} ~= /mtop\.fliggy\.recommend\.common\.guess\.tab\.feeds/ then reject_dict(200)
+      ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.fliggy\.recommend\.common\.guess\.tab\.feeds - reject-dict
     - >-
-      request if ${url} ~= /mtop\.trip\.tfsug\.home\.topbanner/ then reject_dict(200)
+      ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.tfsug\.home\.topbanner - reject-dict
     - >-
-      request if ${url} ~= /mtop\.trip\.traffic\.prefetchresource/ then reject_dict(200)
+      ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.traffic\.prefetchresource - reject-dict
     - >-
-      request if ${url} ~= /mtop\.trip\.train\.homepage/ then reject_dict(200)
+      ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.train\.homepage - reject-dict
     - >-
-      request if ${url} ~= /mtop\.trip\.tfsug\.sug\.list/ then reject_dict(200)
+      ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.tfsug\.sug\.list - reject-dict
     - >-
-      request if ${url} ~= /mtop\.trip\.cheap\.flight\.suggest/ then reject_dict(200)
+      ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.cheap\.flight\.suggest - reject-dict
     - >-
-      request if ${url} ~= /mtop\.trip\.train\.searchranklist/ then reject_dict(200)
+      ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.train\.searchranklist - reject-dict
     - >-
-      request if ${url} ~= /mtop\.trip\.bus\.bushomepage/ then reject_dict(200)
+      ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.bus\.bushomepage - reject-dict
     - >-
-      request if ${url} ~= /mtop\.trip\.tfsug\.home/ then reject_dict(200)
+      ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.tfsug\.home - reject-dict
     - >-
-      request if ${url} ~= /mtop\.trip\.traffic\.homepage\.gateway/ then reject_dict(200)
+      ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.traffic\.homepage\.gateway - reject-dict
     - >-
-      request if ${url} ~= /mtop\.trip\.ftaxi\.promotion\.cards\.suggest/ then reject_dict(200)
+      ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.ftaxi\.promotion\.cards\.suggest - reject-dict
     - >-
-      request if ${url} ~= /mtop\.trip\.hotel\.recommend/ then reject_dict(200)
+      ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.hotel\.recommend - reject-dict
     - >-
       ^https:\/\/engsapi\.dwgfastview\.com\/ad\/v5\/adSetting - reject-dict
     - >-
@@ -1801,87 +1801,87 @@ http:
       timeout: 15
       argument: '[true,true,true,true,true,true,true,true,true]'
     - match: ^https?:\/\/mapi\.dianping\.com\/mapi\/dphomepage\/homeframe\.bin
-      name: ym_dianping
+      name: ym_dianping_home
       type: response
       require-body: true
       binary-mode: true
       argument: '[false,true,true,true]'
     - match: ^https?:\/\/mapi\.dianping\.com\/mapi\/dphomepage\/indexmodules\.bin
-      name: ym_dianping
+      name: ym_dianping_home
       type: response
       require-body: true
       binary-mode: true
     - match: ^https?:\/\/mapi\.dianping\.com\/mapi\/dphomepage\/operationcomponents\.bin
-      name: ym_dianping
+      name: ym_dianping_home
       type: response
       require-body: true
       binary-mode: true
     - match: ^https?:\/\/mapi\.dianping\.com\/mapi\/mytabfeedpromotev2\.bin
-      name: ym_dianping
+      name: ym_dianping_home
       type: response
       require-body: true
       binary-mode: true
     - match: ^https?:\/\/mapi\.dianping\.com\/mapi\/mytabfeedpromote\.bin
-      name: ym_dianping
+      name: ym_dianping_home
       type: response
       require-body: true
       binary-mode: true
     - match: ^https?:\/\/mapi\.dianping\.com\/mapi\/getmytabelementsv2\.bin
-      name: ym_dianping
+      name: ym_dianping_home
       type: response
       require-body: true
       binary-mode: true
       argument: '[true]'
     - match: ^https?:\/\/mapi\.dianping\.com\/mapi\/getmytabelementsv3\.bin
-      name: ym_dianping__v3
+      name: ym_dianping_home
       type: response
       require-body: true
       binary-mode: true
       argument: '[true]'
     - match: ^https?:\/\/mapi\.dianping\.com\/mapi\/getmytabelements\.bin
-      name: ym_dianping
+      name: ym_dianping_home
       type: response
       require-body: true
       binary-mode: true
       argument: '[true]'
     - match: ^https?:\/\/mapi\.dianping\.com\/mapi\/noble\/mytablifeartistcard\.bin
-      name: ym_dianping
+      name: ym_dianping_home
       type: response
       require-body: true
       binary-mode: true
     - match: ^https?:\/\/mapi\.dianping\.com\/mapi\/user\.bin
-      name: ym_dianping
+      name: ym_dianping_home
       type: response
       require-body: true
       binary-mode: true
     - match: ^https?:\/\/mapi\.dianping\.com\/mapi\/halo\/halo\.newparam
-      name: ym_dianping
+      name: ym_dianping_halo
       type: response
       require-body: true
       binary-mode: true
     - match: ^https?:\/\/mapi\.dianping\.com\/mapi\/searchindexprompt\.bin
-      name: ym_dianping
+      name: ym_dianping_halo
       type: response
       require-body: true
       binary-mode: true
     - match: ^https?:\/\/mapi\.dianping\.com\/mapi\/hotsuggest\.bin
-      name: ym_dianping
+      name: ym_dianping_halo
       type: response
       require-body: true
       binary-mode: true
     - match: ^https?:\/\/mapi\.dianping\.com\/mapi\/searchdirectsuggest\.bin
-      name: ym_dianping
+      name: ym_dianping_halo
       type: response
       require-body: true
       binary-mode: true
     - match: ^https?:\/\/mapi\.dianping\.com\/mapi\/guesslike\/indexfeeds\.bin
-      name: ym_dianping
+      name: ym_dianping_halo
       type: response
       require-body: true
       binary-mode: true
       argument: '[true]'
     - match: ^https?:\/\/mapi\.dianping\.com\/mapi\/guesslike\/overseafeeds\.bin
-      name: ym_dianping
+      name: ym_dianping_halo
       type: response
       require-body: true
       binary-mode: true
@@ -2125,11 +2125,16 @@ script-providers:
   ym_tmall:
     url: https://raw.githubusercontent.com/xingjiu29/Tmall/refs/heads/main/Tmall.js
     interval: 86400
-  ym_dianping:
+  ym_dianping_feed:
     url: https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping-Feed.js
     interval: 86400
-  ym_dianping__v3:
+  ym_dianping_home:
     url: https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping-Home.js
+  ym_dianping_halo:
+    url: https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping-Halo.js
+    interval: 86400
+  ym_dianping_search:
+    url: https://raw.githubusercontent.com/xingjiu29/Dianping/refs/heads/main/Dianping-Search.js
     interval: 86400
   ym_samsclub:
     url: https://raw.githubusercontent.com/xingjiu29/SamsClub/refs/heads/main/SamsClub.js

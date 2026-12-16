@@ -558,6 +558,9 @@ MODULE_APPS = ["广告联盟", "Bilibili", "贴吧", "知乎", "起点", "腾讯
 
 
 def check_modules_parity():
+    for _p in ['modules/surge/YM-AdClean.sgmodule','modules/shadowrocket/YM-AdClean.sgmodule','modules/stash/YM-AdClean.stoverride','modules/quantumultx/YM-AdClean.conf']:
+        _t=open(_p,encoding='utf-8').read()
+        assert 'request if' not in _t and 'reject_dict(' not in _t, _p+' 误植Loon新语法'
     """净化模块五平台对账（2026-12-15 扩容）：App 数/条目对齐，手工改漏一平台当场失败。"""
     bad = []
     texts = {}

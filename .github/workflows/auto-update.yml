@@ -62,6 +62,8 @@ jobs:
           python3 scripts/gen_mrs.py
           python3 scripts/gen_surfboard.py
           python3 scripts/gen_karing.py
+          python3 scripts/gen_karing_backup.py
+          python3 scripts/gen_exclave_backup.py
 
       - name: 发布前自检（逐组对账等）
         id: check

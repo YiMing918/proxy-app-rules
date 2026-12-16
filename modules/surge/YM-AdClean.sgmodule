@@ -33,7 +33,7 @@
 # 注意：游戏时光一条是 http 明文接口，不需要证书；其余都要 MITM。某些 App 要清缓存或重装才生效。
 # ────────────────────────────────────────────────────────
 
-#!arguments=hide_home_icon_bar:true,tab_hide_shangou:true,tab_hide_guobu:true,tab_hide_double12:true,tab_hide_fliggy:true,tab_hide_chuanda:true,tab_hide_jujia:true,tab_hide_meishi:true,tab_hide_shuma:true,tab_hide_xinpin:true,tab_hide_yundong:true,tab_hide_meizhuang:true,tab_hide_huwai:true,tab_hide_muying:true,tab_hide_qiche:true,tab_hide_yuanchandi:true,mine_hide_coupon_card:true,bdduditu_enable:true,aiqiyi_enable:true,yzku_enable:true,mhgotv_enable:true,xhs_enable:true,12306_enable:true,cdnngogo_enable:true,didiiuxk_enable:true,隐藏顶栏推荐:0,锁定推荐频道:0,屏蔽投票微博:1,热搜改单列:0,精简评论区:1,我的页宫格:8,精简我的页:1,精简消息页:1,去除AI智搜:1,轻享消息动态:1,脚本引擎:jsc,顶栏保留特价:1,顶栏保留新品:0,我的保留钱包:0,tabbar:自动
+#!arguments=hide_home_icon_bar:true,tab_hide_shangou:true,tab_hide_guobu:true,tab_hide_double12:true,tab_hide_fliggy:true,tab_hide_chuanda:true,tab_hide_jujia:true,tab_hide_meishi:true,tab_hide_shuma:true,tab_hide_xinpin:true,tab_hide_yundong:true,tab_hide_meizhuang:true,tab_hide_huwai:true,tab_hide_muying:true,tab_hide_qiche:true,tab_hide_yuanchandi:true,mine_hide_coupon_card:true,bdduditu_enable:true,aiqiyi_enable:true,yzku_enable:true,mhgotv_enable:true,xhs_enable:true,12306_enable:true,cdnngogo_enable:true,didiiuxk_enable:true,隐藏顶栏推荐:0,锁定推荐频道:0,屏蔽投票微博:1,热搜改单列:0,精简评论区:1,我的页宫格:8,精简我的页:1,精简消息页:1,去除AI智搜:1,轻享消息动态:1,脚本引擎:jsc,顶栏保留特价:1,顶栏保留新品:0,我的保留钱包:0,tabbar:自动,tab_hide_chaowan:true
 #!arguments-desc=各 App 参数默认值与原作者模块一致；改参数前先看 modules/README.md 的 App 清单与取舍说明。
 
 [Rule]
@@ -778,32 +778,32 @@ DOMAIN-SUFFIX,criteo.com,REJECT
 ^https?:\/\/(?:nr-op|cube)\.elemecdn\.com\/[\w\/-]+\.(?:jpeg|jpg|png)\?x-oss-process=image\/resize,m_fill,w_(?:1\d{3}|6\d{2}|750),h_(?:1[2-9]\d{2}|2\d{3}|8\d{2})(?:\/|\/format,webp\/|$) - reject
 ^https?:\/\/cube\.elemecdn\.com\/\w\/\w{2}\/\w+mp4\.mp4\? - reject
 # —— 大众点评｜原作者 杏九 xingjiu29（Surge 版由 YM 按 Loon 原版转写，参数取作者默认值）
-request if ${url} ~= /^https?:\/\/mapi\.dianping\.com\/mapi\/operating\/loadsplashconfig\.bin/i then reject(404)
+(?i)^https?:\/\/mapi\.dianping\.com\/mapi\/operating\/loadsplashconfig\.bin - reject
 # —— 飞猪｜原作者 杏九 xingjiu29（Surge 版由 YM 按 Loon 原版转写，参数取作者默认值）
-request if ${url} ~= /mtop\.fliggy\.crm\.pageresources/ then reject_dict(200)
-request if ${url} ~= /mtop\.fliggy\.crm\.popresource/ then reject_dict(200)
-request if ${url} ~= /mtop\.fliggy\.crm\.screen\.predict/ then reject_dict(200)
-request if ${url} ~= /mtop\.trip\.my\.recommendcard/ then reject_dict(200)
-request if ${url} ~= /mtop\.fliggy\.tripzoo\.newcrowd\.couponlist/ then reject_dict(200)
-request if ${url} ~= /mtop\.trip\.marketing\.section/ then reject_dict(200)
-request if ${url} ~= /mtop\.trip\.hotel\.bnbguessyoulikev2/ then reject_dict(200)
-request if ${url} ~= /mtop\.trip\.hotel\.guess\.recommend/ then reject_dict(200)
-request if ${url} ~= /mtop\.trip\.hotel\.homerecommend/ then reject_dict(200)
-request if ${url} ~= /mtop\.trip\.hotel\.hotelhome/ then reject_dict(200)
-request if ${url} ~= /mtop\.trip\.train\.coupon/ then reject_dict(200)
-request if ${url} ~= /mtop\.trip\.train\.queryrecommendroute/ then reject_dict(200)
-request if ${url} ~= /mtop\.fliggy\.recommend\.common\.guess\.tab\.feeds/ then reject_dict(200)
-request if ${url} ~= /mtop\.trip\.tfsug\.home\.topbanner/ then reject_dict(200)
-request if ${url} ~= /mtop\.trip\.traffic\.prefetchresource/ then reject_dict(200)
-request if ${url} ~= /mtop\.trip\.train\.homepage/ then reject_dict(200)
-request if ${url} ~= /mtop\.trip\.tfsug\.sug\.list/ then reject_dict(200)
-request if ${url} ~= /mtop\.trip\.cheap\.flight\.suggest/ then reject_dict(200)
-request if ${url} ~= /mtop\.trip\.train\.searchranklist/ then reject_dict(200)
-request if ${url} ~= /mtop\.trip\.bus\.bushomepage/ then reject_dict(200)
-request if ${url} ~= /mtop\.trip\.tfsug\.home/ then reject_dict(200)
-request if ${url} ~= /mtop\.trip\.traffic\.homepage\.gateway/ then reject_dict(200)
-request if ${url} ~= /mtop\.trip\.ftaxi\.promotion\.cards\.suggest/ then reject_dict(200)
-request if ${url} ~= /mtop\.trip\.hotel\.recommend/ then reject_dict(200)
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.fliggy\.crm\.pageresources - reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.fliggy\.crm\.popresource - reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.fliggy\.crm\.screen\.predict - reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.my\.recommendcard - reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.fliggy\.tripzoo\.newcrowd\.couponlist - reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.marketing\.section - reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.hotel\.bnbguessyoulikev2 - reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.hotel\.guess\.recommend - reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.hotel\.homerecommend - reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.hotel\.hotelhome - reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.train\.coupon - reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.train\.queryrecommendroute - reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.fliggy\.recommend\.common\.guess\.tab\.feeds - reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.tfsug\.home\.topbanner - reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.traffic\.prefetchresource - reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.train\.homepage - reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.tfsug\.sug\.list - reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.cheap\.flight\.suggest - reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.train\.searchranklist - reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.bus\.bushomepage - reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.tfsug\.home - reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.traffic\.homepage\.gateway - reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.ftaxi\.promotion\.cards\.suggest - reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.hotel\.recommend - reject-dict
 # —— 瑞幸/小蚁/包子漫画/CAD看图王 广告接口（YM 自有增量）
 ^https:\/\/engsapi\.dwgfastview\.com\/ad\/v5\/adSetting - reject-dict
 ^https:\/\/(ec|c)api\.lkcoffee\.com\/resource\/(core\/v2\/(homepage\/homePageCoffeeList|menu\/ordinaryUserLayeredArea)|m\/(eorder\/product\/popAppTagProductList|growUp\/calendarList|promotion\/giftCard\/topPage|sys\/(app\/adposNew|base\/myLittleLuck|common\/modules))) - reject-dict
@@ -1180,8 +1180,8 @@ youtube.request.log_event = type=http-request,pattern=^https:\/\/youtubei\.googl
 vgTime = type=http-response,pattern=^http:\/\/app02\.vgtime\.com:8080\/vgtime-app\/api\/v2\/init\/ad\.json,requires-body=1,max-size=0,script-path=https://cdn.jsdelivr.net/gh/app2smile/rules@master/js/vgtime.js
 # —— 淘宝｜原作者 杏九 xingjiu29
 Taobao Non-Home Feed Block = type=http-request, pattern=^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.relationrecommend\.newfacerecommend\.recommend\/, requires-body=1, timeout=5, script-path=https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.js
-Taobao Home Purify = type=http-response, pattern=^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.(?:taobao\.wireless\.home\.(?:newface\.(?:awesome|stream)\.(?:get|newget)|awesome\.(?:get|recommend|homepage\.recommend|update)|refresh)|relationrecommend\.newfacerecommend\.recommend)\/, requires-body=1, timeout=10, argument="hide_home_icon_bar=true&tab_hide_shangou=true&tab_hide_guobu=true&tab_hide_double12=true&tab_hide_fliggy=true&tab_hide_chuanda=true&tab_hide_jujia=true&tab_hide_meishi=true&tab_hide_shuma=true&tab_hide_xinpin=true&tab_hide_yundong=true&tab_hide_meizhuang=true&tab_hide_huwai=true&tab_hide_muying=true&tab_hide_qiche=true&tab_hide_yuanchandi=true&tab_hide_shepin=true&mine_hide_coupon_card=true", script-path=https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.js
-Taobao Mine Purify = type=http-response, pattern=^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.taobao\.(?:reborn\.mclaren(?:\.(?:async|stream|pageback\.stream))?|mclaren\.menue\.(?:get|general\.view)|volvo\.mytaobao)\/, requires-body=1, timeout=10, argument="hide_home_icon_bar=true&tab_hide_shangou=true&tab_hide_guobu=true&tab_hide_double12=true&tab_hide_fliggy=true&tab_hide_chuanda=true&tab_hide_jujia=true&tab_hide_meishi=true&tab_hide_shuma=true&tab_hide_xinpin=true&tab_hide_yundong=true&tab_hide_meizhuang=true&tab_hide_huwai=true&tab_hide_muying=true&tab_hide_qiche=true&tab_hide_yuanchandi=true&tab_hide_shepin=true&mine_hide_coupon_card=true", script-path=https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.js
+Taobao Home Purify = type=http-response, pattern=^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.(?:taobao\.wireless\.home\.(?:newface\.(?:awesome|stream)\.(?:get|newget)|awesome\.(?:get|recommend|homepage\.recommend|update)|refresh)|relationrecommend\.newfacerecommend\.recommend)\/, requires-body=1, timeout=10, argument="hide_home_icon_bar=true&tab_hide_shangou={{{tab_hide_shangou}}}&tab_hide_guobu={{{tab_hide_guobu}}}&tab_hide_double12={{{tab_hide_double12}}}&tab_hide_fliggy={{{tab_hide_fliggy}}}&tab_hide_chuanda={{{tab_hide_chuanda}}}&tab_hide_jujia={{{tab_hide_jujia}}}&tab_hide_meishi={{{tab_hide_meishi}}}&tab_hide_shuma={{{tab_hide_shuma}}}&tab_hide_xinpin={{{tab_hide_xinpin}}}&tab_hide_yundong={{{tab_hide_yundong}}}&tab_hide_meizhuang={{{tab_hide_meizhuang}}}&tab_hide_huwai={{{tab_hide_huwai}}}&tab_hide_muying={{{tab_hide_muying}}}&tab_hide_qiche={{{tab_hide_qiche}}}&tab_hide_yuanchandi={{{tab_hide_yuanchandi}}}&tab_hide_shepin={{{tab_hide_shepin}}}&mine_hide_coupon_card=true", script-path=https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.js
+Taobao Mine Purify = type=http-response, pattern=^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.taobao\.(?:reborn\.mclaren(?:\.(?:async|stream|pageback\.stream))?|mclaren\.menue\.(?:get|general\.view)|volvo\.mytaobao)\/, requires-body=1, timeout=10, argument="hide_home_icon_bar=true&tab_hide_shangou={{{tab_hide_shangou}}}&tab_hide_guobu={{{tab_hide_guobu}}}&tab_hide_double12={{{tab_hide_double12}}}&tab_hide_fliggy={{{tab_hide_fliggy}}}&tab_hide_chuanda={{{tab_hide_chuanda}}}&tab_hide_jujia={{{tab_hide_jujia}}}&tab_hide_meishi={{{tab_hide_meishi}}}&tab_hide_shuma={{{tab_hide_shuma}}}&tab_hide_xinpin={{{tab_hide_xinpin}}}&tab_hide_yundong={{{tab_hide_yundong}}}&tab_hide_meizhuang={{{tab_hide_meizhuang}}}&tab_hide_huwai={{{tab_hide_huwai}}}&tab_hide_muying={{{tab_hide_muying}}}&tab_hide_qiche={{{tab_hide_qiche}}}&tab_hide_yuanchandi={{{tab_hide_yuanchandi}}}&tab_hide_shepin={{{tab_hide_shepin}}}&mine_hide_coupon_card=true", script-path=https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.js
 Taobao Search Detail Cart Msg Purify = type=http-response, pattern=^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.(?:trade\.(?:query|update)\.bag|relationrecommend\.wirelessrecommend\.recommend\/(?:1|2)\.0|taobao\.detail\.data\.get|taobao\.newbuy\.data\.(?:adjust|build)|trade\.order\.build|taobao\.bentley\.plugin\.account\.batch|taobao\.wireless\.amp\.imba\.sync\.rebase|taobao\.alimp\.bentley\.msg\.deliver|taobao\.shot\.resources\.load)\/, requires-body=1, timeout=15, script-path=https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.js
 Taobao FlashBuy Purify = type=http-response, pattern=^https?:\/\/waimai-guide\.ele\.me\/gw\/mtop\.alsc\.(?:eleme\.miniapp\.(?:collection\.)?homepagev1(?:\.meishi)?|channel\.eat\.homepagev1|card\.carddatarecallfacade|newretail\.drug\.channelv1(?:\.collection)?)\/, requires-body=1, timeout=15, script-path=https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/Taobao.js
 Taobao Video Badge = type=http-response, pattern=^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.guge\.guangguang\.redpoint\/, requires-body=1, binary-body-mode=0, timeout=10, script-path=https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/TaobaoBadge.js

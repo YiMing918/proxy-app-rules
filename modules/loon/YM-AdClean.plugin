@@ -56,14 +56,14 @@ tab_hide_yuanchandi = switch,true,tag=隐藏顶栏「原产地」,desc=开启后
 tab_hide_shepin = switch,true,tag=隐藏顶栏「奢品」,desc=开启后移除首页顶栏「奢品」频道
 tab_hide_chaowan = switch,true,tag=隐藏顶栏「潮玩」,desc=开启后移除首页顶栏「潮玩」频道
 mine_hide_coupon_card = switch,true,tag=我的淘宝隐藏「领券中心」,desc=开启后移除我的淘宝「领券中心」卡片，关闭即可恢复显示
-bdduditu_enable = switch,true,false,tag=百度地图-脚本开关
-aiqiyi_enable = switch,true,false,tag=爱奇艺-脚本开关
-yzku_enable = switch,true,false,tag=优酷-脚本开关
-mhgotv_enable = switch,true,false,tag=芒果TV-脚本开关
-xhs_enable = switch,true,false,tag=小红书-脚本开关
-12306_enable = switch,true,false,tag=12306-脚本开关
-cdnngogo_enable = switch,true,false,tag=菜鸟裹裹-脚本开关
-didiiuxk_enable = switch,true,false,tag=滴滴出行-脚本开关
+bdduditu_enable = switch,true,tag=百度地图-脚本开关
+aiqiyi_enable = switch,true,tag=爱奇艺-脚本开关
+yzku_enable = switch,true,tag=优酷-脚本开关
+mhgotv_enable = switch,true,tag=芒果TV-脚本开关
+xhs_enable = switch,true,tag=小红书-脚本开关
+12306_enable = switch,true,tag=12306-脚本开关
+cdnngogo_enable = switch,true,tag=菜鸟裹裹-脚本开关
+didiiuxk_enable = switch,true,tag=滴滴出行-脚本开关
 hide_home_hot = switch,false,tag=隐藏顶栏推荐,desc=开启后主版首页顶栏彻底隐藏「推荐」仅留「关注」
 lock_hot_channels = input,"0",tag=锁定推荐频道,desc=填 0 不锁定个人频道（自动推迟刷新60年并剔除微博大赏·精选等官方活动栏）；也可填 热门/实时/同城 强制固定
 block_vote = switch,true,tag=屏蔽投票微博,desc=在双端关注、推荐、探索、搜索、超话与视频流中自动过滤带「微博投票」卡片的水帖
@@ -77,18 +77,6 @@ intl_msg_trends = switch,true,tag=轻享消息动态,desc=轻享版初始默认�
 top_keep_tejia = switch,true,tag=首页顶栏保留「特价」,desc=关闭后移除首页顶栏「特价」标签页（京东「我的 → 设置 → 去广告设置」里保存的设置优先）
 top_keep_new = switch,false,tag=首页顶栏保留「新品」,desc=开启后在首页顶栏加上「新品」标签页
 keep_wallet = switch,false,tag=「我的」页保留钱包,desc=开启后保留京东与京东外卖「我的」页钱包栏（白条 / 金条 / 银行卡 / 钱包）
-MY = switch,true,tag=[隐藏底部]漫游标签,desc=
-DT = switch,false,tag=[隐藏底部]笔记标签,desc=
-FX = switch,true,tag=[隐藏底部]发现标签,desc=
-PRGG = switch,true,tag=[隐藏首页]问候语,desc=
-PRRK = switch,false,tag=[隐藏首页]排行榜,desc=
-PRDRD = switch,false,tag=[隐藏首页]每日推荐,desc=
-PRSCVPT = switch,false,tag=[隐藏首页]推荐歌单,desc=
-PRST = switch,false,tag=[隐藏首页]最近常听,desc=
-PRRR = switch,true,tag=[隐藏首页]雷达歌单,desc=
-HMPR = switch,false,tag=[隐藏首页]音乐合伙人,desc=
-PRMST = switch,true,tag=[隐藏首页]推荐专属歌单,desc=
-PRCN = switch,true,tag=[隐藏首页]你的专属歌单,desc=
 home_hide_cash_icon = switch,true,tag=首页隐藏「领现金」,desc=开启后移除首页右上角「领现金」图标
 home_hide_hot_words = switch,true,tag=首页隐藏搜索框下方热词,desc=开启后移除首页搜索框下方热门搜索词条
 home_hide_icon_bar = switch,true,tag=首页隐藏金刚区图标栏,desc=开启后移除首页「免单 / 淘宝秒杀 / 天猫超市 / 猫猫币 / 福气红包」图标栏
@@ -1159,30 +1147,30 @@ DOMAIN-SUFFIX,criteo.com,REJECT
 ^https?:\/\/acs-m\.freshippo\.com\/ header-replace Accept-Encoding gzip
 ^https?:\/\/acs-m\.freshippo\.com\/ header-del available-dictionary Available-Dictionary x-zstd X-Zstd
 # —— 飞猪｜原作者 杏九 xingjiu29
-mtop\.fliggy\.crm\.pageresources reject-dict
-mtop\.fliggy\.crm\.popresource reject-dict
-mtop\.fliggy\.crm\.screen\.predict reject-dict
-mtop\.trip\.my\.recommendcard reject-dict
-mtop\.fliggy\.tripzoo\.newcrowd\.couponlist reject-dict
-mtop\.trip\.marketing\.section reject-dict
-mtop\.trip\.hotel\.bnbguessyoulikev2 reject-dict
-mtop\.trip\.hotel\.guess\.recommend reject-dict
-mtop\.trip\.hotel\.homerecommend reject-dict
-mtop\.trip\.hotel\.hotelhome reject-dict
-mtop\.trip\.train\.coupon reject-dict
-mtop\.trip\.train\.queryrecommendroute reject-dict
-mtop\.fliggy\.recommend\.common\.guess\.tab\.feeds reject-dict
-mtop\.trip\.tfsug\.home\.topbanner reject-dict
-mtop\.trip\.traffic\.prefetchresource reject-dict
-mtop\.trip\.train\.homepage reject-dict
-mtop\.trip\.tfsug\.sug\.list reject-dict
-mtop\.trip\.cheap\.flight\.suggest reject-dict
-mtop\.trip\.train\.searchranklist reject-dict
-mtop\.trip\.bus\.bushomepage reject-dict
-mtop\.trip\.tfsug\.home reject-dict
-mtop\.trip\.traffic\.homepage\.gateway reject-dict
-mtop\.trip\.ftaxi\.promotion\.cards\.suggest reject-dict
-mtop\.trip\.hotel\.recommend reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.fliggy\.crm\.pageresources reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.fliggy\.crm\.popresource reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.fliggy\.crm\.screen\.predict reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.my\.recommendcard reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.fliggy\.tripzoo\.newcrowd\.couponlist reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.marketing\.section reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.hotel\.bnbguessyoulikev2 reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.hotel\.guess\.recommend reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.hotel\.homerecommend reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.hotel\.hotelhome reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.train\.coupon reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.train\.queryrecommendroute reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.fliggy\.recommend\.common\.guess\.tab\.feeds reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.tfsug\.home\.topbanner reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.traffic\.prefetchresource reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.train\.homepage reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.tfsug\.sug\.list reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.cheap\.flight\.suggest reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.train\.searchranklist reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.bus\.bushomepage reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.tfsug\.home reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.traffic\.homepage\.gateway reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.ftaxi\.promotion\.cards\.suggest reject-dict
+^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.trip\.hotel\.recommend reject-dict
 # —— 瑞幸/小蚁/包子漫画/CAD看图王 广告接口（YM 自有增量）
 ^https:\/\/engsapi\.dwgfastview\.com\/ad\/v5\/adSetting reject-dict
 ^https:\/\/(ec|c)api\.lkcoffee\.com\/resource\/(core\/v2\/(homepage\/homePageCoffeeList|menu\/ordinaryUserLayeredArea)|m\/(eorder\/product\/popAppTagProductList|growUp\/calendarList|promotion\/giftCard\/topPage|sys\/(app\/adposNew|base\/myLittleLuck|common\/modules))) reject-dict
