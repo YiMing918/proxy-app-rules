@@ -6,8 +6,8 @@
 （2026-12-15 实测：手动 purge 前 Loon 的 CDN 仍是旧版）。
 
 做法：对每个变更的用户面文件
-  1. 先回读 https://cdn.jsdelivr.net/... 与 https://fastly.jsdelivr.net/...
-     两家可 purge 的提供商，逐字节（sha256）与本地文件比对；
+  1. 先回读 https://cdn.jsdelivr.net/...（用户链接实际用的主机，
+     见下），逐字节（sha256）与本地文件比对；
      已一致的文件不 purge（2026-12-16 实证：盲目每轮全量 purge，
      4-5 轮就把 purge 接口打进约 1 小时限流，fastly 还没传播完
      就再也清不动，连推/每日同步轮轮假红开 issue）；
@@ -19,12 +19,20 @@
      小时，指望它按时重试自愈不可靠；睡满上限仍限流才退出码 1，
      由工作流开 issue 留痕，每小时定时重试与每日同步再自愈。
 
-gcore.jsdelivr.net 只报状态不判失败：purge 接口只清 Cloudflare（CF）
-与 Fastly（FY）两家（回执 providers 只有 CF/FY），gcore 不在 purge
-覆盖内，其 @main 缓存最长 12 小时才自然过期（2026-12-15 实测：
-purge 回执 finished 后 cdn/fastly 已是新版、gcore 仍是旧版）。
-拿它判失败只会让每轮发布假红、且重试也修不好，所以只如实打印
-gcore 是否已跟上，不假装它被 purge 过。
+硬性回读只认 cdn.jsdelivr.net，fastly/testingcf/gcore 只报状态
+不判失败，依据（2026-12-17 实查+实测）：
+- 本仓用户面链接实际用的主机：README/使用说明/配置内自有文件
+  引用 cdn 39+ 处、gcore 3 处、testingcf 2 处、fastly 0 处
+  （fastly 仅 Loon 里引上游 Loyalsoldier geoip，与本仓文件无关）；
+- gcore 不在 purge 覆盖内（回执 providers 只有 CF/FY），@main
+  缓存最长 12 小时自然过期；
+- fastly 虽在 purge 覆盖内，但 2026-12-16 实证它能卡在旧版
+  4 小时以上：loon/mihomo-mrs/quantumultx/surfboard/karing zip
+  五个文件 purge 回执多次 finished（CF+FY）后 fastly 仍逐字节
+  旧版，而 cdn 已是新版。拿没人用的 fastly 当硬门槛，只会让
+  每轮发布假红开 issue、邮件刷屏，用户实际拉的 cdn 早已更新。
+所以三家镜像只如实打印是否跟上，不假装被 purge 过，也不判失败；
+cdn 不一致仍退出码 1 开 issue（那才是用户真拉到旧版）。
 
 只 purge 用户面文件：.github/、scripts/ 等仓内文件不经 CDN 分发给
 用户，跳过。清单为空（例如只改了 workflow）时，自动回退到最近一
@@ -42,10 +50,11 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-# 可被 purge 接口清掉、必须回读一致的两家
-HARD_HOSTS = ("cdn.jsdelivr.net", "fastly.jsdelivr.net")
-# purge 覆盖不到、只报状态的一家（见模块说明）
-WARN_HOSTS = ("gcore.jsdelivr.net",)
+# 用户链接实际用的主机，必须回读逐字节一致（见模块说明）
+HARD_HOSTS = ("cdn.jsdelivr.net",)
+# 只报状态不判失败的镜像（见模块说明）
+WARN_HOSTS = ("fastly.jsdelivr.net", "testingcf.jsdelivr.net",
+              "gcore.jsdelivr.net")
 
 EXCLUDE_PREFIXES = (".github/", "scripts/")
 EXCLUDE_FILES = {
@@ -188,7 +197,7 @@ def main():
             print(f"{path}：本地已删除，期望 CDN 回读 404")
 
     def check_path(path, attempt):
-        """回读两家硬性提供商并逐字节比对，打印明细，返回是否一致。"""
+        """回读硬性主机并逐字节比对，打印明细，返回是否一致。"""
         exp_sha, exp_len = expected[path]
         ok = True
         for host in HARD_HOSTS:
@@ -279,7 +288,7 @@ def main():
             print(f"还有 {len(pending)} 个文件 CDN 未跟上，{wait} 秒后重试…")
             time.sleep(wait)
 
-    # gcore 只报状态（purge 覆盖不到，见模块说明）
+    # 镜像只报状态不判失败（见模块说明）
     for path in files:
         exp_sha, exp_len = expected[path]
         for host in WARN_HOSTS:
@@ -291,7 +300,7 @@ def main():
                     state = "已跟上新版"
                 else:
                     state = (f"仍是旧版（HTTP {code} {length} 字节，"
-                             f"本地 {exp_len} 字节；purge 清不到 gcore，"
+                             f"本地 {exp_len} 字节；镜像只报状态，"
                              f"最长 12 小时自然过期）")
                 print(f"状态报告 {host} {path}：{state}")
             except Exception as e:  # noqa: BLE001
