@@ -515,6 +515,13 @@ def check_tuning_parity():
         bad.append("surge/Surge.conf 正则组未全引用订阅占位组（地区组会空）")
     if "📥 订阅节点 = select,policy-path=https://example.com/把这里换成你的订阅链接" not in surge_conf:
         bad.append("surge/Surge.conf 缺订阅占位组 policy-path 占位链接")
+    # Loon [General] 四项（2026-12-16 大佬配置对照补）：防 WebRTC 泄露/
+    # DNS 劫持防绕过/域名拒绝走 DNS 层/拒绝回 NXDOMAIN 不重试。
+    loon_conf = read_work("loon/Loon.conf") or ""
+    for needle in ("disable-stun = true", "hijack-dns = *:53",
+                   "domain-reject-mode = DNS", "dns-reject-mode = NXDOMAIN"):
+        if needle not in loon_conf:
+            bad.append(f"loon/Loon.conf [General] 缺 {needle}")
     if bad:
         FAILURES.append("调优对账失败：\n  - " + "\n  - ".join(bad[:40]))
     else:
