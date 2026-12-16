@@ -510,7 +510,13 @@ function main(config) {
   // ---------- 网速/连接优化 ----------
   config["tcp-concurrent"] = true;
   config["unified-delay"] = true;
-  config["global-client-fingerprint"] = "chrome";
+  // 内核已移除 global-client-fingerprint: 删掉, 改逐节点 client-fingerprint
+  delete config["global-client-fingerprint"];
+  config.proxies.forEach(function (p) {
+    if (p && (p.type === "vless" || p.type === "vmess" || p.type === "trojan") && !p["client-fingerprint"]) p["client-fingerprint"] = "chrome";
+  });
+  // 删订阅自带端口/控制字段: 客户端自己管, 留着会 7890 占用起不来
+  ["port","socks-port","mixed-port","redir-port","tproxy-port","external-controller","external-ui","secret","allow-lan","bind-address"].forEach(function (k) { delete config[k]; });
   config.profile = { "store-selected": true, "store-fake-ip": true };
   config.sniffer = {
     enable: true,
