@@ -61,7 +61,12 @@ files={"karing_routing_group.json":routing,"karing_subscribe_use.json":use,"kari
 buf=io.BytesIO()
 with zipfile.ZipFile(buf,"w",zipfile.ZIP_DEFLATED) as z:
     for fn,obj in files.items():
-        z.writestr(fn,json.dumps(obj,ensure_ascii=False,indent=1))
+        # 固定时间戳：否则 zip 每轮字节必变、无上游变化也天天提交+purge
+        # （2026-12-16 实跑两轮 bot 提交均含 zip 实证）
+        info=zipfile.ZipInfo(fn,date_time=(1980,1,1,0,0,0))
+        info.compress_type=zipfile.ZIP_DEFLATED
+        info.external_attr=0o644<<16
+        z.writestr(info,json.dumps(obj,ensure_ascii=False,indent=1))
 open("karing/YM-Karing.backup.zip","wb").write(buf.getvalue())
 # validate
 with zipfile.ZipFile("karing/YM-Karing.backup.zip") as z:

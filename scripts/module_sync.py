@@ -182,7 +182,14 @@ def remove_url(url, reason):
         full = os.path.join(ROOT, rel)
         lines = open(full, encoding="utf-8").read().splitlines(keepends=True)
         if rel.endswith(".stoverride"):
-            lines, n = remove_from_stash(lines, url)
+            # 同一 URL 可对应多个 provider（微博 34 处引用实证：首轮只剔
+            # 第一个 provider，残留次轮才剔净），循环到 URL 消失为止
+            n = 0
+            while any(url in ln for ln in lines):
+                lines, k = remove_from_stash(lines, url)
+                if not k:
+                    break
+                n += k
         else:
             kept, n, marked = [], 0, False
             for line in lines:
