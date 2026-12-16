@@ -1,4 +1,4 @@
-#!loon_version = 3.5.1(983)
+# 兼容 Loon 3.3.5 及以上：全文件旧语法（Rewrite/Script legacy），新版 Loon 同样可解析
 #!name = YM 净化模块（去广告合集）· Loon 版
 #!desc = 53 个 App + 广告联盟去广告/去开屏：广告联盟、Bilibili、贴吧、知乎、起点、腾讯新闻、YouTube、游戏时光、快手、淘宝、天猫、美团、美团外卖、淘宝闪购（饿了么）、京东、京东外卖、拼多多、闲鱼、大众点评、山姆、盒马、大麦、飞猪、高德地图、百度、百度地图、滴滴出行、12306、菜鸟裹裹、顺丰、微博/轻享版、小红书、微信公众号、微信读书、腾讯视频、爱奇艺、优酷、芒果TV、湖南卫视、QQ音乐、网易云音乐、携程、红果短剧、特来电、瑞幸咖啡、彩云天气、一汽大众、Pinterest、小蚁摄像机、包子漫画、Talkatone、浩辰CAD看图王、Discord自动翻译。需开启 MITM 并信任证书。
 # ── 出处与用法（YM 标注规格）──────────────────────────────
@@ -828,93 +828,98 @@ DOMAIN-SUFFIX,criteo.com,REJECT
 
 [Rewrite]
 # —— 广告联盟去广告（穿山甲/快手联盟接口＋腾讯广告，规则型无脚本）｜原作者 奶思/fmz200（腾讯广告清单取其 QX 版活跃条目转写；其 Loon 版条目全被注释）
-request if ${url} ~= /^https:\/\/(api-access\.pangolin-sdk-toutiao\.com|is\.snssdk\.com)\/api\/ad\/union\/sdk\/get_ads/i then reject_dict(200)
-request if ${url} ~= /^https:\/\/open\.e\.kuaishou\.com\/rest\/e\/v3\/open\/univ/i then reject_dict(200)
-request if ${url} ~= /^https?:\/\/btrace\.qq\.com/i then reject(200)
-request if ${url} ~= /^https?:\/\/api2\.helper\.qq\.com\/game\/buttons/i then reject_img(200)
-request if ${url} ~= /^https?:\/\/\w+\.beacon\.qq\.com/i then reject(404)
-request if ${url} ~= /^https?:\/\/mi\.gdt\.qq\.com\/gdt_mview\.fcg/i then reject(404)
-request if ${url} ~= /^https?:\/\/lives\.l\.qq\.com\/livemsg\?sdtfrom=/i then reject_img(200)
-request if ${url} ~= /^https?:\/\/imgcache\.qq\.com\/qqlive\//i then reject_img(200)
-request if ${url} ~= /^https?:\/\/mtteve\.beacon\.qq\.com\/analytics/i then reject_img(200)
-request if ${url} ~= /^https?:\/\/vv\.video\.qq\.com\/getvmind\?/i then reject(200)
-request if ${url} ~= /^https?:\/\/qt\.qq\.com\/lua\/mengyou\/get_splash_screen_info/i then reject(200)
-request if ${url} ~= /^https?:\/\/3gimg\.qq\.com\/tencentMapTouch\/app\/activity\//i then reject(200)
-request if ${url} ~= /^https?:\/\/3gimg\.qq\.com\/tencentMapTouch\/splash\//i then reject(200)
-request if ${url} ~= /^https?:\/\/y\.gtimg\.cn\/music\/.*?_Ad/\d+\.png/i then reject_img(200)
-request if ${url} ~= /^https?:\/\/splashqqlive\.gtimg\.com\/website\/\d{6}/i then reject_img(200)
-request if ${url} ~= /^https?:\/\/qzonestyle\.gtimg\.cn\/qzone\/biz\/gdt\/mob\/sdk\/ios\/v2\//i then reject_img(200)
-request if ${url} ~= /^https?:\/\/discuz\.gtimg\.cn\/cloud\/scripts\/discuz_tips\.js/i then reject_img(200)
-request if ${url} ~= /^https?:\/\/bla\.gtimg\.com\/qqlive\/\d{6}.+?\.png/i then reject_img(200)
-request if ${url} ~= /^https?:\/\/mmgr\.gtimg\.com\/gjsmall\/qiantu\/upload\//i then reject_img(200)
-request if ${url} ~= /^https?:\/\/mmgr\.gtimg\.com\/gjsmall\/qqpim\/public\/ios\/splash\/.+?\/\d{4}_\d{4}/i then reject_img(200)
-request if ${url} ~= /^https?://bk\.bingo\.qq\.com/bk/crx/data/videoAd.*$/i then reject_dict(200)
+(?i)^https:\/\/(api-access\.pangolin-sdk-toutiao\.com|is\.snssdk\.com)\/api\/ad\/union\/sdk\/get_ads reject-dict
+(?i)^https:\/\/open\.e\.kuaishou\.com\/rest\/e\/v3\/open\/univ reject-dict
+(?i)^https?:\/\/btrace\.qq\.com reject-200
+(?i)^https?:\/\/api2\.helper\.qq\.com\/game\/buttons reject-img
+(?i)^https?:\/\/\w+\.beacon\.qq\.com reject
+(?i)^https?:\/\/mi\.gdt\.qq\.com\/gdt_mview\.fcg reject
+(?i)^https?:\/\/lives\.l\.qq\.com\/livemsg\?sdtfrom= reject-img
+(?i)^https?:\/\/imgcache\.qq\.com\/qqlive\/ reject-img
+(?i)^https?:\/\/mtteve\.beacon\.qq\.com\/analytics reject-img
+(?i)^https?:\/\/vv\.video\.qq\.com\/getvmind\? reject-200
+(?i)^https?:\/\/qt\.qq\.com\/lua\/mengyou\/get_splash_screen_info reject-200
+(?i)^https?:\/\/3gimg\.qq\.com\/tencentMapTouch\/app\/activity\/ reject-200
+(?i)^https?:\/\/3gimg\.qq\.com\/tencentMapTouch\/splash\/ reject-200
+(?i)^https?:\/\/y\.gtimg\.cn\/music\/.*?_Ad/\d+\.png reject-img
+(?i)^https?:\/\/splashqqlive\.gtimg\.com\/website\/\d{6} reject-img
+(?i)^https?:\/\/qzonestyle\.gtimg\.cn\/qzone\/biz\/gdt\/mob\/sdk\/ios\/v2\/ reject-img
+(?i)^https?:\/\/discuz\.gtimg\.cn\/cloud\/scripts\/discuz_tips\.js reject-img
+(?i)^https?:\/\/bla\.gtimg\.com\/qqlive\/\d{6}.+?\.png reject-img
+(?i)^https?:\/\/mmgr\.gtimg\.com\/gjsmall\/qiantu\/upload\/ reject-img
+(?i)^https?:\/\/mmgr\.gtimg\.com\/gjsmall\/qqpim\/public\/ios\/splash\/.+?\/\d{4}_\d{4} reject-img
+(?i)^https?://bk\.bingo\.qq\.com/bk/crx/data/videoAd.*$ reject-dict
 # —— Bilibili 开屏/活动接口本地响应｜原作者 kokoryh（Sparkle）
-request if ${url} ~= /^https:\/\/api\.live\.bilibili\.com\/xlive\/e-commerce-interface\/v1\/ecommerce-user\/get_shopping_info\?/i then reject_dict(200)
-request if ${url} ~= /^https:\/\/line3-h5-mobile-api\.biligame\.com\/game\/live\/large_card_material\?/i then reject_dict(200)
-response if ${url} ~= /^https:\/\/app\.bilibili\.com\/x\/v2\/splash\/list\?/i then response.body.mock("json", `{"code":0,"message":"OK","ttl":1,"data":{"max_time":0,"min_interval":31536000,"pull_interval":31536000,"keep_ids":[],"show":[],"list":[{}],"splash_request_id":""}}`, 200)
-response if ${url} ~= /^https:\/\/ap[ip]\.bilibili\.com\/x\/(?:resource\/(?:top\/activity|patch\/tab(?:\/v2)?)|v2\/search\/square|vip\/ads\/materials)\?/i then response.body.mock("json", `{"code":-404,"message":"-404","ttl":1,"data":null}`, 200)
-response if ${url} ~= /^https:\/\/api\.bilibili\.com\/pgc\/activity\/deliver\/material\/receive\?/i then response.body.mock("json", `{"code":0,"data":{"closeType":"close_win","container":[],"showTime":""},"message":"success"}`, 200)
-response if ${url} ~= /^https:\/\/grpc\.biliapi\.net\/bilibili\.app\.interface\.v1\.Teenagers\/ModeStatus$/i then response.body.mock("text", "AAAAABMKEQgCEgl0ZWVuYWdlcnMgAioA", 200, true) | response.header.set("grpc-status", "0")
-response if ${url} ~= /^https:\/\/grpc\.biliapi\.net\/bilibili\.app\.interface\.v1\.Search\/DefaultWords$/i then response.body.mock("text", "AAAAACEaHeaQnOe0ouinhumikeOAgeeVquWJp+aIlnVw5Li7KAE=", 200, true) | response.header.set("grpc-status", "0")
-response if ${url} ~= /^https:\/\/grpc\.biliapi\.net\/bilibili\.app\.(?:view\.v1\.View\/TFInfo|viewunite\.v1\.View\/(?:PlayPause|ViewEndPage))$/i then response.body.mock("text", "AAAAAAA=", 200, true) | response.header.set("grpc-status", "0")
+(?i)^https:\/\/api\.live\.bilibili\.com\/xlive\/e-commerce-interface\/v1\/ecommerce-user\/get_shopping_info\? reject-dict
+(?i)^https:\/\/line3-h5-mobile-api\.biligame\.com\/game\/live\/large_card_material\? reject-dict
+(?i)^https:\/\/app\.bilibili\.com\/x\/v2\/splash\/list\? mock-response-body data-type=json data="{\"code\":0,\"message\":\"OK\",\"ttl\":1,\"data\":{\"max_time\":0,\"min_interval\":31536000,\"pull_interval\":31536000,\"keep_ids\":[],\"show\":[],\"list\":[{}],\"splash_request_id\":\"\"}}" status-code=200
+(?i)^https:\/\/ap[ip]\.bilibili\.com\/x\/(?:resource\/(?:top\/activity|patch\/tab(?:\/v2)?)|v2\/search\/square|vip\/ads\/materials)\? mock-response-body data-type=json data="{\"code\":-404,\"message\":\"-404\",\"ttl\":1,\"data\":null}" status-code=200
+(?i)^https:\/\/api\.bilibili\.com\/pgc\/activity\/deliver\/material\/receive\? mock-response-body data-type=json data="{\"code\":0,\"data\":{\"closeType\":\"close_win\",\"container\":[],\"showTime\":\"\"},\"message\":\"success\"}" status-code=200
+(?i)^https:\/\/grpc\.biliapi\.net\/bilibili\.app\.interface\.v1\.Teenagers\/ModeStatus$ mock-response-body data-type=text data="AAAAABMKEQgCEgl0ZWVuYWdlcnMgAioA" mock-data-is-base64=true status-code=200
+(?i)^https:\/\/grpc\.biliapi\.net\/bilibili\.app\.interface\.v1\.Teenagers\/ModeStatus$ response-header-add grpc-status 0
+(?i)^https:\/\/grpc\.biliapi\.net\/bilibili\.app\.interface\.v1\.Search\/DefaultWords$ mock-response-body data-type=text data="AAAAACEaHeaQnOe0ouinhumikeOAgeeVquWJp+aIlnVw5Li7KAE=" mock-data-is-base64=true status-code=200
+(?i)^https:\/\/grpc\.biliapi\.net\/bilibili\.app\.interface\.v1\.Search\/DefaultWords$ response-header-add grpc-status 0
+(?i)^https:\/\/grpc\.biliapi\.net\/bilibili\.app\.(?:view\.v1\.View\/TFInfo|viewunite\.v1\.View\/(?:PlayPause|ViewEndPage))$ mock-response-body data-type=text data="AAAAAAA=" mock-data-is-base64=true status-code=200
+(?i)^https:\/\/grpc\.biliapi\.net\/bilibili\.app\.(?:view\.v1\.View\/TFInfo|viewunite\.v1\.View\/(?:PlayPause|ViewEndPage))$ response-header-add grpc-status 0
 # —— 知乎拦截/本地空响应｜原作者 奶思/fmz200
 # 首页 - 悬浮图标、顶部横幅、开屏广告、关注页推荐、推荐信息流、热榜信息流、热榜直播、回答底部卡片
-request if ${url} ~= /^https:\/\/api\.zhihu\.com\/commercial_api\/(?:answer\/\d+\/bottom-v2|article\/\d+\/bottom-v2|banners_v3\/app_topstory_banner|launch_v2|real_time_launch_v2)/i then reject_dict(200)
-request if ${url} ~= /^https:\/\/api\.zhihu\.com\/content-distribution-core\/bubble\/common\/settings/i then reject_dict(200)
-request if ${url} ~= /^https:\/\/api\.zhihu\.com\/(?:moments\/lastread|drama\/hot-drama-list)/i then reject_dict(200)
-request if ${url} ~= /^https:\/\/api\.zhihu\.com\/root\/window/i then reject_dict(200)
+(?i)^https:\/\/api\.zhihu\.com\/commercial_api\/(?:answer\/\d+\/bottom-v2|article\/\d+\/bottom-v2|banners_v3\/app_topstory_banner|launch_v2|real_time_launch_v2) reject-dict
+(?i)^https:\/\/api\.zhihu\.com\/content-distribution-core\/bubble\/common\/settings reject-dict
+(?i)^https:\/\/api\.zhihu\.com\/(?:moments\/lastread|drama\/hot-drama-list) reject-dict
+(?i)^https:\/\/api\.zhihu\.com\/root\/window reject-dict
 # 会员页面 - 弹窗、悬浮动图
-request if ${url} ~= /^https:\/\/api\.zhihu\.com\/(?:bazaar\/float_window|market\/popovers_v2)/i then reject_dict(200)
+(?i)^https:\/\/api\.zhihu\.com\/(?:bazaar\/float_window|market\/popovers_v2) reject-dict
 # 我的页面 - 项目列表、会员卡片
-request if ${url} ~= /^https:\/\/api\.zhihu\.com\/me\/guides/i then reject_dict(200)
-request if ${url} ~= /^https:\/\/api\.zhihu\.com\/unlimited\/go\/my_card/i then reject(404)
+(?i)^https:\/\/api\.zhihu\.com\/me\/guides reject-dict
+(?i)^https:\/\/api\.zhihu\.com\/unlimited\/go\/my_card reject
 # 搜索页 - 关键词、猜你想搜
-request if ${url} ~= /^https:\/\/api\.zhihu\.com\/search\/(hot_search|preset_words)/i then reject_dict(200)
-response if ${url} ~= /^https:\/\/api\.zhihu\.com\/search\/recommend_query\/v2\?/i then response.body.replace(/"recommend_queries":\{.+\}/, "\"recommend_queries\":{}")
-request if ${url} ~= /^https:\/\/www\.zhihu\.com\/api\/v4\/search\/related_queries\/(?:article|answer)\/\d+/i then reject_dict(200)
+(?i)^https:\/\/api\.zhihu\.com\/search\/(hot_search|preset_words) reject-dict
+(?i)^https:\/\/api\.zhihu\.com\/search\/recommend_query\/v2\? response-body-replace-regex "recommend_queries":\{.+\} "recommend_queries":{}
+(?i)^https:\/\/www\.zhihu\.com\/api\/v4\/search\/related_queries\/(?:article|answer)\/\d+ reject-dict
 # 回答详情页 - 评论区顶部、下一个回答
-request if ${url} ~= /^https:\/\/api\.zhihu\.com\/comment_v5\/(?:articles|answers)\/\d+\/list-headers/i then reject_dict(200)
-request if ${url} ~= /^https:\/\/api\.zhihu\.com\/prague\/related_suggestion_native\/feed\?/i then reject_dict(200)
-request if ${url} ~= /^https:\/\/api\.zhihu\.com\/v5\.1\/topics\/answer\/\d+\/relation/i then reject_dict(200)
+(?i)^https:\/\/api\.zhihu\.com\/comment_v5\/(?:articles|answers)\/\d+\/list-headers reject-dict
+(?i)^https:\/\/api\.zhihu\.com\/prague\/related_suggestion_native\/feed\? reject-dict
+(?i)^https:\/\/api\.zhihu\.com\/v5\.1\/topics\/answer\/\d+\/relation reject-dict
 # 其他 - 服务器推送配置
-request if ${url} ~= /^https:\/\/api\.zhihu\.com\/ab\/api\/v1\/products\/zhihu\/platforms\/ios\/config/i then reject(404)
-request if ${url} ~= /^https:\/\/api\.zhihu\.com\/ad-style-service\/request/i then reject_dict(200)
-request if ${url} ~= /^https:\/\/appcloud2\.zhihu\.com\/v3\/resource\?group_name=mp/i then reject_dict(200)
-request if ${url} ~= /^https:\/\/link\.zhihu\.com\/\?target=(?:https?)?(?:%3A|:)?(?:\/\/|%2F%2F)?(.*)/i as urlMatch then redirect(302, "http://${urlMatch.1}")
+(?i)^https:\/\/api\.zhihu\.com\/ab\/api\/v1\/products\/zhihu\/platforms\/ios\/config reject
+(?i)^https:\/\/api\.zhihu\.com\/ad-style-service\/request reject-dict
+(?i)^https:\/\/appcloud2\.zhihu\.com\/v3\/resource\?group_name=mp reject-dict
+(?i)^https:\/\/link\.zhihu\.com\/\?target=(?:https?)?(?:%3A|:)?(?:\/\/|%2F%2F)?(.*) 302 http://$1
 # 网页版去广告 //www.zhihu.com, zhuanlan.zhihu.com
-request if ${url} ~= /^https:\/\/api\.zhihu\.com\/distribute\/rhea\/qa_ad_card\/h5\/recommendation\?/i then reject_dict(200)
-request if ${url} ~= /^https:\/\/www\.zhihu\.com\/api\/v4\/hot_recommendation/i then reject(404)
-request if ${url} ~= /^https:\/\/www\.zhihu\.com\/api\/v4\/mcn\/v2\/linkcards\?/i then reject(404)
-request if ${url} ~= /^https:\/\/www\.zhihu\.com\/api\/v4\/(?:answers|questions)\/\d+\/related-readings/i then reject(404)
-request if ${url} ~= /^https:\/\/www\.zhihu\.com\/commercial_api\/banners_v3\/mobile_banner/i then reject(404)
-request if ${url} ~= /^https:\/\/zhuanlan\.zhihu\.com\/api\/articles\/\d+\/recommendation/i then reject(404)
-request if ${url} ~= /^https:\/\/zhstatic\.zhihu\.com\/brand-ad/i then reject(404)
+(?i)^https:\/\/api\.zhihu\.com\/distribute\/rhea\/qa_ad_card\/h5\/recommendation\? reject-dict
+(?i)^https:\/\/www\.zhihu\.com\/api\/v4\/hot_recommendation reject
+(?i)^https:\/\/www\.zhihu\.com\/api\/v4\/mcn\/v2\/linkcards\? reject
+(?i)^https:\/\/www\.zhihu\.com\/api\/v4\/(?:answers|questions)\/\d+\/related-readings reject
+(?i)^https:\/\/www\.zhihu\.com\/commercial_api\/banners_v3\/mobile_banner reject
+(?i)^https:\/\/zhuanlan\.zhihu\.com\/api\/articles\/\d+\/recommendation reject
+(?i)^https:\/\/zhstatic\.zhihu\.com\/brand-ad reject
 # —— 起点拦截（无脚本）｜原作者 奶思/fmz200
-request if ${url} ~= /^https?:\/\/qidian\.qpic\.cn\/qidian_common/i then reject_img(200)
-request if ${url} ~= /^https?:\/\/mage\.if\.qidian\.com\/Atom\.axd\/Api\/Client\/GetConfIOS/i then reject_img(200)
-request if ${url} ~= /^https?:\/\/mage\.if\.qidian\.com\/argus\/api\/v\d\/client\/getsplashscreen/i then reject(404)
-request if ${url} ~= /^https?:\/\/magev6.if.qidian.com\/argus\/api\/v1\/client\/iosad/i then reject(404)
-request if ${url} ~= /^https?:\/\/magev6.if.qidian.com\/argus\/api\/v1\/bookshelf\/getad/i then reject(404)
-request if ${url} ~= /^https?:\/\/magev6.if.qidian.com\/argus\/api\/v4\/client\/getsplashscreen?/i then reject(404)
+(?i)^https?:\/\/qidian\.qpic\.cn\/qidian_common reject-img
+(?i)^https?:\/\/mage\.if\.qidian\.com\/Atom\.axd\/Api\/Client\/GetConfIOS reject-img
+(?i)^https?:\/\/mage\.if\.qidian\.com\/argus\/api\/v\d\/client\/getsplashscreen reject
+(?i)^https?:\/\/magev6.if.qidian.com\/argus\/api\/v1\/client\/iosad reject
+(?i)^https?:\/\/magev6.if.qidian.com\/argus\/api\/v1\/bookshelf\/getad reject
+(?i)^https?:\/\/magev6.if.qidian.com\/argus\/api\/v4\/client\/getsplashscreen? reject
 # 起点读书投票、章末免费领取章节卡等
-request if ${url} ~= /^https?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/adv/i then reject_dict(200)
-request if ${url} ~= /^https?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/followsubscribe/i then reject_dict(200)
+(?i)^https?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/adv reject-dict
+(?i)^https?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/followsubscribe reject-dict
 # 我的界面内测推广
-request if ${url} ~= /^http[s]?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/bookshelf\/refresh/i then reject_dict(200)
-request if ${url} ~= /^https?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/adv\/getadvlistbatch/i then reject(404)
+(?i)^http[s]?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/bookshelf\/refresh reject-dict
+(?i)^https?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/adv\/getadvlistbatch reject
 # 书架置顶推广(保留签到移除花哨背景)
-request if ${url} ~= /^https?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/bookshelf\/getTopOperation/i then reject_dict(200)
+(?i)^https?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/bookshelf\/getTopOperation reject-dict
 # 发现上面的图标屏蔽
-request if ${url} ~= /^https?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v2\/adv\/getadvlistbatch/i then reject_dict(200)
+(?i)^https?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v2\/adv\/getadvlistbatch reject-dict
 # —— 快手净化｜原作者 奶思/fmz200
-response if ${url} ~= /^https:\/\/(apissl|az2-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/system\/startup\?/i then response.json.delete(["reskinConfig", "sidebarExSquareStyle.moreList", "sidebarExSquareStyle.topList"])
-response if ${url} ~= /^https:\/\/(apissl|az2-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/system\/startup\?/i then response.json.jq(".sidebarExSquareStyle.commonlyUsedList |= map(select(.title == \"设置\" or .title == \"历史记录\" or .title == \"草稿箱\" or .title == \"我的钱包\" or .title == \"小程序\" or .title == \"未成年人模式\" or .title == \"官方客服\" or .title == \"内容偏好\" or .title == \"离线模式\" or .title == \"稍后再看\" or .title == \"举报中心\" or .title == \"挂件\"))")
-response if ${url} ~= /^https:\/\/az2-live\.ksapisrv\.com\/rest\/n\/live\/feed\/square\/refresh\?/i then response.json.delete("data.banners")
-request if ${url} ~= /^https:\/\/az2-api\.ksapisrv\.com\/rest\/n\/taskCenter\/task\/report\?/i then reject_dict(200)
-request if ${url} ~= /^https:\/\/az2-api\.ksapisrv\.com\/rest\/n\/ad\//i then reject_dict(200)
-response if ${url} ~= /^https:\/\/az4-api(-idc)?\.ksapisrv\.com\/rest\/n\/feed\/selectionFast\?/i then response.json.jq("if (.feeds | type) == \"array\" then .feeds |= map(select(.ad | not)) else . end")
-response if ${url} ~= /^https:\/\/az2-api-js\.gifshow\.com\/rest\/n\/user\/profile\/v2\?/i then response.json.delete("postRecommends")
+(?i)^https:\/\/(apissl|az2-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/system\/startup\? response-body-json-del reskinConfig
+(?i)^https:\/\/(apissl|az2-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/system\/startup\? response-body-json-del sidebarExSquareStyle.moreList
+(?i)^https:\/\/(apissl|az2-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/system\/startup\? response-body-json-del sidebarExSquareStyle.topList
+(?i)^https:\/\/(apissl|az2-api(-js|-idc)?)\.(gifshow|ksapisrv)\.com\/rest\/system\/startup\? response-body-json-jq '.sidebarExSquareStyle.commonlyUsedList\x20|=\x20map(select(.title\x20==\x20"设置"\x20or\x20.title\x20==\x20"历史记录"\x20or\x20.title\x20==\x20"草稿箱"\x20or\x20.title\x20==\x20"我的钱包"\x20or\x20.title\x20==\x20"小程序"\x20or\x20.title\x20==\x20"未成年人模式"\x20or\x20.title\x20==\x20"官方客服"\x20or\x20.title\x20==\x20"内容偏好"\x20or\x20.title\x20==\x20"离线模式"\x20or\x20.title\x20==\x20"稍后再看"\x20or\x20.title\x20==\x20"举报中心"\x20or\x20.title\x20==\x20"挂件"))'
+(?i)^https:\/\/az2-live\.ksapisrv\.com\/rest\/n\/live\/feed\/square\/refresh\? response-body-json-del data.banners
+(?i)^https:\/\/az2-api\.ksapisrv\.com\/rest\/n\/taskCenter\/task\/report\? reject-dict
+(?i)^https:\/\/az2-api\.ksapisrv\.com\/rest\/n\/ad\/ reject-dict
+(?i)^https:\/\/az4-api(-idc)?\.ksapisrv\.com\/rest\/n\/feed\/selectionFast\? response-body-json-jq 'if\x20(.feeds\x20|\x20type)\x20==\x20"array"\x20then\x20.feeds\x20|=\x20map(select(.ad\x20|\x20not))\x20else\x20.\x20end'
+(?i)^https:\/\/az2-api-js\.gifshow\.com\/rest\/n\/user\/profile\/v2\? response-body-json-del postRecommends
 # —— 淘宝｜原作者 杏九 xingjiu29
 ^https?:\/\/(?:amdc\.(?:m|wapa)\.taobao\.com|\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?)\/amdc\/mobileDispatch\?.*appkey=21380790 reject
 ^https?:\/\/(?:(?:guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?|waimai-guide\.ele\.me)\/gw\/ header-replace Accept-Encoding gzip
@@ -937,13 +942,13 @@ response if ${url} ~= /^https:\/\/az2-api-js\.gifshow\.com\/rest\/n\/user\/profi
 ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.cainiao\.pickup\.(?:identity\.popup\.getnextpopupforidentitycode|popup\.getnextpickuppopup|xiaoyuan\.queryorderawardpopup|xy\.resource\.home\.footer)\/ reject-dict
 ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.com\.cainiao\.pickup\.user\.queryusergrowthadvertise\/ reject-dict
 # —— 美团外卖｜原作者 奶思/fmz200
-request if ${url} ~= /^https?:\/\/wmapi\.meituan\.com\/api\/v7\/(loadInfo|openscreen|startpicture)\?/i then reject_dict(200)
-request if ${url} ~= /^https?:\/\/(s3plus|flowplus)\.meituan\.net\/v\d\/\w+\/linglong\/\w+\.(gif|jpg|mp4)/i then reject_img(200)
-request if ${url} ~= /^https?:\/\/img\.meituan\.net\/bizad\/bizad_brandCpt_\d+\.jpg/i then reject_img(200)
-request if ${url} ~= /^https?:\/\/img\.meituan\.net\/goodsawardpic\/[a-f0-9]+\.png\.webp/i then reject_img(200)
-request if ${url} ~= /^https?:\/\/s3plus\.meituan\.net\/ocean-blk-index\/index\/blk_conf_73\.json/i then reject_dict(200)
-request if ${url} ~= /^https?:\/\/s3plus\.meituan\.net\/v1\/mss_\w+\/(brandcpt-vedio|waimai-alita)\/\w+\.zip$/i then reject_dict(200)
-request if ${url} ~= /^http:\/\/59\.82\.113\.10\/amdc\/mobileDispatch\?appkey=213807&/i then reject_dict(200)
+(?i)^https?:\/\/wmapi\.meituan\.com\/api\/v7\/(loadInfo|openscreen|startpicture)\? reject-dict
+(?i)^https?:\/\/(s3plus|flowplus)\.meituan\.net\/v\d\/\w+\/linglong\/\w+\.(gif|jpg|mp4) reject-img
+(?i)^https?:\/\/img\.meituan\.net\/bizad\/bizad_brandCpt_\d+\.jpg reject-img
+(?i)^https?:\/\/img\.meituan\.net\/goodsawardpic\/[a-f0-9]+\.png\.webp reject-img
+(?i)^https?:\/\/s3plus\.meituan\.net\/ocean-blk-index\/index\/blk_conf_73\.json reject-dict
+(?i)^https?:\/\/s3plus\.meituan\.net\/v1\/mss_\w+\/(brandcpt-vedio|waimai-alita)\/\w+\.zip$ reject-dict
+(?i)^http:\/\/59\.82\.113\.10\/amdc\/mobileDispatch\?appkey=213807& reject-dict
 # —— 高德地图｜原作者 Hey-sayiwanna
 # v4：订单详情 / 搜索 / 导航路线页的纯推广接口，本地回空（接口名参考树先生 ishowshu/qx 的高德重写）
 ^https?:\/\/amap-aos-info-nogw\.amap\.com\/ws\/aos\/alimama\/splash_screen_rt reject-dict
@@ -951,127 +956,127 @@ request if ${url} ~= /^http:\/\/59\.82\.113\.10\/amdc\/mobileDispatch\?appkey=21
 ^https?:\/\/m5-zb\.amap\.com\/ws\/boss\/transportation\/diversion\/resource\/(?:driving|bus_only_refresh) reject-dict
 ^https?:\/\/ai\.amap\.com\/v1\/ai_rec\/nav_start reject-dict
 # —— 百度｜原作者 奶思/fmz200
-request if ${url} ~= /^https?:\/\/fcvbjbcebos\.baidu\.com\/.+.mp4/i then reject(404)
-request if ${url} ~= /^https?:\/\/fcvbjbcebos\.baidu\.com\/.+?\.mp4/i then reject_img(200)
-request if ${url} ~= /^https?:\/\/cover\.baidu\.com\/cover\/page\/dspSwitchAds\//i then reject(404)
-request if ${url} ~= /^https?:\/\/baichuan\.baidu\.com\/rs\/adpmobile\/launch/i then reject(404)
-request if ${url} ~= /^https?:\/\/api\d\.tuisong\.baidu\.com/i then reject_img(200)
-request if ${url} ~= /^https?:\/\/afd\.baidu\.com\/afd\/entry/i then reject(404)
-request if ${url} ~= /^https?:\/\/als\.baidu\.com\/clog\/clog/i then reject(404)
-request if ${url} ~= /^https?:\/\/mobads\.baidu\.com\/cpro\/ui\/mads.+/i then reject(404)
-request if ${url} ~= /^https?:\/\/issuecdn\.baidupcs\.com\/issue\/netdisk\/guanggao\//i then reject(200)
-request if ${url} ~= /^https?:\/\/[\s\S]*\.baidu\.com\/.*?ad[xs]\.php/i then reject_img(200)
-request if ${url} ~= /^https?:\/\/t\d{2}\.baidu\.com/i then reject_img(200)
-request if ${url} ~= /^https?:\/\/log.+?baidu\.com/i then reject(404)
-request if ${url} ~= /^https?:\/\/sa\d\.tuisong\.baidu\.com/i then reject_img(200)
-request if ${url} ~= /^https?:\/\/www.baidu.com\/?action=static&ms=1&version=css_page_2@0.*?/i then reject(404)
+(?i)^https?:\/\/fcvbjbcebos\.baidu\.com\/.+.mp4 reject
+(?i)^https?:\/\/fcvbjbcebos\.baidu\.com\/.+?\.mp4 reject-img
+(?i)^https?:\/\/cover\.baidu\.com\/cover\/page\/dspSwitchAds\/ reject
+(?i)^https?:\/\/baichuan\.baidu\.com\/rs\/adpmobile\/launch reject
+(?i)^https?:\/\/api\d\.tuisong\.baidu\.com reject-img
+(?i)^https?:\/\/afd\.baidu\.com\/afd\/entry reject
+(?i)^https?:\/\/als\.baidu\.com\/clog\/clog reject
+(?i)^https?:\/\/mobads\.baidu\.com\/cpro\/ui\/mads.+ reject
+(?i)^https?:\/\/issuecdn\.baidupcs\.com\/issue\/netdisk\/guanggao\/ reject-200
+(?i)^https?:\/\/[\s\S]*\.baidu\.com\/.*?ad[xs]\.php reject-img
+(?i)^https?:\/\/t\d{2}\.baidu\.com reject-img
+(?i)^https?:\/\/log.+?baidu\.com reject
+(?i)^https?:\/\/sa\d\.tuisong\.baidu\.com reject-img
+(?i)^https?:\/\/www.baidu.com\/?action=static&ms=1&version=css_page_2@0.*? reject
 # —— 百度地图｜原作者 奶思/fmz200
-request if ${url} ~= /^https?:\/\/dss0\.bdstatic\.com\/-0U0bnSm1A5BphGlnYG\//i then reject(200)
-request if ${url} ~= /^https?:\/\/dss0\.bdstatic\.com\/.+\/tam-ogel\/.+\.(jpg|mp4)/i then reject(404)
-request if ${url} ~= /^https?:\/\/tb1\.bdstatic\.com\/tb\/cms\/ngmis\/adsense\/*.jpg/i then reject(404)
-request if ${url} ~= /^https?:\/\/tb2\.bdstatic\.com\/tb\/mobile\/spb\/widget\/jump/i then reject_img(200)
-request if ${url} ~= /^https?:\/\/ss0\.bdstatic\.com\/.+?_\d{3}_\d{4}\.jpg/i then reject(200)
-request if ${url} ~= /^https?:\/\/gss0\.bdstatic\.com\/.+?\/static\/wiseindex\/img\/bd_red_packet\.png/i then reject_img(200)
+(?i)^https?:\/\/dss0\.bdstatic\.com\/-0U0bnSm1A5BphGlnYG\/ reject-200
+(?i)^https?:\/\/dss0\.bdstatic\.com\/.+\/tam-ogel\/.+\.(jpg|mp4) reject
+(?i)^https?:\/\/tb1\.bdstatic\.com\/tb\/cms\/ngmis\/adsense\/*.jpg reject
+(?i)^https?:\/\/tb2\.bdstatic\.com\/tb\/mobile\/spb\/widget\/jump reject-img
+(?i)^https?:\/\/ss0\.bdstatic\.com\/.+?_\d{3}_\d{4}\.jpg reject-200
+(?i)^https?:\/\/gss0\.bdstatic\.com\/.+?\/static\/wiseindex\/img\/bd_red_packet\.png reject-img
 # —— QQ音乐｜原作者 奶思/fmz200
-request if ${url} ~= /^https?:\/\/us\.l\.qq\.com\/exapp/i then reject(404)
-request if ${url} ~= /^https?:\/\/y\.gtimg\.cn\/music\/common\/upload\/t_splash_info\//i then reject(404)
-request if ${url} ~= /^https?:\/\/.+?\/music\/common\/upload\/t_splash_info\//i then reject(404)
-request if ${url} ~= /^https?:\/\/y\.gtimg\.cn\/music\/common\/\/upload\/kg_ad\/.*?\d{4}\.jpg/i then reject_img(200)
-request if ${url} ~= /^https?:\/\/y\.gtimg\.cn\/music\/common\/upload\/targeted_ads/i then reject_img(200)
-request if ${url} ~= /^https?:\/\/((25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)\.){3}(25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)\/music\/common\/upload\/t_splash_info\//i then reject(404)
-request if ${url} ~= /^https:\/\/music\.y\.qq\.com\/maproxy\/getPbCompressAd/i then reject(404)
+(?i)^https?:\/\/us\.l\.qq\.com\/exapp reject
+(?i)^https?:\/\/y\.gtimg\.cn\/music\/common\/upload\/t_splash_info\/ reject
+(?i)^https?:\/\/.+?\/music\/common\/upload\/t_splash_info\/ reject
+(?i)^https?:\/\/y\.gtimg\.cn\/music\/common\/\/upload\/kg_ad\/.*?\d{4}\.jpg reject-img
+(?i)^https?:\/\/y\.gtimg\.cn\/music\/common\/upload\/targeted_ads reject-img
+(?i)^https?:\/\/((25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)\.){3}(25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)\/music\/common\/upload\/t_splash_info\/ reject
+(?i)^https:\/\/music\.y\.qq\.com\/maproxy\/getPbCompressAd reject
 # —— 爱奇艺｜原作者 奶思/fmz200
 # 播放页开通会员提示
-request if ${url} ~= /^https?:\/\/act\.vip\.iqiyi\.com\/interact\/api\/v2\/show\?/i then reject_dict(200)
+(?i)^https?:\/\/act\.vip\.iqiyi\.com\/interact\/api\/v2\/show\? reject-dict
 # 播放页多余动效
-request if ${url} ~= /^https?:\/\/iface2\.iqiyi\.com\/ivos\/interact\/video\/data\?/i then reject_dict(200)
+(?i)^https?:\/\/iface2\.iqiyi\.com\/ivos\/interact\/video\/data\? reject-dict
 # 播放页升级白金会员按钮
-request if ${url} ~= /^https?:\/\/iface2\.iqiyi\.com\/video\/3\.0\/v_interface_proxy\?/i then reject_dict(200)
+(?i)^https?:\/\/iface2\.iqiyi\.com\/video\/3\.0\/v_interface_proxy\? reject-dict
 # 青少年弹窗
-request if ${url} ~= /^https?:\/\/iface2\.iqiyi\.com\/views_pop\/3\.0\/pop_control\?/i then reject_dict(200)
+(?i)^https?:\/\/iface2\.iqiyi\.com\/views_pop\/3\.0\/pop_control\? reject-dict
 # —— 优酷｜原作者 奶思/fmz200
 # 播放页弹窗动图
-request if ${url} ~= /^https?:\/\/acs\.youku\.com\/gw\/mtop\.youku\.(pisp\.scripts\.get|xspace\.play\.position\.preload\.query|xspace\.poplayer\.position\.query)/i then reject_dict(200)
+(?i)^https?:\/\/acs\.youku\.com\/gw\/mtop\.youku\.(pisp\.scripts\.get|xspace\.play\.position\.preload\.query|xspace\.poplayer\.position\.query) reject-dict
 # —— 芒果TV｜原作者 奶思/fmz200
 # 无用请求
-request if ${url} ~= /^https?:\/\/[\d\.]+:\d{5}\/\?cmd=indexes/i then reject(404)
+(?i)^https?:\/\/[\d\.]+:\d{5}\/\?cmd=indexes reject
 # 首页左上角推广
-request if ${url} ~= /^https?:\/\/[\d\.]+\/odin\/c1\/(channel\/ads|skin\/config)\?/i then reject_dict(200)
+(?i)^https?:\/\/[\d\.]+\/odin\/c1\/(channel\/ads|skin\/config)\? reject-dict
 # 底部tab红点
-request if ${url} ~= /^https?:\/\/damang\.api\.mgtv\.com\/station\/album\/red\/dot\?/i then reject_dict(200)
+(?i)^https?:\/\/damang\.api\.mgtv\.com\/station\/album\/red\/dot\? reject-dict
 # 播放器界面
-request if ${url} ~= /^https?:\/\/hb-boom\.api\.mgtv\.com\/release\/pullReleaseInfo/i then reject_dict(200)
+(?i)^https?:\/\/hb-boom\.api\.mgtv\.com\/release\/pullReleaseInfo reject-dict
 # 升级弹窗
-request if ${url} ~= /^https?:\/\/mobile\.api\.mgtv\.com\/v2\/mobile\/checkUpdate\?/i then reject_dict(200)
+(?i)^https?:\/\/mobile\.api\.mgtv\.com\/v2\/mobile\/checkUpdate\? reject-dict
 # 搜索框填充词
-request if ${url} ~= /^https?:\/\/mobileso\.bz\.mgtv\.com\/spotlight\/search\/v1\?/i then reject_dict(200)
+(?i)^https?:\/\/mobileso\.bz\.mgtv\.com\/spotlight\/search\/v1\? reject-dict
 # —— 小红书｜原作者 奶思/fmz200
 # 惊喜弹窗
-request if ${url} ~= /^https:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v1\/surprisebox\/(?:get_style|open|submit_action)/i then reject_dict(200)
-request if ${url} ~= /^https?:\/\/www\.(xiaohongshu|rnote)\.com\/api\/marketing\/box\/trigger\?/i then reject_dict(200)
+(?i)^https:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v1\/surprisebox\/(?:get_style|open|submit_action) reject-dict
+(?i)^https?:\/\/www\.(xiaohongshu|rnote)\.com\/api\/marketing\/box\/trigger\? reject-dict
 # 信息流
-request if ${url} ~= /^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/note\/guide\?/i then reject_dict(200)
-request if ${url} ~= /^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/note\/detailfeed\/preload\?/i then reject_dict(200)
-request if ${url} ~= /^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/guide\/user_banner/i then reject_dict(200)
-request if ${url} ~= /^https?:\/\/www\.(xiaohongshu|rnote)\.com\/api\/sns\/(v\d+\/ads\/resource|v\d+\/hey\/\w+\/hey_gallery)/i then reject_dict(200)
+(?i)^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/note\/guide\? reject-dict
+(?i)^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/note\/detailfeed\/preload\? reject-dict
+(?i)^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/guide\/user_banner reject-dict
+(?i)^https?:\/\/www\.(xiaohongshu|rnote)\.com\/api\/sns\/(v\d+\/ads\/resource|v\d+\/hey\/\w+\/hey_gallery) reject-dict
 # —— 闲鱼｜原作者 奶思/fmz200（信息流脚本原作者 ishowshu）
 # 搜索页多余推荐列表
-request if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.item\.search\.activate\/2\.0/i then reject_dict(200)
-request if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\.discover\/1\.0/i then reject_dict(200)
+(?i)^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.item\.search\.activate\/2\.0 reject-dict
+(?i)^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\.discover\/1\.0 reject-dict
 # 这些宝贝超好卖
-request if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.item\.resell\.recommendorhotcate\/1\.0/i then reject_dict(200)
+(?i)^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.item\.resell\.recommendorhotcate\/1\.0 reject-dict
 # 用闲鱼币买更便宜
-request if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlehome\.idle\.coin\.nextfresh\/1\.0/i then reject_dict(200)
+(?i)^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlehome\.idle\.coin\.nextfresh\/1\.0 reject-dict
 # 闲鱼我的页面底部商品推荐
-request if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.item\.buy\.feeds/i then reject_dict(200)
+(?i)^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.item\.buy\.feeds reject-dict
 # 消息页感兴趣推荐
-request if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.playboy\.recommend\/1\.0/i then reject(404)
+(?i)^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.playboy\.recommend\/1\.0 reject
 # 开屏广告
-request if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlecommerce\.splash\.ads/i then reject_dict(200)
+(?i)^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlecommerce\.splash\.ads reject-dict
 
 # 搜索栏填充词
-response if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\.shade\//i then response.json.jq("del(.data)")
+(?i)^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\.shade\/ response-body-json-jq 'del(.data)'
 # 首页闲鱼币入口、底部发布球
-response if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.user\.strategy\.list\//i then response.json.jq("del(.data)")
+(?i)^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.user\.strategy\.list\/ response-body-json-jq 'del(.data)'
 # 关注的人页面圈子横幅
-response if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.group\.myself\.banner\//i then response.json.jq(".data.bannerList = []")
+(?i)^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.group\.myself\.banner\/ response-body-json-jq '.data.bannerList\x20=\x20[]'
 # 主页关注的人感兴趣推荐
-response if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.playboy\.recommend\/2\.0/i then response.json.jq(".data.recommends = [] | .data.items = [] | .data.next = false")
+(?i)^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.playboy\.recommend\/2\.0 response-body-json-jq '.data.recommends\x20=\x20[]\x20|\x20.data.items\x20=\x20[]\x20|\x20.data.next\x20=\x20false'
 # 商品详情页底部推荐
-response if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.item\.recommend\.list\//i then response.json.jq(".data.cardList = []")
+(?i)^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.item\.recommend\.list\/ response-body-json-jq '.data.cardList\x20=\x20[]'
 # 首页关注频道常访问的圈子
-response if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.fun\.follow\.often\.visit/i then response.json.jq(".data.sections = []")
+(?i)^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.fun\.follow\.often\.visit response-body-json-jq '.data.sections\x20=\x20[]'
 # 主页关注页面圈子新横幅
-response if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.circle\.myself\.banner\/1\.0/i then response.json.jq(".data.bannerList = []")
+(?i)^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.circle\.myself\.banner\/1\.0 response-body-json-jq '.data.bannerList\x20=\x20[]'
 # 主页关注页面圈子常访问
-response if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.circle\.visited\/1\.0/i then response.json.jq(".data.visitedCircleList = []")
+(?i)^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.circle\.visited\/1\.0 response-body-json-jq '.data.visitedCircleList\x20=\x20[]'
 # —— 菜鸟裹裹｜原作者 奶思/fmz200
 # 首页 好物推荐,商品推广,底部标签页,快递详情页,问卷调查,主页图标
-request if ${url} ~= /^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.adkeyword\.get\.cn/i then reject_dict(200)
-request if ${url} ~= /^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.cncommunity\.my\.station\.query\.cn/i then reject_dict(200)
-request if ${url} ~= /^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.(batch\.show\.v2|index)\.cn/i then reject_dict(200)
-request if ${url} ~= /^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.nbopen\.miniapp\.recommend\.cpc\.cn/i then reject_dict(200)
-request if ${url} ~= /^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.nbmensa\.research\.researchservice\.(acquire|event|close)\.cn/i then reject_dict(200)
-request if ${url} ~= /^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.nbpresentation\.(homepage\.merge|tabbar\.marketing)\.get\.cn/i then reject_dict(200)
+(?i)^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.adkeyword\.get\.cn reject-dict
+(?i)^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.cncommunity\.my\.station\.query\.cn reject-dict
+(?i)^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.(batch\.show\.v2|index)\.cn reject-dict
+(?i)^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.nbopen\.miniapp\.recommend\.cpc\.cn reject-dict
+(?i)^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.nbmensa\.research\.researchservice\.(acquire|event|close)\.cn reject-dict
+(?i)^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.nbpresentation\.(homepage\.merge|tabbar\.marketing)\.get\.cn reject-dict
 # 发现页 数字角标 裹裹券
-request if ${url} ~= /^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.com\.cainiao\.cnactivitycenter/i then reject_dict(200)
-request if ${url} ~= /^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.com\.cainiao\.cncreditmarket\.hit\.getactivityhit\.cn/i then reject_dict(200)
-request if ${url} ~= /^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.com\.cainiao\.longquan\.place\.getpageresourcecontent\.cn/i then reject_dict(200)
+(?i)^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.com\.cainiao\.cnactivitycenter reject-dict
+(?i)^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.com\.cainiao\.cncreditmarket\.hit\.getactivityhit\.cn reject-dict
+(?i)^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.com\.cainiao\.longquan\.place\.getpageresourcecontent\.cn reject-dict
 # 支付宝-菜鸟
-request if ${url} ~= /^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads/i then reject(404)
+(?i)^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads reject
 # —— 顺丰｜原作者 奶思/fmz200 整理（原 ZenmoFeiShi）
 # APP净化 感谢【怎么肥事】分享
-request if ${url} ~= /^https?:\/\/ucmp\.sf-express\.com\/proxy\/esgcempcore\/memberGoods\/pointMallService\/goodsList/i then reject_dict(200)
-request if ${url} ~= /^https?:\/\/ccsp-egmas\.sf-express\.com\/cx-app-video\/video\/app\/video\/labelClusterList/i then reject_dict(200)
-request if ${url} ~= /^https?:\/\/ccsp-egmas\.sf-express\.com\/cx-app-base\/base\/app\/ad\/queryInfoFlow/i then reject_dict(200)
-request if ${url} ~= /^https?:\/\/ccsp-egmas\.sf-express\.com\/cx-app-base\/base\/app\/bms\/queryRecommend/i then reject_dict(200)
+(?i)^https?:\/\/ucmp\.sf-express\.com\/proxy\/esgcempcore\/memberGoods\/pointMallService\/goodsList reject-dict
+(?i)^https?:\/\/ccsp-egmas\.sf-express\.com\/cx-app-video\/video\/app\/video\/labelClusterList reject-dict
+(?i)^https?:\/\/ccsp-egmas\.sf-express\.com\/cx-app-base\/base\/app\/ad\/queryInfoFlow reject-dict
+(?i)^https?:\/\/ccsp-egmas\.sf-express\.com\/cx-app-base\/base\/app\/bms\/queryRecommend reject-dict
 # —— 滴滴出行｜原作者 奶思/fmz200
-request if ${url} ~= /^https?:\/\/hd\.xiaojukeji\.com\/d/i then reject_dict(200)
+(?i)^https?:\/\/hd\.xiaojukeji\.com\/d reject-dict
 # —— 微信公众号｜原作者 奶思/fmz200
 # 公众号文章下方广告
-response if ${url} ~= /^https?:\/\/mp\.weixin\.qq\.com\/mp\/getappmsgad/i then response.body.replace(/advertisement/, "fmz200")
+(?i)^https?:\/\/mp\.weixin\.qq\.com\/mp\/getappmsgad response-body-replace-regex advertisement fmz200
 # 公众号去除商品推广
-request if ${url} ~= /^https?:\/\/mp\.weixin\.qq\.com\/mp\/cps_product_info\?action/i then reject_dict(200)
+(?i)^https?:\/\/mp\.weixin\.qq\.com\/mp\/cps_product_info\?action reject-dict
 # —— 微博/轻享版｜原作者 Hey-sayiwanna
 # v25：任务中心整个封掉：网页回空白页，任务 / 签到 / 积分接口回空 JSON
 ^https?:\/\/m\.weibo\.cn\/c\/checkin(?:\?|#|$) reject-200
@@ -1112,14 +1117,14 @@ request if ${url} ~= /^https?:\/\/mp\.weixin\.qq\.com\/mp\/cps_product_info\?act
 ^https?:\/\/m\.pinduoduo\.net\/(?:vlayer_tab_popup\.html|mhu_lucky_prefetch\.json) reject-dict
 ^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com|(?:mobile\.yangkeduo\.com|m\.pinduoduo\.net)\/proxy\/api)\/(?:search_hotquery|api\/(?:zaire_biz\/chat\/resource\/get_list_data|caterham\/v\d+\/query\/(?:new_chat_group|personal|my_order_group|order_express_group|order_detail_group|likes)(?:_elder)?|aristotle\/(?:unrated_order_for_unreceived_tab|query_order_list_tabs_element)|engels\/(?:reviews\/require\/append|wait\/receive\/review)|brand-olay\/goods_detail\/bybt_guide|oak\/integration\/render\/banner_popup|goods_detail_lego_pages\/get_config\/banner_popup|buffon\/nasus\/recommend|alexa\/goods\/back_up|phantom\/gbdbpdv\/extra|manufacturer\/cross\/shortcut\/list|tyrion\/arec_list|dunkirk\/liveactivity\/push\/create\/url\/report))(?:\?|$) reject-dict
 # —— 网易云音乐（仅规则/本地响应，脚本已剔）｜原作者 奶思/fmz200
-request if ${url} ~= /^https?:\/\/(ipv4|interface\d?)\.music\.163.com\/x?e?api\/ad/i then reject_dict(200)
+(?i)^https?:\/\/(ipv4|interface\d?)\.music\.163.com\/x?e?api\/ad reject-dict
 # 今日运势 商城 Beat专区 音乐收藏家 | type:ACTIVITY | 低至5.2折
-request if ${url} ~= /^https?:\/\/interface\d?\.music\.163\.com\/(x|w)?e?api\/(side-bar\/mini-program\/music-service\/account|delivery\/(batch-deliver|deliver)|moment\/tab\/info\/get|yunbei\/account\/entrance\/get)/i then reject_dict(200)
+(?i)^https?:\/\/interface\d?\.music\.163\.com\/(x|w)?e?api\/(side-bar\/mini-program\/music-service\/account|delivery\/(batch-deliver|deliver)|moment\/tab\/info\/get|yunbei\/account\/entrance\/get) reject-dict
 # 播放页歌名下方∶乐迷团｜关注｜播放页提示｜音乐应用红点｜播放提示?
-request if ${url} ~= /^https?:\/\/interface\d?\.music\.163\.com\/eapi\/(resource\/comments?\/musiciansaid|community\/friends\/fans-group\/artist\/group\/get|user\/sub\/artist|music\/songshare\/text\/recommend\/get|mine\/applet\/redpoint|resniche\/position\/play\/new\/get)/i then reject_dict(200)
+(?i)^https?:\/\/interface\d?\.music\.163\.com\/eapi\/(resource\/comments?\/musiciansaid|community\/friends\/fans-group\/artist\/group\/get|user\/sub\/artist|music\/songshare\/text\/recommend\/get|mine\/applet\/redpoint|resniche\/position\/play\/new\/get) reject-dict
 # 搜索页热搜卡片｜猜你喜欢｜我的应用下方提醒
-request if ${url} ~= /^https?:\/\/interface\d?\.music\.163.com\/w?e?api\/(search\/(chart|default|rcmd\/keyword|specialkeyword)|resource-exposure\/|activity\/bonus\/playpage\/time\/query)/i then reject_dict(200)
-request if ${url} ~= /^https?:\/\/interface\d?\.music\.163.com\/eapi\/(mlivestream\/entrance\/playpage|link\/(position\/show\/strategy|scene\/show)|ios\/version|v\d\/content\/exposure\/comment\/banner)/i then reject_dict(200)
+(?i)^https?:\/\/interface\d?\.music\.163.com\/w?e?api\/(search\/(chart|default|rcmd\/keyword|specialkeyword)|resource-exposure\/|activity\/bonus\/playpage\/time\/query) reject-dict
+(?i)^https?:\/\/interface\d?\.music\.163.com\/eapi\/(mlivestream\/entrance\/playpage|link\/(position\/show\/strategy|scene\/show)|ios\/version|v\d\/content\/exposure\/comment\/banner) reject-dict
 # —— 淘宝闪购（饿了么）｜原作者 Hey-sayiwanna
 # 配置下发每次拿完整内容（不让服务器回 304），脚本才能净化
 ^https?:\/\/alsc-config\.ele\.me\/api\/config\/app\/route header-del if-none-match If-None-Match
@@ -1142,7 +1147,7 @@ request if ${url} ~= /^https?:\/\/interface\d?\.music\.163.com\/eapi\/(mlivestre
 ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.tmall\.fc\.resource\.fatigue\.expose\/ reject-dict
 ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com\/gw\/mtop\.alibaba\.tmall\.app\.ad\.event\.report\/ reject-dict
 # —— 大众点评｜原作者 杏九 xingjiu29
-request if ${url} ~= /^https?:\/\/mapi\.dianping\.com\/mapi\/operating\/loadsplashconfig\.bin/i then reject(404)
+(?i)^https?:\/\/mapi\.dianping\.com\/mapi\/operating\/loadsplashconfig\.bin reject
 # —— 山姆｜原作者 杏九 xingjiu29
 ^https?:\/\/api-sams\.walmartmobile\.cn\/ header-replace Accept-Encoding gzip
 ^https?:\/\/api-sams\.walmartmobile\.cn\/ header-del available-dictionary Available-Dictionary x-zstd X-Zstd
@@ -1154,30 +1159,30 @@ request if ${url} ~= /^https?:\/\/mapi\.dianping\.com\/mapi\/operating\/loadspla
 ^https?:\/\/acs-m\.freshippo\.com\/ header-replace Accept-Encoding gzip
 ^https?:\/\/acs-m\.freshippo\.com\/ header-del available-dictionary Available-Dictionary x-zstd X-Zstd
 # —— 飞猪｜原作者 杏九 xingjiu29
-request if ${url} ~= /mtop\.fliggy\.crm\.pageresources/ then reject_dict(200)
-request if ${url} ~= /mtop\.fliggy\.crm\.popresource/ then reject_dict(200)
-request if ${url} ~= /mtop\.fliggy\.crm\.screen\.predict/ then reject_dict(200)
-request if ${url} ~= /mtop\.trip\.my\.recommendcard/ then reject_dict(200)
-request if ${url} ~= /mtop\.fliggy\.tripzoo\.newcrowd\.couponlist/ then reject_dict(200)
-request if ${url} ~= /mtop\.trip\.marketing\.section/ then reject_dict(200)
-request if ${url} ~= /mtop\.trip\.hotel\.bnbguessyoulikev2/ then reject_dict(200)
-request if ${url} ~= /mtop\.trip\.hotel\.guess\.recommend/ then reject_dict(200)
-request if ${url} ~= /mtop\.trip\.hotel\.homerecommend/ then reject_dict(200)
-request if ${url} ~= /mtop\.trip\.hotel\.hotelhome/ then reject_dict(200)
-request if ${url} ~= /mtop\.trip\.train\.coupon/ then reject_dict(200)
-request if ${url} ~= /mtop\.trip\.train\.queryrecommendroute/ then reject_dict(200)
-request if ${url} ~= /mtop\.fliggy\.recommend\.common\.guess\.tab\.feeds/ then reject_dict(200)
-request if ${url} ~= /mtop\.trip\.tfsug\.home\.topbanner/ then reject_dict(200)
-request if ${url} ~= /mtop\.trip\.traffic\.prefetchresource/ then reject_dict(200)
-request if ${url} ~= /mtop\.trip\.train\.homepage/ then reject_dict(200)
-request if ${url} ~= /mtop\.trip\.tfsug\.sug\.list/ then reject_dict(200)
-request if ${url} ~= /mtop\.trip\.cheap\.flight\.suggest/ then reject_dict(200)
-request if ${url} ~= /mtop\.trip\.train\.searchranklist/ then reject_dict(200)
-request if ${url} ~= /mtop\.trip\.bus\.bushomepage/ then reject_dict(200)
-request if ${url} ~= /mtop\.trip\.tfsug\.home/ then reject_dict(200)
-request if ${url} ~= /mtop\.trip\.traffic\.homepage\.gateway/ then reject_dict(200)
-request if ${url} ~= /mtop\.trip\.ftaxi\.promotion\.cards\.suggest/ then reject_dict(200)
-request if ${url} ~= /mtop\.trip\.hotel\.recommend/ then reject_dict(200)
+mtop\.fliggy\.crm\.pageresources reject-dict
+mtop\.fliggy\.crm\.popresource reject-dict
+mtop\.fliggy\.crm\.screen\.predict reject-dict
+mtop\.trip\.my\.recommendcard reject-dict
+mtop\.fliggy\.tripzoo\.newcrowd\.couponlist reject-dict
+mtop\.trip\.marketing\.section reject-dict
+mtop\.trip\.hotel\.bnbguessyoulikev2 reject-dict
+mtop\.trip\.hotel\.guess\.recommend reject-dict
+mtop\.trip\.hotel\.homerecommend reject-dict
+mtop\.trip\.hotel\.hotelhome reject-dict
+mtop\.trip\.train\.coupon reject-dict
+mtop\.trip\.train\.queryrecommendroute reject-dict
+mtop\.fliggy\.recommend\.common\.guess\.tab\.feeds reject-dict
+mtop\.trip\.tfsug\.home\.topbanner reject-dict
+mtop\.trip\.traffic\.prefetchresource reject-dict
+mtop\.trip\.train\.homepage reject-dict
+mtop\.trip\.tfsug\.sug\.list reject-dict
+mtop\.trip\.cheap\.flight\.suggest reject-dict
+mtop\.trip\.train\.searchranklist reject-dict
+mtop\.trip\.bus\.bushomepage reject-dict
+mtop\.trip\.tfsug\.home reject-dict
+mtop\.trip\.traffic\.homepage\.gateway reject-dict
+mtop\.trip\.ftaxi\.promotion\.cards\.suggest reject-dict
+mtop\.trip\.hotel\.recommend reject-dict
 # —— 瑞幸/小蚁/包子漫画/CAD看图王 广告接口（YM 自有增量）
 ^https:\/\/engsapi\.dwgfastview\.com\/ad\/v5\/adSetting reject-dict
 ^https:\/\/(ec|c)api\.lkcoffee\.com\/resource\/(core\/v2\/(homepage\/homePageCoffeeList|menu\/ordinaryUserLayeredArea)|m\/(eorder\/product\/popAppTagProductList|growUp\/calendarList|promotion\/giftCard\/topPage|sys\/(app\/adposNew|base\/myLittleLuck|common\/modules))) reject-dict
@@ -1186,30 +1191,30 @@ request if ${url} ~= /mtop\.trip\.hotel\.recommend/ then reject_dict(200)
 
 [Script]
 # —— Bilibili 去广告（开屏/推荐/动态/播放页/直播）｜原作者 kokoryh（Sparkle）
-response if ${url} ~= /^https:\/\/app\.bilibili\.com\/x\/(?:resource\/show\/tab\/v2|v2\/(?:splash\/(?:show|event\/list2)|feed\/index(?:\/story)?))\?/i then script("https://raw.githubusercontent.com/kokoryh/Sparkle/master/dist/bilibili.json.js", {"showCreatorHub":0,"optimizeCdn":false,"cdnHost":"","logLevel":"error"}) with requires_body=true, tag="bilibili.json"
-response if ${url} ~= /^https:\/\/api\.live\.bilibili\.com\/xlive\/(?:app-interface\/v2\/index\/feed|app-room\/v1\/index\/getInfoBy(?:Room|User))\?/i then script("https://raw.githubusercontent.com/kokoryh/Sparkle/master/dist/bilibili.json.js") with requires_body=true, tag="bilibili.live"
-response if ${url} ~= /^https:\/\/(?:grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.(?:app\.(?:show\.v1\.Popular\/Index|dynamic\.v2\.Dynamic\/DynAll|view(?:unite)?\.v1\.View\/(?:View|ViewProgress|RelatesFeed|AIRelateAsync)|playurl\.v1\.PlayURL\/PlayView|playerunite\.v1\.Player\/PlayViewUnite)|polymer\.app\.search\.v1\.Search\/SearchAll|community\.service\.dm\.v1\.DM\/DmView|main\.community\.reply\.v1\.Reply\/MainList|pgc\.gateway\.player\.v2\.PlayURL\/PlayView)$/i then script("https://raw.githubusercontent.com/kokoryh/Sparkle/master/dist/bilibili.protobuf.response.js", {"displayUpList":"auto","purifyComment":true,"bsb":false,"optimizeCdn":false,"cdnHost":"","logLevel":"error"}) with requires_body=true, binary_body_mode=true, tag="bilibili.protobuf"
+http-response (?i)^https:\/\/app\.bilibili\.com\/x\/(?:resource\/show\/tab\/v2|v2\/(?:splash\/(?:show|event\/list2)|feed\/index(?:\/story)?))\? script-path=https://raw.githubusercontent.com/kokoryh/Sparkle/master/dist/bilibili.json.js, requires-body=true, tag=bilibili.json, argument="{\"showCreatorHub\":0,\"optimizeCdn\":false,\"cdnHost\":\"\",\"logLevel\":\"error\"}"
+http-response (?i)^https:\/\/api\.live\.bilibili\.com\/xlive\/(?:app-interface\/v2\/index\/feed|app-room\/v1\/index\/getInfoBy(?:Room|User))\? script-path=https://raw.githubusercontent.com/kokoryh/Sparkle/master/dist/bilibili.json.js, requires-body=true, tag=bilibili.live
+http-response (?i)^https:\/\/(?:grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.(?:app\.(?:show\.v1\.Popular\/Index|dynamic\.v2\.Dynamic\/DynAll|view(?:unite)?\.v1\.View\/(?:View|ViewProgress|RelatesFeed|AIRelateAsync)|playurl\.v1\.PlayURL\/PlayView|playerunite\.v1\.Player\/PlayViewUnite)|polymer\.app\.search\.v1\.Search\/SearchAll|community\.service\.dm\.v1\.DM\/DmView|main\.community\.reply\.v1\.Reply\/MainList|pgc\.gateway\.player\.v2\.PlayURL\/PlayView)$ script-path=https://raw.githubusercontent.com/kokoryh/Sparkle/master/dist/bilibili.protobuf.response.js, requires-body=true, binary-body-mode=true, tag=bilibili.protobuf, argument="{\"displayUpList\":\"auto\",\"purifyComment\":true,\"bsb\":false,\"optimizeCdn\":false,\"cdnHost\":\"\",\"logLevel\":\"error\"}"
 # —— 知乎去广告｜原作者 奶思/fmz200（Scripts/zhihu/zhihu.js）
 # 首页 - 悬浮图标、顶部横幅、开屏广告、关注页推荐、推荐信息流、热榜信息流、热榜直播、回答底部卡片、精简顶部标签
-response if ${url} ~= /^https:\/\/(?:api|page-info)\.zhihu\.com\/(?:answers|articles)\/v2\/\d+/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js") with tag="知乎净化1", requires_body=true
-response if ${url} ~= /^https:\/\/api\.zhihu\.com\/commercial_api\/app_float_layer/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js") with tag="知乎净化2", requires_body=true
-response if ${url} ~= /^https:\/\/api\.zhihu\.com\/feed\/render\/tab\/config\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js") with tag="知乎净化3", requires_body=true
-response if ${url} ~= /^https:\/\/api\.zhihu\.com\/(?:moments_v3|topstory\/hot-lists\/total|topstory\/recommend)/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js") with tag="知乎净化4", requires_body=true
-response if ${url} ~= /^https:\/\/api\.zhihu\.com\/root\/tab/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js") with tag="知乎净化5", requires_body=true
-response if ${url} ~= /^https:\/\/api\.zhihu\.com\/v2\/topstory\/hot-lists\/everyone-seeing\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js") with tag="知乎净化6", requires_body=true
+http-response (?i)^https:\/\/(?:api|page-info)\.zhihu\.com\/(?:answers|articles)\/v2\/\d+ script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js, tag=知乎净化1, requires-body=true
+http-response (?i)^https:\/\/api\.zhihu\.com\/commercial_api\/app_float_layer script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js, tag=知乎净化2, requires-body=true
+http-response (?i)^https:\/\/api\.zhihu\.com\/feed\/render\/tab\/config\? script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js, tag=知乎净化3, requires-body=true
+http-response (?i)^https:\/\/api\.zhihu\.com\/(?:moments_v3|topstory\/hot-lists\/total|topstory\/recommend) script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js, tag=知乎净化4, requires-body=true
+http-response (?i)^https:\/\/api\.zhihu\.com\/root\/tab script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js, tag=知乎净化5, requires-body=true
+http-response (?i)^https:\/\/api\.zhihu\.com\/v2\/topstory\/hot-lists\/everyone-seeing\? script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js, tag=知乎净化6, requires-body=true
 # 会员页面 - 弹窗、悬浮动图
-response if ${url} ~= /^https:\/\/api\.zhihu\.com\/bazaar\/vip_tab\/header\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js") with tag="知乎净化7", requires_body=true
+http-response (?i)^https:\/\/api\.zhihu\.com\/bazaar\/vip_tab\/header\? script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js, tag=知乎净化7, requires-body=true
 # 回答详情页 - 评论区顶部、下一个回答
-response if ${url} ~= /^https:\/\/api\.zhihu\.com\/next-(?:bff|data|render)/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js") with tag="知乎净化8", requires_body=true
-response if ${url} ~= /^https:\/\/api\.zhihu\.com\/questions\/\d+(?:\/answers|\/feeds|\?include=)/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js") with tag="知乎净化9", requires_body=true
-response if ${url} ~= /^https:\/\/www\.zhihu\.com\/api\/v4\/(?:articles|answers)\/\d+\/recommendations?\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js") with tag="知乎净化10", requires_body=true
+http-response (?i)^https:\/\/api\.zhihu\.com\/next-(?:bff|data|render) script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js, tag=知乎净化8, requires-body=true
+http-response (?i)^https:\/\/api\.zhihu\.com\/questions\/\d+(?:\/answers|\/feeds|\?include=) script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js, tag=知乎净化9, requires-body=true
+http-response (?i)^https:\/\/www\.zhihu\.com\/api\/v4\/(?:articles|answers)\/\d+\/recommendations?\? script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js, tag=知乎净化10, requires-body=true
 # 其他 - 服务器推送配置
-response if ${url} ~= /^https:\/\/appcloud2\.zhihu\.com\/v3\/config/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js") with tag="知乎净化11", requires_body=true
-response if ${url} ~= /^https:\/\/m-cloud\.zhihu\.com\/api\/cloud\/config\/all\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js") with tag="知乎净化12", requires_body=true
+http-response (?i)^https:\/\/appcloud2\.zhihu\.com\/v3\/config script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js, tag=知乎净化11, requires-body=true
+http-response (?i)^https:\/\/m-cloud\.zhihu\.com\/api\/cloud\/config\/all\? script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/zhihu/zhihu.js, tag=知乎净化12, requires-body=true
 # —— YouTube 去广告/增强｜原作者 Maasea（sgmodule）
-response if ${url} ~= /^https:\/\/youtubei\.googleapis\.com\/(youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch|log_event|config))(\?(.*))?$/i then script("https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.response.js", {"captionLang":"off","blockUpload":true,"blockImmersive":true,"blockShorts":false,"debug":false}) with tag="youtube.response", requires_body=true, binary_body_mode=true
-request if ${url} ~= /^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&ack.*/i then script("https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.request.js", {"captionLang":"off"}) with tag="youtube.request.init", requires_body=true, binary_body_mode=true
-request if ${url} ~= /^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event/i then script("https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.request.js") with tag="youtube.request.log_event", requires_body=true, binary_body_mode=true
+http-response (?i)^https:\/\/youtubei\.googleapis\.com\/(youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch|log_event|config))(\?(.*))?$ script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.response.js, tag=youtube.response, requires-body=true, binary-body-mode=true, argument="{\"captionLang\":\"off\",\"blockUpload\":true,\"blockImmersive\":true,\"blockShorts\":false,\"debug\":false}"
+http-request (?i)^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&ack.* script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.request.js, tag=youtube.request.init, requires-body=true, binary-body-mode=true, argument="{\"captionLang\":\"off\"}"
+http-request (?i)^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.request.js, tag=youtube.request.log_event, requires-body=true, binary-body-mode=true
 # —— 贴吧/腾讯新闻/游戏时光（保留 app2smile，无活跃替代，风险见文件头）
 http-response ^https?:\/\/(tiebac|c\.tieba)\.baidu\.com\/(c\/(s\/sync|f\/(ad\/getSplashAd|frs\/(page|threadlist|generalTabList)|pb\/(pic)?page|excellent\/personalized))$|tiebaads\/commonbatch\?) script-path=https://cdn.jsdelivr.net/gh/app2smile/rules@master/js/tieba-json.js, requires-body=true, timeout=10, tag=贴吧json
 http-response ^https?:\/\/(tiebac|c\.tieba)\.baidu\.com\/c\/(b\/ad\/adBid|f\/(frs\/(page|threadlist|generalTabList)|ad\/getFeedAd|pb\/page|excellent\/personalized))\?cmd script-path=https://cdn.jsdelivr.net/gh/app2smile/rules@master/js/tieba-proto.js, requires-body=true, binary-body-mode=true, timeout=10, tag=贴吧proto
@@ -1230,104 +1235,104 @@ http-request ^https?:\/\/m5\.amap\.com\/ws\/valueadded\/alimama\/splash_screen s
 http-response ^https?:\/\/ai\.amap\.com\/v1\/ai_rec\/home_qs(?:\?|$) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v6.js, requires-body=true, timeout=10, tag=高德首页卡片净化
 http-response ^https?:\/\/m5(?:-zb)?\.amap\.com\/ws\/(?:promotion-web\/resource(?:\/home)?|boss\/car\/order\/content_info|shield\/dsp\/profile\/index\/nodefaasv3|faas\/amap-navigation\/main-page-(?:aiqs|assets))(?:\?|$) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v6.js, requires-body=true, timeout=10, tag=高德打车页我的页首页图层净化
 # —— 百度地图｜原作者 奶思/fmz200
-response if ${url} ~= /^https?:\/\/newclient\.map\.baidu\.com\/client\/phpui2\/\?qt=ads/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/baidumap.js") with enable=${bdduditu_enable}, tag="百度地图广告", timeout=60, requires_body=true
+http-response (?i)^https?:\/\/newclient\.map\.baidu\.com\/client\/phpui2\/\?qt=ads script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/baidumap.js, enable={bdduditu_enable}, tag=百度地图广告, timeout=60, requires-body=true
 # —— 爱奇艺｜原作者 奶思/fmz200
 # 首页信息流广告
-response if ${url} ~= /^https?:\/\/[\d\.]+\/3f1\/cards\.iqiyi\.com\/(views_home\/3\.0\/qy_home|waterfall\/3\.0\/feed)\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${aiqiyi_enable}, tag="爱奇艺首页信息流广告", timeout=60, requires_body=true
-response if ${url} ~= /^https?:\/\/access\.if\.iqiyi\.com\/3f1\/cards\.iqiyi\.com\/(views_category\/3\.0\/category_home|views_home\/3\.0\/qy_home|waterfall\/3\.0\/feed)\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${aiqiyi_enable}, tag="爱奇艺首页信息流广告2", timeout=60, requires_body=true
-response if ${url} ~= /^https?:\/\/cards\.iqiyi\.com\/views_category\/3\.0\/(category_home|categorylib_content|film_hybrid)\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${aiqiyi_enable}, tag="爱奇艺首页信息流广告3", timeout=60, requires_body=true
-response if ${url} ~= /^https?:\/\/cards\.iqiyi\.com\/(views_home\/3\.0\/qy_home|waterfall\/3\.0\/feed)\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${aiqiyi_enable}, tag="爱奇艺首页信息流广告4", timeout=60, requires_body=true
+http-response (?i)^https?:\/\/[\d\.]+\/3f1\/cards\.iqiyi\.com\/(views_home\/3\.0\/qy_home|waterfall\/3\.0\/feed)\? script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js, enable={aiqiyi_enable}, tag=爱奇艺首页信息流广告, timeout=60, requires-body=true
+http-response (?i)^https?:\/\/access\.if\.iqiyi\.com\/3f1\/cards\.iqiyi\.com\/(views_category\/3\.0\/category_home|views_home\/3\.0\/qy_home|waterfall\/3\.0\/feed)\? script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js, enable={aiqiyi_enable}, tag=爱奇艺首页信息流广告2, timeout=60, requires-body=true
+http-response (?i)^https?:\/\/cards\.iqiyi\.com\/views_category\/3\.0\/(category_home|categorylib_content|film_hybrid)\? script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js, enable={aiqiyi_enable}, tag=爱奇艺首页信息流广告3, timeout=60, requires-body=true
+http-response (?i)^https?:\/\/cards\.iqiyi\.com\/(views_home\/3\.0\/qy_home|waterfall\/3\.0\/feed)\? script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js, enable={aiqiyi_enable}, tag=爱奇艺首页信息流广告4, timeout=60, requires-body=true
 # 播放详情页
-response if ${url} ~= /^https?:\/\/cards\.iqiyi\.com\/views_plt\/3\.0\/player_tabs_v2\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${aiqiyi_enable}, tag="爱奇艺播放详情页广告", timeout=60, requires_body=true
+http-response (?i)^https?:\/\/cards\.iqiyi\.com\/views_plt\/3\.0\/player_tabs_v2\? script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js, enable={aiqiyi_enable}, tag=爱奇艺播放详情页广告, timeout=60, requires-body=true
 # 搜索页列表
-response if ${url} ~= /^https?:\/\/cards\.iqiyi\.com\/views_search\/3\.0\/(hot_query_)?search\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${aiqiyi_enable}, tag="爱奇艺搜索页列表广告", timeout=60, requires_body=true
+http-response (?i)^https?:\/\/cards\.iqiyi\.com\/views_search\/3\.0\/(hot_query_)?search\? script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js, enable={aiqiyi_enable}, tag=爱奇艺搜索页列表广告, timeout=60, requires-body=true
 # 评论区
-response if ${url} ~= /^https?:\/\/comment-card\.iqiyi\.com\/views_comment\/3\.0\/long_video_comments\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${aiqiyi_enable}, tag="爱奇艺评论区", timeout=60, requires_body=true
+http-response (?i)^https?:\/\/comment-card\.iqiyi\.com\/views_comment\/3\.0\/long_video_comments\? script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js, enable={aiqiyi_enable}, tag=爱奇艺评论区, timeout=60, requires-body=true
 # 我的页面菜单
-response if ${url} ~= /^https?:\/\/iface2\.iqiyi\.com\/aggregate\/3\.0\/getMyMenus\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${aiqiyi_enable}, tag="爱奇艺我的页面菜单", timeout=60, requires_body=true
+http-response (?i)^https?:\/\/iface2\.iqiyi\.com\/aggregate\/3\.0\/getMyMenus\? script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js, enable={aiqiyi_enable}, tag=爱奇艺我的页面菜单, timeout=60, requires-body=true
 # 首页左上角天气
-response if ${url} ~= /^https?:\/\/iface2\.iqiyi\.com\/control\/3\.0\/init_proxy\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${aiqiyi_enable}, tag="爱奇艺首页左上角天气", timeout=60, requires_body=true
+http-response (?i)^https?:\/\/iface2\.iqiyi\.com\/control\/3\.0\/init_proxy\? script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js, enable={aiqiyi_enable}, tag=爱奇艺首页左上角天气, timeout=60, requires-body=true
 # 通用控制,各tab页二楼
-response if ${url} ~= /^https?:\/\/iface2\.iqiyi\.com\/fusion\/3\.0\/common_switch\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${aiqiyi_enable}, tag="爱奇艺通用控制", timeout=60, requires_body=true
+http-response (?i)^https?:\/\/iface2\.iqiyi\.com\/fusion\/3\.0\/common_switch\? script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js, enable={aiqiyi_enable}, tag=爱奇艺通用控制, timeout=60, requires-body=true
 # 底部tab、顶部tab
-response if ${url} ~= /^https?:\/\/iface2\.iqiyi\.com\/views\/3\.0\/(bottom_theme|home_top_menu)\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${aiqiyi_enable}, tag="爱奇艺底部tab、顶部tab", timeout=60, requires_body=true
+http-response (?i)^https?:\/\/iface2\.iqiyi\.com\/views\/3\.0\/(bottom_theme|home_top_menu)\? script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js, enable={aiqiyi_enable}, tag=爱奇艺底部tab、顶部tab, timeout=60, requires-body=true
 # 搜索框填充词
-response if ${url} ~= /^https?:\/\/search\.video\.iqiyi\.com\/q\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${aiqiyi_enable}, tag="爱奇艺搜索框填充词", timeout=60, requires_body=true
+http-response (?i)^https?:\/\/search\.video\.iqiyi\.com\/q\? script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js, enable={aiqiyi_enable}, tag=爱奇艺搜索框填充词, timeout=60, requires-body=true
 # 开屏广告,播放广告
-response if ${url} ~= /^https?:\/\/(kjp|t7z)\.cupid\.iqiyi\.com\/mixer\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${aiqiyi_enable}, tag="爱奇艺开屏广告", timeout=60, requires_body=true
+http-response (?i)^https?:\/\/(kjp|t7z)\.cupid\.iqiyi\.com\/mixer\? script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js, enable={aiqiyi_enable}, tag=爱奇艺开屏广告, timeout=60, requires-body=true
 # —— 优酷｜原作者 奶思/fmz200
 # 播放详情页,首页信息流,顶部tab,我的页面,评论区
-response if ${url} ~= /^https?:\/\/acs\.youku\.com\/gw\/mtop\.youku\.columbus\.(gateway\.new\.execute|home\.feed|home\.query|uc\.query|ycp\.query)/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${yzku_enable}, tag="优酷", timeout=60, requires_body=true
+http-response (?i)^https?:\/\/acs\.youku\.com\/gw\/mtop\.youku\.columbus\.(gateway\.new\.execute|home\.feed|home\.query|uc\.query|ycp\.query) script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js, enable={yzku_enable}, tag=优酷, timeout=60, requires-body=true
 # 底部tab
-response if ${url} ~= /^https?:\/\/acs\.youku\.com\/gw\/mtop\.youku\.haidai\.lantern\.appconfig\.get/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${yzku_enable}, tag="优酷底部tab", timeout=60, requires_body=true
+http-response (?i)^https?:\/\/acs\.youku\.com\/gw\/mtop\.youku\.haidai\.lantern\.appconfig\.get script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js, enable={yzku_enable}, tag=优酷底部tab, timeout=60, requires-body=true
 # 青少年模式弹窗
-response if ${url} ~= /^https?:\/\/acs\.youku\.com\/gw\/mtop\.youku\.huluwa\.dispatcher\.youthmode\.config2/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${yzku_enable}, tag="优酷青少年模式弹窗", timeout=60, requires_body=true
+http-response (?i)^https?:\/\/acs\.youku\.com\/gw\/mtop\.youku\.huluwa\.dispatcher\.youthmode\.config2 script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js, enable={yzku_enable}, tag=优酷青少年模式弹窗, timeout=60, requires-body=true
 # 搜索列表
-response if ${url} ~= /^https?:\/\/acs\.youku\.com\/gw\/mtop\.youku\.soku\.yksearch/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${yzku_enable}, tag="优酷搜索列表", timeout=60, requires_body=true
+http-response (?i)^https?:\/\/acs\.youku\.com\/gw\/mtop\.youku\.soku\.yksearch script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js, enable={yzku_enable}, tag=优酷搜索列表, timeout=60, requires-body=true
 # 热剧弹窗
-response if ${url} ~= /^https?:\/\/push\.m\.youku\.com\/collect-api\/get_push_interval_config_wx\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${yzku_enable}, tag="优酷热剧弹窗", timeout=60, requires_body=true
+http-response (?i)^https?:\/\/push\.m\.youku\.com\/collect-api\/get_push_interval_config_wx\? script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js, enable={yzku_enable}, tag=优酷热剧弹窗, timeout=60, requires-body=true
 # 开屏广告
-response if ${url} ~= /^https?:\/\/un-acs\.youku\.com\/gw\/mtop\.youku\.play\.ups\.appinfo\.get/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${yzku_enable}, tag="优酷开屏广告", timeout=60, requires_body=true
+http-response (?i)^https?:\/\/un-acs\.youku\.com\/gw\/mtop\.youku\.play\.ups\.appinfo\.get script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js, enable={yzku_enable}, tag=优酷开屏广告, timeout=60, requires-body=true
 # —— 芒果TV｜原作者 奶思/fmz200
 # 我的页面
-response if ${url} ~= /^https?:\/\/me\.bz\.mgtv\.com\/v3\/module\/list\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${mhgotv_enable}, tag="芒果TV我的页面", timeout=60, requires_body=true
+http-response (?i)^https?:\/\/me\.bz\.mgtv\.com\/v3\/module\/list\? script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js, enable={mhgotv_enable}, tag=芒果TV我的页面, timeout=60, requires-body=true
 # 首页信息流,顶部tab
-response if ${url} ~= /^https?:\/\/mob-st\.bz\.mgtv\.com\/odin\/c1\/channel\/index\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${mhgotv_enable}, tag="芒果TV首页信息流", timeout=60, requires_body=true
-response if ${url} ~= /^https?:\/\/dc2?\.bz\.mgtv\.com\/dynamic\/v1\/channel\/(index|vrsList)\/\w/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${mhgotv_enable}, tag="芒果TV", timeout=60, requires_body=true
+http-response (?i)^https?:\/\/mob-st\.bz\.mgtv\.com\/odin\/c1\/channel\/index\? script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js, enable={mhgotv_enable}, tag=芒果TV首页信息流, timeout=60, requires-body=true
+http-response (?i)^https?:\/\/dc2?\.bz\.mgtv\.com\/dynamic\/v1\/channel\/(index|vrsList)\/\w script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js, enable={mhgotv_enable}, tag=芒果TV, timeout=60, requires-body=true
 # 底部tab
-response if ${url} ~= /^https?:\/\/mobile\.api\.mgtv\.com\/mobile\/config\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${mhgotv_enable}, tag="芒果TV底部tab", timeout=60, requires_body=true
+http-response (?i)^https?:\/\/mobile\.api\.mgtv\.com\/mobile\/config\? script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js, enable={mhgotv_enable}, tag=芒果TV底部tab, timeout=60, requires-body=true
 # 播放详情页
-response if ${url} ~= /^https?:\/\/mobile\.api\.mgtv\.com\/v10\/video\/info\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${mhgotv_enable}, tag="芒果TV播放详情页", timeout=60, requires_body=true
-response if ${url} ~= /^https?:\/\/mobile-thor\.api\.mgtv\.com\/v1\/vod\/info\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${mhgotv_enable}, tag="芒果TV播放详情页2", timeout=60, requires_body=true
+http-response (?i)^https?:\/\/mobile\.api\.mgtv\.com\/v10\/video\/info\? script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js, enable={mhgotv_enable}, tag=芒果TV播放详情页, timeout=60, requires-body=true
+http-response (?i)^https?:\/\/mobile-thor\.api\.mgtv\.com\/v1\/vod\/info\? script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js, enable={mhgotv_enable}, tag=芒果TV播放详情页2, timeout=60, requires-body=true
 # 搜索框填充词
-response if ${url} ~= /^https?:\/\/mobileso\.bz\.mgtv\.com\/mobile\/recommend\/v2\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${mhgotv_enable}, tag="芒果TV搜索框填充词", timeout=60, requires_body=true
+http-response (?i)^https?:\/\/mobileso\.bz\.mgtv\.com\/mobile\/recommend\/v2\? script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js, enable={mhgotv_enable}, tag=芒果TV搜索框填充词, timeout=60, requires-body=true
 # —— 小红书｜原作者 奶思/fmz200
 # 搜索页
-response if ${url} ~= /^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/search\/(banner|hot)_list/i then script("https://github.com/fmz200/wool_scripts/raw/main/Scripts/xiaohongshu/xiaohongshu.js") with enable=${xhs_enable}, tag="小红书搜索页", timeout=60, requires_body=true
-response if ${url} ~= /^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/search\/(hint|trending)\?/i then script("https://github.com/fmz200/wool_scripts/raw/main/Scripts/xiaohongshu/xiaohongshu.js") with enable=${xhs_enable}, tag="小红书搜索页2", timeout=60, requires_body=true
-response if ${url} ~= /^https?:\/\/(so|edith)\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/search\/notes\?/i then script("https://github.com/fmz200/wool_scripts/raw/main/Scripts/xiaohongshu/xiaohongshu.js") with enable=${xhs_enable}, tag="小红书搜索页3", timeout=60, requires_body=true
+http-response (?i)^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/search\/(banner|hot)_list script-path=https://github.com/fmz200/wool_scripts/raw/main/Scripts/xiaohongshu/xiaohongshu.js, enable={xhs_enable}, tag=小红书搜索页, timeout=60, requires-body=true
+http-response (?i)^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/search\/(hint|trending)\? script-path=https://github.com/fmz200/wool_scripts/raw/main/Scripts/xiaohongshu/xiaohongshu.js, enable={xhs_enable}, tag=小红书搜索页2, timeout=60, requires-body=true
+http-response (?i)^https?:\/\/(so|edith)\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/search\/notes\? script-path=https://github.com/fmz200/wool_scripts/raw/main/Scripts/xiaohongshu/xiaohongshu.js, enable={xhs_enable}, tag=小红书搜索页3, timeout=60, requires-body=true
 # 开屏广告
-response if ${url} ~= /^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/system_service\/config\?/i then script("https://github.com/fmz200/wool_scripts/raw/main/Scripts/xiaohongshu/xiaohongshu.js") with enable=${xhs_enable}, tag="小红书开屏广告", timeout=60, requires_body=true
-response if ${url} ~= /^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/system_service\/splash_config/i then script("https://github.com/fmz200/wool_scripts/raw/main/Scripts/xiaohongshu/xiaohongshu.js") with enable=${xhs_enable}, tag="小红书开屏广告2", timeout=60, requires_body=true
+http-response (?i)^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/system_service\/config\? script-path=https://github.com/fmz200/wool_scripts/raw/main/Scripts/xiaohongshu/xiaohongshu.js, enable={xhs_enable}, tag=小红书开屏广告, timeout=60, requires-body=true
+http-response (?i)^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/system_service\/splash_config script-path=https://github.com/fmz200/wool_scripts/raw/main/Scripts/xiaohongshu/xiaohongshu.js, enable={xhs_enable}, tag=小红书开屏广告2, timeout=60, requires-body=true
 # 详情页,小部件
-response if ${url} ~= /^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/note\/widgets/i then script("https://github.com/fmz200/wool_scripts/raw/main/Scripts/xiaohongshu/xiaohongshu.js") with enable=${xhs_enable}, tag="小红书详情页", timeout=60, requires_body=true
-response if ${url} ~= /^https?:\/\/(edith|rec|www)\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/(followfeed|homefeed)\?/i then script("https://github.com/fmz200/wool_scripts/raw/main/Scripts/xiaohongshu/xiaohongshu.js") with enable=${xhs_enable}, tag="小红书信息流广告", timeout=60, requires_body=true
+http-response (?i)^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/note\/widgets script-path=https://github.com/fmz200/wool_scripts/raw/main/Scripts/xiaohongshu/xiaohongshu.js, enable={xhs_enable}, tag=小红书详情页, timeout=60, requires-body=true
+http-response (?i)^https?:\/\/(edith|rec|www)\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/(followfeed|homefeed)\? script-path=https://github.com/fmz200/wool_scripts/raw/main/Scripts/xiaohongshu/xiaohongshu.js, enable={xhs_enable}, tag=小红书信息流广告, timeout=60, requires-body=true
 # —— 闲鱼｜原作者 奶思/fmz200（信息流脚本原作者 ishowshu）
 # 商品信息流广告
-response if ${url} ~= /^https:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlehome\.home\.nextfresh\//i then script("https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js") with tag="商品信息流广告", requires_body=true
+http-response (?i)^https:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlehome\.home\.nextfresh\/ script-path=https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js, tag=商品信息流广告, requires-body=true
 # 定位地区页面的信息流广告
-response if ${url} ~= /^https:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.home\//i then script("https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js") with tag="定位地区页面的信息流广告", requires_body=true
+http-response (?i)^https:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.home\/ script-path=https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js, tag=定位地区页面的信息流广告, requires-body=true
 # 个人主页
-response if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.idle\.user\.page\.my\.adapter\//i then script("https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js") with tag="个人主页", requires_body=true
+http-response (?i)^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.idle\.user\.page\.my\.adapter\/ script-path=https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js, tag=个人主页, requires-body=true
 # 首页顶部频道菜单
-response if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlehome\.home\.circle\.list\/1\.0/i then script("https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js") with tag="首页顶部频道菜单", requires_body=true
+http-response (?i)^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlehome\.home\.circle\.list\/1\.0 script-path=https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js, tag=首页顶部频道菜单, requires-body=true
 # 商品详情页周边推荐
-response if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.nearby\.itemdetail\.enter\/1\.0/i then script("https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js") with tag="商品详情页周边推荐", requires_body=true
+http-response (?i)^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.nearby\.itemdetail\.enter\/1\.0 script-path=https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js, tag=商品详情页周边推荐, requires-body=true
 # 搜索结果信息流广告
-response if ${url} ~= /^https:\/\/g-acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\//i then script("https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js") with tag="搜索结果信息流广告", requires_body=true
+http-response (?i)^https:\/\/g-acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\/ script-path=https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js, tag=搜索结果信息流广告, requires-body=true
 # 同城页横幅广告
-response if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.flow\.plat\.section/i then script("https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js") with tag="同城页横幅广告", requires_body=true
+http-response (?i)^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.flow\.plat\.section script-path=https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js, tag=同城页横幅广告, requires-body=true
 # —— 12306｜原作者 奶思/fmz200 整理（脚本原作者 kokoryh）
-request if ${url} ~= /^https?:\/\/ad\.12306\.cn\/ad\/ser\/getAdList/i then script("https://raw.githubusercontent.com/kokoryh/Script/master/js/12306.js") with enable=${12306_enable}, tag="12306", timeout=60, requires_body=true
+http-request (?i)^https?:\/\/ad\.12306\.cn\/ad\/ser\/getAdList script-path=https://raw.githubusercontent.com/kokoryh/Script/master/js/12306.js, enable={12306_enable}, tag=12306, timeout=60, requires-body=true
 # —— 菜鸟裹裹｜原作者 奶思/fmz200
-response if ${url} ~= /^https?:\/\/amdc\.m\.taobao\.com\/amdc\/mobileDispatch$/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/header.js") with enable=${cdnngogo_enable}, tag="菜鸟裹裹", timeout=60
-response if ${url} ~= /^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.m?show\.cn/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cainiao/cainiao.js") with enable=${cdnngogo_enable}, tag="菜鸟裹裹2", timeout=60, requires_body=true
-response if ${url} ~= /^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.nbpresentation\.(pickup\.empty\.page|protocol\.homepage)\.get\.cn/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cainiao/cainiao.js") with enable=${cdnngogo_enable}, tag="菜鸟裹裹3", timeout=60, requires_body=true
+http-response (?i)^https?:\/\/amdc\.m\.taobao\.com\/amdc\/mobileDispatch$ script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/header.js, enable={cdnngogo_enable}, tag=菜鸟裹裹, timeout=60
+http-response (?i)^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.m?show\.cn script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cainiao/cainiao.js, enable={cdnngogo_enable}, tag=菜鸟裹裹2, timeout=60, requires-body=true
+http-response (?i)^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.nbpresentation\.(pickup\.empty\.page|protocol\.homepage)\.get\.cn script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cainiao/cainiao.js, enable={cdnngogo_enable}, tag=菜鸟裹裹3, timeout=60, requires-body=true
 # 消息中心
-response if ${url} ~= /^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.nbfriend\.message\.conversation\.list\.cn/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cainiao/cainiao.js") with enable=${cdnngogo_enable}, tag="菜鸟裹裹4", timeout=60, requires_body=true
+http-response (?i)^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.nbfriend\.message\.conversation\.list\.cn script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cainiao/cainiao.js, enable={cdnngogo_enable}, tag=菜鸟裹裹4, timeout=60, requires-body=true
 # —— 滴滴出行｜原作者 奶思/fmz200
-response if ${url} ~= /^https?:\/\/ct\.xiaojukeji\.com\/agent\/v3\/feeds/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js") with enable=${didiiuxk_enable}, tag="滴滴出行", timeout=60, requires_body=true
-response if ${url} ~= /^https?:\/\/freight\.xiaojukeji\.com\/gateway/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js") with enable=${didiiuxk_enable}, tag="滴滴出行2", timeout=60, requires_body=true
-response if ${url} ~= /^https?:\/\/res\.xiaojukeji\.com\/resapi\/activity\/xpget/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js") with enable=${didiiuxk_enable}, tag="滴滴出行3", timeout=60, requires_body=true
-response if ${url} ~= /^https?:\/\/res\.xiaojukeji\.com\/resapi\/activity\/mget/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js") with enable=${didiiuxk_enable}, tag="滴滴出行4", timeout=60, requires_body=true
-response if ${url} ~= /^https?:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/other\/fast/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js") with enable=${didiiuxk_enable}, tag="滴滴出行5", timeout=60, requires_body=true
+http-response (?i)^https?:\/\/ct\.xiaojukeji\.com\/agent\/v3\/feeds script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js, enable={didiiuxk_enable}, tag=滴滴出行, timeout=60, requires-body=true
+http-response (?i)^https?:\/\/freight\.xiaojukeji\.com\/gateway script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js, enable={didiiuxk_enable}, tag=滴滴出行2, timeout=60, requires-body=true
+http-response (?i)^https?:\/\/res\.xiaojukeji\.com\/resapi\/activity\/xpget script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js, enable={didiiuxk_enable}, tag=滴滴出行3, timeout=60, requires-body=true
+http-response (?i)^https?:\/\/res\.xiaojukeji\.com\/resapi\/activity\/mget script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js, enable={didiiuxk_enable}, tag=滴滴出行4, timeout=60, requires-body=true
+http-response (?i)^https?:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/other\/fast script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js, enable={didiiuxk_enable}, tag=滴滴出行5, timeout=60, requires-body=true
 #http-response ^https?:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/core script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js, requires-body=true, timeout=60, tag=滴滴出行6
-response if ${url} ~= /^https?:\/\/conf\.diditaxi\.com\.cn\/dynamic\/conf/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js") with enable=${didiiuxk_enable}, tag="滴滴出行7", timeout=60, requires_body=true
-response if ${url} ~= /^https?:\/\/common\.diditaxi\.com\.cn\/common\/v\d\/usercenter\/me/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js") with enable=${didiiuxk_enable}, tag="滴滴出行8", timeout=60, requires_body=true
-response if ${url} ~= /^https?:\/\/daijia\.kuaidadi\.com\/gateway/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js") with enable=${didiiuxk_enable}, tag="滴滴出行9", timeout=60, requires_body=true
-response if ${url} ~= /^https?:\/\/daijia\.kuaidadi\.com:443\/gateway/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js") with enable=${didiiuxk_enable}, tag="滴滴出行10", timeout=60, requires_body=true
+http-response (?i)^https?:\/\/conf\.diditaxi\.com\.cn\/dynamic\/conf script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js, enable={didiiuxk_enable}, tag=滴滴出行7, timeout=60, requires-body=true
+http-response (?i)^https?:\/\/common\.diditaxi\.com\.cn\/common\/v\d\/usercenter\/me script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js, enable={didiiuxk_enable}, tag=滴滴出行8, timeout=60, requires-body=true
+http-response (?i)^https?:\/\/daijia\.kuaidadi\.com\/gateway script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js, enable={didiiuxk_enable}, tag=滴滴出行9, timeout=60, requires-body=true
+http-response (?i)^https?:\/\/daijia\.kuaidadi\.com:443\/gateway script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js, enable={didiiuxk_enable}, tag=滴滴出行10, timeout=60, requires-body=true
 # 微信小程序个人中心净化 感谢【TEXAS】分享
-response if ${url} ~= /^https?:\/\/common\.diditaxi\.com\.cn\/common\/v5/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js") with enable=${didiiuxk_enable}, tag="微信小程序个人中心净化", timeout=60, requires_body=true
+http-response (?i)^https?:\/\/common\.diditaxi\.com\.cn\/common\/v5 script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/didi/didiAds.js, enable={didiiuxk_enable}, tag=微信小程序个人中心净化, timeout=60, requires-body=true
 # —— 微博/轻享版｜原作者 Hey-sayiwanna
 # 一、AI 智搜预载、左上角超话抽屉、关注流直播横栏、点赞领金币激励任务、轻享版开屏/搜索推广与实时开屏跳过：请求阶段本地 0ms 秒回（与 Surge 版 Map Local 一致）
 http-request ^https?:\/\/ai\.s\.weibo\.com\/api\/chat\/pm\/preload\.json script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Weibo/WeiboPure.v28.js, requires-body=false, timeout=5, tag=微博智搜预载秒空
