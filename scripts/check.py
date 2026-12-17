@@ -544,6 +544,19 @@ def check_tuning_parity():
         bad.append("loon/Loon.conf 内置净化插件链接不是 cdn 新版链接")
     if "testingcf.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/loon/YM-AdClean.plugin" in loon_conf:
         bad.append("loon/Loon.conf 内置净化插件仍走 testingcf 旧缓存")
+    # 文档数字防漂移（2026-12-17）：使用说明第六节/README 的测速间隔
+    # 必须与配置现行分档一致，改间隔忘了改文档当场失败。
+    doc = read_work("使用说明.md") or ""
+    for needle in ("1800 秒 = 30 分钟", "3600 秒 = 60 分钟", "900 秒 = 15 分钟",
+                   "36 个自动组，全部 interval=300 秒 = 5 分钟",
+                   "28800 秒 = 8 小时", "没有自动测速"):
+        if needle not in doc:
+            bad.append(f"使用说明.md 测速说明缺现行数字「{needle}」（文档与配置漂移）")
+    readme = read_work("README.md") or ""
+    for needle in ("1800 秒（30 分钟）", "3600 秒（60 分钟）", "900 秒（15 分钟）",
+                   "300 秒（5 分钟）", "28800 秒（8 小时）"):
+        if needle not in readme:
+            bad.append(f"README.md 测速摘要缺现行数字「{needle}」（文档与配置漂移）")
     if bad:
         FAILURES.append("调优对账失败：\n  - " + "\n  - ".join(bad[:40]))
     else:
