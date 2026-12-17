@@ -436,9 +436,11 @@ def check_tuning_parity():
     共 54 组、顺位 fallback expected-status: 204 共 9 组（OpenClash 无
     provider，provider health-check 只在通用/mrs 各 1 处）；Stash 官方
     文档未列 empty-fallback/expected-status，故 Stash 两项必须为 0；
-    iOS 六家族（Loon/Surge/小火箭/圈X/Egern/Surfboard）2026-12-17 改
-    全池子 15 分钟一轮省 CF 额度：interval=900、tolerance=20 全组（分组段内数：interval
-    圈X 25 组、Surfboard 35 组、其余 36 组；tolerance 各 25 组）；其余家族远区 tolerance=100（mihomo/Stash/
+    iOS 六家族（Loon/Surge/小火箭/圈X/Egern/Surfboard）2026-12-17 再调
+    测速分档省 CF 额度（15 分钟一轮仍刷爆副号 90%）：自动+地区 25 组
+    interval=1800、故障转移/负载均衡 2 组（Surfboard 负载均衡无 interval
+    故 1 组）3600、顺位 9 组保持 900（圈X 只有 25 组 benchmark 全 1800）；
+    tolerance=20 各 25 组；其余家族远区 tolerance=100（mihomo/Stash/
     OpenClash 各 12 组，sing-box 只有 4 个远区组）；Bettbox 首行 GUI
     开关声明必须在。"""
     bad = []
@@ -484,16 +486,25 @@ def check_tuning_parity():
             ("stash/Stash.yaml", "tolerance: 100"),
             ("openclash/openclash-rules-module.yaml", "tolerance: 100")]:
         expect(path, needle, 12, "远区 tolerance=100")
-    # iOS 六家族全池子 15 分钟一轮（2026-12-17）：tolerance=20 全组、interval=900 全组；Clash/mihomo/Stash/sing-box 单订阅仍 300
-    for path, tol, ntol, iv, niv in [
-            ("surge/Surge.conf", "tolerance=20", 25, "interval=900", 36),
-            ("surfboard/Surfboard.conf", "tolerance=20", 25, "interval=900", 35),
-            ("shadowrocket/Shadowrocket.conf", "tolerance=20", 25, "interval=900", 36),
-            ("loon/Loon.conf", "tolerance = 20", 25, "interval = 900", 36),
-            ("quantumultx/QuantumultX.conf", "tolerance=20", 25, "check-interval=900", 25),
-            ("egern/Egern.yaml", "tolerance: 20", 25, "interval: 900", 36)]:
-        expect(path, tol, ntol, "六家族 tolerance=20")
-        expect(path, iv, niv, "六家族 interval=900")
+    # iOS 六家族测速分档（2026-12-17 再调）：自动+地区 1800×25、故障/负载
+    # 3600×2（Surfboard 1）、顺位 900×9；圈X benchmark 1800×25；
+    # Clash/mihomo/Stash/sing-box 单订阅仍 300
+    for path, tol, ivs in [
+            ("surge/Surge.conf", "tolerance=20",
+             [("interval=1800", 25), ("interval=3600", 2), ("interval=900", 9)]),
+            ("surfboard/Surfboard.conf", "tolerance=20",
+             [("interval=1800", 25), ("interval=3600", 1), ("interval=900", 9)]),
+            ("shadowrocket/Shadowrocket.conf", "tolerance=20",
+             [("interval=1800", 25), ("interval=3600", 2), ("interval=900", 9)]),
+            ("loon/Loon.conf", "tolerance = 20",
+             [("interval = 1800", 25), ("interval = 3600", 2), ("interval = 900", 9)]),
+            ("quantumultx/QuantumultX.conf", "tolerance=20",
+             [("check-interval=1800", 25)]),
+            ("egern/Egern.yaml", "tolerance: 20",
+             [("interval: 1800", 25), ("interval: 3600", 2), ("interval: 900", 9)])]:
+        expect(path, tol, 25, "六家族 tolerance=20")
+        for iv, niv in ivs:
+            expect(path, iv, niv, f"六家族 {iv}")
     for path in ("sing-box/sing-box-config.json", "sing-box/nekobox-config.json"):
         expect(path, '"tolerance": 100', 4, "远区 tolerance=100")
     for path in ("mihomo/FlClash_override.js", "mihomo/Bettbox_override.js"):
@@ -536,7 +547,7 @@ def check_tuning_parity():
     if bad:
         FAILURES.append("调优对账失败：\n  - " + "\n  - ".join(bad[:40]))
     else:
-        print("调优对账 OK：empty-fallback/expected-status/六家族 interval=900+tolerance=20/"
+        print("调优对账 OK：empty-fallback/expected-status/六家族测速分档1800/3600/900+tolerance=20/"
               "其余远区 tolerance/Bettbox 声明/Surfboard 形态逐家族数清")
 
 
