@@ -60,59 +60,59 @@ rule-providers:
 
   # ---- mrs 二进制规则集（MetaCubeX/meta-rules-dat，每日自动跟随 meta 分支） ----
   geoip-cn:
-    {type: http, behavior: ipcidr, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@ab6b1e7b2983/geo/geoip/cn.mrs", path: ./ruleset/geoip-cn.mrs}
+    {type: http, behavior: ipcidr, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@76807ccacb0c/geo/geoip/cn.mrs", path: ./ruleset/geoip-cn.mrs}
   geoip-private:
-    {type: http, behavior: ipcidr, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@ab6b1e7b2983/geo/geoip/private.mrs", path: ./ruleset/geoip-private.mrs}
+    {type: http, behavior: ipcidr, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@76807ccacb0c/geo/geoip/private.mrs", path: ./ruleset/geoip-private.mrs}
   geoip-telegram:
-    {type: http, behavior: ipcidr, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@ab6b1e7b2983/geo/geoip/telegram.mrs", path: ./ruleset/geoip-telegram.mrs}
+    {type: http, behavior: ipcidr, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@76807ccacb0c/geo/geoip/telegram.mrs", path: ./ruleset/geoip-telegram.mrs}
   geosite-apple:
-    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@ab6b1e7b2983/geo/geosite/apple.mrs", path: ./ruleset/geosite-apple.mrs}
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@76807ccacb0c/geo/geosite/apple.mrs", path: ./ruleset/geosite-apple.mrs}
   geosite-bilibili:
-    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@ab6b1e7b2983/geo/geosite/bilibili.mrs", path: ./ruleset/geosite-bilibili.mrs}
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@76807ccacb0c/geo/geosite/bilibili.mrs", path: ./ruleset/geosite-bilibili.mrs}
   geosite-category-ads-all:
-    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@ab6b1e7b2983/geo/geosite/category-ads-all.mrs", path: ./ruleset/geosite-category-ads-all.mrs}
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@76807ccacb0c/geo/geosite/category-ads-all.mrs", path: ./ruleset/geosite-category-ads-all.mrs}
   geosite-category-ai-not-cn:
-    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@ab6b1e7b2983/geo/geosite/category-ai-!cn.mrs", path: ./ruleset/geosite-category-ai-not-cn.mrs}
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@76807ccacb0c/geo/geosite/category-ai-!cn.mrs", path: ./ruleset/geosite-category-ai-not-cn.mrs}
   geosite-category-cryptocurrency:
-    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@ab6b1e7b2983/geo/geosite/category-cryptocurrency.mrs", path: ./ruleset/geosite-category-cryptocurrency.mrs}
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@76807ccacb0c/geo/geosite/category-cryptocurrency.mrs", path: ./ruleset/geosite-category-cryptocurrency.mrs}
   geosite-cn:
-    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@ab6b1e7b2983/geo/geosite/cn.mrs", path: ./ruleset/geosite-cn.mrs}
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@76807ccacb0c/geo/geosite/cn.mrs", path: ./ruleset/geosite-cn.mrs}
   geosite-disney:
-    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@ab6b1e7b2983/geo/geosite/disney.mrs", path: ./ruleset/geosite-disney.mrs}
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@76807ccacb0c/geo/geosite/disney.mrs", path: ./ruleset/geosite-disney.mrs}
   geosite-facebook:
-    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@ab6b1e7b2983/geo/geosite/facebook.mrs", path: ./ruleset/geosite-facebook.mrs}
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@76807ccacb0c/geo/geosite/facebook.mrs", path: ./ruleset/geosite-facebook.mrs}
   geosite-geolocation-not-cn:
-    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@ab6b1e7b2983/geo/geosite/geolocation-!cn.mrs", path: ./ruleset/geosite-geolocation-not-cn.mrs}
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@76807ccacb0c/geo/geosite/geolocation-!cn.mrs", path: ./ruleset/geosite-geolocation-not-cn.mrs}
   geosite-github:
-    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@ab6b1e7b2983/geo/geosite/github.mrs", path: ./ruleset/geosite-github.mrs}
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@76807ccacb0c/geo/geosite/github.mrs", path: ./ruleset/geosite-github.mrs}
   geosite-google:
-    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@ab6b1e7b2983/geo/geosite/google.mrs", path: ./ruleset/geosite-google.mrs}
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@76807ccacb0c/geo/geosite/google.mrs", path: ./ruleset/geosite-google.mrs}
   geosite-hbo:
-    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@ab6b1e7b2983/geo/geosite/hbo.mrs", path: ./ruleset/geosite-hbo.mrs}
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@76807ccacb0c/geo/geosite/hbo.mrs", path: ./ruleset/geosite-hbo.mrs}
   geosite-instagram:
-    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@ab6b1e7b2983/geo/geosite/instagram.mrs", path: ./ruleset/geosite-instagram.mrs}
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@76807ccacb0c/geo/geosite/instagram.mrs", path: ./ruleset/geosite-instagram.mrs}
   geosite-microsoft:
-    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@ab6b1e7b2983/geo/geosite/microsoft.mrs", path: ./ruleset/geosite-microsoft.mrs}
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@76807ccacb0c/geo/geosite/microsoft.mrs", path: ./ruleset/geosite-microsoft.mrs}
   geosite-netflix:
-    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@ab6b1e7b2983/geo/geosite/netflix.mrs", path: ./ruleset/geosite-netflix.mrs}
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@76807ccacb0c/geo/geosite/netflix.mrs", path: ./ruleset/geosite-netflix.mrs}
   geosite-openai:
-    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@ab6b1e7b2983/geo/geosite/openai.mrs", path: ./ruleset/geosite-openai.mrs}
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@76807ccacb0c/geo/geosite/openai.mrs", path: ./ruleset/geosite-openai.mrs}
   geosite-paypal:
-    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@ab6b1e7b2983/geo/geosite/paypal.mrs", path: ./ruleset/geosite-paypal.mrs}
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@76807ccacb0c/geo/geosite/paypal.mrs", path: ./ruleset/geosite-paypal.mrs}
   geosite-private:
-    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@ab6b1e7b2983/geo/geosite/private.mrs", path: ./ruleset/geosite-private.mrs}
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@76807ccacb0c/geo/geosite/private.mrs", path: ./ruleset/geosite-private.mrs}
   geosite-spotify:
-    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@ab6b1e7b2983/geo/geosite/spotify.mrs", path: ./ruleset/geosite-spotify.mrs}
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@76807ccacb0c/geo/geosite/spotify.mrs", path: ./ruleset/geosite-spotify.mrs}
   geosite-steam:
-    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@ab6b1e7b2983/geo/geosite/steam.mrs", path: ./ruleset/geosite-steam.mrs}
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@76807ccacb0c/geo/geosite/steam.mrs", path: ./ruleset/geosite-steam.mrs}
   geosite-telegram:
-    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@ab6b1e7b2983/geo/geosite/telegram.mrs", path: ./ruleset/geosite-telegram.mrs}
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@76807ccacb0c/geo/geosite/telegram.mrs", path: ./ruleset/geosite-telegram.mrs}
   geosite-tiktok:
-    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@ab6b1e7b2983/geo/geosite/tiktok.mrs", path: ./ruleset/geosite-tiktok.mrs}
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@76807ccacb0c/geo/geosite/tiktok.mrs", path: ./ruleset/geosite-tiktok.mrs}
   geosite-twitter:
-    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@ab6b1e7b2983/geo/geosite/twitter.mrs", path: ./ruleset/geosite-twitter.mrs}
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@76807ccacb0c/geo/geosite/twitter.mrs", path: ./ruleset/geosite-twitter.mrs}
   geosite-youtube:
-    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@ab6b1e7b2983/geo/geosite/youtube.mrs", path: ./ruleset/geosite-youtube.mrs}
+    {type: http, behavior: domain, format: mrs, interval: 86400, url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@76807ccacb0c/geo/geosite/youtube.mrs", path: ./ruleset/geosite-youtube.mrs}
 
 proxy-groups:
   - {name: "🚀 节点选择", type: select, proxies: ["♻️ 自动选择", "🛡️ 故障转移", "⚖️ 负载均衡", "🇭🇰 香港", "🇹🇼 台湾", "🇯🇵 日本", "🇰🇷 韩国", "🇸🇬 新加坡", "🇲🇾 马来西亚", "🇹🇭 泰国", "🇻🇳 越南", "🇮🇩 印尼", "🇵🇭 菲律宾", "🇮🇳 印度", "🇦🇺 澳大利亚", "🇺🇸 美国", "🇨🇦 加拿大", "🇬🇧 英国", "🇩🇪 德国", "🇫🇷 法国", "🇳🇱 荷兰", "🇷🇺 俄罗斯", "🇹🇷 土耳其", "🇧🇷 巴西", "🌍 其他", "🏠 家宽节点", "💰 低倍率", "💎 高倍率", "⭐ 优选IP", "👋 手动选择", "DIRECT"]}
