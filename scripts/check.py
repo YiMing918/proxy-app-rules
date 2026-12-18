@@ -698,6 +698,11 @@ def check_modules_parity():
         if plat in ("shadowrocket", "quantumultx", "stash") and "{{{" in text:
             bad.append(f"{path} 残留 Surge 参数占位 {{{{{{（该平台无参数机制）")
         # 合规剔除不回潮：网易云伪 VIP 脚本、小红书去水印触发接口
+        # IPv6 规则不回潮：FlClash MITM 在 IPv6 关闭时因 IP-CIDR6 整模块报错
+        # （2026-12-18 真机 initial rule provider mitm error: IPv6 is disabled），
+        # 两条 /128 单地址 REJECT 已全平台剔除，IPv4 对应规则保留。
+        if re.search(r"(?m)^\s*-?\s*(?:IP-CIDR6|IP6-CIDR),", text):
+            bad.append(f"{path} 含 IP-CIDR6/IP6-CIDR 规则（FlClash IPv6 关闭时整模块报错，禁止回潮）")
         if "wyy.js" in text:
             bad.append(f"{path} 网易云脚本 wyy.js 回潮（伪 VIP 在脚本内，只许规则）")
         for ln in text.splitlines():

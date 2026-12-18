@@ -56,7 +56,6 @@ DOMAIN,mqtt.zhihu.com,REJECT
 DOMAIN,sugar.zhihu.com,REJECT
 DOMAIN,crash2.zhihu.com,REJECT
 IP-CIDR,118.89.204.198/32,REJECT,no-resolve
-IP-CIDR6,2402:4e00:1200:ed00:0:9089:6dac:96b6/128,REJECT,no-resolve
 DOMAIN,zxid-m.mobileservice.cn,REJECT
 IP-CIDR,103.41.167.237/32,REJECT,no-resolve
 # 快手广告域名拦截（原作者 奶思/fmz200）
@@ -487,7 +486,6 @@ IP-CIDR,103.224.222.208/32,REJECT-NO-DROP,no-resolve,pre-matching
 IP-CIDR,106.39.206.21/32,REJECT-NO-DROP,no-resolve,pre-matching
 IP-CIDR,106.39.206.25/32,REJECT-NO-DROP,no-resolve,pre-matching
 IP-CIDR,106.39.206.70/32,REJECT-NO-DROP,no-resolve,pre-matching
-IP-CIDR6,2402:db40:5100:1011::5/128,REJECT-NO-DROP,no-resolve,pre-matching
 URL-REGEX,^https?:\/\/dns\.jd\.com\/,REJECT-NO-DROP
 
 # 纯广告 DSP 投放、商业曝光追踪与诊断域名秒断（保留 kepler / du.jd.com / mapi.m.jd.com 确保微信与外部优惠口令正常唤起落地页）

@@ -51,7 +51,6 @@ rules:
   - DOMAIN,sugar.zhihu.com,REJECT
   - DOMAIN,crash2.zhihu.com,REJECT
   - IP-CIDR,118.89.204.198/32,REJECT,no-resolve
-  - IP-CIDR6,2402:4e00:1200:ed00:0:9089:6dac:96b6/128,REJECT,no-resolve
   - DOMAIN,zxid-m.mobileservice.cn,REJECT
   - IP-CIDR,103.41.167.237/32,REJECT,no-resolve
   - DOMAIN-SUFFIX,e.kuaishou.com,REJECT
@@ -445,7 +444,6 @@ rules:
   - IP-CIDR,106.39.206.21/32,REJECT,no-resolve
   - IP-CIDR,106.39.206.25/32,REJECT,no-resolve
   - IP-CIDR,106.39.206.70/32,REJECT,no-resolve
-  - IP-CIDR6,2402:db40:5100:1011::5/128,REJECT,no-resolve
   - DOMAIN-SUFFIX,jddebug.com,REJECT
   - DOMAIN-SUFFIX,jzt.jd.com,REJECT
   - DOMAIN-SUFFIX,img-x.jd.com,REJECT
