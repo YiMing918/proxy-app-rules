@@ -74,7 +74,7 @@ def main():
     out.append("# 由 scripts/gen_egern.py 从 surge/Surge.conf 机械生成，勿手改：")
     out.append("# 分组/默认/顺位链/地区识别/规则顺序/兜底与 Surge 家族逐项一致。")
     out.append("# QuixoticHeart 规则集引 Egern 原生 .yaml（Surge .list 路径机械映射），钉版同 Surge，")
-    out.append("# 每日自动更新同轮前移。测速分档（2026-12-17 再调，15 分钟一轮仍刷爆 CF 额度）：自动+地区 interval=1800 秒（30 分钟）、故障转移/负载均衡 3600 秒、顺位 900 秒；tolerance=20 毫秒真选最快。")
+    out.append("# 每日自动更新同轮前移。测速分档（2026-12-17 再调，15 分钟一轮仍刷爆 CF 额度）：自动+地区 interval=1800 秒（30 分钟）、故障转移/负载均衡 1800 秒、顺位 1200 秒；tolerance=20 毫秒真选最快。")
     out.append("# 用法：把下面「📥 订阅节点」的 url 换成你自己的订阅链接，其余不用动。")
     out.append("# 导入步骤与各家族出入见本文件夹 README.md。")
     out.append("# ============================================================")
