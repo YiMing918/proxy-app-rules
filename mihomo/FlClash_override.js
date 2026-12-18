@@ -182,7 +182,7 @@ function main(config) {
 
   // 优选IP单独成组: 这类节点名字里没有地区词, 进不了地区组,
   // 单独拢成一组(自带自动测速), 方便在各分流组里一键选到这一整组。
-  var prefNodes = pool.filter(function (n) { return /优选\s*IP/i.test(n); });
+  var prefNodes = pool.filter(function (n) { return /优选\s*(IP|域名)/i.test(n); });
   if (prefNodes.length > 0) {
     var prefAuto = prefNodes.filter(function (n) { return !isHome(n); });
     if (prefAuto.length > 0) {
@@ -224,7 +224,7 @@ function main(config) {
   function svcOptions(preferred, chainName, lead) {
     var list = [];
     function push(x) { if (x && list.indexOf(x) < 0) list.push(x); }
-    if (lead) push(lead);
+    if (lead && (lead===MAIN||lead===AUTO||lead===FALLBACK||lead===MANUAL||lead==="DIRECT"||regionSelectors.indexOf(lead)>=0||extraSelectors.indexOf(lead)>=0)) push(lead);
     if (chainName) push(chainName);
     (preferred || []).forEach(function (p) {
       if (p === "DIRECT" || p === MAIN || p === AUTO || p === FALLBACK || p === MANUAL ||
