@@ -742,6 +742,16 @@ def check_modules_parity():
         bad.append(f"模块 hostname 数五平台不一致：{hosts}")
     if hosts.get("quantumultx", 0) < (core[0] or 0):
         bad.append(f"QX hostname 数少于其余平台：{hosts}")
+    # hostname 条目格式（FlClash/Concord 严格解析）：条目内不许空格/粘连
+    # hostname=，防 U+0020 unsupported character（2026-12-18 实证两处粘连）
+    for plat, text in texts.items():
+        m = re.search(r"^hostname = (?:%APPEND% )?(.+)$", text, re.M)
+        entries = [h.strip() for h in m.group(1).split(",")] if m else []
+        if plat == "stash":
+            entries = re.findall(r"^\\s+- '([^']+)'$", text, re.M)
+        for h in entries:
+            if not re.fullmatch(r"-?[*?A-Za-z0-9._-]+(?::\\d+)?|<\\S+>", h):
+                bad.append(f"{plat} hostname 条目畸形：{h[:80]}")
     # Surge/小火箭脚本名不重名（重名会互相覆盖）
     for plat in ("surge", "shadowrocket"):
         names = re.findall(r"^([^=\n#]+)=\s*type=http-", texts.get(plat, ""), re.M)
