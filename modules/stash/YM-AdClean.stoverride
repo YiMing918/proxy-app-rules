@@ -3685,19 +3685,19 @@ script-providers:
 # [module-sync] 已自动剔除一条失效/违规上游脚本引用（详见 issue 留痕）
 # [module-sync] 已自动剔除一条失效/违规上游脚本引用（详见 issue 留痕）
   ym_jd_jdpure_core:
-    url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v22.js
+    url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v23.js
     interval: 86400
   ym_jd_jdpure_settings:
-    url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v22.js
+    url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v23.js
     interval: 86400
   ym_jd_jdpure_h5:
-    url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v22.js
+    url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v23.js
     interval: 86400
   ym_pdd_pddpure_settings:
-    url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v14.js
+    url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v15.js
     interval: 86400
   ym_pdd_pddpure_core:
-    url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v14.js
+    url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v15.js
     interval: 86400
   ym_tencentvideo_txvideo_trpc_req:
     url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.31.js
@@ -3709,10 +3709,10 @@ script-providers:
     url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.31.js
     interval: 86400
   ym_taobaoflash_taobaoflashpure_settings:
-    url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v22.js
+    url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v24.js
     interval: 86400
   ym_taobaoflash_taobaoflashpure_core:
-    url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v22.js
+    url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v24.js
     interval: 86400
   ym_tmall__0ms:
     url: https://raw.githubusercontent.com/xingjiu29/Tmall/refs/heads/main/Tmall.js
