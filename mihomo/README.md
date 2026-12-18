@@ -14,8 +14,8 @@
   - **OpenClash**（路由器，OpenWrt）：整份当配置导入；另有覆写模块版，见 [openclash/](../openclash/README.md)
   - **Stash**（苹果，付费）：**不要用这份**，用按 Stash 方言裁剪过的专用版，见 [stash/](../stash/README.md)
 - **文件 2b**：`mihomo-mrs.yaml` —— 通用 YAML 的 **mrs 二进制规则版**（2026-12-12 新增）：分组/默认/顺位/兜底/DNS 与文件 2 逐项一致，唯一差别是 GEOSITE/GEOIP 规则换成 MetaCubeX 官方 `meta-rules-dat` 的 `.mrs` 二进制 rule-providers（27 个，加载更快、占内存更小、不用下载 geodata 库；去广告 classical 文本集照旧，mrs 只支持 domain/ipcidr 两类行为）。由 `scripts/gen_mrs.py` 从文件 2 机械生成、每日自动更新同轮重生成，钉版每日跟随上游 meta 分支。**新版 mihomo 内核的 APP（Clash Verge Rev / Mihomo Party / 新版 FlClash）优先用这份；老内核不认 mrs 的用文件 2。**
-- **仓库链接**（cdn 域名；FlClash 脚本另保留 gcore 在用链接。把 `cdn` 换成 `gcore` 是同一份文件的备用域名，哪个能打开用哪个）：
-  - FlClash 脚本：`https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/FlClash_override.js` ／ `https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/FlClash_override.js`
+- **仓库链接**（统一 cdn 永久链接；不要用 gcore 镜像，缓存清不掉、容易拉到旧版）：
+  - FlClash 脚本：`https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/FlClash_override.js`
   - Bettbox 脚本：`https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/Bettbox_override.js`
   - 通用 YAML：`https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/mihomo-universal.yaml`
   - mrs 二进制版 YAML：`https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/mihomo-mrs.yaml`

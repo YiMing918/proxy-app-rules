@@ -4,7 +4,7 @@
 
 ## 我们的成品（每平台一份合集）
 
-| 平台 | 文件 | 格式 | 永久链接（cdn / gcore 同一份） | 验证 |
+| 平台 | 文件 | 格式 | 永久链接（cdn） | 验证 |
 |---|---|---|---|---|
 | Surge | [surge/YM-AdClean.sgmodule](surge/YM-AdClean.sgmodule) | .sgmodule | `https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/surge/YM-AdClean.sgmodule` | 语法自检＋引用可达 |
 | Loon | [loon/YM-AdClean.plugin](loon/YM-AdClean.plugin) | .plugin | `https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/loon/YM-AdClean.plugin` | 同上 |
@@ -13,7 +13,7 @@
 | Clash（蓝猫） | [clash/YM-AdClean.sgmodule](clash/YM-AdClean.sgmodule) | .sgmodule（Clash 兼容 Surge 模块格式，官方文档核实） | `https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/clash/YM-AdClean.sgmodule` | 语法自检，真机待验 |
 | Stash | [stash/YM-AdClean.stoverride](stash/YM-AdClean.stoverride) | .stoverride | `https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/stash/YM-AdClean.stoverride` | YAML 真解析＋结构核对 |
 
-备用域名把链接里的 `cdn.jsdelivr.net` 换成 `gcore.jsdelivr.net` 即可，同一份文件。
+统一用 cdn 永久链接；不要用 gcore 镜像（缓存清不掉、容易拉到旧版）。
 
 **内容（六份一致，176 App 覆盖一致、实现强度个别平台有差异见文件头）**：176 个 App + 广告联盟的去广告/去开屏条目——广告联盟、Bilibili、贴吧、知乎、起点、腾讯新闻、YouTube、游戏时光、快手、淘宝、天猫、美团、美团外卖、淘宝闪购（饿了么）、京东、京东外卖、拼多多、闲鱼、大众点评、山姆、盒马、大麦、飞猪、高德地图、百度、百度地图、滴滴出行、12306、菜鸟裹裹、顺丰、微博/轻享版、小红书、微信公众号、微信读书、腾讯视频、爱奇艺、优酷、芒果TV、湖南卫视、QQ音乐、网易云音乐、携程、红果短剧、特来电、瑞幸咖啡、彩云天气、一汽大众、Pinterest、小蚁摄像机、包子漫画、Talkatone、浩辰CAD看图王、Discord自动翻译、豆瓣、虎扑、懂车帝、汽车之家、58同城、贝壳找房、去哪儿旅行、同程旅行、猫眼、淘票票、咪咕视频、喜马拉雅、蜻蜓FM、猫耳FM、番茄小说、七猫小说、快看漫画、皮皮虾、最右、Soul、斗鱼、虎牙直播、全民K歌、美图秀秀、WPS、有道词典、作业帮、央视频、得物、唯品会、苏宁易购、当当、Keep、IT之家、什么值得买、酷安、雪球、酷狗音乐、酷我音乐、AcFun、网易新闻、澎湃新闻、界面新闻、财联社、华尔街见闻、虎嗅、一点资讯、ZAKER、人民日报、哔哩哔哩漫画、腾讯体育、央视影音、PP视频、Twitch、Reddit、X/Twitter、亚马逊、LOFTER、脉脉、少数派、懂球帝、TapTap、京东金融、京东健康、转转、网易严选、小米商城、华为商城、叮咚买菜、永辉生活、肯德基、麦当劳、必胜客、曹操出行、嘀嗒出行、首汽约车、途虎养车、易车、马蜂窝、途牛、艺龙旅行、华住会、途家民宿、航旅纵横、飞常准、高铁管家、中国国航、南方航空、厦门航空、QQ浏览器、搜狗输入法、百度输入法、讯飞输入法、墨迹天气、中国天气、滴答清单、钉钉、腾讯地图、车来了、丰巢、中通快递、百度翻译、东方财富、天天基金、富途牛牛、中国移动、中国联通、中国电信、百词斩、粉笔、猿辅导、学习通、知网、金山词霸、丁香医生、美柚、薄荷健康、米家、萤石云视频、下厨房、爱回收、前程无忧、猎聘、小米有品。每平台 pattern 约 825–873 条（Surge/小火箭/Clash 854、Loon 858、QX 873、Stash 825，含规则/重写/本地响应/脚本），MITM hostname 467 个（QX 510 个，含规则域名登记）。
 **原作者（分 App）**：Bilibili＝kokoryh（Sparkle）；知乎/起点/广告联盟/快手/美团/美团外卖/百度/百度地图/QQ音乐/爱奇艺/优酷/芒果TV/湖南卫视/小红书/闲鱼（信息流脚本 ishowshu）/12306（脚本 kokoryh）/菜鸟/顺丰/滴滴/微信公众号/网易云（仅规则）＝奶思/fmz200（wool_scripts）；微博/京东（含京东外卖）/拼多多/腾讯视频/淘宝闪购/高德＝Hey-sayiwanna（Surge-Modules）；淘宝/天猫/大众点评/山姆/大麦/盒马/飞猪＝杏九 xingjiu29；YouTube/微信读书＝Maasea（sgmodule）；贴吧/腾讯新闻/游戏时光＝app2smile（2026-03-04 后未更新、全网无活跃替代，暂保留，接口一改可能失效）。来源仓：https://github.com/kokoryh/Sparkle 、https://github.com/fmz200/wool_scripts 、https://github.com/Hey-sayiwanna/Surge-Modules 、https://github.com/xingjiu29 、https://github.com/Maasea/sgmodule 、https://github.com/app2smile/rules（贴吧/腾讯新闻/游戏时光）；脚本运行时从各作者仓加载，作者更新自动跟随；酷安 URL 重定向脚本为 VenenoSix24（Ivy-Script），哔哩哔哩漫画/叮咚买菜/途虎养车/马蜂窝/中国国航脚本为 zirawell（R-Store）。YM 只做整理合并、缺失平台的格式转换与出处标注。**换源取舍（如实写）**：app2smile 仓 2026-03-04 后未更新，原 8 个 App 全部靠它一家；2026-12-15 起 5 个换活跃源、3 个（贴吧/腾讯新闻/游戏时光）全网无活跃替代保留原脚本并在健康检查登记已知停更。B站 Sparkle 未整包收：伪造大会员条目（account/mine、myinfo 的 vip 改写）一律剔除、json 脚本匹配范围避开这两个接口，空降助手默认关（不向第三方 bsb.prts.cc 发请求，QX 版无法传参、该条为上游默认开，文件头已明写），CDN 改写关。广告联盟改规则型：fmz200 腾讯广告在其 Surge/小火箭/Stash 版只有 MITM 名单、Loon 版条目全被注释，只有 QX 版是活跃规则清单，五平台按 QX 清单转写。起点用 fmz200 奶思无脚本规则（其 QX 版残留的 app2smile 脚本行已剔除）。知乎补了原模块漏写的 page-info/zhstatic 两个 MITM 域名，重复规则去重。

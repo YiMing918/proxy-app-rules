@@ -18,7 +18,7 @@
   - `https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/xray-full-config.json`
   - `https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/Exclave-custom-config.json`
   - `https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/Exclave-rules.txt`
-  - （以上链接把 `cdn` 换成 `gcore` 是同文件的备用域名，哪个能打开用哪个）
+  - （统一用 cdn 永久链接；不要用 gcore 镜像，缓存清不掉、容易拉到旧版）
 - **有什么用**：
   - 分流：AI、YouTube、流媒体、社交等该走代理的走代理；国内、哔哩、苹果、微软、远控、测速直连；广告拦掉。
   - 去广告：用 geosite 的广告分类（category-ads-all）在路由层直接拦，不用装证书。

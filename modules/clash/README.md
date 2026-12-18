@@ -3,8 +3,8 @@
 Clash（ProjectClash，iOS/iPad/Mac 免费）支持直接安装 Surge 格式模块（官方兼容性文档核实：规则/重写/本地映射/脚本/MITM hostname 均可，[Proxy]/[Proxy Group] 段会跳过——本模块没有这两段）。
 
 ## 链接
-https://testingcf.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/clash/YM-AdClean.sgmodule
-备用：把 testingcf 换成 cdn 或 gcore，同一份文件。
+https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/clash/YM-AdClean.sgmodule
+统一用 cdn 永久链接；不要用 gcore 镜像（缓存清不掉、容易拉到旧版）。
 
 ## 装法
 1. 首页点左上角配置名进「配置中心」→「模块」→「添加模块」→ 粘贴上面链接 → 添加（默认开启）。

@@ -8,8 +8,8 @@ OpenClash 的内核就是 mihomo，所以有两条路，**推荐第一条**：
 - **路线二（备选，整份配置 ⚠️需换订阅）**：整份 `mihomo/mihomo-universal.yaml` 当配置导入，先把里面订阅链接换成你的（或用填空生成页生成）。和电脑/手机上的 mihomo 家族同一份文件，已用官方 mihomo 内核校验通过。
 
 - **仓库链接**（两个域名是同一份文件，哪个能打开用哪个）：
-  - 通用版：`https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/mihomo-universal.yaml`（备用域名把 `cdn` 换成 `gcore`）
-  - 模块版：`https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/openclash/openclash-rules-module.yaml`（备用域名把 `cdn` 换成 `gcore`）
+  - 通用版：`https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/mihomo-universal.yaml`
+  - 模块版：`https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/openclash/openclash-rules-module.yaml`
 
 - **去广告 / 网速优化**：两条路都是 mihomo 家族同一套——ACL4SSR 四件套 + 秋风去广告规则集、加密 DNS 分流、fake-ip、嗅探、TCP 并发，全在。注意 LuCI「覆写设置」里勾的 DNS/端口/TUN 会在启动时盖掉配置里的同名字段，以 LuCI 为准，别两边打架。
 

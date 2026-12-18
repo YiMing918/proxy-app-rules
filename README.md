@@ -19,7 +19,7 @@
 ## ⭐ FlClash 永久链接（站长主入口）
 
 ```
-https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/FlClash_override.js
+https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/FlClash_override.js
 ```
 
 FlClash →「覆写」→「通过 URL 导入」粘贴上面这条即可。脚本有新版时，在覆写页对它点一次**「通过URL重新获取」**——链接永远不变，不用换。
@@ -30,7 +30,7 @@ FlClash →「覆写」→「通过 URL 导入」粘贴上面这条即可。脚�
 https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/Bettbox_override.js
 ```
 
-Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、形式按 Bettbox 约定，已实测可跑）。备用域名：把 `cdn` 换成 `gcore`，同一份文件。导入步骤见 [mihomo/README.md](mihomo/README.md) 的 Bettbox 小节。
+Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、形式按 Bettbox 约定，已实测可跑）。导入步骤见 [mihomo/README.md](mihomo/README.md) 的 Bettbox 小节。
 
 > **CDN 缓存提醒**：永久链接走 jsDelivr `@main`，刚更新的版本最长可能滞后约 12 小时才在 CDN 上生效。急用最新版时，把链接里的 `cdn.jsdelivr.net/gh/` 换成 `raw.githubusercontent.com/`、去掉 `@main` 改成 `/main/` 重新导入；日常用永久链接即可，不用换。
 
@@ -44,13 +44,13 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 
 导入方式分四类，表里逐行标：**A 一条链接**（粘贴导入即用）｜**B 覆写脚本**（套在你现有订阅上，不用换订阅）｜**C 备份/规则集导入**（整包导入）｜**D ⚠️需换**（文件里是占位订阅/占位节点，导入前要换成你的——不想手改就用[填空生成页](https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/%E5%A1%AB%E7%A9%BA%E7%94%9F%E6%88%90.html)，粘链接本地生成好文件再导入，不上传）。
 
-链接都是 jsDelivr 镜像（cdn），手机直连可达；把 `cdn.jsdelivr.net` 换成 `gcore.jsdelivr.net`，或改用 GitHub 原始地址（`raw.githubusercontent.com/YiMing918/proxy-app-rules/main/...`），效果一样。
+链接都是 jsDelivr 镜像（cdn 永久链接），手机直连可达；不要用 gcore 镜像（缓存清不掉、容易拉到旧版）。cdn 打不开时改用 GitHub 原始地址（`raw.githubusercontent.com/YiMing918/proxy-app-rules/main/...`）。
 
 ### 安卓
 
 | APP | 用哪个文件 | 一键链接 | 详细说明 |
 |---|---|---|---|
-| FlClash | mihomo/FlClash_override.js（覆写脚本） | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/FlClash_override.js | [mihomo/README.md](mihomo/README.md) |
+| FlClash | mihomo/FlClash_override.js（覆写脚本） | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/FlClash_override.js | [mihomo/README.md](mihomo/README.md) |
 | Bettbox | mihomo/Bettbox_override.js（专用覆写脚本） | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/Bettbox_override.js | [mihomo/README.md](mihomo/README.md) |
 | Clash Meta for Android | mihomo/mihomo-universal.yaml D ⚠️需换订阅 | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/mihomo-universal.yaml | [mihomo/README.md](mihomo/README.md) |
 | Surfboard | surfboard/Surfboard.conf（专用版，勿再用 Surge 版） | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/surfboard/Surfboard.conf | [surfboard/README.md](surfboard/README.md) |
@@ -86,7 +86,7 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 
 | APP | 用哪个文件 | 一键链接 | 详细说明 |
 |---|---|---|---|
-| FlClash | mihomo/FlClash_override.js（覆写脚本） | https://gcore.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/FlClash_override.js | [mihomo/README.md](mihomo/README.md) |
+| FlClash | mihomo/FlClash_override.js（覆写脚本） | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/FlClash_override.js | [mihomo/README.md](mihomo/README.md) |
 | Clash Verge Rev | B 覆写脚本 mihomo/FlClash_override.js（推荐，套现有订阅不用换；整份 YAML 为备选 D ⚠️需换订阅） | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/FlClash_override.js | [mihomo/README.md](mihomo/README.md) |
 | Mihomo Party | B 覆写脚本 mihomo/FlClash_override.js（推荐，套现有订阅不用换；整份 YAML 为备选 D ⚠️需换订阅） | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/FlClash_override.js | [mihomo/README.md](mihomo/README.md) |
 | sing-box 官方端 | sing-box/sing-box-config.json D ⚠️需换节点 | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/sing-box/sing-box-config.json | [sing-box/README.md](sing-box/README.md) |
