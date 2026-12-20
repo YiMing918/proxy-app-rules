@@ -437,9 +437,9 @@ def check_tuning_parity():
     provider，provider health-check 只在通用/mrs 各 1 处）；Stash 官方
     文档未列 empty-fallback/expected-status，故 Stash 两项必须为 0；
     iOS 六家族（Loon/Surge/小火箭/圈X/Egern/Surfboard）2026-12-17 再调
-    测速分档（2026-12-20 站长定默认 20/顺位 40 分钟）：自动+地区 25 组
-    interval=1200、故障转移/负载均衡 2 组（Surfboard 负载均衡无 interval
-    故 1 组）1200、顺位 9 组 2400（圈X 只有 25 组 benchmark 全 1200）；
+    测速分档（2026-12-21 站长定苹果默认 40/顺位 60 分钟、圈X 40 分钟）：自动+地区 25 组
+    interval=2400、故障转移/负载均衡 2 组（Surfboard 负载均衡无 interval
+    故 1 组）2400、顺位 9 组 3600（圈X 只有 25 组 benchmark 全 2400）；
     tolerance=20 各 25 组；其余家族远区 tolerance=100（mihomo/Stash/
     OpenClash 各 12 组，sing-box 只有 4 个远区组）；Bettbox 首行 GUI
     开关声明必须在。"""
@@ -486,39 +486,41 @@ def check_tuning_parity():
             ("stash/Stash.yaml", "tolerance: 100"),
             ("openclash/openclash-rules-module.yaml", "tolerance: 100")]:
         expect(path, needle, 12, "远区 tolerance=100")
-    # iOS 六家族测速分档（2026-12-20）：自动+地区 1200×25、故障/负载
-    # 1200×2（Surfboard 1）、顺位 2400×9；圈X benchmark 1200×25；
-    # Clash/mihomo/Stash/OpenClash 默认 1200×27、顺位 2400×9；sing-box 20m×10
+    # iOS 六家族测速分档（2026-12-21）：自动+地区 2400×25、故障/负载
+    # 2400×2（Surfboard 1）、顺位 3600×9；圈X benchmark 2400×25；
+    # Clash/mihomo/Stash/OpenClash 默认 2100×27、顺位 3600×9；sing-box 35m×10
     for path, tol, ivs in [
             ("surge/Surge.conf", "tolerance=20",
-             [("interval=1200", 27), ("interval=2400", 9)]),
+             [("interval=2400", 27), ("interval=3600", 9)]),
             ("surfboard/Surfboard.conf", "tolerance=20",
-             [("interval=1200", 26), ("interval=2400", 9)]),
+             [("interval=2400", 26), ("interval=3600", 9)]),
             ("shadowrocket/Shadowrocket.conf", "tolerance=20",
-             [("interval=1200", 27), ("interval=2400", 9)]),
+             [("interval=2400", 27), ("interval=3600", 9)]),
             ("loon/Loon.conf", "tolerance = 20",
-             [("interval = 1200", 27), ("interval = 2400", 9)]),
+             [("interval = 2400", 27), ("interval = 3600", 9)]),
             ("quantumultx/QuantumultX.conf", "tolerance=20",
-             [("check-interval=1200", 25)]),
+             [("check-interval=2400", 25)]),
             ("egern/Egern.yaml", "tolerance: 20",
-             [("interval: 1200", 27), ("interval: 2400", 9)])]:
+             [("interval: 2400", 27), ("interval: 3600", 9)])]:
         expect(path, tol, 25, "六家族 tolerance=20")
         for iv, niv in ivs:
             expect(path, iv, niv, f"六家族 {iv}")
     for path in ("sing-box/sing-box-config.json", "sing-box/nekobox-config.json"):
         expect(path, '"tolerance": 100', 4, "远区 tolerance=100")
-        expect(path, '"interval": "20m"', 10, "sing-box 测速 20m")
+        expect(path, '"interval": "35m"', 10, "sing-box 测速 35m")
     for path in ("mihomo/mihomo-universal.yaml", "mihomo/mihomo-mrs.yaml",
                  "stash/Stash.yaml", "openclash/openclash-rules-module.yaml"):
-        expect(path, "interval: 1200", 27, "Clash 默认测速 1200")
-        expect(path, "interval: 2400", 9, "Clash 顺位测速 2400")
+        expect(path, "interval: 2100", 27, "Clash 默认测速 2100")
+        expect(path, "interval: 3600", 9, "Clash 顺位测速 3600")
     for path in ("mihomo/FlClash_override.js", "mihomo/Bettbox_override.js"):
         text = read_work(path) or ""
         for needle in ("FAR_REGIONS", '"expected-status": 204'):
             if needle not in text:
                 bad.append(f"{path} 缺调优标记 {needle}")
-        if not re.search(r"FALLBACK.*?interval: 1200.*?max-failed-times\W+2", text, re.S):
-            bad.append(f"{path} 故障转移应 interval: 1200 + max-failed-times: 2")
+        if not re.search(r"FALLBACK.*?interval: 2100.*?max-failed-times\W+2", text, re.S):
+            bad.append(f"{path} 故障转移应 interval: 2100 + max-failed-times: 2")
+        if not re.search(r"·顺位.*?interval: 3600.*?expected-status", text, re.S):
+            bad.append(f"{path} 顺位链应 interval: 3600 + expected-status: 204")
     bett = (read_work("mihomo/Bettbox_override.js") or "").splitlines()
     if not bett or bett[0].strip() != "const Compatible_With_Bettbox = { ruleOptionsEnable: true };":
         bad.append("mihomo/Bettbox_override.js 首行缺 Bettbox GUI 开关声明 Compatible_With_Bettbox")
@@ -552,14 +554,14 @@ def check_tuning_parity():
     # 文档数字防漂移（2026-12-17）：使用说明第六节/README 的测速间隔
     # 必须与配置现行分档一致，改间隔忘了改文档当场失败。
     doc = read_work("使用说明.md") or ""
-    for needle in ("1200 秒 = 20 分钟", "2400 秒 = 40 分钟",
-                   "27 组 interval=1200 秒 = 20 分钟", "interval=20m = 20 分钟",
-                   "28800 秒 = 8 小时", "没有自动测速"):
+    for needle in ("2400 秒 = 40 分钟", "3600 秒 = 60 分钟",
+                   "27 组 interval=2100 秒 = 35 分钟", "interval=35m = 35 分钟",
+                   "144000 秒 = 40 小时", "没有自动测速"):
         if needle not in doc:
             bad.append(f"使用说明.md 测速说明缺现行数字「{needle}」（文档与配置漂移）")
     readme = read_work("README.md") or ""
-    for needle in ("1200 秒（20 分钟）", "2400 秒（40 分钟）",
-                   "28800 秒（8 小时）"):
+    for needle in ("2100 秒（35 分钟）", "2400 秒（40 分钟）", "3600 秒（60 分钟）",
+                   "144000 秒（40 小时）"):
         if needle not in readme:
             bad.append(f"README.md 测速摘要缺现行数字「{needle}」（文档与配置漂移）")
     # 分组顺序（2026-12-18 YM 定）：主组在上、顺位紧跟其下，全家族一致
@@ -580,7 +582,7 @@ def check_tuning_parity():
     if bad:
         FAILURES.append("调优对账失败：\n  - " + "\n  - ".join(bad[:40]))
     else:
-        print("调优对账 OK：empty-fallback/expected-status/六家族测速分档1200/2400+tolerance=20/"
+        print("调优对账 OK：empty-fallback/expected-status/六家族测速分档2400/3600+tolerance=20/"
               "其余远区 tolerance/Bettbox 声明/Surfboard 形态逐家族数清")
 
 

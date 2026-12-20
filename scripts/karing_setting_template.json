@@ -176,7 +176,7 @@
   "hide_app_icon": false
  },
  "auto_select": {
-  "interval": 28800,
+  "interval": 144000,
   "tolerance": 0,
   "prioritize_my_fav": false,
   "filter": false,
