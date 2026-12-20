@@ -17,7 +17,7 @@
      睡到重置后继续（累计上限 90 分钟，工作流超时已相应放宽），
      而不是立刻判失败等下一轮——GitHub schedule 实测可延迟十几
      小时，指望它按时重试自愈不可靠；睡满上限仍限流才退出码 1，
-     由工作流开 issue 留痕，每小时定时重试与每日同步再自愈。
+     由工作流开 issue 留痕，每 20 分钟定时重试与每日同步再自愈。
 
 硬性回读只认 cdn.jsdelivr.net，fastly/testingcf/gcore 只报状态
 不判失败，依据（2026-12-17 实查+实测）：
@@ -166,9 +166,11 @@ def main():
     ap.add_argument("--repo", default=os.environ.get(
         "GITHUB_REPOSITORY", "YiMing918/proxy-app-rules"))
     ap.add_argument("--branch", default="main")
-    ap.add_argument("--attempts", type=int, default=10,
-                    help="purge+回读整轮重试次数（2026-12-16 起 10 轮、退避拉长到约 10 分钟："
-                         "Fastly 传播实测可滞后十几分钟，6 轮约 3 分钟常假红开 issue）")
+    ap.add_argument("--attempts", type=int, default=16,
+                    help="purge+回读整轮重试次数（2026-12-20 起 16 轮、退避拉长到约 25 分钟："
+                         "12-18/19/20 连续三天每日同步 purge 剩 1-3 个文件传播滞后，"
+                         "限流睡约 30 分钟后 10 轮约 10 分钟回读窗口不够、轮轮假红开 issue；"
+                         "同文件 purge 间隔仍 180 秒下限，拉长的是只回读等传播的时间，不多烧限流额度）")
     args = ap.parse_args()
 
     files = list(args.files)
@@ -229,7 +231,7 @@ def main():
     throttle_wait_total = 0  # 已为等限流重置睡掉的秒数（累计上限见下）
     THROTTLE_WAIT_CAP = 5400  # 90 分钟；工作流 timeout-minutes 已放宽到 120
     purge_calls = 0
-    delays = [5, 10, 20, 40, 60, 90, 120, 120, 120]
+    delays = [5, 10, 20, 40, 60, 90, 120, 120, 120, 180, 180, 180, 180, 180, 180]
     attempt = 0
     while attempt < args.attempts:
         attempt += 1
@@ -281,7 +283,7 @@ def main():
                 continue
             print(f"purge 接口限流中（throttlingReset 最高 {throttled_reset_max} 秒，"
                   f"已等 {throttle_wait_total} 秒达上限），停手不再 hammer，"
-                  "等每小时定时重试/每日同步自愈")
+                  "等每 20 分钟定时重试/每日同步自愈")
             break
         if attempt < args.attempts:
             wait = delays[min(attempt - 1, len(delays) - 1)]
