@@ -4,7 +4,7 @@
 
 [YAML]
 # 2026-12-15 调优：OpenClash 内核即 mihomo，filter 组带 empty-fallback: REJECT，
-# 顺位 fallback 带 expected-status: 204，远区自动 tolerance=100，故障转移 interval=900/max-failed-times=2；
+# 顺位 fallback 带 expected-status: 204，远区自动 tolerance=100，故障转移 interval=1200/max-failed-times=2、顺位 interval=2400；
 # 本模块没有 proxy-provider（用你现有订阅），provider health-check 无处可加。
 
 +proxy-groups:
@@ -46,7 +46,7 @@
 - name: ♻️ 自动选择
   type: url-test
   url: https://www.gstatic.com/generate_204
-  interval: 900
+  interval: 1200
   tolerance: 50
   lazy: true
   timeout: 5000
@@ -58,7 +58,7 @@
 - name: 🛡️ 故障转移
   type: fallback
   url: https://www.gstatic.com/generate_204
-  interval: 900
+  interval: 1200
   lazy: true
   timeout: 5000
   max-failed-times: 2
@@ -70,7 +70,7 @@
   type: load-balance
   strategy: consistent-hashing
   url: https://www.gstatic.com/generate_204
-  interval: 900
+  interval: 1200
   lazy: true
   timeout: 5000
   exclude-filter: (?i)(剩余流量|流量剩余|距离下次重置|下次重置|流量重置|重置时间|到期|过期|有效期|官网|官方网站|请更新订阅|更新订阅|订阅信息|账户信息|套餐[:：]|续费|倍率提示|剩余天数|剩余[:：]|已用流量|总流量|余额[:：]|expire|remaining traffic|traffic reset|subscription info|家宽|住宅|家庭宽带|家用宽带|家庭网络|Residential|Home Broadband|Home IP)
@@ -86,7 +86,7 @@
 - name: 🇭🇰 香港自动
   type: url-test
   url: https://www.gstatic.com/generate_204
-  interval: 900
+  interval: 1200
   tolerance: 50
   lazy: true
   timeout: 5000
@@ -108,7 +108,7 @@
 - name: 🇹🇼 台湾自动
   type: url-test
   url: https://www.gstatic.com/generate_204
-  interval: 900
+  interval: 1200
   tolerance: 50
   lazy: true
   timeout: 5000
@@ -130,7 +130,7 @@
 - name: 🇯🇵 日本自动
   type: url-test
   url: https://www.gstatic.com/generate_204
-  interval: 900
+  interval: 1200
   tolerance: 50
   lazy: true
   timeout: 5000
@@ -152,7 +152,7 @@
 - name: 🇰🇷 韩国自动
   type: url-test
   url: https://www.gstatic.com/generate_204
-  interval: 900
+  interval: 1200
   tolerance: 50
   lazy: true
   timeout: 5000
@@ -174,7 +174,7 @@
 - name: 🇸🇬 新加坡自动
   type: url-test
   url: https://www.gstatic.com/generate_204
-  interval: 900
+  interval: 1200
   tolerance: 50
   lazy: true
   timeout: 5000
@@ -196,7 +196,7 @@
 - name: 🇲🇾 马来西亚自动
   type: url-test
   url: https://www.gstatic.com/generate_204
-  interval: 900
+  interval: 1200
   tolerance: 50
   lazy: true
   timeout: 5000
@@ -218,7 +218,7 @@
 - name: 🇹🇭 泰国自动
   type: url-test
   url: https://www.gstatic.com/generate_204
-  interval: 900
+  interval: 1200
   tolerance: 50
   lazy: true
   timeout: 5000
@@ -240,7 +240,7 @@
 - name: 🇻🇳 越南自动
   type: url-test
   url: https://www.gstatic.com/generate_204
-  interval: 900
+  interval: 1200
   tolerance: 50
   lazy: true
   timeout: 5000
@@ -262,7 +262,7 @@
 - name: 🇮🇩 印尼自动
   type: url-test
   url: https://www.gstatic.com/generate_204
-  interval: 900
+  interval: 1200
   tolerance: 50
   lazy: true
   timeout: 5000
@@ -284,7 +284,7 @@
 - name: 🇵🇭 菲律宾自动
   type: url-test
   url: https://www.gstatic.com/generate_204
-  interval: 900
+  interval: 1200
   tolerance: 50
   lazy: true
   timeout: 5000
@@ -306,7 +306,7 @@
 - name: 🇮🇳 印度自动
   type: url-test
   url: https://www.gstatic.com/generate_204
-  interval: 900
+  interval: 1200
   tolerance: 100
   lazy: true
   timeout: 5000
@@ -328,7 +328,7 @@
 - name: 🇦🇺 澳大利亚自动
   type: url-test
   url: https://www.gstatic.com/generate_204
-  interval: 900
+  interval: 1200
   tolerance: 100
   lazy: true
   timeout: 5000
@@ -350,7 +350,7 @@
 - name: 🇺🇸 美国自动
   type: url-test
   url: https://www.gstatic.com/generate_204
-  interval: 900
+  interval: 1200
   tolerance: 100
   lazy: true
   timeout: 5000
@@ -372,7 +372,7 @@
 - name: 🇨🇦 加拿大自动
   type: url-test
   url: https://www.gstatic.com/generate_204
-  interval: 900
+  interval: 1200
   tolerance: 100
   lazy: true
   timeout: 5000
@@ -394,7 +394,7 @@
 - name: 🇬🇧 英国自动
   type: url-test
   url: https://www.gstatic.com/generate_204
-  interval: 900
+  interval: 1200
   tolerance: 100
   lazy: true
   timeout: 5000
@@ -416,7 +416,7 @@
 - name: 🇩🇪 德国自动
   type: url-test
   url: https://www.gstatic.com/generate_204
-  interval: 900
+  interval: 1200
   tolerance: 100
   lazy: true
   timeout: 5000
@@ -438,7 +438,7 @@
 - name: 🇫🇷 法国自动
   type: url-test
   url: https://www.gstatic.com/generate_204
-  interval: 900
+  interval: 1200
   tolerance: 100
   lazy: true
   timeout: 5000
@@ -460,7 +460,7 @@
 - name: 🇳🇱 荷兰自动
   type: url-test
   url: https://www.gstatic.com/generate_204
-  interval: 900
+  interval: 1200
   tolerance: 100
   lazy: true
   timeout: 5000
@@ -482,7 +482,7 @@
 - name: 🇷🇺 俄罗斯自动
   type: url-test
   url: https://www.gstatic.com/generate_204
-  interval: 900
+  interval: 1200
   tolerance: 100
   lazy: true
   timeout: 5000
@@ -504,7 +504,7 @@
 - name: 🇹🇷 土耳其自动
   type: url-test
   url: https://www.gstatic.com/generate_204
-  interval: 900
+  interval: 1200
   tolerance: 100
   lazy: true
   timeout: 5000
@@ -526,7 +526,7 @@
 - name: 🇧🇷 巴西自动
   type: url-test
   url: https://www.gstatic.com/generate_204
-  interval: 900
+  interval: 1200
   tolerance: 100
   lazy: true
   timeout: 5000
@@ -548,7 +548,7 @@
 - name: 🌍 其他自动
   type: url-test
   url: https://www.gstatic.com/generate_204
-  interval: 900
+  interval: 1200
   tolerance: 100
   lazy: true
   timeout: 5000
@@ -577,7 +577,7 @@
 - name: 💰 低倍率自动
   type: url-test
   url: https://www.gstatic.com/generate_204
-  interval: 900
+  interval: 1200
   tolerance: 50
   lazy: true
   timeout: 5000
@@ -608,7 +608,7 @@
 - name: ⭐ 优选IP自动
   type: url-test
   url: https://www.gstatic.com/generate_204
-  interval: 900
+  interval: 1200
   tolerance: 50
   lazy: true
   timeout: 5000
@@ -688,7 +688,7 @@
   - 🇧🇷 巴西
   - ♻️ 自动选择
   url: https://www.gstatic.com/generate_204
-  interval: 900
+  interval: 2400
   lazy: true
   timeout: 5000
   max-failed-times: 3
@@ -756,7 +756,7 @@
   - 🇧🇷 巴西
   - ♻️ 自动选择
   url: https://www.gstatic.com/generate_204
-  interval: 900
+  interval: 2400
   lazy: true
   timeout: 5000
   max-failed-times: 3
@@ -825,7 +825,7 @@
   - 🇧🇷 巴西
   - ♻️ 自动选择
   url: https://www.gstatic.com/generate_204
-  interval: 900
+  interval: 2400
   lazy: true
   timeout: 5000
   max-failed-times: 3
@@ -928,7 +928,7 @@
   - 🇧🇷 巴西
   - ♻️ 自动选择
   url: https://www.gstatic.com/generate_204
-  interval: 900
+  interval: 2400
   lazy: true
   timeout: 5000
   max-failed-times: 3
@@ -996,7 +996,7 @@
   - 🇧🇷 巴西
   - ♻️ 自动选择
   url: https://www.gstatic.com/generate_204
-  interval: 900
+  interval: 2400
   lazy: true
   timeout: 5000
   max-failed-times: 3
@@ -1065,7 +1065,7 @@
   - 🇧🇷 巴西
   - ♻️ 自动选择
   url: https://www.gstatic.com/generate_204
-  interval: 900
+  interval: 2400
   lazy: true
   timeout: 5000
   max-failed-times: 3
@@ -1167,7 +1167,7 @@
   - 🇧🇷 巴西
   - ♻️ 自动选择
   url: https://www.gstatic.com/generate_204
-  interval: 900
+  interval: 2400
   lazy: true
   timeout: 5000
   max-failed-times: 3
@@ -1235,7 +1235,7 @@
   - 🇧🇷 巴西
   - ♻️ 自动选择
   url: https://www.gstatic.com/generate_204
-  interval: 900
+  interval: 2400
   lazy: true
   timeout: 5000
   max-failed-times: 3
@@ -1303,7 +1303,7 @@
   - 🇧🇷 巴西
   - ♻️ 自动选择
   url: https://www.gstatic.com/generate_204
-  interval: 900
+  interval: 2400
   lazy: true
   timeout: 5000
   max-failed-times: 3

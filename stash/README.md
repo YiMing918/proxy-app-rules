@@ -40,7 +40,7 @@
 | 嗅探/TCP 并发 | 有 | **无对应物，落不了** |
 | 分组/规则/规则集 | — | 逐项一致，含新默认口径与两条硬规矩 |
 | empty-fallback / expected-status | mihomo 有（空组 REJECT、顺位验 204） | **不写**：Stash 官方代理组文档未列这两个字段，空组按官方说明走 DIRECT；写了也未必认，不假装有 |
-| 测速调优 | 远区 tolerance=100、故障转移 interval=900 | 同左，且 iOS 顺位 fallback interval=1200（Stash 是 iOS 平台） |
+| 测速调优 | 远区 tolerance=100、故障转移 interval=1200 | 同左，且 顺位 fallback interval=2400 |
 | pre-matching | mihomo 无此概念 | **未启用**：Stash 5.0+ 的 `pre-matching` 只许目标为 REJECT 类的直达规则提前拒绝；本配置广告规则指向「🛑 广告拦截」组（可手动切 DIRECT 放行），改成 REJECT 直达会废掉这个开关、且提前拒绝不受 UnBan 放行表保护，风险高于收益，故不硬上。想要极致省电且永不放行广告的人，可自行把广告 RULE-SET 改成 `RULE-SET,BanAD,REJECT,pre-matching` 这类写法（改完广告组开关对这条规则不再生效） |
 
 ## 常见问题
