@@ -329,10 +329,10 @@ function main(config) {
     return { type: "http", behavior: "classical", format: format || "text", interval: 86400, url: url, path: "./ruleset/" + file };
   }
   config["rule-providers"] = {
-    UnBan: adProvider("https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@01a41f92463f/Clash/UnBan.list", "UnBan.list"),
-    BanAD: adProvider("https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@01a41f92463f/Clash/BanAD.list", "BanAD.list"),
-    BanProgramAD: adProvider("https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@01a41f92463f/Clash/BanProgramAD.list", "BanProgramAD.list"),
-    BanEasyList: adProvider("https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@01a41f92463f/Clash/BanEasyList.list", "BanEasyList.list"),
+    UnBan: adProvider("https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@5ff7653a9d5e/Clash/UnBan.list", "UnBan.list"),
+    BanAD: adProvider("https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@5ff7653a9d5e/Clash/BanAD.list", "BanAD.list"),
+    BanProgramAD: adProvider("https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@5ff7653a9d5e/Clash/BanProgramAD.list", "BanProgramAD.list"),
+    BanEasyList: adProvider("https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@5ff7653a9d5e/Clash/BanEasyList.list", "BanEasyList.list"),
     // 秋风去广告(AWAvenue): 与 YAML 版 rule-provider 同名/同 behavior/同 interval,
     // format 为 yaml(与 YAML 版一致), 规则位置见下面 rules(白名单之后、服务分流之前)。
     AWAvenue: adProvider("https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@b70d71b65b83/Filters/AWAvenue-Ads-Rule-Clash-Classical.yaml", "AWAvenue.yaml", "yaml")
