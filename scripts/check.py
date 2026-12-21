@@ -191,9 +191,16 @@ def check_groups():
         except Exception as e:  # noqa: BLE001
             FAILURES.append(f"{path} 分组提取失败：{e}")
             continue
-        if old_set != new_set:
+        # 2026-12-22 稀有地区自动子组转手动（空组 Failed/大池子重复测），
+        # 这 16 个自动子组消失是批准过的结构收窄，不算分组漂移。
+        rare_auto = {g + "自动" for g in (
+            "🇲🇾 马来西亚", "🇹🇭 泰国", "🇻🇳 越南", "🇮🇩 印尼", "🇵🇭 菲律宾",
+            "🇮🇳 印度", "🇦🇺 澳大利亚", "🇨🇦 加拿大", "🇫🇷 法国", "🇳🇱 荷兰",
+            "🇷🇺 俄罗斯", "🇹🇷 土耳其", "🇧🇷 巴西", "🌍 其他", "💰 低倍率",
+            "⭐ 优选IP")}
+        if (old_set - new_set) - rare_auto or (new_set - old_set):
             FAILURES.append(
-                f"{path} 分组集合变了：新增 {sorted(new_set - old_set)}，消失 {sorted(old_set - new_set)}")
+                f"{path} 分组集合变了：新增 {sorted(new_set - old_set)}，消失 {sorted(old_set - new_set - rare_auto)}")
         else:
             print(f"分组对账 OK：{path} 共 {len(new_set)} 组，与上轮逐组一致")
 
@@ -573,23 +580,24 @@ def check_tuning_parity():
             ("stash/Stash.yaml", "tolerance: 100"),
             ("openclash/openclash-rules-module.yaml", "tolerance: 100")]:
         expect(path, needle, 12, "远区 tolerance=100")
-    # iOS 六家族测速分档（2026-12-21）：自动+地区 2400×25、故障/负载
-    # 2400×2（Surfboard 1）、顺位 3600×9；圈X benchmark 2400×25；
+    # iOS 六家族测速分档（2026-12-21 定档、2026-12-22 收窄范围）：自动+核心8区
+    # 2400×9、故障/负载 2400×2（Surfboard 1）、顺位 3600×9；圈X benchmark 2400×9；
+    # 稀有地区/其他/低倍率/优选IP 转手动 select（空组不再 Failed、不重复测大池子）；
     # Clash/mihomo/Stash/OpenClash 默认 2100×27、顺位 3600×9；sing-box 35m×10
     for path, tol, ivs in [
             ("surge/Surge.conf", "tolerance=20",
-             [("interval=2400", 27), ("interval=3600", 9)]),
+             [("interval=2400", 11), ("interval=3600", 9)]),
             ("surfboard/Surfboard.conf", "tolerance=20",
-             [("interval=2400", 26), ("interval=3600", 9)]),
+             [("interval=2400", 10), ("interval=3600", 9)]),
             ("shadowrocket/Shadowrocket.conf", "tolerance=20",
-             [("interval=2400", 27), ("interval=3600", 9)]),
+             [("interval=2400", 11), ("interval=3600", 9)]),
             ("loon/Loon.conf", "tolerance = 20",
-             [("interval = 2400", 27), ("interval = 3600", 9)]),
+             [("interval = 2400", 11), ("interval = 3600", 9)]),
             ("quantumultx/QuantumultX.conf", "tolerance=20",
-             [("check-interval=2400", 25)]),
+             [("check-interval=2400", 9)]),
             ("egern/Egern.yaml", "tolerance: 20",
-             [("interval: 2400", 27), ("interval: 3600", 9)])]:
-        expect(path, tol, 25, "六家族 tolerance=20")
+             [("interval: 2400", 11), ("interval: 3600", 9)])]:
+        expect(path, tol, 9, "六家族 tolerance=20")
         for iv, niv in ivs:
             expect(path, iv, niv, f"六家族 {iv}")
     for path in ("sing-box/sing-box-config.json", "sing-box/nekobox-config.json"):
@@ -676,6 +684,8 @@ def check_tuning_parity():
             bad.append(f"{path} 社交主用默认应日本")
         if "jsdelivr.net,🐙 GitHub" in text or "jsdelivr.net, 🐙 GitHub" in text:
             bad.append(f"{path} jsdelivr 应直连（配置更新不依赖节点）")
+        if "github.com" not in text or "tiktokcdn.com" not in text:
+            bad.append(f"{path} 缺 GitHub/TikTok 本地规则（远程集失败落兜底）")
     if bad:
         FAILURES.append("调优对账失败：\n  - " + "\n  - ".join(bad[:40]))
     else:

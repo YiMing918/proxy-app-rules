@@ -150,6 +150,16 @@ rules:
   - DOMAIN-WILDCARD,tnc*.tiktokv.us,📱 社交媒体
   - DOMAIN-WILDCARD,tnc*.tiktokv.com,📱 社交媒体
   - DOMAIN-WILDCARD,tnc*.tiktokv.eu,📱 社交媒体
+  # GitHub/TikTok 主域名本地规则（2026-12-22）：远程规则集下载失败时也不落兜底/CF直连；jsdelivr 直连保证更新不依赖坏节点
+  - DOMAIN-SUFFIX,jsdelivr.net,DIRECT
+  - DOMAIN-SUFFIX,github.com,🐙 GitHub
+  - DOMAIN-SUFFIX,githubusercontent.com,🐙 GitHub
+  - DOMAIN-SUFFIX,githubassets.com,🐙 GitHub
+  - DOMAIN-SUFFIX,ghcr.io,🐙 GitHub
+  - DOMAIN-SUFFIX,tiktok.com,📱 社交媒体
+  - DOMAIN-SUFFIX,tiktokcdn.com,📱 社交媒体
+  - DOMAIN-SUFFIX,tiktokcdn-us.com,📱 社交媒体
+  - DOMAIN-SUFFIX,byteoversea.com,📱 社交媒体
   - DOMAIN-SUFFIX,squareup.com,💰 支付平台
   - RULE-SET,AWAvenue,🍃 应用净化
   - RULE-SET,BanAD,🛑 广告拦截
