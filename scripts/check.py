@@ -672,7 +672,7 @@ def check_tuning_parity():
                  "mihomo/mihomo-universal.yaml","mihomo/mihomo-mrs.yaml","stash/Stash.yaml",
                  "openclash/openclash-rules-module.yaml"):
         text = read_work(path) or ""
-        if "📱 社交媒体" in text and "🇯🇵 日本" not in text.split("📱 社交媒体",1)[1][:120]:
+        if "📱 社交媒体" in text and "顺位" not in text.split("📱 社交媒体",1)[1][:80]:
             bad.append(f"{path} 社交主用默认应日本")
         if "jsdelivr.net,🐙 GitHub" in text or "jsdelivr.net, 🐙 GitHub" in text:
             bad.append(f"{path} jsdelivr 应直连（配置更新不依赖节点）")
