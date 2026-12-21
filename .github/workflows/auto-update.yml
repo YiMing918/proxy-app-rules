@@ -69,6 +69,14 @@ jobs:
           echo "exit_code=$?" >> "$GITHUB_OUTPUT"
           set -e
 
+      # Cloudflare 官方段每日对账：拉 ips-v4/ips-v6 更新全家族静态直连段
+      # （IP-ASN,13335 已兜未来段，静态段是 ASN 库失效时的双保险）。
+      # 拉不到/校验不过保旧版、不卡发布，失败在日志留痕（脚本退出码 3）。
+      - name: Cloudflare 官方段同步
+        if: steps.update.outputs.exit_code == '0' && steps.module.outputs.exit_code == '0'
+        run: |
+          python3 scripts/sync_cloudflare.py || echo "CF 段同步本轮失败保旧版，明日自动重试"
+
       # Egern / mrs / Surfboard 三份是机械生成件：钉版前移后同轮重生成，
       # 保证它们跟 Surge / 通用版结构一致、钉版跟上游，不漂移
       - name: 重生成 Egern、mrs 与 Surfboard 版

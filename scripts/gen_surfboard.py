@@ -91,6 +91,8 @@ def convert(text):
             if "policy-regex-filter=" in line and "include-all-proxies" not in line:
                 line = line.replace(",policy-regex-filter=",
                                     ",include-all-proxies=true,policy-regex-filter=", 1)
+        elif section == "[rule]" and s.startswith("IP-ASN,"):
+            continue  # Surfboard 官方无 IP-ASN 类型，靠同块静态 CIDR 段直连
         elif section == "[rule]" and s == "RULE-SET,LAN,DIRECT":
             out.extend(f"IP-CIDR,{cidr},DIRECT,no-resolve" for cidr in LAN_CIDRS)
             continue

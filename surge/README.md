@@ -6,7 +6,7 @@
   - **Surge**：苹果手机/平板/Mac 上的老牌代理工具（付费）。
   - **Surfboard**：安卓上的代理工具，2026-12-15 起有专用版 `surfboard/Surfboard.conf`（由本文件机械生成并按 Surfboard 官方语法适配），请用专用版、别再导这份 Surge 版，见 [../surfboard/README.md](../surfboard/README.md)。
 - **文件**：`Surge.conf` —— 一份完整配置，含分流分组、去广告规则、网速优化设置。
-- **仓库链接**：`https://testingcf.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/surge/Surge.conf`
+- **仓库链接**：`https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/surge/Surge.conf`（cdn 永久链接，更新不用换链接）
 - **有什么用**：
   - 分流：不同网站/App 自动走不同地区的节点（AI 走美国、YouTube 默认跟 🚀 节点选择、国内直连）。
   - 去广告：按域名拦截广告请求，不用装证书就能生效；另可加秋风的 Surge 模块加强。
@@ -15,7 +15,7 @@
 ## 怎么用（Surge，苹果）
 
 ### 1. 导入这份配置
-1. 配置页点左上角**当前配置的名字** →「+」→「下载配置」→ 粘贴 `Surge.conf` 的链接（cdn 域名打不开就用上面 testingcf 的链接）。
+1. 配置页点左上角**当前配置的名字** →「+」→「下载配置」→ 粘贴 `Surge.conf` 的链接（粘贴上面 cdn 永久链接）。
 2. 导入后在配置列表里**点一下这份配置**选中它 —— **不选中不生效**。
 
 ### 2. 填你的订阅链接（只改一处）

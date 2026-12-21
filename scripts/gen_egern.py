@@ -180,10 +180,18 @@ def main():
             out.append(f"      policy: {q(parts[2].strip())}")
             rule_policies.append(parts[2].strip())
         elif kind in ("IP-CIDR", "IP-CIDR6"):
-            out.append("  - ip_cidr:")
+            # 尊重源行 no-resolve：Cloudflare 全段直连故意不带（带了域名
+            # 请求跳过、治不了绕圈），Telegram 段带了就照带
+            out.append("  - ip_cidr:" if kind == "IP-CIDR" else "  - ip_cidr6:")
             out.append(f"      match: {parts[1].strip()}")
             out.append(f"      policy: {q(parts[2].strip())}")
-            out.append("      no_resolve: true")
+            if any(p.strip() == "no-resolve" for p in parts[3:]):
+                out.append("      no_resolve: true")
+            rule_policies.append(parts[2].strip())
+        elif kind == "IP-ASN":
+            out.append("  - asn:")
+            out.append(f"      match: {q('AS' + parts[1].strip())}")
+            out.append(f"      policy: {q(parts[2].strip())}")
             rule_policies.append(parts[2].strip())
         elif kind == "GEOIP":
             out.append("  - geoip:")

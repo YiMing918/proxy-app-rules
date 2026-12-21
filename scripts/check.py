@@ -232,10 +232,97 @@ def check_pin_only_diff(files):
         if old is None or new is None:
             FAILURES.append(f"{path} 新增或被删（自动同步不许增删文件）")
             continue
-        if PIN_RE.sub("@PIN", old) != PIN_RE.sub("@PIN", new):
-            FAILURES.append(f"{path} 除钉版外还有其他改动")
-        else:
+        if PIN_RE.sub("@PIN", strip_cf_lines(old)) == \
+                PIN_RE.sub("@PIN", strip_cf_lines(new)):
             print(f"钉版外零改动 OK：{path}")
+        elif cf_only_diff(old, new):
+            print(f"Cloudflare 段同步改动（sync_cloudflare 口径内）：{path}")
+        else:
+            FAILURES.append(f"{path} 除钉版外还有其他改动")
+
+
+CF_LINE_RE = re.compile(
+    r"cloudflare-direct|Cloudflare|IP-ASN|ip-asn|\"asn\"|ip_cidr|\"ip\":|"
+    r"IP-CIDR6?,|ip6?-cidr,|\"remarks\": \"Cloudflare|"
+    r"^\s*\"(?:\d+\.\d+\.\d+\.\d+/\d+|[0-9a-f]*:[0-9a-f:]+/\d+)\",?$|"
+    r"^\s*(?:\{|\},?|\[|\],?|\"type\": \"field\",|"
+    r"\"outboundTag\": \"direct\",|\"outbound\": \"direct\")\s*$|"
+    r"^\s*(?:\d+\.\d+\.\d+\.\d+/\d+|[0-9a-f]*:[0-9a-f:]+/\d+)\s*$|"
+    r"^\s*IP：\s*(?:\d+\.\d+\.\d+\.\d+/\d+|[0-9a-f]*:[0-9a-f:]+/\d+)\s*$|"
+    r"^\d+\.\d+ Cloudflare|官方 15 个 IPv4|域名类规则优先匹配")
+
+
+def cf_only_diff(old, new):
+    """改动行是否全部属于 CF 直连块（每日官方段更新的登记内改动）。"""
+    import difflib
+    changed = [ln[2:] for ln in difflib.ndiff(
+        PIN_RE.sub("@PIN", old).splitlines(),
+        PIN_RE.sub("@PIN", new).splitlines())
+        if ln[:2] in ("- ", "+ ")]
+    return bool(changed) and all(CF_LINE_RE.search(ln) for ln in changed)
+
+
+def strip_cf_lines(text):
+    """抹掉 Cloudflare 直连标记块/段行：每日 sync_cloudflare.py 更新官方段
+    是登记在案的自动改动，不算钉版外乱改（段本身由 check_cloudflare_direct
+    逐家族对账兜底）。"""
+    out, in_block = [], False
+    for ln in text.splitlines():
+        if "cloudflare-direct >>>" in ln:
+            in_block = True
+            continue
+        if "<<< cloudflare-direct" in ln:
+            in_block = False
+            continue
+        if in_block or "Cloudflare 全段直连" in ln:
+            continue
+        if re.search(r'"(?:\d+\.\d+\.\d+\.\d+/\d+|[0-9a-f]*:[0-9a-f:]+/\d+)",?$',
+                     ln.strip()):
+            continue  # JSON ip 数组里的纯 CIDR 行（CF 条目）
+        out.append(ln)
+    return "\n".join(out)
+
+
+def check_cloudflare_direct():
+    """Cloudflare 全段直连防回潮（2026-12-21 真机 SSL 绕圈事故）：
+    每家族必须含官方全部 IPv4+IPv6 段、支持 IP-ASN 的必须有 13335 一条、
+    CF 块必须在域名规则之后兜底之前、且不带 no-resolve（带了等于没加）。"""
+    store_path = os.path.join(ROOT, "scripts", "cloudflare_ips.json")
+    if not os.path.exists(store_path):
+        FAILURES.append("缺 scripts/cloudflare_ips.json（CF 官方段留底）")
+        return
+    store = json.load(open(store_path, encoding="utf-8"))
+    cidrs = store["ipv4"] + store["ipv6"]
+    asn_files = {"loon/Loon.conf", "surge/Surge.conf",
+                 "shadowrocket/Shadowrocket.conf", "quantumultx/QuantumultX.conf",
+                 "egern/Egern.yaml", "stash/Stash.yaml",
+                 "mihomo/mihomo-universal.yaml", "mihomo/mihomo-mrs.yaml",
+                 "openclash/openclash-rules-module.yaml",
+                 "mihomo/FlClash_override.js", "mihomo/Bettbox_override.js"}
+    bad = []
+    for path in FAMILY_FILES + ["karing/rulesets/cloudflare.json"]:
+        text = read_work(path) or ""
+        missing = [c for c in cidrs if c not in text]
+        if missing:
+            bad.append(f"{path} 缺 CF 段 {missing[:3]} 等 {len(missing)} 段")
+        if path in asn_files and "13335" not in text:
+            bad.append(f"{path} 缺 IP-ASN,13335 直连")
+        for ln in text.splitlines():
+            if any(c in ln for c in cidrs) and "no-resolve" in ln:
+                bad.append(f"{path} CF 段带 no-resolve（域名请求会跳过）：{ln.strip()[:80]}")
+        # 位置：CF 首段须在 AI 域名之后、兜底（FINAL/MATCH/final/漏网）之前
+        pos_cf = min((text.find(c) for c in cidrs if c in text), default=-1)
+        pos_ai = text.find("openai.com")
+        # v2rayNG 三栏清单按栏粘贴、文件内顺序不代表优先级，位置不查
+        if path != "xray/v2rayNG-custom-rules.txt" and \
+                pos_cf >= 0 and pos_ai >= 0 and pos_cf < pos_ai:
+            bad.append(f"{path} CF 直连排在 AI 域名规则之前（会抢 AI 流量）")
+    if bad:
+        FAILURES.append("Cloudflare 全段直连对账失败：\n  - " + "\n  - ".join(bad[:30]))
+    else:
+        print(f"Cloudflare 全段直连 OK：{len(FAMILY_FILES) + 1} 家族全含官方 "
+              f"{len(store['ipv4'])} 段 IPv4 + {len(store['ipv6'])} 段 IPv6，"
+              f"IP-ASN 家族齐全、无 no-resolve、位置在域名规则之后")
 
 
 def check_parseable():
@@ -778,6 +865,7 @@ def main():
     check_groups()
     check_family_parity()
     check_content_parity()
+    check_cloudflare_direct()
     check_tuning_parity()
     check_registry()
     check_modules_parity()

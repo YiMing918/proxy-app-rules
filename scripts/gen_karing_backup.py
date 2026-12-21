@@ -19,6 +19,7 @@ G=[
  ("📺 B站直连",["geosite:bilibili","acl:Bilibili"],[],("direct","direct_out")),
  ("🍎 苹果直连",["geosite:apple"],[],("direct","direct_out")),
  ("Ⓜ️ 微软直连",["geosite:microsoft"],[],("direct","direct_out")),
+ ("☁️ Cloudflare直连",[],[CDN+"cloudflare.json"],("direct","direct_out")),
  ("🌏 国外兜底",["geosite:geolocation-!cn"],[],("currentSelected","")),
 ]
 import os
