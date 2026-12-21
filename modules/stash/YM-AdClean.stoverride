@@ -3696,13 +3696,13 @@ script-providers:
     url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDD/PDDPure.v15.js
     interval: 86400
   ym_tencentvideo_txvideo_trpc_req:
-    url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.34.js
+    url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.35.js
     interval: 86400
   ym_tencentvideo_txvideo_binary_resp:
-    url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.34.js
+    url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.35.js
     interval: 86400
   ym_tencentvideo_txvideo_rdelivery_resp:
-    url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.34.js
+    url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TencentVideo/Txvideoad.surge.v1.35.js
     interval: 86400
   ym_taobaoflash_taobaoflashpure_settings:
     url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/TaobaoFlash/TaobaoFlashPure.v24.js
