@@ -666,6 +666,16 @@ def check_tuning_parity():
             ps = min([text.find(x) for x in pats_shun if text.find(x)>=0], default=-1)
             if pm<0 or ps<0 or pm>ps:
                 bad.append(f"{path} 分组顺序应主组在上顺位紧跟：{main}")
+    # 社交默认（2026-12-21 YM 定）：主用日本、顺位美国；jsdelivr 直连防配置更新依赖坏节点
+    for path in ("surge/Surge.conf","loon/Loon.conf","shadowrocket/Shadowrocket.conf",
+                 "surfboard/Surfboard.conf","quantumultx/QuantumultX.conf","egern/Egern.yaml",
+                 "mihomo/mihomo-universal.yaml","mihomo/mihomo-mrs.yaml","stash/Stash.yaml",
+                 "openclash/openclash-rules-module.yaml"):
+        text = read_work(path) or ""
+        if "📱 社交媒体" in text and "🇯🇵 日本" not in text.split("📱 社交媒体",1)[1][:120]:
+            bad.append(f"{path} 社交主用默认应日本")
+        if "jsdelivr.net,🐙 GitHub" in text or "jsdelivr.net, 🐙 GitHub" in text:
+            bad.append(f"{path} jsdelivr 应直连（配置更新不依赖节点）")
     if bad:
         FAILURES.append("调优对账失败：\n  - " + "\n  - ".join(bad[:40]))
     else:

@@ -9,7 +9,7 @@ G=[
  ("🔍 Google服务",["geosite:google","geoip:google"],[],("currentSelected","")),
  ("✈️ Telegram",["geosite:telegram","geoip:telegram"],[],("currentSelected","")),
  ("🎬 流媒体",["geosite:netflix","geosite:disney","geosite:hbo","geosite:spotify"],[CDN+"streaming.json"],("currentSelected","")),
- ("📱 社交媒体",["geosite:twitter","geosite:facebook","geosite:instagram","geosite:tiktok"],[CDN+"social.json"],("currentSelected","")),
+ ("📱 社交媒体",["geosite:twitter","geosite:facebook","geosite:instagram","geosite:tiktok"],[CDN+"social.json"],("urltest","🇯🇵 日本自动")),
  ("🎮 游戏平台",["geosite:steam"],[CDN+"games.json"],("currentSelected","")),
  ("🐙 GitHub",["geosite:github"],[],("currentSelected","")),
  ("💰 支付平台",["geosite:paypal"],[CDN+"payment.json"],("urltest","🇺🇸 美国自动")),

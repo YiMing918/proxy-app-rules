@@ -159,7 +159,7 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 | 🎬 流媒体 | 🚀 节点选择 | Netflix、Disney+、HBO、Spotify、Emby |
 | 🎮 游戏平台 | 🚀 节点选择 | Steam 等（Steam 下载本身直连） |
 | 🐙 GitHub | 🚀 节点选择 | |
-| 📱 社交媒体 | 🚀 节点选择 | X、Facebook、Instagram、TikTok |
+| 📱 社交媒体 | 🇯🇵 日本（顺位美国） | X、Facebook、Instagram、TikTok |
 | 💰 支付平台 | 🇺🇸 美国 | PayPal 等（以账号注册地为准） |
 | ₿ 加密货币 | 🇺🇸 美国 | |
 | ⏩ 测速 | 🚀 节点选择 | 测速网站不走代理，结果才准 |

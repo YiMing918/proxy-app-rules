@@ -781,14 +781,14 @@ policy_groups:
   - select:
       name: "📱 社交媒体"
       policies:
-        - "🚀 节点选择"
+        - "🇯🇵 日本"
         - "📱 社交媒体·顺位"
+        - "🚀 节点选择"
         - "🇸🇬 新加坡"
         - "♻️ 自动选择"
         - "🛡️ 故障转移"
         - "🇭🇰 香港"
         - "🇹🇼 台湾"
-        - "🇯🇵 日本"
         - "🇰🇷 韩国"
         - "🇲🇾 马来西亚"
         - "🇹🇭 泰国"
@@ -815,9 +815,9 @@ policy_groups:
   - fallback:
       name: "📱 社交媒体·顺位"
       policies:
+        - "🇺🇸 美国"
         - "🇯🇵 日本"
         - "🇸🇬 新加坡"
-        - "🇺🇸 美国"
         - "🇹🇼 台湾"
         - "🇭🇰 香港"
         - "🇰🇷 韩国"
@@ -1839,7 +1839,7 @@ rules:
       update_interval: 86400
   - domain_suffix:
       match: "jsdelivr.net"
-      policy: "🐙 GitHub"
+      policy: "DIRECT"
   - asn:
       match: "AS13335"
       policy: "DIRECT"
