@@ -630,8 +630,8 @@
 - name: 🤖 AI服务
   type: select
   proxies:
-  - 🇺🇸 美国
   - 🤖 AI服务·顺位
+  - 🇺🇸 美国
   - 🚀 节点选择
   - ♻️ 自动选择
   - 🛡️ 故障转移
@@ -667,9 +667,7 @@
   proxies:
   - 🇺🇸 美国
   - 🇸🇬 新加坡
-  - 🇹🇼 台湾
   - 🇯🇵 日本
-  - 🇭🇰 香港
   - 🇰🇷 韩国
   - 🇲🇾 马来西亚
   - 🇹🇭 泰国
@@ -686,7 +684,7 @@
   - 🇷🇺 俄罗斯
   - 🇹🇷 土耳其
   - 🇧🇷 巴西
-  - ♻️ 自动选择
+  - 🚀 节点选择
   url: https://www.gstatic.com/generate_204
   interval: 3600
   lazy: true
@@ -698,8 +696,8 @@
 - name: 📺 YouTube
   type: select
   proxies:
-  - 🚀 节点选择
   - 📺 YouTube·顺位
+  - 🚀 节点选择
   - 🇭🇰 香港
   - 🇯🇵 日本
   - ♻️ 自动选择
@@ -734,10 +732,8 @@
   type: fallback
   proxies:
   - 🇯🇵 日本
-  - 🇭🇰 香港
   - 🇸🇬 新加坡
   - 🇺🇸 美国
-  - 🇹🇼 台湾
   - 🇰🇷 韩国
   - 🇲🇾 马来西亚
   - 🇹🇭 泰国
@@ -754,7 +750,7 @@
   - 🇷🇺 俄罗斯
   - 🇹🇷 土耳其
   - 🇧🇷 巴西
-  - ♻️ 自动选择
+  - 🚀 节点选择
   url: https://www.gstatic.com/generate_204
   interval: 3600
   lazy: true
@@ -766,8 +762,8 @@
 - name: 🔍 Google服务
   type: select
   proxies:
-  - 🚀 节点选择
   - 🔍 Google服务·顺位
+  - 🚀 节点选择
   - 🇭🇰 香港
   - ♻️ 自动选择
   - 🛡️ 故障转移
@@ -801,12 +797,9 @@
 - name: 🔍 Google服务·顺位
   type: fallback
   proxies:
-  - 🚀 节点选择
-  - 🇭🇰 香港
   - 🇸🇬 新加坡
-  - 🇺🇸 美国
-  - 🇹🇼 台湾
   - 🇯🇵 日本
+  - 🇺🇸 美国
   - 🇰🇷 韩国
   - 🇲🇾 马来西亚
   - 🇹🇭 泰国
@@ -823,7 +816,7 @@
   - 🇷🇺 俄罗斯
   - 🇹🇷 土耳其
   - 🇧🇷 巴西
-  - ♻️ 自动选择
+  - 🚀 节点选择
   url: https://www.gstatic.com/generate_204
   interval: 3600
   lazy: true
@@ -835,6 +828,7 @@
 - name: 🔔 FCM推送
   type: select
   proxies:
+  - 🔔 FCM推送·顺位
   - 🛡️ 故障转移
   - 🚀 节点选择
   - ♻️ 自动选择
@@ -866,11 +860,42 @@
   - ⭐ 优选IP
   - 👋 手动选择
   include-all: true
+
+- name: 🔔 FCM推送·顺位
+  type: fallback
+  proxies:
+  - 🇸🇬 新加坡
+  - 🇯🇵 日本
+  - 🇺🇸 美国
+  - 🇰🇷 韩国
+  - 🇲🇾 马来西亚
+  - 🇹🇭 泰国
+  - 🇻🇳 越南
+  - 🇮🇩 印尼
+  - 🇵🇭 菲律宾
+  - 🇮🇳 印度
+  - 🇦🇺 澳大利亚
+  - 🇨🇦 加拿大
+  - 🇬🇧 英国
+  - 🇩🇪 德国
+  - 🇫🇷 法国
+  - 🇳🇱 荷兰
+  - 🇷🇺 俄罗斯
+  - 🇹🇷 土耳其
+  - 🇧🇷 巴西
+  - 🚀 节点选择
+  url: https://www.gstatic.com/generate_204
+  interval: 3600
+  lazy: true
+  timeout: 3000
+  max-failed-times: 3
+  include-all: true
+  expected-status: 204
 - name: ✈️ Telegram
   type: select
   proxies:
-  - 🚀 节点选择
   - ✈️ Telegram·顺位
+  - 🚀 节点选择
   - 🇸🇬 新加坡
   - ♻️ 自动选择
   - 🛡️ 故障转移
@@ -904,12 +929,9 @@
 - name: ✈️ Telegram·顺位
   type: fallback
   proxies:
-  - 🚀 节点选择
   - 🇸🇬 新加坡
   - 🇺🇸 美国
-  - 🇹🇼 台湾
   - 🇯🇵 日本
-  - 🇭🇰 香港
   - 🇰🇷 韩国
   - 🇲🇾 马来西亚
   - 🇹🇭 泰国
@@ -926,7 +948,7 @@
   - 🇷🇺 俄罗斯
   - 🇹🇷 土耳其
   - 🇧🇷 巴西
-  - ♻️ 自动选择
+  - 🚀 节点选择
   url: https://www.gstatic.com/generate_204
   interval: 3600
   lazy: true
@@ -938,8 +960,8 @@
 - name: 🎬 流媒体
   type: select
   proxies:
-  - 🚀 节点选择
   - 🎬 流媒体·顺位
+  - 🚀 节点选择
   - 🇸🇬 新加坡
   - 🇺🇸 美国
   - ♻️ 自动选择
@@ -976,8 +998,6 @@
   - 🇯🇵 日本
   - 🇸🇬 新加坡
   - 🇺🇸 美国
-  - 🇹🇼 台湾
-  - 🇭🇰 香港
   - 🇰🇷 韩国
   - 🇲🇾 马来西亚
   - 🇹🇭 泰国
@@ -994,7 +1014,7 @@
   - 🇷🇺 俄罗斯
   - 🇹🇷 土耳其
   - 🇧🇷 巴西
-  - ♻️ 自动选择
+  - 🚀 节点选择
   url: https://www.gstatic.com/generate_204
   interval: 3600
   lazy: true
@@ -1006,8 +1026,8 @@
 - name: 🎮 游戏平台
   type: select
   proxies:
-  - 🚀 节点选择
   - 🎮 游戏平台·顺位
+  - 🚀 节点选择
   - 🇯🇵 日本
   - ♻️ 自动选择
   - 🛡️ 故障转移
@@ -1041,12 +1061,9 @@
 - name: 🎮 游戏平台·顺位
   type: fallback
   proxies:
-  - 🚀 节点选择
   - 🇯🇵 日本
   - 🇸🇬 新加坡
   - 🇺🇸 美国
-  - 🇹🇼 台湾
-  - 🇭🇰 香港
   - 🇰🇷 韩国
   - 🇲🇾 马来西亚
   - 🇹🇭 泰国
@@ -1063,7 +1080,7 @@
   - 🇷🇺 俄罗斯
   - 🇹🇷 土耳其
   - 🇧🇷 巴西
-  - ♻️ 自动选择
+  - 🚀 节点选择
   url: https://www.gstatic.com/generate_204
   interval: 3600
   lazy: true
@@ -1075,6 +1092,7 @@
 - name: 🐙 GitHub
   type: select
   proxies:
+  - 🐙 GitHub·顺位
   - 🚀 节点选择
   - ♻️ 自动选择
   - 🛡️ 故障转移
@@ -1106,6 +1124,37 @@
   - ⭐ 优选IP
   - 👋 手动选择
   include-all: true
+
+- name: 🐙 GitHub·顺位
+  type: fallback
+  proxies:
+  - 🇺🇸 美国
+  - 🇯🇵 日本
+  - 🇸🇬 新加坡
+  - 🇰🇷 韩国
+  - 🇲🇾 马来西亚
+  - 🇹🇭 泰国
+  - 🇻🇳 越南
+  - 🇮🇩 印尼
+  - 🇵🇭 菲律宾
+  - 🇮🇳 印度
+  - 🇦🇺 澳大利亚
+  - 🇨🇦 加拿大
+  - 🇬🇧 英国
+  - 🇩🇪 德国
+  - 🇫🇷 法国
+  - 🇳🇱 荷兰
+  - 🇷🇺 俄罗斯
+  - 🇹🇷 土耳其
+  - 🇧🇷 巴西
+  - 🚀 节点选择
+  url: https://www.gstatic.com/generate_204
+  interval: 3600
+  lazy: true
+  timeout: 3000
+  max-failed-times: 3
+  include-all: true
+  expected-status: 204
 - name: 📱 社交媒体
   type: select
   proxies:
@@ -1147,8 +1196,6 @@
   - 🇯🇵 日本
   - 🇺🇸 美国
   - 🇸🇬 新加坡
-  - 🇹🇼 台湾
-  - 🇭🇰 香港
   - 🇰🇷 韩国
   - 🇲🇾 马来西亚
   - 🇹🇭 泰国
@@ -1165,7 +1212,7 @@
   - 🇷🇺 俄罗斯
   - 🇹🇷 土耳其
   - 🇧🇷 巴西
-  - ♻️ 自动选择
+  - 🚀 节点选择
   url: https://www.gstatic.com/generate_204
   interval: 3600
   lazy: true
@@ -1177,8 +1224,8 @@
 - name: 💰 支付平台
   type: select
   proxies:
-  - 🇺🇸 美国
   - 💰 支付平台·顺位
+  - 🇺🇸 美国
   - 🚀 节点选择
   - ♻️ 自动选择
   - 🛡️ 故障转移
@@ -1213,27 +1260,10 @@
   type: fallback
   proxies:
   - 🇺🇸 美国
-  - 🇸🇬 新加坡
-  - 🇹🇼 台湾
-  - 🇯🇵 日本
-  - 🇭🇰 香港
-  - 🇰🇷 韩国
-  - 🇲🇾 马来西亚
-  - 🇹🇭 泰国
-  - 🇻🇳 越南
-  - 🇮🇩 印尼
-  - 🇵🇭 菲律宾
-  - 🇮🇳 印度
-  - 🇦🇺 澳大利亚
   - 🇨🇦 加拿大
   - 🇬🇧 英国
   - 🇩🇪 德国
-  - 🇫🇷 法国
-  - 🇳🇱 荷兰
-  - 🇷🇺 俄罗斯
-  - 🇹🇷 土耳其
-  - 🇧🇷 巴西
-  - ♻️ 自动选择
+  - 🚀 节点选择
   url: https://www.gstatic.com/generate_204
   interval: 3600
   lazy: true
@@ -1245,8 +1275,8 @@
 - name: ₿ 加密货币
   type: select
   proxies:
-  - 🇺🇸 美国
   - ₿ 加密货币·顺位
+  - 🇺🇸 美国
   - 🇸🇬 新加坡
   - 🚀 节点选择
   - ♻️ 自动选择
@@ -1282,9 +1312,7 @@
   proxies:
   - 🇺🇸 美国
   - 🇸🇬 新加坡
-  - 🇹🇼 台湾
   - 🇯🇵 日本
-  - 🇭🇰 香港
   - 🇰🇷 韩国
   - 🇲🇾 马来西亚
   - 🇹🇭 泰国
@@ -1301,7 +1329,7 @@
   - 🇷🇺 俄罗斯
   - 🇹🇷 土耳其
   - 🇧🇷 巴西
-  - ♻️ 自动选择
+  - 🚀 节点选择
   url: https://www.gstatic.com/generate_204
   interval: 3600
   lazy: true
@@ -1313,6 +1341,7 @@
 - name: ⏩ 测速
   type: select
   proxies:
+  - ⏩ 测速·顺位
   - 🚀 节点选择
   - DIRECT
   - ♻️ 自动选择
@@ -1345,6 +1374,37 @@
   - ⭐ 优选IP
   - 👋 手动选择
   include-all: true
+
+- name: ⏩ 测速·顺位
+  type: fallback
+  proxies:
+  - 🇸🇬 新加坡
+  - 🇯🇵 日本
+  - 🇺🇸 美国
+  - 🇰🇷 韩国
+  - 🇲🇾 马来西亚
+  - 🇹🇭 泰国
+  - 🇻🇳 越南
+  - 🇮🇩 印尼
+  - 🇵🇭 菲律宾
+  - 🇮🇳 印度
+  - 🇦🇺 澳大利亚
+  - 🇨🇦 加拿大
+  - 🇬🇧 英国
+  - 🇩🇪 德国
+  - 🇫🇷 法国
+  - 🇳🇱 荷兰
+  - 🇷🇺 俄罗斯
+  - 🇹🇷 土耳其
+  - 🇧🇷 巴西
+  - 🚀 节点选择
+  url: https://www.gstatic.com/generate_204
+  interval: 3600
+  lazy: true
+  timeout: 3000
+  max-failed-times: 3
+  include-all: true
+  expected-status: 204
 - name: 📺 哔哩哔哩
   type: select
   proxies:
@@ -1500,6 +1560,7 @@
 - name: 🐟 漏网之鱼
   type: select
   proxies:
+  - 🐟 漏网之鱼·顺位
   - 🚀 节点选择
   - ♻️ 自动选择
   - 🛡️ 故障转移
@@ -1562,6 +1623,13 @@
     interval: 86400
     url: https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@5ff7653a9d5e/Clash/BanEasyList.list
     path: ./ruleset/BanEasyList.list
+  TelegramBM:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 86400
+    url: https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Clash/Telegram/Telegram.yaml
+    path: ./ruleset/TelegramBM.yaml
   AWAvenue:
     type: http
     behavior: classical
@@ -1715,8 +1783,17 @@
 - DOMAIN,mtalk.google.com,🔔 FCM推送
 - DOMAIN-SUFFIX,fcm.googleapis.com,🔔 FCM推送
 - GEOSITE,google,🔍 Google服务
+- DOMAIN,api.imem.app,✈️ Telegram
+- DOMAIN,api.swiftgram.app,✈️ Telegram
+- IP-CIDR,139.59.210.98/32,✈️ Telegram,no-resolve
+- IP-CIDR,196.55.216.167/32,✈️ Telegram,no-resolve
+- IP-CIDR6,2001:67c:4e8::/48,✈️ Telegram,no-resolve
+- IP-CIDR6,2001:b28:f23c::/47,✈️ Telegram,no-resolve
+- IP-CIDR6,2001:b28:f23f::/48,✈️ Telegram,no-resolve
+- IP-CIDR6,2a0a:f280::/29,✈️ Telegram,no-resolve
 - GEOSITE,telegram,✈️ Telegram
 - GEOIP,telegram,✈️ Telegram,no-resolve
+- RULE-SET,TelegramBM,✈️ Telegram
 - GEOSITE,netflix,🎬 流媒体
 - GEOSITE,disney,🎬 流媒体
 - GEOSITE,hbo,🎬 流媒体
@@ -1817,3 +1894,34 @@
 - IP-CIDR6,2c0f:f248::/32,DIRECT
 # <<< cloudflare-direct
 - MATCH,🐟 漏网之鱼
+
+- name: 🐟 漏网之鱼·顺位
+  type: fallback
+  proxies:
+  - 🇸🇬 新加坡
+  - 🇯🇵 日本
+  - 🇺🇸 美国
+  - 🇰🇷 韩国
+  - 🇲🇾 马来西亚
+  - 🇹🇭 泰国
+  - 🇻🇳 越南
+  - 🇮🇩 印尼
+  - 🇵🇭 菲律宾
+  - 🇮🇳 印度
+  - 🇦🇺 澳大利亚
+  - 🇨🇦 加拿大
+  - 🇬🇧 英国
+  - 🇩🇪 德国
+  - 🇫🇷 法国
+  - 🇳🇱 荷兰
+  - 🇷🇺 俄罗斯
+  - 🇹🇷 土耳其
+  - 🇧🇷 巴西
+  - 🚀 节点选择
+  url: https://www.gstatic.com/generate_204
+  interval: 3600
+  lazy: true
+  timeout: 3000
+  max-failed-times: 3
+  include-all: true
+  expected-status: 204

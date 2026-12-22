@@ -301,8 +301,8 @@ policy_groups:
   - select:
       name: "🤖 AI服务"
       policies:
-        - "🇺🇸 美国"
         - "🤖 AI服务·顺位"
+        - "🇺🇸 美国"
         - "🚀 节点选择"
         - "♻️ 自动选择"
         - "🛡️ 故障转移"
@@ -337,9 +337,7 @@ policy_groups:
       policies:
         - "🇺🇸 美国"
         - "🇸🇬 新加坡"
-        - "🇹🇼 台湾"
         - "🇯🇵 日本"
-        - "🇭🇰 香港"
         - "🇰🇷 韩国"
         - "🇲🇾 马来西亚"
         - "🇹🇭 泰国"
@@ -356,14 +354,14 @@ policy_groups:
         - "🇷🇺 俄罗斯"
         - "🇹🇷 土耳其"
         - "🇧🇷 巴西"
-        - "♻️ 自动选择"
+        - "🚀 节点选择"
       interval: 3600
       timeout: 3
   - select:
       name: "📺 YouTube"
       policies:
-        - "🚀 节点选择"
         - "📺 YouTube·顺位"
+        - "🚀 节点选择"
         - "🇭🇰 香港"
         - "🇯🇵 日本"
         - "♻️ 自动选择"
@@ -397,10 +395,8 @@ policy_groups:
       name: "📺 YouTube·顺位"
       policies:
         - "🇯🇵 日本"
-        - "🇭🇰 香港"
         - "🇸🇬 新加坡"
         - "🇺🇸 美国"
-        - "🇹🇼 台湾"
         - "🇰🇷 韩国"
         - "🇲🇾 马来西亚"
         - "🇹🇭 泰国"
@@ -417,14 +413,14 @@ policy_groups:
         - "🇷🇺 俄罗斯"
         - "🇹🇷 土耳其"
         - "🇧🇷 巴西"
-        - "♻️ 自动选择"
+        - "🚀 节点选择"
       interval: 3600
       timeout: 3
   - select:
       name: "🔍 Google服务"
       policies:
-        - "🚀 节点选择"
         - "🔍 Google服务·顺位"
+        - "🚀 节点选择"
         - "🇭🇰 香港"
         - "♻️ 自动选择"
         - "🛡️ 故障转移"
@@ -457,12 +453,9 @@ policy_groups:
   - fallback:
       name: "🔍 Google服务·顺位"
       policies:
-        - "🚀 节点选择"
-        - "🇭🇰 香港"
         - "🇸🇬 新加坡"
-        - "🇺🇸 美国"
-        - "🇹🇼 台湾"
         - "🇯🇵 日本"
+        - "🇺🇸 美国"
         - "🇰🇷 韩国"
         - "🇲🇾 马来西亚"
         - "🇹🇭 泰国"
@@ -479,11 +472,13 @@ policy_groups:
         - "🇷🇺 俄罗斯"
         - "🇹🇷 土耳其"
         - "🇧🇷 巴西"
+        - "🚀 节点选择"
       interval: 3600
       timeout: 3
   - select:
       name: "🔔 FCM推送"
       policies:
+        - "🔔 FCM推送·顺位"
         - "🛡️ 故障转移"
         - "🚀 节点选择"
         - "♻️ 自动选择"
@@ -514,11 +509,36 @@ policy_groups:
         - "💎 高倍率"
         - "⭐ 优选IP"
         - "👋 手动选择"
+  - fallback:
+      name: "🔔 FCM推送·顺位"
+      policies:
+        - "🇸🇬 新加坡"
+        - "🇯🇵 日本"
+        - "🇺🇸 美国"
+        - "🇰🇷 韩国"
+        - "🇲🇾 马来西亚"
+        - "🇹🇭 泰国"
+        - "🇻🇳 越南"
+        - "🇮🇩 印尼"
+        - "🇵🇭 菲律宾"
+        - "🇮🇳 印度"
+        - "🇦🇺 澳大利亚"
+        - "🇨🇦 加拿大"
+        - "🇬🇧 英国"
+        - "🇩🇪 德国"
+        - "🇫🇷 法国"
+        - "🇳🇱 荷兰"
+        - "🇷🇺 俄罗斯"
+        - "🇹🇷 土耳其"
+        - "🇧🇷 巴西"
+        - "🚀 节点选择"
+      interval: 3600
+      timeout: 3
   - select:
       name: "✈️ Telegram"
       policies:
-        - "🚀 节点选择"
         - "✈️ Telegram·顺位"
+        - "🚀 节点选择"
         - "🇸🇬 新加坡"
         - "♻️ 自动选择"
         - "🛡️ 故障转移"
@@ -551,12 +571,9 @@ policy_groups:
   - fallback:
       name: "✈️ Telegram·顺位"
       policies:
-        - "🚀 节点选择"
         - "🇸🇬 新加坡"
         - "🇺🇸 美国"
-        - "🇹🇼 台湾"
         - "🇯🇵 日本"
-        - "🇭🇰 香港"
         - "🇰🇷 韩国"
         - "🇲🇾 马来西亚"
         - "🇹🇭 泰国"
@@ -573,13 +590,14 @@ policy_groups:
         - "🇷🇺 俄罗斯"
         - "🇹🇷 土耳其"
         - "🇧🇷 巴西"
+        - "🚀 节点选择"
       interval: 3600
       timeout: 3
   - select:
       name: "🎬 流媒体"
       policies:
-        - "🚀 节点选择"
         - "🎬 流媒体·顺位"
+        - "🚀 节点选择"
         - "🇸🇬 新加坡"
         - "🇺🇸 美国"
         - "♻️ 自动选择"
@@ -615,8 +633,6 @@ policy_groups:
         - "🇯🇵 日本"
         - "🇸🇬 新加坡"
         - "🇺🇸 美国"
-        - "🇹🇼 台湾"
-        - "🇭🇰 香港"
         - "🇰🇷 韩国"
         - "🇲🇾 马来西亚"
         - "🇹🇭 泰国"
@@ -633,14 +649,14 @@ policy_groups:
         - "🇷🇺 俄罗斯"
         - "🇹🇷 土耳其"
         - "🇧🇷 巴西"
-        - "♻️ 自动选择"
+        - "🚀 节点选择"
       interval: 3600
       timeout: 3
   - select:
       name: "🎮 游戏平台"
       policies:
-        - "🚀 节点选择"
         - "🎮 游戏平台·顺位"
+        - "🚀 节点选择"
         - "🇯🇵 日本"
         - "♻️ 自动选择"
         - "🛡️ 故障转移"
@@ -673,12 +689,9 @@ policy_groups:
   - fallback:
       name: "🎮 游戏平台·顺位"
       policies:
-        - "🚀 节点选择"
         - "🇯🇵 日本"
         - "🇸🇬 新加坡"
         - "🇺🇸 美国"
-        - "🇹🇼 台湾"
-        - "🇭🇰 香港"
         - "🇰🇷 韩国"
         - "🇲🇾 马来西亚"
         - "🇹🇭 泰国"
@@ -695,11 +708,13 @@ policy_groups:
         - "🇷🇺 俄罗斯"
         - "🇹🇷 土耳其"
         - "🇧🇷 巴西"
+        - "🚀 节点选择"
       interval: 3600
       timeout: 3
   - select:
       name: "🐙 GitHub"
       policies:
+        - "🐙 GitHub·顺位"
         - "🚀 节点选择"
         - "♻️ 自动选择"
         - "🛡️ 故障转移"
@@ -730,6 +745,31 @@ policy_groups:
         - "💎 高倍率"
         - "⭐ 优选IP"
         - "👋 手动选择"
+  - fallback:
+      name: "🐙 GitHub·顺位"
+      policies:
+        - "🇺🇸 美国"
+        - "🇯🇵 日本"
+        - "🇸🇬 新加坡"
+        - "🇰🇷 韩国"
+        - "🇲🇾 马来西亚"
+        - "🇹🇭 泰国"
+        - "🇻🇳 越南"
+        - "🇮🇩 印尼"
+        - "🇵🇭 菲律宾"
+        - "🇮🇳 印度"
+        - "🇦🇺 澳大利亚"
+        - "🇨🇦 加拿大"
+        - "🇬🇧 英国"
+        - "🇩🇪 德国"
+        - "🇫🇷 法国"
+        - "🇳🇱 荷兰"
+        - "🇷🇺 俄罗斯"
+        - "🇹🇷 土耳其"
+        - "🇧🇷 巴西"
+        - "🚀 节点选择"
+      interval: 3600
+      timeout: 3
   - select:
       name: "📱 社交媒体"
       policies:
@@ -770,8 +810,6 @@ policy_groups:
         - "🇯🇵 日本"
         - "🇺🇸 美国"
         - "🇸🇬 新加坡"
-        - "🇹🇼 台湾"
-        - "🇭🇰 香港"
         - "🇰🇷 韩国"
         - "🇲🇾 马来西亚"
         - "🇹🇭 泰国"
@@ -788,14 +826,14 @@ policy_groups:
         - "🇷🇺 俄罗斯"
         - "🇹🇷 土耳其"
         - "🇧🇷 巴西"
-        - "♻️ 自动选择"
+        - "🚀 节点选择"
       interval: 3600
       timeout: 3
   - select:
       name: "💰 支付平台"
       policies:
-        - "🇺🇸 美国"
         - "💰 支付平台·顺位"
+        - "🇺🇸 美国"
         - "🚀 节点选择"
         - "♻️ 自动选择"
         - "🛡️ 故障转移"
@@ -829,34 +867,17 @@ policy_groups:
       name: "💰 支付平台·顺位"
       policies:
         - "🇺🇸 美国"
-        - "🇸🇬 新加坡"
-        - "🇹🇼 台湾"
-        - "🇯🇵 日本"
-        - "🇭🇰 香港"
-        - "🇰🇷 韩国"
-        - "🇲🇾 马来西亚"
-        - "🇹🇭 泰国"
-        - "🇻🇳 越南"
-        - "🇮🇩 印尼"
-        - "🇵🇭 菲律宾"
-        - "🇮🇳 印度"
-        - "🇦🇺 澳大利亚"
         - "🇨🇦 加拿大"
         - "🇬🇧 英国"
         - "🇩🇪 德国"
-        - "🇫🇷 法国"
-        - "🇳🇱 荷兰"
-        - "🇷🇺 俄罗斯"
-        - "🇹🇷 土耳其"
-        - "🇧🇷 巴西"
-        - "♻️ 自动选择"
+        - "🚀 节点选择"
       interval: 3600
       timeout: 3
   - select:
       name: "₿ 加密货币"
       policies:
-        - "🇺🇸 美国"
         - "₿ 加密货币·顺位"
+        - "🇺🇸 美国"
         - "🇸🇬 新加坡"
         - "🚀 节点选择"
         - "♻️ 自动选择"
@@ -891,9 +912,7 @@ policy_groups:
       policies:
         - "🇺🇸 美国"
         - "🇸🇬 新加坡"
-        - "🇹🇼 台湾"
         - "🇯🇵 日本"
-        - "🇭🇰 香港"
         - "🇰🇷 韩国"
         - "🇲🇾 马来西亚"
         - "🇹🇭 泰国"
@@ -910,12 +929,13 @@ policy_groups:
         - "🇷🇺 俄罗斯"
         - "🇹🇷 土耳其"
         - "🇧🇷 巴西"
-        - "♻️ 自动选择"
+        - "🚀 节点选择"
       interval: 3600
       timeout: 3
   - select:
       name: "⏩ 测速"
       policies:
+        - "⏩ 测速·顺位"
         - "🚀 节点选择"
         - "DIRECT"
         - "♻️ 自动选择"
@@ -947,6 +967,31 @@ policy_groups:
         - "💎 高倍率"
         - "⭐ 优选IP"
         - "👋 手动选择"
+  - fallback:
+      name: "⏩ 测速·顺位"
+      policies:
+        - "🇸🇬 新加坡"
+        - "🇯🇵 日本"
+        - "🇺🇸 美国"
+        - "🇰🇷 韩国"
+        - "🇲🇾 马来西亚"
+        - "🇹🇭 泰国"
+        - "🇻🇳 越南"
+        - "🇮🇩 印尼"
+        - "🇵🇭 菲律宾"
+        - "🇮🇳 印度"
+        - "🇦🇺 澳大利亚"
+        - "🇨🇦 加拿大"
+        - "🇬🇧 英国"
+        - "🇩🇪 德国"
+        - "🇫🇷 法国"
+        - "🇳🇱 荷兰"
+        - "🇷🇺 俄罗斯"
+        - "🇹🇷 土耳其"
+        - "🇧🇷 巴西"
+        - "🚀 节点选择"
+      interval: 3600
+      timeout: 3
   - select:
       name: "📺 哔哩哔哩"
       policies:
@@ -1096,6 +1141,7 @@ policy_groups:
   - select:
       name: "🐟 漏网之鱼"
       policies:
+        - "🐟 漏网之鱼·顺位"
         - "🚀 节点选择"
         - "♻️ 自动选择"
         - "🛡️ 故障转移"
@@ -1128,6 +1174,31 @@ policy_groups:
         - "⭐ 优选IP"
         - "👋 手动选择"
         - "DIRECT"
+  - fallback:
+      name: "🐟 漏网之鱼·顺位"
+      policies:
+        - "🇸🇬 新加坡"
+        - "🇯🇵 日本"
+        - "🇺🇸 美国"
+        - "🇰🇷 韩国"
+        - "🇲🇾 马来西亚"
+        - "🇹🇭 泰国"
+        - "🇻🇳 越南"
+        - "🇮🇩 印尼"
+        - "🇵🇭 菲律宾"
+        - "🇮🇳 印度"
+        - "🇦🇺 澳大利亚"
+        - "🇨🇦 加拿大"
+        - "🇬🇧 英国"
+        - "🇩🇪 德国"
+        - "🇫🇷 法国"
+        - "🇳🇱 荷兰"
+        - "🇷🇺 俄罗斯"
+        - "🇹🇷 土耳其"
+        - "🇧🇷 巴西"
+        - "🚀 节点选择"
+      interval: 3600
+      timeout: 3
 
 rules:
   - ip_cidr:
@@ -1848,6 +1919,36 @@ rules:
   - asn:
       match: "AS211157"
       policy: "✈️ Telegram"
+  - domain:
+      match: "api.imem.app"
+      policy: "✈️ Telegram"
+  - domain:
+      match: "api.swiftgram.app"
+      policy: "✈️ Telegram"
+  - ip_cidr:
+      match: 139.59.210.98/32
+      policy: "✈️ Telegram"
+      no_resolve: true
+  - ip_cidr:
+      match: 196.55.216.167/32
+      policy: "✈️ Telegram"
+      no_resolve: true
+  - ip_cidr6:
+      match: 2001:67c:4e8::/48
+      policy: "✈️ Telegram"
+      no_resolve: true
+  - ip_cidr6:
+      match: 2001:b28:f23c::/47
+      policy: "✈️ Telegram"
+      no_resolve: true
+  - ip_cidr6:
+      match: 2001:b28:f23f::/48
+      policy: "✈️ Telegram"
+      no_resolve: true
+  - ip_cidr6:
+      match: 2a0a:f280::/29
+      policy: "✈️ Telegram"
+      no_resolve: true
   - rule_set:
       match: "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@1188b19f0a67/egern/netflix.yaml"
       policy: "🎬 流媒体"
@@ -1871,6 +1972,10 @@ rules:
   - rule_set:
       match: "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@1188b19f0a67/egern/games.yaml"
       policy: "🎮 游戏平台"
+      update_interval: 86400
+  - rule_set:
+      match: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Surge/Telegram/Telegram.list"
+      policy: "✈️ Telegram"
       update_interval: 86400
   - rule_set:
       match: "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@1188b19f0a67/egern/socialmedia.yaml"

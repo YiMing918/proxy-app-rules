@@ -43,7 +43,7 @@ function main(config) {
   // inert 占位, 而是真的会承载流量的出口, 支付/加密货币等敏感流量会
   // 从真实 IP 直连目标站点。家宽组是纯手动 select 组, 经它出流量仍由
   // 用户在该组里手动选节点, 只是不再让自动链静默直连。
-  // 注: autoMembers 只定自动组(AUTO/故障转移/负载均衡)与 9 条顺位链的
+  // 注: autoMembers 只定自动组(AUTO/故障转移/负载均衡)与 13 条顺位链的
   // 链尾; 家宽组本身在下面由 homeNodes 生成, 全家宽时一定存在。
   // 2026-12-22: 全局自动组排除香港台湾(假低延迟/TikTok封港/电报落兜底);
   // 地区组与手动选择仍保留港台, autoPool 本身不动
@@ -206,40 +206,44 @@ function main(config) {
   // 后面统一接 CHAIN_TAIL, 订阅里没有的地区在生成时自动跳过, 最后压自动选择。
   var CHAIN_TAIL = ["🇲🇾 马来西亚", "🇹🇭 泰国", "🇻🇳 越南", "🇮🇩 印尼", "🇵🇭 菲律宾", "🇮🇳 印度", "🇦🇺 澳大利亚", "🇨🇦 加拿大", "🇬🇧 英国", "🇩🇪 德国", "🇫🇷 法国", "🇳🇱 荷兰", "🇷🇺 俄罗斯", "🇹🇷 土耳其", "🇧🇷 巴西"];
   var chainDefs = {
-    "🤖 AI服务":   ["🇺🇸 美国", "🇸🇬 新加坡", "🇹🇼 台湾", "🇯🇵 日本", "🇭🇰 香港", "🇰🇷 韩国"],
-    "📺 YouTube":  ["🇯🇵 日本", "🇭🇰 香港", "🇸🇬 新加坡", "🇺🇸 美国", "🇹🇼 台湾", "🇰🇷 韩国"],
-    "🔍 Google服务": ["🚀 节点选择", "🇭🇰 香港", "🇸🇬 新加坡", "🇺🇸 美国", "🇹🇼 台湾", "🇯🇵 日本", "🇰🇷 韩国"],
-    "✈️ Telegram": ["🚀 节点选择", "🇸🇬 新加坡", "🇺🇸 美国", "🇹🇼 台湾", "🇯🇵 日本", "🇭🇰 香港", "🇰🇷 韩国"],
-    "🎬 流媒体":   ["🇯🇵 日本", "🇸🇬 新加坡", "🇺🇸 美国", "🇹🇼 台湾", "🇯🇵 日本", "🇭🇰 香港", "🇰🇷 韩国"],
-    "🎮 游戏平台": ["🚀 节点选择", "🇯🇵 日本", "🇸🇬 新加坡", "🇺🇸 美国", "🇹🇼 台湾", "🇭🇰 香港", "🇰🇷 韩国"],
-    "📱 社交媒体": ["🇯🇵 日本", "🇺🇸 美国", "🇸🇬 新加坡", "🇹🇼 台湾", "🇯🇵 日本", "🇭🇰 香港", "🇰🇷 韩国"],
-    "💰 支付平台": ["🇺🇸 美国", "🇸🇬 新加坡", "🇹🇼 台湾", "🇯🇵 日本", "🇭🇰 香港", "🇰🇷 韩国"],
-    "₿ 加密货币": ["🇺🇸 美国", "🇸🇬 新加坡", "🇹🇼 台湾", "🇯🇵 日本", "🇭🇰 香港", "🇰🇷 韩国"]
+    "🤖 AI服务":   ["🇺🇸 美国", "🇸🇬 新加坡", "🇯🇵 日本", "🇰🇷 韩国"],
+    "📺 YouTube":   ["🇯🇵 日本", "🇸🇬 新加坡", "🇺🇸 美国", "🇰🇷 韩国"],
+    "🔍 Google服务":   ["🇸🇬 新加坡", "🇯🇵 日本", "🇺🇸 美国", "🇰🇷 韩国"],
+    "🔔 FCM推送":   ["🇸🇬 新加坡", "🇯🇵 日本", "🇺🇸 美国", "🇰🇷 韩国"],
+    "✈️ Telegram":   ["🇸🇬 新加坡", "🇺🇸 美国", "🇯🇵 日本", "🇰🇷 韩国"],
+    "🎬 流媒体":   ["🇯🇵 日本", "🇸🇬 新加坡", "🇺🇸 美国", "🇰🇷 韩国"],
+    "🎮 游戏平台":   ["🇯🇵 日本", "🇸🇬 新加坡", "🇺🇸 美国", "🇰🇷 韩国"],
+    "🐙 GitHub":   ["🇺🇸 美国", "🇯🇵 日本", "🇸🇬 新加坡", "🇰🇷 韩国"],
+    "📱 社交媒体":   ["🇯🇵 日本", "🇺🇸 美国", "🇸🇬 新加坡", "🇰🇷 韩国"],
+    "💰 支付平台":   ["🇺🇸 美国", "🇨🇦 加拿大", "🇬🇧 英国", "🇩🇪 德国"],
+    "₿ 加密货币":   ["🇺🇸 美国", "🇸🇬 新加坡", "🇯🇵 日本", "🇰🇷 韩国"],
+    "⏩ 测速":   ["🇸🇬 新加坡", "🇯🇵 日本", "🇺🇸 美国", "🇰🇷 韩国"],
+    "🐟 漏网之鱼":   ["🇸🇬 新加坡", "🇯🇵 日本", "🇺🇸 美国", "🇰🇷 韩国"]
   };
   function chainGroup(svcName) {
     var members = [];
-    chainDefs[svcName].concat(CHAIN_TAIL).forEach(function (r) {
+    chainDefs[svcName].concat(svcName === "💰 支付平台" ? [] : CHAIN_TAIL).forEach(function (r) {
       if ((r === MAIN || regionSelectors.indexOf(r) >= 0) && members.indexOf(r) < 0) members.push(r);
     });
-    members.push(AUTO);
+    members.push(MAIN);
     return {
       name: svcName + "·顺位", type: "fallback", proxies: members,
       url: TEST_URL, interval: 3600, lazy: true, timeout: 5000, "max-failed-times": 3, "expected-status": 204
     };
   }
   var serviceGroups = [
-    { name: "🤖 AI服务", proxies: svcOptions(["🇺🇸 美国"], "🤖 AI服务·顺位", "🇺🇸 美国") },
-    { name: "📺 YouTube", proxies: svcOptions(["🇯🇵 日本", "🇭🇰 香港"], "📺 YouTube·顺位", MAIN) },
-    { name: "🔍 Google服务", proxies: svcOptions(["🇭🇰 香港"], "🔍 Google服务·顺位", MAIN) },
-    { name: "🔔 FCM推送", proxies: svcOptions([FALLBACK]) },
-    { name: "✈️ Telegram", proxies: svcOptions(["🇸🇬 新加坡"], "✈️ Telegram·顺位", MAIN) },
-    { name: "🎬 流媒体", proxies: svcOptions(["🇯🇵 日本", "🇸🇬 新加坡"], "🎬 流媒体·顺位", MAIN) },
-    { name: "🎮 游戏平台", proxies: svcOptions(["🇯🇵 日本"], "🎮 游戏平台·顺位", MAIN) },
-    { name: "🐙 GitHub", proxies: svcOptions([MAIN]) },
+    { name: "🤖 AI服务", proxies: svcOptions(["🇺🇸 美国"], "🤖 AI服务·顺位") },
+    { name: "📺 YouTube", proxies: svcOptions(["🇯🇵 日本", "🇭🇰 香港"], "📺 YouTube·顺位") },
+    { name: "🔍 Google服务", proxies: svcOptions(["🇭🇰 香港"], "🔍 Google服务·顺位") },
+    { name: "🔔 FCM推送", proxies: svcOptions([FALLBACK], "🔔 FCM推送·顺位") },
+    { name: "✈️ Telegram", proxies: svcOptions(["🇸🇬 新加坡"], "✈️ Telegram·顺位") },
+    { name: "🎬 流媒体", proxies: svcOptions(["🇯🇵 日本", "🇸🇬 新加坡"], "🎬 流媒体·顺位") },
+    { name: "🎮 游戏平台", proxies: svcOptions(["🇯🇵 日本"], "🎮 游戏平台·顺位") },
+    { name: "🐙 GitHub", proxies: svcOptions([MAIN], "🐙 GitHub·顺位") },
     { name: "📱 社交媒体", proxies: svcOptions(["🇯🇵 日本", "🇺🇸 美国"], "📱 社交媒体·顺位") },
-    { name: "💰 支付平台", proxies: svcOptions(["🇺🇸 美国"], "💰 支付平台·顺位", "🇺🇸 美国") },
-    { name: "₿ 加密货币", proxies: svcOptions(["🇺🇸 美国"], "₿ 加密货币·顺位", "🇺🇸 美国") },
-    { name: "⏩ 测速", proxies: svcOptions([MAIN, "DIRECT"]) },
+    { name: "💰 支付平台", proxies: svcOptions(["🇺🇸 美国"], "💰 支付平台·顺位") },
+    { name: "₿ 加密货币", proxies: svcOptions(["🇺🇸 美国"], "₿ 加密货币·顺位") },
+    { name: "⏩ 测速", proxies: svcOptions([MAIN, "DIRECT"], "⏩ 测速·顺位") },
     { name: "📺 哔哩哔哩", proxies: svcOptions(["DIRECT"]) },
     { name: "🍎 苹果服务", proxies: svcOptions(["DIRECT"]) },
     { name: "Ⓜ️ 微软服务", proxies: svcOptions(["DIRECT"]) },
@@ -251,7 +255,8 @@ function main(config) {
   });
   groups.push({ name: "🛑 广告拦截", type: "select", proxies: ["REJECT", "DIRECT"] });
   groups.push({ name: "🍃 应用净化", type: "select", proxies: ["REJECT", "DIRECT"] });
-  groups.push({ name: FINAL, type: "select", proxies: [MAIN].concat(mainOptions) });
+  groups.push({ name: FINAL, type: "select", proxies: [FINAL + "·顺位", MAIN].concat(mainOptions) });
+  groups.push(chainGroup(FINAL));
 
   // ---------- 保留链式代理依赖的原始分组 ----------
   // 有些订阅的家宽等节点是链式节点(dialer-proxy 先经前置组再出去),
@@ -301,6 +306,7 @@ function main(config) {
     BanEasyList: adProvider("https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@5ff7653a9d5e/Clash/BanEasyList.list", "BanEasyList.list"),
     // 秋风去广告(AWAvenue): 与 YAML 版 rule-provider 同名/同 behavior/同 interval,
     // format 为 yaml(与 YAML 版一致), 规则位置见下面 rules(白名单之后、服务分流之前)。
+    TelegramBM: adProvider("https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Clash/Telegram/Telegram.yaml", "TelegramBM.yaml", "yaml"),
     AWAvenue: adProvider("https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@b70d71b65b83/Filters/AWAvenue-Ads-Rule-Clash-Classical.yaml", "AWAvenue.yaml", "yaml")
   };
 
@@ -437,8 +443,17 @@ function main(config) {
     "DOMAIN,mtalk.google.com,🔔 FCM推送",
     "DOMAIN-SUFFIX,fcm.googleapis.com,🔔 FCM推送",
     "GEOSITE,google,🔍 Google服务",
+    "DOMAIN,api.imem.app,✈️ Telegram",
+    "DOMAIN,api.swiftgram.app,✈️ Telegram",
+    "IP-CIDR,139.59.210.98/32,✈️ Telegram,no-resolve",
+    "IP-CIDR,196.55.216.167/32,✈️ Telegram,no-resolve",
+    "IP-CIDR6,2001:67c:4e8::/48,✈️ Telegram,no-resolve",
+    "IP-CIDR6,2001:b28:f23c::/47,✈️ Telegram,no-resolve",
+    "IP-CIDR6,2001:b28:f23f::/48,✈️ Telegram,no-resolve",
+    "IP-CIDR6,2a0a:f280::/29,✈️ Telegram,no-resolve",
     "GEOSITE,telegram,✈️ Telegram",
     "GEOIP,telegram,✈️ Telegram,no-resolve",
+    "RULE-SET,TelegramBM,✈️ Telegram",
     "GEOSITE,netflix,🎬 流媒体",
     "GEOSITE,disney,🎬 流媒体",
     "GEOSITE,hbo,🎬 流媒体",

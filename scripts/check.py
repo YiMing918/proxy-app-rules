@@ -198,9 +198,11 @@ def check_groups():
             "🇮🇳 印度", "🇦🇺 澳大利亚", "🇨🇦 加拿大", "🇫🇷 法国", "🇳🇱 荷兰",
             "🇷🇺 俄罗斯", "🇹🇷 土耳其", "🇧🇷 巴西", "🌍 其他", "💰 低倍率",
             "⭐ 优选IP")}
-        if (old_set - new_set) - rare_auto or (new_set - old_set):
+        # 2026-12-22 YM 定全部默认顺位：新增 4 个顺位组是批准过的结构新增
+        new_chains = {"🔔 FCM推送·顺位", "🐙 GitHub·顺位", "⏩ 测速·顺位", "🐟 漏网之鱼·顺位"}
+        if (old_set - new_set) - rare_auto or (new_set - old_set) - new_chains:
             FAILURES.append(
-                f"{path} 分组集合变了：新增 {sorted(new_set - old_set)}，消失 {sorted(old_set - new_set - rare_auto)}")
+                f"{path} 分组集合变了：新增 {sorted(new_set - old_set - new_chains)}，消失 {sorted(old_set - new_set - rare_auto)}")
         else:
             print(f"分组对账 OK：{path} 共 {len(new_set)} 组，与上轮逐组一致")
 
@@ -484,11 +486,16 @@ def check_content_parity():
                 bad.append(f"{path} 漏引 QuixoticHeart {plat}/{c}.{ext}")
         if "telegram.org" not in text:
             bad.append(f"{path} 缺 Telegram 显式域名（QH 无 telegram 集）")
-        for tg in ("fragment.com", "95.161.64.0/20", "185.76.151.0/24", "91.105.192.0/23"):
+        for tg in ("fragment.com", "95.161.64.0/20", "185.76.151.0/24", "91.105.192.0/23",
+                   "api.imem.app", "api.swiftgram.app", "139.59.210.98/32",
+                   "196.55.216.167/32", "2001:67c:4e8::/48", "2001:b28:f23c::/47",
+                   "2001:b28:f23f::/48", "2a0a:f280::/29"):
             if tg not in text:
                 bad.append(f"{path} 缺 Telegram 补齐条目 {tg}（2026-12-22 电报刷新）")
-        if "blackmatrix7/ios_rule_script@" in text and "AllInOne" not in text:
-            bad.append(f"{path} 仍引 blackmatrix7 分流规则（已换源）")
+        # blackmatrix7 只许 Telegram 集冗余（2026-12-22 YM 定，QH 无 telegram 集）
+        for bm in re.findall(r"blackmatrix7/ios_rule_script@[^\s\"']+", text):
+            if "Telegram" not in bm and "AllInOne" not in bm:
+                bad.append(f"{path} 仍引 blackmatrix7 非 Telegram 分流规则（已换源）：{bm}")
     # TikTok 功能域名防误杀（2026-12-16 真机 log 被广告集拦）：20 家族
     # 都必须带 log/tnc tiktokv 白名单，漏一个家族判失败
     for path in FAMILY_FILES:
@@ -530,13 +537,13 @@ def check_tuning_parity():
     """分组调优对账（2026-12-15）：逐家族数清，手工改漏当场失败。
 
     口径：mihomo 通用/mrs/OpenClash 的 use/filter 组 empty-fallback: REJECT
-    共 54 组、顺位 fallback expected-status: 204 共 9 组（OpenClash 无
+    共 54 组、顺位 fallback expected-status: 204 共 13 组（OpenClash 无
     provider，provider health-check 只在通用/mrs 各 1 处）；Stash 官方
     文档未列 empty-fallback/expected-status，故 Stash 两项必须为 0；
     iOS 六家族（Loon/Surge/小火箭/圈X/Egern/Surfboard）2026-12-17 再调
     测速分档（2026-12-21 站长定苹果默认 40/顺位 60 分钟、圈X 40 分钟）：自动+地区 25 组
     interval=2400、故障转移/负载均衡 2 组（Surfboard 负载均衡无 interval
-    故 1 组）2400、顺位 9 组 3600（圈X 只有 25 组 benchmark 全 2400）；
+    故 1 组）2400、顺位 13 组 3600（圈X 只有 25 组 benchmark 全 2400）；
     tolerance=50 各 25 组；其余家族远区 tolerance=100（mihomo/Stash/
     OpenClash 各 12 组，sing-box 只有 4 个远区组）；Bettbox 首行 GUI
     开关声明必须在。"""
@@ -566,13 +573,13 @@ def check_tuning_parity():
         got = len(re.findall(r"·顺位.*expected-status: 204", read_work(path) or ""))
         if path.startswith("openclash"):
             got = count_groups(path, "expected-status: 204")
-        if got != 9:
-            bad.append(f"{path} 顺位 expected-status 应 9 组、实 {got} 组")
+        if got != 13:
+            bad.append(f"{path} 顺位 expected-status 应 13 组、实 {got} 组")
     for path in ("mihomo/mihomo-universal.yaml", "mihomo/mihomo-mrs.yaml"):
         # provider health-check 的 timeout/expected-status（组内 timeout 不带此形态）
-        if not re.search(r"health-check:\n(?:.*\n)*?\s+timeout: 5000\n\s+expected-status: 204",
+        if not re.search(r"health-check:\n(?:.*\n)*?\s+timeout: 3000\n\s+expected-status: 204",
                          read_work(path) or ""):
-            bad.append(f"{path} provider health-check 缺 timeout: 5000 + expected-status: 204")
+            bad.append(f"{path} provider health-check 缺 timeout: 3000 + expected-status: 204")
     expect("stash/Stash.yaml", "empty-fallback", 0, "Stash 不写 empty-fallback")
     got = len(re.findall(r"·顺位.*expected-status", read_work("stash/Stash.yaml") or ""))
     if got != 0:
@@ -586,30 +593,30 @@ def check_tuning_parity():
     # iOS 六家族测速分档（2026-12-21 定档、2026-12-22 收窄范围）：自动+核心8区
     # 2400×9、故障/负载 2400×2（Surfboard 1）、顺位 3600×9；圈X benchmark 2400×9；
     # 稀有地区/其他/低倍率/优选IP 转手动 select（空组不再 Failed、不重复测大池子）；
-    # Clash/mihomo/Stash/OpenClash 默认 2100×27、顺位 3600×9；sing-box 35m×10
+    # Clash/mihomo/Stash/OpenClash 默认 2100×27、顺位 3600×13；sing-box 35m×23
     for path, tol, ivs in [
             ("surge/Surge.conf", "tolerance=50",
-             [("interval=2400", 11), ("interval=3600", 9)]),
+             [("interval=2400", 11), ("interval=3600", 13)]),
             ("surfboard/Surfboard.conf", "tolerance=50",
-             [("interval=2400", 10), ("interval=3600", 9)]),
+             [("interval=2400", 10), ("interval=3600", 13)]),
             ("shadowrocket/Shadowrocket.conf", "tolerance=50",
-             [("interval=2400", 11), ("interval=3600", 9)]),
+             [("interval=2400", 11), ("interval=3600", 13)]),
             ("loon/Loon.conf", "tolerance = 50",
-             [("interval = 2400", 11), ("interval = 3600", 9)]),
+             [("interval = 2400", 11), ("interval = 3600", 13)]),
             ("quantumultx/QuantumultX.conf", "tolerance=50",
              [("check-interval=2400", 9)]),
             ("egern/Egern.yaml", "tolerance: 50",
-             [("interval: 2400", 11), ("interval: 3600", 9)])]:
+             [("interval: 2400", 11), ("interval: 3600", 13)])]:
         expect(path, tol, 9, "六家族 tolerance=50")
         for iv, niv in ivs:
             expect(path, iv, niv, f"六家族 {iv}")
     for path in ("sing-box/sing-box-config.json", "sing-box/nekobox-config.json"):
         expect(path, '"tolerance": 100', 4, "远区 tolerance=100")
-        expect(path, '"interval": "35m"', 10, "sing-box 测速 35m")
+        expect(path, '"interval": "35m"', 23, "sing-box 测速 35m")
     for path in ("mihomo/mihomo-universal.yaml", "mihomo/mihomo-mrs.yaml",
                  "stash/Stash.yaml", "openclash/openclash-rules-module.yaml"):
         expect(path, "interval: 2100", 27, "Clash 默认测速 2100")
-        expect(path, "interval: 3600", 9, "Clash 顺位测速 3600")
+        expect(path, "interval: 3600", 13, "Clash 顺位测速 3600")
     for path in ("mihomo/FlClash_override.js", "mihomo/Bettbox_override.js"):
         text = read_work(path) or ""
         for needle in ("FAR_REGIONS", '"expected-status": 204'):
@@ -668,8 +675,9 @@ def check_tuning_parity():
                  "mihomo/mihomo-universal.yaml","mihomo/mihomo-mrs.yaml","stash/Stash.yaml",
                  "openclash/openclash-rules-module.yaml"):
         text = read_work(path) or ""
-        for main in ("🤖 AI服务","📺 YouTube","🔍 Google服务","✈️ Telegram","🎬 流媒体",
-                     "🎮 游戏平台","📱 社交媒体","💰 支付平台","₿ 加密货币"):
+        for main in ("🤖 AI服务","📺 YouTube","🔍 Google服务","🔔 FCM推送","✈️ Telegram","🎬 流媒体",
+                     "🎮 游戏平台","🐙 GitHub","📱 社交媒体","💰 支付平台","₿ 加密货币",
+                     "⏩ 测速","🐟 漏网之鱼"):
             # 定义处：主组定义须在顺位定义之前（引用处不算，用定义形态找）
             pats_main = [main+" = select", main+" = fallback", 'name: "'+main+'"', "- name: "+main, "static = "+main+","]
             pats_shun = [main+"·顺位 = ", 'name: "'+main+'·顺位"', "- name: "+main+"·顺位", "available = "+main+"·顺位,"]
@@ -882,6 +890,97 @@ def check_modules_parity():
               f"hostname {hosts}，合规剔除未回潮")
 
 
+def check_default_chain():
+    """全部默认顺位（2026-12-22 YM 定）：13 个业务组默认走各自·顺位，
+    顺位链不含香港/台湾地区组、手动组保留港台；电报顺位链首新加坡
+    （自动池个别节点连不上电报 DC 且 gstatic 测速测不出，地区组实测可用）。
+    ♻️自动选择组定义本身不动，只不再是业务组默认出口。"""
+    biz = ["🤖 AI服务", "📺 YouTube", "🔍 Google服务", "🔔 FCM推送",
+           "✈️ Telegram", "🎬 流媒体", "🎮 游戏平台", "🐙 GitHub",
+           "📱 社交媒体", "💰 支付平台", "₿ 加密货币", "⏩ 测速", "🐟 漏网之鱼"]
+    bad = []
+    ini_files = ["loon/Loon.conf", "surge/Surge.conf",
+                 "shadowrocket/Shadowrocket.conf", "surfboard/Surfboard.conf"]
+    for path in ini_files:
+        lines = (read_work(path) or "").splitlines()
+        for name in biz:
+            main = [l for l in lines if l.startswith(name + " = select,")]
+            chain = [l for l in lines if l.startswith(name + "·顺位 = fallback,")]
+            if len(main) != 1 or len(chain) != 1:
+                bad.append(f"{path} {name} 主组/顺位组应各 1、实 {len(main)}/{len(chain)}")
+                continue
+            if not main[0].split("= select,", 1)[1].startswith(name + "·顺位,"):
+                bad.append(f"{path} {name} 默认应走{name}·顺位")
+            if "🇭🇰 香港" not in main[0] or "🇹🇼 台湾" not in main[0]:
+                bad.append(f"{path} {name} 手动选项应保留港台")
+            if "🇭🇰 香港" in chain[0] or "🇹🇼 台湾" in chain[0]:
+                bad.append(f"{path} {name}·顺位链不应含港台")
+        tg = [l for l in lines if l.startswith("✈️ Telegram·顺位 = fallback,")]
+        if tg and "🇸🇬 新加坡,🇺🇸 美国,🇯🇵 日本" not in tg[0]:
+            # Surge/Surfboard 顺位行 opts 在成员之前
+            if "🇸🇬 新加坡" not in tg[0].split("🇺🇸 美国")[0]:
+                bad.append(f"{path} 电报顺位链首应新加坡→美国→日本")
+    qx = (read_work("quantumultx/QuantumultX.conf") or "").splitlines()
+    for name in biz:
+        main = [l for l in qx if l.startswith("static = " + name + ",")]
+        chain = [l for l in qx if l.startswith("available = " + name + "·顺位,")]
+        if len(main) != 1 or len(chain) != 1:
+            bad.append(f"quantumultx {name} 主组/顺位组应各 1、实 {len(main)}/{len(chain)}")
+            continue
+        if name + "·顺位" not in main[0].split(",", 2)[1]:
+            bad.append(f"quantumultx {name} 默认应走{name}·顺位")
+        if "🇭🇰 香港" in chain[0] or "🇹🇼 台湾" in chain[0]:
+            bad.append(f"quantumultx {name}·顺位链不应含港台")
+    for path in ("mihomo/mihomo-universal.yaml", "mihomo/mihomo-mrs.yaml",
+                 "stash/Stash.yaml"):
+        lines = (read_work(path) or "").splitlines()
+        for name in biz:
+            main = [l for l in lines if f'{{name: "{name}", type: select,' in l]
+            chain = [l for l in lines if f'{{name: "{name}·顺位", type: fallback,' in l]
+            if len(main) != 1 or len(chain) != 1:
+                bad.append(f"{path} {name} 主组/顺位组应各 1、实 {len(main)}/{len(chain)}")
+                continue
+            if f'proxies: ["{name}·顺位"' not in main[0]:
+                bad.append(f"{path} {name} 默认应走{name}·顺位")
+            if '"🇭🇰 香港"' in chain[0] or '"🇹🇼 台湾"' in chain[0]:
+                bad.append(f"{path} {name}·顺位链不应含港台")
+    oc = read_work("openclash/openclash-rules-module.yaml") or ""
+    for name in biz:
+        m = re.search(r"^- name: " + re.escape(name) + r"\n  type: select\n  proxies:\n  - (.+)$",
+                      oc, re.M)
+        if not m or m.group(1).strip() != name + "·顺位":
+            bad.append(f"openclash {name} 默认应走{name}·顺位")
+        m = re.search(r"^- name: " + re.escape(name) + r"·顺位\n  type: fallback\n  proxies:\n((?:  - .+\n)+)",
+                      oc, re.M)
+        if not m or "🇭🇰 香港" in m.group(1) or "🇹🇼 台湾" in m.group(1):
+            bad.append(f"openclash {name}·顺位链不应含港台")
+    for path in ("sing-box/sing-box-config.json", "sing-box/nekobox-config.json"):
+        try:
+            doc = json.loads(read_work(path) or "{}")
+        except Exception:
+            continue
+        obs = {o.get("tag"): o for o in doc.get("outbounds", [])}
+        for name in biz:
+            o = obs.get(name) or {}
+            if o.get("default") != name + "·顺位":
+                bad.append(f"{path} {name} default 应{name}·顺位")
+            chain = (obs.get(name + "·顺位") or {}).get("outbounds", [])
+            if "🇭🇰 香港" in chain or "🇹🇼 台湾" in chain:
+                bad.append(f"{path} {name}·顺位链不应含港台")
+    for path in ("mihomo/Bettbox_override.js", "mihomo/FlClash_override.js"):
+        text = read_work(path) or ""
+        for name in biz:
+            if f'"{name}":' not in text and name != "🐟 漏网之鱼":
+                bad.append(f"{path} chainDefs 缺 {name}")
+        if "🇭🇰 香港" in text.split("chainDefs", 1)[1].split("};", 1)[0] or \
+           "🇹🇼 台湾" in text.split("chainDefs", 1)[1].split("};", 1)[0]:
+            bad.append(f"{path} chainDefs 顺位链不应含港台")
+    if bad:
+        FAILURES.append("全部默认顺位对账失败：\n  - " + "\n  - ".join(bad[:40]))
+    else:
+        print("全部默认顺位对账 OK：13 业务组默认顺位、顺位链无港台、手动保留港台")
+
+
 def check_auto_no_hktw():
     """全局自动组排除港台（2026-12-22）：自动选择/故障转移/负载均衡的
     筛选必须含香港+台湾排除词，地区组与手动选择保留港台；社交组
@@ -895,7 +994,7 @@ def check_auto_no_hktw():
     for path in conf_files:
         lines = (read_work(path) or "").splitlines()
         hits = [l for l in lines if "Home IP" in l and "香港" in l and "台湾" in l
-                and ("filter" in l)]
+                and ("filter" in l or "server-tag-regex" in l)]
         if len(hits) < 3:
             bad.append(f"{path} 全局自动组排除港台应 3 组、实 {len(hits)} 组")
         if '", "",' in (read_work(path) or ""):
@@ -928,6 +1027,7 @@ def main():
     check_cloudflare_direct()
     check_tuning_parity()
     check_auto_no_hktw()
+    check_default_chain()
     check_registry()
     check_modules_parity()
     check_pin_only_diff(files)

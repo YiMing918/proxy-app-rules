@@ -5,22 +5,22 @@ G=[
  ("🛑 广告拦截",["acl:BanAD","geosite:category-ads-all"],[],("block","block")),
  ("🇨🇳 国内直连",["acl:ChinaDomain","acl:ChinaIp"],[CDN+"cn-direct.json"],("direct","direct_out")),
  ("🤖 AI服务",[],[CDN+"ai.json"],("urltest","🇺🇸 美国自动")),
- ("📺 YouTube",["geosite:youtube"],[],("currentSelected","")),
- ("🔍 Google服务",["geosite:google","geoip:google"],[],("currentSelected","")),
- ("✈️ Telegram",["geosite:telegram","geoip:telegram"],[],("currentSelected","")),
- ("🎬 流媒体",["geosite:netflix","geosite:disney","geosite:hbo","geosite:spotify"],[CDN+"streaming.json"],("currentSelected","")),
+ ("📺 YouTube",["geosite:youtube"],[],("urltest","🇯🇵 日本自动")),
+ ("🔍 Google服务",["geosite:google","geoip:google"],[],("urltest","🇸🇬 新加坡自动")),
+ ("✈️ Telegram",["geosite:telegram","geoip:telegram"],[CDN+"telegram.json"],("urltest","🇸🇬 新加坡自动")),
+ ("🎬 流媒体",["geosite:netflix","geosite:disney","geosite:hbo","geosite:spotify"],[CDN+"streaming.json"],("urltest","🇯🇵 日本自动")),
  ("📱 社交媒体",["geosite:twitter","geosite:facebook","geosite:instagram","geosite:tiktok"],[CDN+"social.json"],("urltest","🇯🇵 日本自动")),
- ("🎮 游戏平台",["geosite:steam"],[CDN+"games.json"],("currentSelected","")),
- ("🐙 GitHub",["geosite:github"],[],("currentSelected","")),
+ ("🎮 游戏平台",["geosite:steam"],[CDN+"games.json"],("urltest","🇯🇵 日本自动")),
+ ("🐙 GitHub",["geosite:github"],[],("urltest","🇺🇸 美国自动")),
  ("💰 支付平台",["geosite:paypal"],[CDN+"payment.json"],("urltest","🇺🇸 美国自动")),
  ("₿ 加密货币",["geosite:category-cryptocurrency"],[CDN+"crypto.json"],("urltest","🇺🇸 美国自动")),
- ("⏩ 测速",[],[CDN+"speedtest.json"],("currentSelected","")),
+ ("⏩ 测速",[],[CDN+"speedtest.json"],("urltest","🇸🇬 新加坡自动")),
  ("🖥️ 远控工具",[],[CDN+"remote.json"],("direct","direct_out")),
  ("📺 B站直连",["geosite:bilibili","acl:Bilibili"],[],("direct","direct_out")),
  ("🍎 苹果直连",["geosite:apple"],[],("direct","direct_out")),
  ("Ⓜ️ 微软直连",["geosite:microsoft"],[],("direct","direct_out")),
  ("☁️ Cloudflare直连",[],[CDN+"cloudflare.json"],("direct","direct_out")),
- ("🌏 国外兜底",["geosite:geolocation-!cn"],[],("currentSelected","")),
+ ("🌏 国外兜底",["geosite:geolocation-!cn"],[],("urltest","🇸🇬 新加坡自动")),
 ]
 import os
 def embed(g,url):
@@ -45,7 +45,7 @@ routing={"items":[{"groupid":"custom","urlOrPath":"","remark":"自定义","editA
 use={"disable":[],"select_default":"","recent":[{"groupid":"urltest","attach":"","latency":"","outlet_ip":"","outlet_region":"","type":"urltest","tag":"urltest_out"}],"fav":[],"ruleset_direct_download":[],
  "diversion_group":[{"diversion_groupid":"custom","diversion_name":n,"server_groupid":a[0],"server_name":a[1],"dns_servers":[]} for n,_,_,a in G],
  "server_select_search_select":[],"add_profile_select":[]}
-use["diversion_group"].append({"diversion_groupid":"final","diversion_name":"","server_groupid":"currentSelected","server_name":"","dns_servers":[]})
+use["diversion_group"].append({"diversion_groupid":"final","diversion_name":"","server_groupid":"urltest","server_name":"🇸🇬 新加坡自动","dns_servers":[]})
 REGIONS=[("🇺🇸 美国自动","LAX|SJC|ORD|DFW|JFK|EWR|IAD|SEA|MIA|ATL|DEN|PHX|IAH|BOS|PDX|SLC|LAS|SAN|Los_Angeles|San_Jose|Chicago|Dallas|New_York|Seattle|Miami|Atlanta|Denver|Phoenix|Houston|Boston"),
 ("🇯🇵 日本自动","NRT|HND|KIX|CTS|OKA|Tokyo|Osaka|Japan"),
 ("🇭🇰 香港自动","HKG|Hong_Kong|HongKong"),
