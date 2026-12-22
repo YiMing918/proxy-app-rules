@@ -45,7 +45,11 @@ function main(config) {
   // 用户在该组里手动选节点, 只是不再让自动链静默直连。
   // 注: autoMembers 只定自动组(AUTO/故障转移/负载均衡)与 9 条顺位链的
   // 链尾; 家宽组本身在下面由 homeNodes 生成, 全家宽时一定存在。
-  var autoMembers = autoPool.length > 0 ? autoPool : (pool.some(isHome) ? ["🏠 家宽节点"] : ["👋 手动选择"]);
+  // 2026-12-22: 全局自动组排除香港台湾(假低延迟/TikTok封港/电报落兜底);
+  // 地区组与手动选择仍保留港台, autoPool 本身不动
+  var hkTwRe = /(🇭🇰|香港|港线|Hong ?Kong|(^|[^A-Za-z0-9])HKG([^A-Za-z]|$)|(^|[^A-Za-z0-9])HKCN([^A-Za-z]|$)|🇹🇼|台湾|臺灣|台北|臺北|台中|高雄|新北|桃园|Taiwan|Taichung|(^|[^A-Za-z0-9])TPE([^A-Za-z]|$)|(^|[^A-Za-z0-9])KHH([^A-Za-z]|$)|(^|[^A-Za-z0-9])RMQ([^A-Za-z]|$)|(^|[^A-Za-z0-9])TSA([^A-Za-z]|$)|(^|[^A-Za-z0-9])TWCN([^A-Za-z]|$)|(^|[^A-Za-z0-9])HK([^A-Za-z]|$)|(^|[^A-Za-z0-9])TW([^A-Za-z]|$))/i;
+  var globalAutoPool = autoPool.filter(function (n) { return !hkTwRe.test(n); });
+  var autoMembers = globalAutoPool.length > 0 ? globalAutoPool : (pool.some(isHome) ? ["🏠 家宽节点"] : ["👋 手动选择"]);
 
   var TEST_URL = "https://www.gstatic.com/generate_204";
   function autoGroup(name, members, tolerance) {

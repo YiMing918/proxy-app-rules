@@ -882,6 +882,43 @@ def check_modules_parity():
               f"hostname {hosts}，合规剔除未回潮")
 
 
+def check_auto_no_hktw():
+    """全局自动组排除港台（2026-12-22）：自动选择/故障转移/负载均衡的
+    筛选必须含香港+台湾排除词，地区组与手动选择保留港台；社交组
+    不许有空字符串成员。手工改漏一个家族当场判失败。"""
+    bad = []
+    conf_files = ["surge/Surge.conf", "surfboard/Surfboard.conf",
+                  "shadowrocket/Shadowrocket.conf", "quantumultx/QuantumultX.conf",
+                  "egern/Egern.yaml", "mihomo/mihomo-universal.yaml",
+                  "mihomo/mihomo-mrs.yaml", "stash/Stash.yaml",
+                  "openclash/openclash-rules-module.yaml"]
+    for path in conf_files:
+        lines = (read_work(path) or "").splitlines()
+        hits = [l for l in lines if "Home IP" in l and "香港" in l and "台湾" in l
+                and ("filter" in l)]
+        if len(hits) < 3:
+            bad.append(f"{path} 全局自动组排除港台应 3 组、实 {len(hits)} 组")
+        if '", "",' in (read_work(path) or ""):
+            bad.append(f"{path} 分组 proxies 含空字符串成员")
+    loon = read_work("loon/Loon.conf") or ""
+    if "自动节点筛选" not in loon or loon.count(",自动节点筛选") != 3:
+        bad.append("loon/Loon.conf 自动节点筛选应被自动/故障/负载 3 组引用")
+    if "👋 手动选择 = select,全部节点筛选" not in loon:
+        bad.append("loon/Loon.conf 手动选择应保留全部节点筛选（含港台）")
+    for path in ("sing-box/sing-box-config.json", "sing-box/nekobox-config.json"):
+        text = read_work(path) or ""
+        seg = text[text.find("♻️ 自动选择"):text.find("👋 手动选择")]
+        if "香港·示例" in seg or "台湾·示例" in seg:
+            bad.append(f"{path} 自动选择仍含港台示例节点")
+    for path in ("mihomo/Bettbox_override.js", "mihomo/FlClash_override.js"):
+        if "globalAutoPool" not in (read_work(path) or ""):
+            bad.append(f"{path} 缺 globalAutoPool（全局自动组排除港台）")
+    if bad:
+        FAILURES.append("自动组排除港台对账失败：\n  - " + "\n  - ".join(bad))
+    else:
+        print("自动组排除港台 OK：9 家族筛选 3 组齐全，Loon 自动节点筛选，sing-box/覆写 JS 同步")
+
+
 def main():
     files = changed_files()
     print("本轮改动文件：", files if files else "（无）")
@@ -890,6 +927,7 @@ def main():
     check_content_parity()
     check_cloudflare_direct()
     check_tuning_parity()
+    check_auto_no_hktw()
     check_registry()
     check_modules_parity()
     check_pin_only_diff(files)
