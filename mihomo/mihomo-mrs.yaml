@@ -230,6 +230,16 @@ rules:
   - DOMAIN-SUFFIX,tiktok.com,📱 社交媒体
   - DOMAIN-SUFFIX,tiktokcdn.com,📱 社交媒体
   - DOMAIN-SUFFIX,tiktokcdn-us.com,📱 社交媒体
+  - DOMAIN-SUFFIX,tiktokv.com,📱 社交媒体
+  - DOMAIN-SUFFIX,tiktokv.us,📱 社交媒体
+  - DOMAIN-SUFFIX,tiktokv.eu,📱 社交媒体
+  - DOMAIN-SUFFIX,muscdn.com,📱 社交媒体
+  - DOMAIN-SUFFIX,musical.ly,📱 社交媒体
+  - DOMAIN-SUFFIX,ibytedtos.com,📱 社交媒体
+  - DOMAIN-SUFFIX,ibyteimg.com,📱 社交媒体
+  - DOMAIN-SUFFIX,ttapis.com,📱 社交媒体
+  - DOMAIN-SUFFIX,tiktokd.net,📱 社交媒体
+  - DOMAIN-SUFFIX,tik-tokapi.com,📱 社交媒体
   - DOMAIN-SUFFIX,byteoversea.com,📱 社交媒体
   - DOMAIN-SUFFIX,squareup.com,💰 支付平台
   - RULE-SET,AWAvenue,🍃 应用净化

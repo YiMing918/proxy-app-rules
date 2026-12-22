@@ -1192,6 +1192,36 @@ rules:
       match: "byteoversea.com"
       policy: "📱 社交媒体"
   - domain_suffix:
+      match: "tiktokv.com"
+      policy: "📱 社交媒体"
+  - domain_suffix:
+      match: "tiktokv.us"
+      policy: "📱 社交媒体"
+  - domain_suffix:
+      match: "tiktokv.eu"
+      policy: "📱 社交媒体"
+  - domain_suffix:
+      match: "muscdn.com"
+      policy: "📱 社交媒体"
+  - domain_suffix:
+      match: "musical.ly"
+      policy: "📱 社交媒体"
+  - domain_suffix:
+      match: "ibytedtos.com"
+      policy: "📱 社交媒体"
+  - domain_suffix:
+      match: "ibyteimg.com"
+      policy: "📱 社交媒体"
+  - domain_suffix:
+      match: "ttapis.com"
+      policy: "📱 社交媒体"
+  - domain_suffix:
+      match: "tiktokd.net"
+      policy: "📱 社交媒体"
+  - domain_suffix:
+      match: "tik-tokapi.com"
+      policy: "📱 社交媒体"
+  - domain_suffix:
       match: "squareup.com"
       policy: "💰 支付平台"
   - rule_set:
@@ -1736,6 +1766,45 @@ rules:
   - domain_suffix:
       match: "contest.com"
       policy: "✈️ Telegram"
+  - domain_suffix:
+      match: "fragment.com"
+      policy: "✈️ Telegram"
+  - domain_suffix:
+      match: "tg.dev"
+      policy: "✈️ Telegram"
+  - domain_suffix:
+      match: "stel.com"
+      policy: "✈️ Telegram"
+  - domain_suffix:
+      match: "legra.ph"
+      policy: "✈️ Telegram"
+  - domain_suffix:
+      match: "tx.me"
+      policy: "✈️ Telegram"
+  - domain_suffix:
+      match: "usercontent.dev"
+      policy: "✈️ Telegram"
+  - domain_suffix:
+      match: "nicegram.app"
+      policy: "✈️ Telegram"
+  - domain_suffix:
+      match: "comments.app"
+      policy: "✈️ Telegram"
+  - domain_suffix:
+      match: "quiz.directory"
+      policy: "✈️ Telegram"
+  - domain_suffix:
+      match: "mbrx.app"
+      policy: "✈️ Telegram"
+  - domain_suffix:
+      match: "telega.one"
+      policy: "✈️ Telegram"
+  - domain_suffix:
+      match: "telegramdownload.com"
+      policy: "✈️ Telegram"
+  - domain_suffix:
+      match: "tgstat.com"
+      policy: "✈️ Telegram"
   - ip_cidr:
       match: 149.154.160.0/20
       policy: "✈️ Telegram"
@@ -1752,6 +1821,33 @@ rules:
       match: 109.239.140.0/24
       policy: "✈️ Telegram"
       no_resolve: true
+  - ip_cidr:
+      match: 95.161.64.0/20
+      policy: "✈️ Telegram"
+      no_resolve: true
+  - ip_cidr:
+      match: 185.76.151.0/24
+      policy: "✈️ Telegram"
+      no_resolve: true
+  - ip_cidr:
+      match: 91.105.192.0/23
+      policy: "✈️ Telegram"
+      no_resolve: true
+  - asn:
+      match: "AS62041"
+      policy: "✈️ Telegram"
+  - asn:
+      match: "AS62014"
+      policy: "✈️ Telegram"
+  - asn:
+      match: "AS59930"
+      policy: "✈️ Telegram"
+  - asn:
+      match: "AS44907"
+      policy: "✈️ Telegram"
+  - asn:
+      match: "AS211157"
+      policy: "✈️ Telegram"
   - rule_set:
       match: "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@1188b19f0a67/egern/netflix.yaml"
       policy: "🎬 流媒体"

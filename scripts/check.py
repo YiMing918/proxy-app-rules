@@ -484,6 +484,9 @@ def check_content_parity():
                 bad.append(f"{path} 漏引 QuixoticHeart {plat}/{c}.{ext}")
         if "telegram.org" not in text:
             bad.append(f"{path} 缺 Telegram 显式域名（QH 无 telegram 集）")
+        for tg in ("fragment.com", "95.161.64.0/20", "185.76.151.0/24", "91.105.192.0/23"):
+            if tg not in text:
+                bad.append(f"{path} 缺 Telegram 补齐条目 {tg}（2026-12-22 电报刷新）")
         if "blackmatrix7/ios_rule_script@" in text and "AllInOne" not in text:
             bad.append(f"{path} 仍引 blackmatrix7 分流规则（已换源）")
     # TikTok 功能域名防误杀（2026-12-16 真机 log 被广告集拦）：20 家族
