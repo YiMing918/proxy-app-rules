@@ -537,7 +537,7 @@ def check_tuning_parity():
     测速分档（2026-12-21 站长定苹果默认 40/顺位 60 分钟、圈X 40 分钟）：自动+地区 25 组
     interval=2400、故障转移/负载均衡 2 组（Surfboard 负载均衡无 interval
     故 1 组）2400、顺位 9 组 3600（圈X 只有 25 组 benchmark 全 2400）；
-    tolerance=20 各 25 组；其余家族远区 tolerance=100（mihomo/Stash/
+    tolerance=50 各 25 组；其余家族远区 tolerance=100（mihomo/Stash/
     OpenClash 各 12 组，sing-box 只有 4 个远区组）；Bettbox 首行 GUI
     开关声明必须在。"""
     bad = []
@@ -588,19 +588,19 @@ def check_tuning_parity():
     # 稀有地区/其他/低倍率/优选IP 转手动 select（空组不再 Failed、不重复测大池子）；
     # Clash/mihomo/Stash/OpenClash 默认 2100×27、顺位 3600×9；sing-box 35m×10
     for path, tol, ivs in [
-            ("surge/Surge.conf", "tolerance=20",
+            ("surge/Surge.conf", "tolerance=50",
              [("interval=2400", 11), ("interval=3600", 9)]),
-            ("surfboard/Surfboard.conf", "tolerance=20",
+            ("surfboard/Surfboard.conf", "tolerance=50",
              [("interval=2400", 10), ("interval=3600", 9)]),
-            ("shadowrocket/Shadowrocket.conf", "tolerance=20",
+            ("shadowrocket/Shadowrocket.conf", "tolerance=50",
              [("interval=2400", 11), ("interval=3600", 9)]),
-            ("loon/Loon.conf", "tolerance = 20",
+            ("loon/Loon.conf", "tolerance = 50",
              [("interval = 2400", 11), ("interval = 3600", 9)]),
-            ("quantumultx/QuantumultX.conf", "tolerance=20",
+            ("quantumultx/QuantumultX.conf", "tolerance=50",
              [("check-interval=2400", 9)]),
-            ("egern/Egern.yaml", "tolerance: 20",
+            ("egern/Egern.yaml", "tolerance: 50",
              [("interval: 2400", 11), ("interval: 3600", 9)])]:
-        expect(path, tol, 9, "六家族 tolerance=20")
+        expect(path, tol, 9, "六家族 tolerance=50")
         for iv, niv in ivs:
             expect(path, iv, niv, f"六家族 {iv}")
     for path in ("sing-box/sing-box-config.json", "sing-box/nekobox-config.json"):
@@ -692,7 +692,7 @@ def check_tuning_parity():
     if bad:
         FAILURES.append("调优对账失败：\n  - " + "\n  - ".join(bad[:40]))
     else:
-        print("调优对账 OK：empty-fallback/expected-status/六家族测速分档2400/3600+tolerance=20/"
+        print("调优对账 OK：empty-fallback/expected-status/六家族测速分档2400/3600+tolerance=50/"
               "其余远区 tolerance/Bettbox 声明/Surfboard 形态逐家族数清")
 
 
