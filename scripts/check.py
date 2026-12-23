@@ -1018,6 +1018,70 @@ def check_auto_no_hktw():
         print("自动组排除港台 OK：9 家族筛选 3 组齐全，Loon 自动节点筛选，sing-box/覆写 JS 同步")
 
 
+def check_region_exit_priority():
+    """地区识别出口码优先（2026-12-23 YM 截图规律）：节点名
+    机房码-国家码-大洲-城市（如 LAX-US/FRA-DE/CDG-DE/LAX-CN），
+    第二个码是出口国家、冲突时以它为准；CN 出口不进地区/AI 组，
+    HKG-CN/TPE-CN 例外仍算港/台（手动保留、自动顺位排除）；
+    只有城市码/中文/英文/国旗时按那些认。逐类断言，改漏判失败。"""
+    text = read_work("shadowrocket/Shadowrocket.conf") or ""
+    labels = {"US": "🇺🇸 美国", "DE": "🇩🇪 德国", "NL": "🇳🇱 荷兰",
+              "HK": "🇭🇰 香港", "TW": "🇹🇼 台湾", "JP": "🇯🇵 日本",
+              "SG": "🇸🇬 新加坡", "GB": "🇬🇧 英国", "FR": "🇫🇷 法国",
+              "AUTO": "♻️ 自动选择", "OTHER": "🌍 其他"}
+    pats = {}
+    bad = []
+    for key, label in labels.items():
+        lines = [l for l in text.splitlines() if l.startswith(label + " =")]
+        if not lines or "policy-regex-filter=" not in lines[0]:
+            bad.append(f"缺 {label} 过滤行")
+            continue
+        try:
+            pats[key] = re.compile(lines[0].split("policy-regex-filter=", 1)[1])
+        except re.error as e:
+            bad.append(f"{label} 正则不可编译：{e}")
+    cases = [
+        # 截图样本：CN 出口不进机房所在地区组、不进自动池，落其他
+        ("SJC-CN-North America-San Jose", {"OTHER"}),
+        ("LAX-CN-North America-Los Angeles", {"OTHER"}),
+        ("FRA-CN-Europe-Frankfurt", {"OTHER"}),
+        ("AMS-CN-Europe-Amsterdam", {"OTHER"}),
+        ("LHR-CN-Europe-London", {"OTHER"}),
+        ("SIN-CN-Asia-Singapore", {"OTHER"}),
+        # 出口码与机房一致
+        ("LAX-US-North_America", {"US", "AUTO"}),
+        ("FRA-DE-Europe-Frankfurt", {"DE", "AUTO"}),
+        ("AMS-NL-Europe-Amsterdam", {"NL", "AUTO"}),
+        ("NRT-JP-Asia-Tokyo", {"JP", "AUTO"}),
+        ("KIX-JP-Asia-Osaka", {"JP", "AUTO"}),
+        ("SIN-SG-Asia-Singapore", {"SG", "AUTO"}),
+        # 出口码与机房冲突：以出口为准
+        ("CDG-DE-Europe-Frankfurt", {"DE", "AUTO"}),
+        ("ARN-EE-Europe-Stockholm", {"AUTO", "OTHER"}),
+        # 港台 CN 出口例外：算港/台，自动池排除
+        ("HKG-CN-Asia-Hong Kong", {"HK"}),
+        ("TPE-CN-Asia-Taipei", {"TW"}),
+        # 无出口码：城市码/英文/中文/国旗
+        ("SJC San Jose 01", {"US", "AUTO"}),
+        ("🇺🇸 美国洛杉矶01", {"US", "AUTO"}),
+        ("新加坡01", {"SG", "AUTO"}),
+        ("香港01", {"HK"}),
+        ("台湾台北01", {"TW"}),
+        ("MAN-UK-Manchester", {"GB", "AUTO"}),
+        # 防误匹配：普通词里的 US 不算美国
+        ("BUSINESS-USA-node", {"AUTO", "OTHER"}),
+    ]
+    for name, want in cases:
+        got = {k for k, p in pats.items() if p.search(name)}
+        if got != want:
+            bad.append(f"{name} 归组 {sorted(got)} != 期望 {sorted(want)}")
+    if bad:
+        FAILURES.append("地区出口码优先断言失败：\n  - " + "\n  - ".join(bad))
+    else:
+        print(f"地区出口码优先 OK：{len(cases)} 类样本逐个归组正确"
+              "（CN 出口不进地区/AI、HKG-CN 算香港、港台不进自动池）")
+
+
 def main():
     files = changed_files()
     print("本轮改动文件：", files if files else "（无）")
@@ -1027,6 +1091,7 @@ def main():
     check_cloudflare_direct()
     check_tuning_parity()
     check_auto_no_hktw()
+    check_region_exit_priority()
     check_default_chain()
     check_registry()
     check_modules_parity()

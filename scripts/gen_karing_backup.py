@@ -46,14 +46,17 @@ use={"disable":[],"select_default":"","recent":[{"groupid":"urltest","attach":""
  "diversion_group":[{"diversion_groupid":"custom","diversion_name":n,"server_groupid":a[0],"server_name":a[1],"dns_servers":[]} for n,_,_,a in G],
  "server_select_search_select":[],"add_profile_select":[]}
 use["diversion_group"].append({"diversion_groupid":"final","diversion_name":"","server_groupid":"urltest","server_name":"🇸🇬 新加坡自动","dns_servers":[]})
-REGIONS=[("🇺🇸 美国自动","LAX|SJC|ORD|DFW|JFK|EWR|IAD|SEA|MIA|ATL|DEN|PHX|IAH|BOS|PDX|SLC|LAS|SAN|Los_Angeles|San_Jose|Chicago|Dallas|New_York|Seattle|Miami|Atlanta|Denver|Phoenix|Houston|Boston"),
-("🇯🇵 日本自动","NRT|HND|KIX|CTS|OKA|Tokyo|Osaka|Japan"),
-("🇭🇰 香港自动","HKG|Hong_Kong|HongKong"),
-("🇸🇬 新加坡自动","SIN|Singapore"),
-("🇩🇪 德国自动","FRA|BER|HAM|DUS|MUC|Frankfurt|Berlin|Munich|Hamburg|Germany"),
-("🇰🇷 韩国自动","ICN|PUS|CJU|Seoul|Korea"),
-("🇬🇧 英国自动","LHR|EDI|GLA|London"),
-("🇨🇦 加拿大自动","YYZ|YUL|YYC|Toronto|Vancouver")]
+REGIONS=[("🇺🇸 美国自动","^(?!.*[A-Z]{3}-(?!US[^A-Za-z])[A-Z]{2}[^A-Za-z]).*(LAX|SJC|SFO|ORD|DFW|JFK|EWR|LGA|IAD|SEA|MIA|ATL|DEN|PHX|IAH|BOS|PDX|SLC|LAS|SAN|DTW|MSP|CLT|BNA|AUS|DAL|HOU|PHL|BWI|DCA|MDW|HNL|ANC|SNA|ONT|BUR|LGB|OAK|SMF|RNO|BOI|ABQ|TUS|ELP|SAT|OKC|TUL|MCI|STL|IND|CMH|CLE|PIT|CVG|MEM|SDF|BHM|MSY|JAX|FLL|TPA|MCO|RDU|BUF|ALB|PVD|BDL|PWM|GRR|DSM|OMA|ICT|FAR|BIL|GEG|EUG|PSP|SBA|Los_Angeles|San_Jose|San_Francisco|Chicago|Dallas|New_York|Seattle|Miami|Atlanta|Denver|Phoenix|Houston|Boston|Austin|Portland|Las_Vegas|San_Diego|Detroit|Minneapolis|Charlotte|Nashville|Philadelphia|Baltimore|Honolulu|Sacramento|Salt_Lake_City|Fremont|Santa_Clara|United_States|America)"),
+("🇯🇵 日本自动","^(?!.*[A-Z]{3}-(?!JP[^A-Za-z])[A-Z]{2}[^A-Za-z]).*(NRT|HND|KIX|NGO|FUK|CTS|OKA|SDJ|ITM|UKB|HIJ|TAK|AOJ|HKD|KMJ|KOJ|KMI|OIT|NGS|TOY|KMQ|FSZ|Tokyo|Osaka|Nagoya|Fukuoka|Sapporo|Okinawa|Sendai|Kobe|Hiroshima|Japan)"),
+("🇭🇰 香港自动","^(?!.*[A-Z]{3}-(?!(HK|CN)[^A-Za-z])[A-Z]{2}[^A-Za-z]).*(HKG|Hong_Kong|HongKong)"),
+("🇸🇬 新加坡自动","^(?!.*[A-Z]{3}-(?!SG[^A-Za-z])[A-Z]{2}[^A-Za-z]).*(SIN|Singapore)"),
+("🇩🇪 德国自动","^(?!.*[A-Z]{3}-(?!DE[^A-Za-z])[A-Z]{2}[^A-Za-z]).*(FRA|BER|HAM|DUS|MUC|STR|CGN|HAJ|NUE|LEJ|DRS|DTM|Frankfurt|Berlin|Munich|Hamburg|Stuttgart|Cologne|Dusseldorf|Hannover|Nuremberg|Leipzig|Dresden|Dortmund|Germany)"),
+("🇰🇷 韩国自动","^(?!.*[A-Z]{3}-(?!KR[^A-Za-z])[A-Z]{2}[^A-Za-z]).*(ICN|GMP|PUS|CJU|TAE|KWJ|RSU|USN|CJJ|Seoul|Busan|Jeju|Daegu|Gwangju|Incheon|Korea)"),
+("🇬🇧 英国自动","^(?!.*[A-Z]{3}-(?!(GB|UK)[^A-Za-z])[A-Z]{2}[^A-Za-z]).*(LHR|LGW|STN|LTN|MAN|EDI|GLA|BHX|BRS|LPL|NCL|LBA|EMA|SOU|ABZ|BFS|CWL|London|Manchester|Edinburgh|Glasgow|Birmingham|Bristol|Liverpool|Newcastle|Leeds|Southampton|Aberdeen|Belfast|Cardiff)"),
+("🇨🇦 加拿大自动","^(?!.*[A-Z]{3}-(?!CA[^A-Za-z])[A-Z]{2}[^A-Za-z]).*(YYZ|YVR|YUL|YYC|YOW|YEG|YWG|YQB|YHZ|YXE|YQR|YLW|Toronto|Vancouver|Montreal|Calgary|Ottawa|Edmonton|Winnipeg|Halifax|Saskatoon|Regina|Kelowna|Canada)"),
+("🇳🇱 荷兰自动","^(?!.*[A-Z]{3}-(?!NL[^A-Za-z])[A-Z]{2}[^A-Za-z]).*(AMS|RTM|EIN|GRQ|MST|Amsterdam|Rotterdam|Eindhoven|Netherlands)"),
+("🇫🇷 法国自动","^(?!.*[A-Z]{3}-(?!FR[^A-Za-z])[A-Z]{2}[^A-Za-z]).*(CDG|ORY|NCE|LYS|MRS|TLS|BOD|NTE|SXB|Paris|Nice|Lyon|Marseille|Toulouse|Bordeaux|Nantes|Strasbourg|France)"),
+("🇹🇼 台湾自动","^(?!.*[A-Z]{3}-(?!(TW|CN)[^A-Za-z])[A-Z]{2}[^A-Za-z]).*(TPE|KHH|RMQ|TSA|TNN|TXG|Taipei|Taichung|Tainan|Taoyuan|Taiwan)")]
 subscribe={"items":[{"groupid":"custom","type":"unknown","site":"","remark":"自定义","urlOrPath":"","userAgentAppend":True,"userAgentCompatible":"","userAgentCompatibles":[""],"xhwid":False,"proxyFilter":{"method":"all","keywordOrRegx":"","matchAttribute":False},"proxyFilterRemove":[],"keepDiversionRules":False,"enableDiversionRules":True,"reloadAfterProfileUpdate":False,"testLatencyAfterProfileUpdate":False,"testLatencyAutoRemove":False,"enable":True,"editAble":True,"updateTime":"","proxyStrategy":"preferProxy","decryptPasswordAES":"","decryptPasswordAGE":"","outboundDns":[],"preferOutboundDns":True,"supportX25519MLKEM768":False,"updateDurationMinutes":None,"traffic":None,"announce":None,"isp":None,"servers":[],
  "urltests":[{"remark":n,"tags":[],"regexs":[r],"pre_proxy":""} for n,r in REGIONS]}]}
 import os
