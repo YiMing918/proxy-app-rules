@@ -3641,10 +3641,10 @@ script-providers:
     url: https://cdn.jsdelivr.net/gh/app2smile/rules@master/js/vgtime.js
     interval: 86400
   ym_amap_amappure_home:
-    url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v6.js
+    url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v7.js
     interval: 86400
   ym_amap_amappure_core:
-    url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v6.js
+    url: https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v7.js
     interval: 86400
   百度地图广告_24:
     url: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/baidumap.js

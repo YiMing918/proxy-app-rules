@@ -2205,9 +2205,9 @@ http-response ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-
 http-response ^https?:\/\/(?:acs|guide-acs|trade-acs)\.m\.taobao\.com(?:\.[A-Za-z0-9.-]+)?\/gw\/mtop\.taobao\.(?:reborn\.mclaren(?:\.(?:async|stream|pageback\.stream))?|mclaren\.menue\.(?:get|general\.view)|volvo\.mytaobao)\/ script-path=https://raw.githubusercontent.com/xingjiu29/Taobao/refs/heads/main/TaobaoGlobal.js, requires-body=true, binary-body-mode=false, timeout=10, tag=全球我的淘宝修剪
 # —— 高德地图｜原作者 Hey-sayiwanna
 # 开屏广告：固定回「没有开屏」（脚本在请求阶段直接回应，不经过高德服务器）
-http-request ^https?:\/\/m5\.amap\.com\/ws\/valueadded\/alimama\/splash_screen script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v6.js, requires-body=false, timeout=5, tag=高德开屏秒空
-http-response ^https?:\/\/ai\.amap\.com\/v1\/ai_rec\/home_qs(?:\?|$) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v6.js, requires-body=true, timeout=10, tag=高德首页卡片净化
-http-response ^https?:\/\/m5(?:-zb)?\.amap\.com\/ws\/(?:promotion-web\/resource(?:\/home)?|boss\/car\/order\/content_info|shield\/dsp\/profile\/index\/nodefaasv3|faas\/amap-navigation\/main-page-(?:aiqs|assets))(?:\?|$) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v6.js, requires-body=true, timeout=10, tag=高德打车页我的页首页图层净化
+http-request ^https?:\/\/m5\.amap\.com\/ws\/valueadded\/alimama\/splash_screen script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v7.js, requires-body=false, timeout=5, tag=高德开屏秒空
+http-response ^https?:\/\/ai\.amap\.com\/v1\/ai_rec\/home_qs(?:\?|$) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v7.js, requires-body=true, timeout=10, tag=高德首页卡片净化
+http-response ^https?:\/\/m5(?:-zb)?\.amap\.com\/ws\/(?:promotion-web\/resource(?:\/home)?|boss\/car\/order\/content_info|shield\/dsp\/profile\/index\/nodefaasv3|faas\/amap-navigation\/main-page-(?:aiqs|assets))(?:\?|$) script-path=https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/Amap/AmapPure.v7.js, requires-body=true, timeout=10, tag=高德打车页我的页首页图层净化
 # —— 百度地图｜原作者 奶思/fmz200
 http-response (?i)^https?:\/\/newclient\.map\.baidu\.com\/client\/phpui2\/\?qt=ads script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/baidumap.js, enable={bdduditu_enable}, tag=百度地图广告, timeout=60, requires-body=true
 # —— 爱奇艺｜原作者 奶思/fmz200
