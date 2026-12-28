@@ -204,6 +204,12 @@
    "mode": "watch",
    "repo": "luestr/ProxyResource",
    "note": "watch：可莉 Loon 插件索引（约191插件，插件本体在 hub.kelee.one 闭源不可审计），只探活报警、不自动跟随、不整包收。"
+  },
+  {
+   "branch": "main",
+   "mode": "watch",
+   "repo": "mingforge/ios-rules",
+   "note": "watch：Ordiluna聚合（11客户端1772服务/762去广告，2026-12-28对照），Anywhere转换与净化长尾对照候选；只探活报警、不自动跟随、不整包收（底子blackmatrix7冻结、含签到/VIP脚本不收）。"
   }
  ]
 }
