@@ -59,7 +59,7 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 | Hiddify | sing-box/sing-box-config.json（须开 Enable Full Config）D ⚠️需换节点 | 同 SFA | [sing-box/README.md](sing-box/README.md) |
 | Karing | C 备份包 karing/YM-Karing.backup.zip（18 分流组+8 地区自动组整包导入，不用手动建组） | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/karing/YM-Karing.backup.zip | [karing/README.md](karing/README.md) |
 | v2rayNG | xray/v2rayNG-V2rayN-routing.json | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/v2rayNG-V2rayN-routing.json | [xray/README.md](xray/README.md) |
-| Exclave | C 规则备份 xray/YM-Exclave-rules-backup.json（26 条整包导入，未真机验，失败用逐条清单）或整份 xray/Exclave-custom-config.json（D ⚠️需换节点，可用填空页生成） | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/YM-Exclave-rules-backup.json | [xray/README.md](xray/README.md) |
+| Exclave | C 规则备份 xray/YM-Exclave-rules-backup.json（30 条整包导入，未真机验，失败用逐条清单）或整份 xray/Exclave-custom-config.json（D ⚠️需换节点，可用填空页生成） | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/YM-Exclave-rules-backup.json | [xray/README.md](xray/README.md) |
 | Clash Plus | mihomo/mihomo-universal.yaml D ⚠️需换订阅 | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/mihomo-universal.yaml | [mihomo/README.md](mihomo/README.md) |
 | Happ | xray/xray-full-config.json D ⚠️需换节点 | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/xray-full-config.json | [xray/README.md](xray/README.md) |
 | AnXray | xray/v2rayNG-V2rayN-routing.json | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/v2rayNG-V2rayN-routing.json | [xray/README.md](xray/README.md) |
