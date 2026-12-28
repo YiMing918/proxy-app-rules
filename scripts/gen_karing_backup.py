@@ -17,6 +17,7 @@ G=[
  ("⏩ 测速",[],[CDN+"speedtest.json"],("urltest","🇸🇬 新加坡自动")),
  ("🖥️ 远控工具",[],[CDN+"remote.json"],("direct","direct_out")),
  ("📺 B站直连",["geosite:bilibili","acl:Bilibili"],[],("direct","direct_out")),
+ ("🍎 TestFlight商店",[],[CDN+"apple-store.json"],("urltest","🇸🇬 新加坡自动")),
  ("🍎 苹果直连",["geosite:apple"],[],("direct","direct_out")),
  ("Ⓜ️ 微软直连",["geosite:microsoft"],[],("direct","direct_out")),
  ("☁️ Cloudflare直连",[],[CDN+"cloudflare.json"],("direct","direct_out")),
