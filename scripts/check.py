@@ -501,6 +501,14 @@ def check_content_parity():
     for path in FAMILY_FILES:
         if "tiktokv" not in (read_work(path) or ""):
             bad.append(f"{path} 缺 TikTok log/tnc 防误杀白名单（tiktokv）")
+    # TestFlight/App Store 接口防白屏（2026-12-28 真机）：接口域名+下载 CDN
+    # 20 家族齐全，漏一个判失败（接口走节点、CDN 直连，见各文件注释）
+    for path in FAMILY_FILES:
+        text = read_work(path) or ""
+        for d in ("testflight.apple.com", "itunes.apple.com", "apps.apple.com",
+                  "appstoreconnect.apple.com", "mzstatic.com", "cdn-apple.com"):
+            if d not in text:
+                bad.append(f"{path} 缺 Apple 商店域名 {d}")
     samples = {"bilibili": "https://app.bilibili.com/x/v2/splash/list",
                "tieba": "https://c.tieba.baidu.com/c/s/sync",
                "zhihu": "https://api.zhihu.com/topstory/recommend"}
