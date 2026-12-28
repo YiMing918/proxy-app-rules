@@ -86,6 +86,26 @@
       },
       {
         "type": "field",
+        "remarks": "TestFlight/App Store 接口走代理（国内直连白屏）",
+        "outboundTag": "proxy",
+        "domain": [
+          "domain:testflight.apple.com",
+          "domain:itunes.apple.com",
+          "domain:apps.apple.com",
+          "domain:appstoreconnect.apple.com"
+        ]
+      },
+      {
+        "type": "field",
+        "remarks": "Apple 下载 CDN 直连",
+        "outboundTag": "direct",
+        "domain": [
+          "domain:mzstatic.com",
+          "domain:cdn-apple.com"
+        ]
+      },
+      {
+        "type": "field",
         "outboundTag": "block",
         "domain": [
           "geosite:category-ads-all"
