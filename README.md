@@ -277,6 +277,8 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 | Sub-Store（sub-store-org） | 订阅管理器（圈X/Loon/Surge/Stash/Egern/小火箭） | 🛠️ 工具（见下节） | 不是规则源，是管订阅的工具；已登记 watch 探活 |
 | Script-Hub（Script-Hub-Org） | 重写/脚本格式转换工具 | 🛠️ 工具（见下节） | 把别家模块转成自己 APP 格式的工具；已登记 watch 探活 |
 | BoxJs（chavyleung） | 脚本变量/订阅管理面板 | 🛠️ 工具（见下节） | 管脚本参数的面板；本仓模块无可调参数，暂不需要 |
+| Ordiluna（mingforge/ios-rules） | 11客户端1772分流服务+762去广告条目聚合站 | 👀 watch | 2026-12-28对照：Anywhere .arrs转换法与净化多源最新胜出可借，整仓573MB/底子blackmatrix7冻结/项目新0星不整包收；已登记watch探活 |
+| yfamily（deezertidal/yfamilys.com） | iOS五件套约270模块一键直装站 | ❌ 未收 | 大头解锁会员+机场邀请码+巨魔IPA、无LICENSE，与本仓口径不符；只借一键直装UX/强度分档思路，不进配置、不给链接 |
 | [LOWERTOP](https://github.com/LOWERTOP/Shadowrocket-First)（Shadowrocket-First / ShadowStore） | 小火箭原创配色 30 套 + 本仓/社区模块规则收集 + 资源中心索引 | 👀 推荐链接（不镜像） | 配色、一键安装 scheme、ShadowStore 只在《使用说明》第九节给原仓链接；净化层已有本仓五平台版不叠装，其解锁/破解类条目不收 |
 
 ### Sub-Store / Script-Hub / BoxJs 怎么用（工具节）
