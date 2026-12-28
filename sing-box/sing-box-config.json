@@ -966,6 +966,22 @@
         "outbound": "📱 社交媒体"
       },
       {
+        "domain_suffix": [
+          "testflight.apple.com",
+          "itunes.apple.com",
+          "apps.apple.com",
+          "appstoreconnect.apple.com"
+        ],
+        "outbound": "🚀 节点选择"
+      },
+      {
+        "domain_suffix": [
+          "mzstatic.com",
+          "cdn-apple.com"
+        ],
+        "outbound": "🍎 苹果服务"
+      },
+      {
         "rule_set": [
           "ads-all",
           "ads-awa"
