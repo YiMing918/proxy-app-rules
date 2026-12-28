@@ -1,0 +1,10 @@
+{
+ "loon_removed": 16,
+ "qx_removed": 12,
+ "cleanup_removed": 0,
+ "rules": 2693,
+ "rewrites": 1437,
+ "scripts": 257,
+ "body_jq": 32,
+ "hosts": 1055
+}

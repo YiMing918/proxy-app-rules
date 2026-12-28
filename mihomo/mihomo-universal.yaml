@@ -71,6 +71,10 @@ rule-providers:
     {type: http, behavior: classical, format: yaml, interval: 86400, url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Clash/Telegram/Telegram.yaml", path: ./ruleset/TelegramBM.yaml}
   AWAvenue:
     {type: http, behavior: classical, format: yaml, interval: 86400, url: "https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@b70d71b65b83/Filters/AWAvenue-Ads-Rule-Clash-Classical.yaml", path: ./ruleset/AWAvenue.yaml}
+    # 秋风三档可选（默认完整版1000条不动；换档只换上面url文件名、只用一份，换后删本地缓存强制更新）：
+    # 纯广告: https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@b70d71b65b83/Filters/AWAvenue-Ads-Rule-Clash-Classical-Only.Ads.yaml
+    # 广告+隐私: https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@b70d71b65b83/Filters/AWAvenue-Ads-Rule-Clash-Classical-No.Unwelcome.yaml
+    # 广告+不受欢迎: https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@b70d71b65b83/Filters/AWAvenue-Ads-Rule-Clash-Classical-No.Privacy.yaml
 
 proxy-groups:
   - {name: "🚀 节点选择", type: select, proxies: ["♻️ 自动选择", "🛡️ 故障转移", "⚖️ 负载均衡", "🇭🇰 香港", "🇹🇼 台湾", "🇯🇵 日本", "🇰🇷 韩国", "🇸🇬 新加坡", "🇲🇾 马来西亚", "🇹🇭 泰国", "🇻🇳 越南", "🇮🇩 印尼", "🇵🇭 菲律宾", "🇮🇳 印度", "🇦🇺 澳大利亚", "🇺🇸 美国", "🇨🇦 加拿大", "🇬🇧 英国", "🇩🇪 德国", "🇫🇷 法国", "🇳🇱 荷兰", "🇷🇺 俄罗斯", "🇹🇷 土耳其", "🇧🇷 巴西", "🌍 其他", "🏠 家宽节点", "💰 低倍率", "💎 高倍率", "⭐ 优选IP", "👋 手动选择", "DIRECT"]}

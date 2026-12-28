@@ -1,0 +1,5 @@
+name = YM·🍎 苹果服务
+routing = 1
+# 导入后指派：DIRECT（现行组默认 DIRECT，routing=1 种下）
+2, mzstatic.com
+2, cdn-apple.com

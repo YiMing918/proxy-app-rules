@@ -1,0 +1,311 @@
+{
+ "source": "../repo/shadowrocket/Shadowrocket.conf",
+ "remote_rule_sets": [
+  {
+   "url": "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@1188b19f0a67/shadowrocket/adrules.list",
+   "target": "🛑 广告拦截",
+   "origin": "shadowrocket [Rule]"
+  },
+  {
+   "url": "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@1188b19f0a67/shadowrocket/private.list",
+   "target": "DIRECT",
+   "origin": "shadowrocket [Rule]"
+  },
+  {
+   "url": "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@1188b19f0a67/shadowrocket/ai.list",
+   "target": "🤖 AI服务",
+   "origin": "shadowrocket [Rule]"
+  },
+  {
+   "url": "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@1188b19f0a67/shadowrocket/youtube.list",
+   "target": "📺 YouTube",
+   "origin": "shadowrocket [Rule]"
+  },
+  {
+   "url": "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@1188b19f0a67/shadowrocket/google.list",
+   "target": "🔍 Google服务",
+   "origin": "shadowrocket [Rule]"
+  },
+  {
+   "url": "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@1188b19f0a67/shadowrocket/googlefcm.list",
+   "target": "🔔 FCM推送",
+   "origin": "shadowrocket [Rule]"
+  },
+  {
+   "url": "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@1188b19f0a67/shadowrocket/netflix.list",
+   "target": "🎬 流媒体",
+   "origin": "shadowrocket [Rule]"
+  },
+  {
+   "url": "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@1188b19f0a67/shadowrocket/disney.list",
+   "target": "🎬 流媒体",
+   "origin": "shadowrocket [Rule]"
+  },
+  {
+   "url": "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@1188b19f0a67/shadowrocket/hbo.list",
+   "target": "🎬 流媒体",
+   "origin": "shadowrocket [Rule]"
+  },
+  {
+   "url": "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@1188b19f0a67/shadowrocket/spotify.list",
+   "target": "🎬 流媒体",
+   "origin": "shadowrocket [Rule]"
+  },
+  {
+   "url": "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@1188b19f0a67/shadowrocket/gits.list",
+   "target": "🐙 GitHub",
+   "origin": "shadowrocket [Rule]"
+  },
+  {
+   "url": "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@1188b19f0a67/shadowrocket/games.list",
+   "target": "🎮 游戏平台",
+   "origin": "shadowrocket [Rule]"
+  },
+  {
+   "url": "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Shadowrocket/Telegram/Telegram.list",
+   "target": "✈️ Telegram",
+   "origin": "shadowrocket [Rule]"
+  },
+  {
+   "url": "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@1188b19f0a67/shadowrocket/socialmedia.list",
+   "target": "📱 社交媒体",
+   "origin": "shadowrocket [Rule]"
+  },
+  {
+   "url": "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@1188b19f0a67/shadowrocket/tiktok.list",
+   "target": "📱 社交媒体",
+   "origin": "shadowrocket [Rule]"
+  },
+  {
+   "url": "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@1188b19f0a67/shadowrocket/paypal.list",
+   "target": "💰 支付平台",
+   "origin": "shadowrocket [Rule]"
+  },
+  {
+   "url": "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@1188b19f0a67/shadowrocket/crypto.list",
+   "target": "₿ 加密货币",
+   "origin": "shadowrocket [Rule]"
+  },
+  {
+   "url": "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@1188b19f0a67/shadowrocket/speedtest.list",
+   "target": "⏩ 测速",
+   "origin": "shadowrocket [Rule]"
+  },
+  {
+   "url": "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@1188b19f0a67/shadowrocket/bilibili.list",
+   "target": "📺 哔哩哔哩",
+   "origin": "shadowrocket [Rule]"
+  },
+  {
+   "url": "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@1188b19f0a67/shadowrocket/apple.list",
+   "target": "🍎 苹果服务",
+   "origin": "shadowrocket [Rule]"
+  },
+  {
+   "url": "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@1188b19f0a67/shadowrocket/microsoft.list",
+   "target": "Ⓜ️ 微软服务",
+   "origin": "shadowrocket [Rule]"
+  },
+  {
+   "url": "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@1188b19f0a67/shadowrocket/cn.list",
+   "target": "DIRECT",
+   "origin": "shadowrocket [Rule]"
+  },
+  {
+   "url": "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@1188b19f0a67/shadowrocket/proxy.list",
+   "target": "🚀 节点选择",
+   "origin": "shadowrocket [Rule]"
+  }
+ ],
+ "dropped": [
+  {
+   "rule": "IP-ASN,62041,✈️ Telegram,no-resolve",
+   "origin": "shadowrocket [Rule]",
+   "reason": "无 IP-ASN 类型；须在管线里展开 ASN→CIDR 或放弃"
+  },
+  {
+   "rule": "IP-ASN,62014,✈️ Telegram,no-resolve",
+   "origin": "shadowrocket [Rule]",
+   "reason": "无 IP-ASN 类型；须在管线里展开 ASN→CIDR 或放弃"
+  },
+  {
+   "rule": "IP-ASN,59930,✈️ Telegram,no-resolve",
+   "origin": "shadowrocket [Rule]",
+   "reason": "无 IP-ASN 类型；须在管线里展开 ASN→CIDR 或放弃"
+  },
+  {
+   "rule": "IP-ASN,44907,✈️ Telegram,no-resolve",
+   "origin": "shadowrocket [Rule]",
+   "reason": "无 IP-ASN 类型；须在管线里展开 ASN→CIDR 或放弃"
+  },
+  {
+   "rule": "IP-ASN,211157,✈️ Telegram,no-resolve",
+   "origin": "shadowrocket [Rule]",
+   "reason": "无 IP-ASN 类型；须在管线里展开 ASN→CIDR 或放弃"
+  },
+  {
+   "rule": "IP-ASN,13335,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "reason": "无 IP-ASN 类型；须在管线里展开 ASN→CIDR 或放弃"
+  },
+  {
+   "rule": "GEOIP,CN,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "reason": "无 GEOIP 类型；CN 直连改用内置 Country Bypass=中国"
+  },
+  {
+   "rule": "FINAL,🐟 漏网之鱼",
+   "origin": "shadowrocket [Rule]",
+   "reason": "无 FINAL；未命中走 Anywhere 默认节点"
+  }
+ ],
+ "approximations": [
+  {
+   "rule": "DOMAIN-WILDCARD,log*-normal-*.tiktokv.us,📱 社交媒体",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN-WILDCARD -> 3 关键词 'tiktokv'（近似，可能误命中）"
+  },
+  {
+   "rule": "DOMAIN-WILDCARD,log*-normal-*.tiktokv.com,📱 社交媒体",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN-WILDCARD -> 3 关键词 'tiktokv'（近似，可能误命中）"
+  },
+  {
+   "rule": "DOMAIN-WILDCARD,log*-normal-*.tiktokv.eu,📱 社交媒体",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN-WILDCARD -> 3 关键词 'tiktokv'（近似，可能误命中）"
+  },
+  {
+   "rule": "DOMAIN-WILDCARD,tnc*.tiktokv.us,📱 社交媒体",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN-WILDCARD -> 3 关键词 'tiktokv'（近似，可能误命中）"
+  },
+  {
+   "rule": "DOMAIN-WILDCARD,tnc*.tiktokv.com,📱 社交媒体",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN-WILDCARD -> 3 关键词 'tiktokv'（近似，可能误命中）"
+  },
+  {
+   "rule": "DOMAIN-WILDCARD,tnc*.tiktokv.eu,📱 社交媒体",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN-WILDCARD -> 3 关键词 'tiktokv'（近似，可能误命中）"
+  },
+  {
+   "rule": "DOMAIN,mtalk.google.com,🔔 FCM推送",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,api.imem.app,✈️ Telegram",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,api.swiftgram.app,✈️ Telegram",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  }
+ ],
+ "duplicates_removed": [],
+ "overlaps": [
+  {
+   "deeper": "copilot-proxy.githubusercontent.com",
+   "deeper_target": "🤖 AI服务",
+   "ancestor": "githubusercontent.com",
+   "ancestor_target": "🐙 GitHub",
+   "note": "Anywhere 深后缀恒胜，与源顺序无关"
+  }
+ ],
+ "sets": {
+  "🚀 节点选择": {
+   "file": "rulesets/proxy.arrs",
+   "rules": 4,
+   "seed_routing": 0,
+   "assignment": "Default/PROXY（跟随当前选中的默认节点）"
+  },
+  "🍎 苹果服务": {
+   "file": "rulesets/apple.arrs",
+   "rules": 2,
+   "seed_routing": 1,
+   "assignment": "DIRECT（现行组默认 DIRECT，routing=1 种下）"
+  },
+  "📱 社交媒体": {
+   "file": "rulesets/social.arrs",
+   "rules": 20,
+   "seed_routing": 0,
+   "assignment": "手动指派日本节点（顺位：日→美→新…无港台）"
+  },
+  "DIRECT": {
+   "file": "rulesets/direct.arrs",
+   "rules": 66,
+   "seed_routing": 1,
+   "assignment": "DIRECT（routing=1 首次导入自动种下）"
+  },
+  "🐙 GitHub": {
+   "file": "rulesets/github.arrs",
+   "rules": 4,
+   "seed_routing": 0,
+   "assignment": "手动指派美国节点（顺位：美→日→新…无港台）"
+  },
+  "💰 支付平台": {
+   "file": "rulesets/payment.arrs",
+   "rules": 9,
+   "seed_routing": 0,
+   "assignment": "手动指派美国节点（顺位：美→加→英→德）"
+  },
+  "🤖 AI服务": {
+   "file": "rulesets/ai.arrs",
+   "rules": 147,
+   "seed_routing": 0,
+   "assignment": "手动指派美国节点（顺位：美→新→日→韩…无港台，文件表达不了）"
+  },
+  "🔔 FCM推送": {
+   "file": "rulesets/fcm.arrs",
+   "rules": 2,
+   "seed_routing": 0,
+   "assignment": "手动指派新加坡节点（顺位：新→日→美…无港台）"
+  },
+  "🎬 流媒体": {
+   "file": "rulesets/streaming.arrs",
+   "rules": 8,
+   "seed_routing": 0,
+   "assignment": "手动指派日本节点（顺位：日→新→美…无港台）"
+  },
+  "🎮 游戏平台": {
+   "file": "rulesets/games.arrs",
+   "rules": 6,
+   "seed_routing": 0,
+   "assignment": "手动指派日本节点（顺位：日→新→美…无港台）"
+  },
+  "₿ 加密货币": {
+   "file": "rulesets/crypto.arrs",
+   "rules": 11,
+   "seed_routing": 0,
+   "assignment": "手动指派美国节点（顺位：美→新→日…无港台）"
+  },
+  "⏩ 测速": {
+   "file": "rulesets/speedtest.arrs",
+   "rules": 5,
+   "seed_routing": 0,
+   "assignment": "手动指派新加坡节点（顺位：新→日→美…无港台）"
+  },
+  "🖥️ 远控工具": {
+   "file": "rulesets/remote.arrs",
+   "rules": 3,
+   "seed_routing": 1,
+   "assignment": "DIRECT（现行组默认 DIRECT，routing=1 种下）"
+  },
+  "✈️ Telegram": {
+   "file": "rulesets/telegram.arrs",
+   "rules": 40,
+   "seed_routing": 0,
+   "assignment": "手动指派新加坡节点（顺位：新→美→日…无港台）"
+  }
+ },
+ "totals": {
+  "sets": 14,
+  "rules": 327,
+  "module_json_estimate_bytes": 11445,
+  "module_json_limit_bytes": 900000
+ }
+}

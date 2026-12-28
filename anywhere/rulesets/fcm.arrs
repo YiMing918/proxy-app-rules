@@ -1,0 +1,5 @@
+name = YM·🔔 FCM推送
+routing = 0
+# 导入后指派：手动指派新加坡节点（顺位：新→日→美…无港台）
+2, mtalk.google.com
+2, fcm.googleapis.com

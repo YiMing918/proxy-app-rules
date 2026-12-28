@@ -1,0 +1,23 @@
+name = YM·📱 社交媒体
+routing = 0
+# 导入后指派：手动指派日本节点（顺位：日→美→新…无港台）
+3, tiktokv
+2, tiktok.com
+2, tiktokcdn.com
+2, tiktokcdn-us.com
+2, byteoversea.com
+2, tiktokv.com
+2, tiktokv.us
+2, tiktokv.eu
+2, muscdn.com
+2, musical.ly
+2, ibytedtos.com
+2, ibyteimg.com
+2, ttapis.com
+2, tiktokd.net
+2, tik-tokapi.com
+2, discord.com
+2, reddit.com
+2, linkedin.com
+2, snapchat.com
+2, threads.net

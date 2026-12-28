@@ -79,3 +79,15 @@
 - **合规剔除**：脚本内容命中解锁付费/伪 VIP/去水印/RevenueCat 解锁等强信号自动剔除并留痕——上游后加也不许无声跟随。唯一登记豁免：小红书脚本本体含去水印逻辑但触发行已全剔（自检守触发行不回潮），只豁免该项。
 - **版本化跟新版**：WeiboPure.v28.js 这类版本化文件名每日查上游目录，同前缀更高版本实拉 200 且合规干净才前移引用；故意滞后的引用（Loon 版腾讯视频 v1.21）不擅自拉齐。
 - **差在哪（如实）**：转写进仓的规则/重写本体（pattern/hostname）仍是静态快照，上游改了接口形态不会自动转写跟进，只能靠脚本层更新与失效剔除兜底；新 App/新同类源发现仍靠人工对照收录（fmz200 约 730 款对我们 176 App，长尾未收）；真机逐 App 生效未验。
+## 扩展包（约730款，可选，2026-12-29）
+
+核心176默认不变。扩展包覆盖向700量级：原作者奶思/fmz200约730款合集，YM合规清洗（伪VIP/解锁/去水印触发/网易云脚本剔除，Loon剔16行/QX剔12行），Loon/QX原生清洗，Surge/小火箭/Clash/Stash由QX版机械转写（规则2693/重写1437/脚本257/MITM域名1055）。生成脚本 `scripts/gen_extended.py` 可重跑跟上游。MITM域名多、耗电与误杀风险高于核心包，与核心包二选一或叠加自担；逐App真机未验。
+
+| 平台 | 扩展包链接 |
+|---|---|
+| Surge | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/surge/YM-AdClean-Extended.sgmodule |
+| Loon | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/loon/YM-AdClean-Extended.plugin |
+| Quantumult X | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/quantumultx/YM-AdClean-Extended.conf |
+| Shadowrocket | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/shadowrocket/YM-AdClean-Extended.sgmodule |
+| Clash（蓝猫） | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/clash/YM-AdClean-Extended.sgmodule |
+| Stash | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/stash/YM-AdClean-Extended.stoverride |

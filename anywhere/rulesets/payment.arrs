@@ -1,0 +1,12 @@
+name = YM·💰 支付平台
+routing = 0
+# 导入后指派：手动指派美国节点（顺位：美→加→英→德）
+2, squareup.com
+2, wise.com
+2, revolut.com
+2, adyen.com
+2, checkout.com
+2, payoneer.com
+2, skrill.com
+2, cash.app
+2, stripe.com

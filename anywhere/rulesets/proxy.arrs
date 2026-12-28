@@ -1,0 +1,7 @@
+name = YM·🚀 节点选择
+routing = 0
+# 导入后指派：Default/PROXY（跟随当前选中的默认节点）
+2, testflight.apple.com
+2, itunes.apple.com
+2, apps.apple.com
+2, appstoreconnect.apple.com

@@ -1,0 +1,6 @@
+name = YM·🖥️ 远控工具
+routing = 1
+# 导入后指派：DIRECT（现行组默认 DIRECT，routing=1 种下）
+2, teamviewer.com
+2, anydesk.com
+2, todesk.com

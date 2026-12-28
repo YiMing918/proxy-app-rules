@@ -2,7 +2,7 @@
 
 **一套分流规则，全平台代理 APP 通用。** 分组默认、去广告、网速优化全部预置好——按你的 APP 挑一份文件导入，再导入你自己的节点订阅，就能用。不用懂规则语法，不用自己拼配置。
 
-![覆盖 APP](https://img.shields.io/badge/覆盖_APP-38-blue)（计数口径：按软件去重 37 个，sing-box 安卓/苹果两端分开算 38；跨平台同一软件只算一次，合并行如 Throne/NekoRay、PassWall/SSR-Plus 拆开算） ![家族](https://img.shields.io/badge/家族-10-green) ![规则来源](https://img.shields.io/badge/规则来源-官方_+_知名维护源-orange)
+![覆盖 APP](https://img.shields.io/badge/覆盖_APP-39-blue)（计数口径：按软件去重 38 个，sing-box 安卓/苹果两端分开算 39；跨平台同一软件只算一次，合并行如 Throne/NekoRay、PassWall/SSR-Plus 拆开算） ![家族](https://img.shields.io/badge/家族-11-green) ![规则来源](https://img.shields.io/badge/规则来源-官方_+_知名维护源-orange)
 
 > 本仓库只提供**配置文件**，不提供任何节点、订阅或账号。节点请用你自己的订阅。
 
@@ -14,7 +14,7 @@
 
 - **FlClash**：用下面「⭐ FlClash 永久链接」那条，填到 FlClash → 覆写 → 通过 URL 导入。
 - **Bettbox**：用下面「⭐ Bettbox 永久链接」那条（专用版，别和 FlClash 的混用），导入步骤见 mihomo/README.md 的 Bettbox 小节。
-- **其他 APP**（Clash Meta、sing-box、Surge、Shadowrocket、Loon、Quantumult X 等共 38 个）：在下面「📦 全家总表」里按 APP 名找它的一键链接，每个家族文件夹的 README 里有点击级导入步骤。
+- **其他 APP**（Clash Meta、sing-box、Surge、Shadowrocket、Loon、Quantumult X 等共 39 个）：在下面「📦 全家总表」里按 APP 名找它的一键链接，每个家族文件夹的 README 里有点击级导入步骤。
 
 ## ⭐ FlClash 永久链接（站长主入口）
 
@@ -33,6 +33,10 @@ https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/Bettbox_overri
 Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、形式按 Bettbox 约定，已实测可跑）。导入步骤见 [mihomo/README.md](mihomo/README.md) 的 Bettbox 小节。
 
 > **CDN 缓存提醒**：永久链接走 jsDelivr `@main`，刚更新的版本最长可能滞后约 12 小时才在 CDN 上生效。急用最新版时，把链接里的 `cdn.jsdelivr.net/gh/` 换成 `raw.githubusercontent.com/`、去掉 `@main` 改成 `/main/` 重新导入；日常用永久链接即可，不用换。
+
+## ⚡ 一键导入索引
+
+打开[导入索引页](https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/%E5%AF%BC%E5%85%A5%E7%B4%A2%E5%BC%95.html)：搜你的 APP，一键导入或复制直链，净化模块也能一键装（各家 scheme 官方核实情况与未验项在页内标注；真机一键未逐家验）。
 
 ## 🚀 快速开始（三步）
 
@@ -79,6 +83,7 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 | sing-box 官方端（SFI） | sing-box/sing-box-config.json D ⚠️需换节点 | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/sing-box/sing-box-config.json | [sing-box/README.md](sing-box/README.md) |
 | Hiddify | sing-box/sing-box-config.json（须开 Enable Full Config）D ⚠️需换节点 | 同 SFI | [sing-box/README.md](sing-box/README.md) |
 | Karing | C 备份包 karing/YM-Karing.backup.zip（18 分流组+8 地区自动组整包导入，不用手动建组） | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/karing/YM-Karing.backup.zip | [karing/README.md](karing/README.md) |
+| Anywhere | C 模块 anywhere/YM-Anywhere.amod（降级覆盖：无分组/测速/顺位，导入后逐集手动指派节点，见 anywhere/README；真机未验） | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/anywhere/YM-Anywhere.amod | [anywhere/README.md](anywhere/README.md) |
 | Egern | egern/Egern.yaml | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/egern/Egern.yaml | [egern/README.md](egern/README.md) |
 | Happ / V2Box | xray/xray-full-config.json D ⚠️需换节点 | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/xray-full-config.json | [xray/README.md](xray/README.md) |
 
@@ -127,8 +132,11 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 | [loon/](loon/README.md) | Loon 完整配置（预置秋风去广告插件） |
 | [quantumultx/](quantumultx/README.md) | 圈 X 完整配置（预置去广告分流 + 重写） |
 | [xray/](xray/README.md) | v2rayNG / V2rayN 路由 + 完整 Xray 配置（FoXray/Streisand）+ Exclave 两件套 |
+| [anywhere/](anywhere/README.md) | Anywhere 模块 .amod + 逐集 .arrs（降级覆盖，无分组/测速/顺位，手动指派） |
 | [egern/](egern/README.md) | Egern 完整配置（2026-12-12 新增家族）：分组/规则与 Surge 逐项一致，规则集引 Surge 格式 .list，每日自动更新同轮机械重生成 |
 | [modules/](modules/README.md) | **YM 模块集（净化层）**：Surge/Loon/Quantumult X/Shadowrocket/Stash/Clash 各一份去广告合集模块（176 个 App 的开屏/信息流广告净化，原作者 kokoryh/fmz200/Hey-sayiwanna/xingjiu29/Maasea/app2smile 等分 App 标注，YM 整理）；主配置管分流、模块管净化，需开 MITM 证书 |
+
+**秋风去广告三档可选**：默认完整版（广告+隐私+不受欢迎 1000 条）不动；另有纯广告（671）、广告+隐私（903，保留更新/推送）、广告+不受欢迎（768，保留统计）三档，Loon/圈X 配置内已预置 enabled=false 行切换，其余家族换法见各 README/配置注释。只许一份开着。
 
 ## 📏 四条硬规矩（全套统一）
 
@@ -315,3 +323,16 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 ## 免责
 
 本仓库仅为个人自用的配置整理，不提供任何代理服务、节点或订阅，不保证适用于所有网络环境；使用第三方规则/插件的风险由使用者自行承担。
+
+## 扩展包（约730款，可选，2026-12-29）
+
+核心176默认不变。扩展包覆盖向700量级：原作者奶思/fmz200约730款合集，YM合规清洗（伪VIP/解锁/去水印触发/网易云脚本剔除，Loon剔16行/QX剔12行），Loon/QX原生清洗，Surge/小火箭/Clash/Stash由QX版机械转写（规则2693/重写1437/脚本257/MITM域名1055）。生成脚本 `scripts/gen_extended.py` 可重跑跟上游。MITM域名多、耗电与误杀风险高于核心包，与核心包二选一或叠加自担；逐App真机未验。
+
+| 平台 | 扩展包链接 |
+|---|---|
+| Surge | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/surge/YM-AdClean-Extended.sgmodule |
+| Loon | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/loon/YM-AdClean-Extended.plugin |
+| Quantumult X | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/quantumultx/YM-AdClean-Extended.conf |
+| Shadowrocket | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/shadowrocket/YM-AdClean-Extended.sgmodule |
+| Clash（蓝猫） | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/clash/YM-AdClean-Extended.sgmodule |
+| Stash | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/stash/YM-AdClean-Extended.stoverride |

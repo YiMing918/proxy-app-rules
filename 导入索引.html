@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YM 代理规则 · 导入索引（搜软件 → 一键导入 / 复制直链）</title>
+<style>
+:root{color-scheme:light dark}
+body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:820px;margin:0 auto;padding:16px;line-height:1.55}
+h1{font-size:21px;margin:6px 0} .sub{opacity:.75;font-size:14px}
+.note{background:rgba(255,193,7,.14);border:1px solid rgba(255,193,7,.55);padding:10px 14px;border-radius:10px;font-size:14px}
+#q{width:100%;box-sizing:border-box;padding:13px 14px;font-size:17px;border-radius:12px;border:1px solid #8886;margin:14px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.chip{padding:7px 14px;border-radius:999px;border:1px solid #8888;background:transparent;color:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:#2563eb;color:#fff;border-color:#2563eb}
+#count{font-size:13px;opacity:.7;margin:8px 2px}
+.card{border:1px solid #8885;border-radius:14px;padding:14px 16px;margin:12px 0}
+.card h2{font-size:17px;margin:0 0 4px;display:inline}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid #8888;margin:0 0 0 6px;vertical-align:2px;opacity:.85}
+.tag.warn{border-color:#d97706;color:#d97706;opacity:1}
+.tag.ok{border-color:#16a34a;color:#16a34a;opacity:1}
+.file{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;opacity:.75;word-break:break-all;margin:4px 0}
+.desc{font-size:14px;margin:6px 0 10px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button.act,a.act{padding:10px 16px;border-radius:10px;font-size:15px;cursor:pointer;text-decoration:none;border:1px solid #2563eb}
+a.act{background:#2563eb;color:#fff}
+button.act{background:transparent;color:inherit}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;display:none;z-index:9;max-width:90vw;text-align:center}
+footer{font-size:13px;opacity:.75;margin:26px 0 10px}
+</style></head><body>
+<h1>YM 代理规则 · 导入索引</h1>
+<p class="sub">搜你的软件名 → 点「一键导入」直接跳进软件，或「复制直链」粘到软件里导入。覆盖口径同仓库 README（38 个软件，跨平台同名软件合并成一张卡）。</p>
+<p class="note"><b>先记三件事：</b>① 本仓只给规则配置、不含节点，先导入你自己的节点订阅，再导入本配置并<b>点选启用</b>。② 标 <b>⚠️需换</b> 的文件里是占位订阅/占位节点，一键导入进去也不能直接用，要先用<a href="https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/%E5%A1%AB%E7%A9%BA%E7%94%9F%E6%88%90.html">填空生成页</a>生成好文件、或导入后改占位。③ 一键按钮点了没反应，多半是没装对应软件、或浏览器拦了跳转——改用「复制直链」手动导入，效果一样。</p>
+
+<input id="q" type="search" placeholder="搜软件名，如：小火箭 / Loon / FlClash / 圈X / 软路由" autocomplete="off">
+<div class="chips" id="chips"></div>
+<div id="count"></div>
+<div id="list"></div>
+<div id="toast"></div>
+
+<footer>
+链接均为 jsDelivr 永久链接（<code>cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/…</code>），永远不用换；刚更新的版本在 CDN 上最长可能滞后约 12 小时，急用最新版把 <code>cdn.jsdelivr.net/gh/</code> 换成 <code>raw.githubusercontent.com/</code>、<code>@main</code> 换成 <code>/main/</code>。
+净化模块（去开屏/信息流广告）装完必须开证书解密才生效，不开只有规则层去广告。
+一键导入只是省一步粘贴，导入后仍要确认配置已点选启用、分组默认已选「·顺位」项（见仓库《使用说明》）。
+</footer>
+
+<script>
+"use strict";
+const CDN = "https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/";
+const enc = encodeURIComponent;
+
+/* 一键导入链接拼法。只收已核实来源的 scheme（见 scheme核实表.md）；
+   小火箭无官方文档、按社区作者 LOWERTOP 与本仓《使用说明》第九节的既有写法，未真机验。 */
+const SCHEME = {
+  "shadow-config": u => "shadowrocket://config/add/" + u,              // 不编码，整条拼在后面
+  "shadow-module": u => "shadowrocket://install?module=" + u,          // 同上
+  "loon-sub":      u => "loon://import?sub=" + enc(u),
+  "loon-plugin":   u => "loon://import?plugin=" + enc(u),
+  "surge-config":  u => "surge:///install-config?url=" + enc(u),       // 三个斜杠
+  "surge-module":  u => "surge:///install-module?url=" + enc(u),
+  "stash-config":  u => "stash://install-config?url=" + enc(u),
+  "stash-override":u => "stash://install-override?url=" + enc(u),
+  "egern-profile": u => "egern:/profiles/new?name=" + enc("YM分流") + "&url=" + enc(u), // 一个斜杠；编码方式官方未写明，未真机验
+  "karing-restore":u => "karing://restore-backup?url=" + enc(u),
+  "surfboard":     u => "surfboard:///install-config?url=" + enc(u),
+  "clash":         u => "clash://install-config?url=" + enc(u),        // 多个 Clash 系软件抢注同一个 scheme，谁打开看系统
+  "singbox":       u => "sing-box://import-remote-profile?url=" + enc(u) + "#" + enc("YM分流"),
+  "qx-rewrite":    u => "quantumult-x:///add-resource?remote-resource=" +
+                        enc(JSON.stringify({rewrite_remote:[u + ", tag=YM-AdClean, update-interval=86400, opt-parser=false, enabled=true"]}))
+};
+
+/* 卡片数据：name 软件名 / plat 平台 / type A一条链接 B覆写脚本 C备份包 D需换占位
+   file 主文件 / scheme 一键拼法（无=只给复制）/ mod 净化模块文件 / modScheme 模块一键拼法
+   desc 一句话说明 / alias 搜索别名 */
+const CARDS = [
+ // —— 苹果 ——
+ {name:"Shadowrocket（小火箭）",plat:["苹果","电脑"],type:"A",file:"shadowrocket/Shadowrocket.conf",scheme:"shadow-config",
+  mod:"modules/shadowrocket/YM-AdClean.sgmodule",modScheme:"shadow-module",
+  desc:"导入后点选这份配置，首页模式选「配置」再打开开关。一键拼法无官方文档（社区来源），点不动就复制直链到配置页加号里粘贴。",alias:"小火箭 shadowrocket 火箭"},
+ {name:"Loon",plat:["苹果","电脑"],type:"A",file:"loon/Loon.conf",scheme:"loon-sub",
+  mod:"modules/loon/YM-AdClean.plugin",modScheme:"loon-plugin",
+  desc:"导入时选「替换并保留节点和证书」；以后更新关掉「全覆盖更新」，不然节点和证书被覆盖。",alias:"loon"},
+ {name:"Quantumult X（圈X）",plat:["苹果"],type:"A",file:"quantumultx/QuantumultX.conf",
+  mod:"modules/quantumultx/YM-AdClean.conf",modScheme:"qx-rewrite",
+  desc:"整份配置官方没有一键导入 scheme，复制直链到设置→配置文件→下载里粘贴。净化模块可一键加为重写引用。",alias:"圈x quantumult qx"},
+ {name:"Surge",plat:["苹果","电脑"],type:"D",file:"surge/Surge.conf",scheme:"surge-config",
+  mod:"modules/surge/YM-AdClean.sgmodule",modScheme:"surge-module",
+  desc:"配置里「📥 订阅节点」是 example.com 占位，一键导入后必须在文本模式换成你的 Surge 格式订阅链接。",alias:"surge"},
+ {name:"Stash",plat:["苹果"],type:"D",file:"stash/Stash.yaml",scheme:"stash-config",
+  mod:"modules/stash/YM-AdClean.stoverride",modScheme:"stash-override",
+  desc:"Stash 专用版，别用 mihomo 通用版；文件里订阅链接是占位，导入后换成你的（或先用填空生成页）。",alias:"stash"},
+ {name:"Egern",plat:["苹果"],type:"A",file:"egern/Egern.yaml",scheme:"egern-profile",
+  desc:"一键拼法按 Egern 官方文档；参数编码官方未写明、未真机验，点不动就复制直链在配置页导入。订阅在配置的订阅组里填自己的。",alias:"egern"},
+ {name:"Clash（蓝猫）",plat:["苹果","电脑"],type:"B",file:"mihomo/FlClash_override.js",
+  mod:"modules/clash/YM-AdClean.sgmodule",
+  desc:"主配置用覆写脚本套现有订阅（复制直链按 mihomo 说明导入）；净化模块在配置中心→模块→添加模块粘贴，证书在模块页装并在系统信任。无已核实的一键 scheme，只给复制。",alias:"蓝猫 clash ios"},
+ {name:"sing-box 官方端（SFI）",plat:["苹果"],type:"D",file:"sing-box/sing-box-config.json",scheme:"singbox",
+  desc:"地区组是占位节点，一键导入后要换成你的真实节点；更省事是先用填空生成页粘节点链接生成好文件再导入。",alias:"sing-box sfi singbox"},
+ {name:"Hiddify",plat:["苹果","安卓","电脑"],type:"D",file:"sing-box/sing-box-config.json",
+  desc:"必须先在设置里打开「完整配置（Enable Full Config）」再导入；占位节点先用填空生成页换好。无已核实的一键 scheme，只给复制。",alias:"hiddify"},
+ {name:"Streisand / FoXray",plat:["苹果"],type:"D",file:"xray/xray-full-config.json",
+  desc:"完整 Xray 配置，占位节点先用填空生成页粘一个节点链接生成好再导入。只给复制直链。",alias:"streisand foxray"},
+ {name:"Happ / V2Box",plat:["苹果","安卓"],type:"D",file:"xray/xray-full-config.json",
+  desc:"完整 Xray 配置，占位节点先用填空生成页生成好再导入。只给复制直链。",alias:"happ v2box"},
+ // —— 安卓 ——
+ {name:"FlClash",plat:["安卓","电脑"],type:"B",file:"mihomo/FlClash_override.js",
+  desc:"覆写脚本：FlClash→覆写→通过 URL 导入粘贴。注意 clash:// 一键 scheme 导入的是整份 YAML 配置、装不了覆写脚本，所以这里只给复制。更新时在覆写页点「通过URL重新获取」。",alias:"flclash 覆写"},
+ {name:"Bettbox",plat:["安卓"],type:"B",file:"mihomo/Bettbox_override.js",
+  desc:"Bettbox 专用覆写脚本，别和 FlClash 那条混用；导入步骤见仓库 mihomo/README 的 Bettbox 小节。只给复制。",alias:"bettbox"},
+ {name:"Clash Meta for Android / Clash Plus",plat:["安卓"],type:"D",file:"mihomo/mihomo-universal.yaml",scheme:"clash",
+  desc:"整份 YAML，订阅链接是占位：先用填空生成页填你的订阅生成文件再导入。一键按钮走 clash://，可能被别的 Clash 系软件抢打开，打开错了就复制直链手动导入。",alias:"clash meta android cmfa clash plus"},
+ {name:"Surfboard",plat:["安卓"],type:"A",file:"surfboard/Surfboard.conf",scheme:"surfboard",
+  desc:"Surfboard 专用版，别用 Surge 那份。订阅在软件里加。",alias:"surfboard 冲浪板"},
+ {name:"sing-box 官方端（SFA）",plat:["安卓","电脑"],type:"D",file:"sing-box/sing-box-config.json",scheme:"singbox",
+  desc:"占位节点先用填空生成页换好，或一键导入后手动换地区组节点。",alias:"sing-box sfa singbox"},
+ {name:"NekoBox",plat:["安卓"],type:"D",file:"sing-box/nekobox-config.json",
+  desc:"专用变体，走「自定义配置」导入；占位节点先用填空生成页换好。只给复制。",alias:"nekobox 猫盒"},
+ {name:"Karing",plat:["安卓","苹果","电脑"],type:"C",file:"karing/YM-Karing.backup.zip",scheme:"karing-restore",
+  desc:"备份包整包导入（18 分流组+8 地区自动组）。⚠️ 导入会覆盖现有配置，导入后重新添加你的节点订阅，主页模式选「规则」、国家选「中国」，断开重连。",alias:"karing"},
+ {name:"v2rayNG / AnXray",plat:["安卓"],type:"A",file:"xray/v2rayNG-V2rayN-routing.json",
+  desc:"路由规则文件，在路由设置里导入。注意 v2rayng://install-sub 是加节点订阅用的、装不了路由文件，所以只给复制。老版本三栏粘贴版：xray/v2rayNG-custom-rules.txt。",alias:"v2rayng anxray 路由"},
+ {name:"Exclave",plat:["安卓"],type:"C",file:"xray/YM-Exclave-rules-backup.json",
+  desc:"下载后 Exclave→工具→备份→导入文件，30 条规则整包进来（未真机验，失败照 xray/Exclave-rules.txt 逐条建）。整份自定义配置用填空生成页生成。",alias:"exclave"},
+ // —— 电脑 ——
+ {name:"Clash Verge Rev / Mihomo Party",plat:["电脑"],type:"B",file:"mihomo/FlClash_override.js",
+  desc:"推荐覆写脚本套现有订阅（复制脚本链接按 mihomo 说明粘内容启用）。整份 YAML 备选为 mihomo/mihomo-universal.yaml（⚠️需换订阅，可用 clash:// 一键但会被同类软件抢注）。",alias:"clash verge rev mihomo party 覆写"},
+ {name:"V2rayN",plat:["电脑"],type:"A",file:"xray/v2rayNG-V2rayN-routing.json",
+  desc:"设置→路由设置→导入路由文件，点选为当前规则集。只给复制。",alias:"v2rayn 路由"},
+ {name:"GUI.for.Clash / ClashX Meta",plat:["电脑"],type:"D",file:"mihomo/mihomo-universal.yaml",scheme:"clash",
+  desc:"整份 YAML，订阅占位先用填空生成页换好。clash:// 一键可能被别的 Clash 系软件抢打开。",alias:"gui for clash clashx meta"},
+ {name:"GUI.for.SingBox",plat:["电脑"],type:"D",file:"sing-box/sing-box-config.json",
+  desc:"占位节点先用填空生成页生成好文件再导入点选启用。只给复制。",alias:"gui for singbox"},
+ {name:"Throne / NekoRay / v2rayA",plat:["电脑"],type:"D",file:"xray/xray-full-config.json",
+  desc:"完整 Xray 配置，占位节点先用填空生成页粘一个节点链接生成好再导入。只给复制。",alias:"throne nekoray v2raya"},
+ {name:"mihomo 二进制规则版（mrs）",plat:["安卓","电脑","软路由"],type:"D",file:"mihomo/mihomo-mrs.yaml",scheme:"clash",
+  desc:"规则是二进制格式、加载更快，给支持的 Clash 系软件用；不支持的用通用版，分组默认完全一样。订阅占位需换。",alias:"mrs 二进制 mihomo"},
+ // —— 软路由 ——
+ {name:"OpenClash",plat:["软路由"],type:"B",file:"openclash/openclash-rules-module.yaml",
+  desc:"覆写模块叠加现有订阅不用换：放进覆写模块目录给订阅选用，重启 OpenClash。整份通用 YAML 为备选（⚠️需换订阅）。只给复制。",alias:"openclash 软路由"},
+ {name:"Nikki（mihomo 内核）",plat:["软路由"],type:"D",file:"mihomo/mihomo-universal.yaml",
+  desc:"填空生成页填订阅生成文件，Nikki 配置管理上传并启用。只给复制。",alias:"nikki 软路由"},
+ {name:"HomeProxy（sing-box 内核）",plat:["软路由"],type:"D",file:"sing-box/sing-box-config.json",
+  desc:"填空生成页粘节点链接生成，HomeProxy 导入为自定义配置并启用。只给复制。",alias:"homeproxy 软路由"},
+ {name:"PassWall / SSR-Plus",plat:["软路由"],type:"A",file:"",
+  desc:"无整份文件：订阅照常加，模式选「大陆白名单/绕过大陆」，与全套国内直连口径一致。",alias:"passwall ssr-plus 软路由"},
+ // —— 工具 ——
+ {name:"填空生成页（⚠️需换类的好帮手）",plat:["工具"],type:"A",file:"%E5%A1%AB%E7%A9%BA%E7%94%9F%E6%88%90.html",
+  desc:"粘你的订阅或节点链接，本地生成好配置文件再导入，全程不上传。sing-box / Xray / mihomo 通用版 / Stash 都在这生成。",alias:"填空 生成 工具 占位"},
+];
+
+const FILTERS = ["全部","安卓","苹果","电脑","软路由","可一键导入","⚠️需换","有净化模块"];
+let curFilter = "全部";
+const $ = id => document.getElementById(id);
+
+function toast(t){ const el=$("toast"); el.textContent=t; el.style.display="block";
+  clearTimeout(el._t); el._t=setTimeout(()=>el.style.display="none",2600); }
+
+async function copyText(t,label){
+  try{ await navigator.clipboard.writeText(t); toast("已复制"+label); }
+  catch(e){ const ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta);
+    ta.select(); try{document.execCommand("copy"); toast("已复制"+label);}
+    catch(_){ toast("复制失败，请长按链接手动复制"); } ta.remove(); }
+}
+
+function confirmGate(card){
+  if(card.name.startsWith("Karing"))
+    return confirm("Karing 备份包导入会覆盖现有配置，导入后要重新添加你的节点订阅。继续？");
+  if(card.type==="D")
+    return confirm("这份文件里是占位订阅/占位节点，一键导入后不能直接用，要换成你自己的（或先用填空生成页）。仍要一键导入？");
+  return true;
+}
+
+function btnRow(card){
+  const wrap=document.createElement("div"); wrap.className="btns";
+  const mk=(label,fn,primary)=>{ const b=document.createElement(primary?"a":"button");
+    b.className="act"; b.textContent=label;
+    if(primary){ b.href=fn; b.addEventListener("click",e=>{ if(!confirmGate(card)) e.preventDefault();
+      else setTimeout(()=>toast("没跳进软件？改用「复制直链」手动导入"),1200); }); }
+    else b.addEventListener("click",fn);
+    wrap.appendChild(b); };
+  if(card.file){
+    const url=CDN+card.file;
+    if(card.scheme) mk("⚡ 一键导入", SCHEME[card.scheme](url), true);
+    mk("复制直链", ()=>copyText(url,"直链"));
+  }
+  if(card.mod){
+    const murl=CDN+card.mod;
+    if(card.modScheme) mk("⚡ 一键装净化模块", SCHEME[card.modScheme](murl), true);
+    mk("复制模块链接", ()=>copyText(murl,"模块链接"));
+  }
+  return wrap;
+}
+
+function match(card,q){
+  if(curFilter==="可一键导入" && !(card.scheme||card.modScheme)) return false;
+  if(curFilter==="⚠️需换" && card.type!=="D") return false;
+  if(curFilter==="有净化模块" && !card.mod) return false;
+  if(!["全部","可一键导入","⚠️需换","有净化模块"].includes(curFilter) && !card.plat.includes(curFilter)) return false;
+  if(!q) return true;
+  const hay=(card.name+" "+card.plat.join(" ")+" "+card.file+" "+(card.alias||"")).toLowerCase();
+  return q.toLowerCase().split(/\s+/).every(w=>hay.includes(w));
+}
+
+function render(){
+  const q=$("q").value.trim(), list=$("list"); list.innerHTML="";
+  const shown=CARDS.filter(c=>match(c,q));
+  $("count").textContent="共 "+shown.length+" 张卡"+(q?("（搜索："+q+"）"):"");
+  if(!shown.length){ list.innerHTML="<p>没找到。换个名字试试，如软件英文名；或看仓库 README 全家总表。</p>"; return; }
+  for(const c of shown){
+    const d=document.createElement("div"); d.className="card";
+    const typeTag={A:"一条链接",B:"覆写脚本",C:"备份/整包",D:"⚠️需换占位"}[c.type];
+    d.innerHTML="<h2></h2>"+c.plat.map(p=>'<span class="tag">'+p+"</span>").join("")+
+      '<span class="tag'+(c.type==="D"?" warn":"")+'">'+typeTag+"</span>"+
+      ((c.scheme||c.modScheme)?'<span class="tag ok">可一键</span>':"")+
+      (c.file?'<div class="file">'+CDN+c.file+"</div>":"")+
+      (c.mod?'<div class="file">净化模块：'+CDN+c.mod+"</div>":"")+
+      '<p class="desc"></p>';
+    d.querySelector("h2").textContent=c.name;
+    d.querySelector(".desc").textContent=c.desc;
+    d.appendChild(btnRow(c));
+    list.appendChild(d);
+  }
+}
+
+for(const f of FILTERS){
+  const b=document.createElement("button"); b.className="chip"+(f===curFilter?" on":""); b.textContent=f;
+  b.addEventListener("click",()=>{ curFilter=f;
+    document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x.textContent===f)); render(); });
+  $("chips").appendChild(b);
+}
+$("q").addEventListener("input",render);
+render();
+</script>
+</body></html>

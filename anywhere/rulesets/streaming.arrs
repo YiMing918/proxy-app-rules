@@ -1,0 +1,11 @@
+name = YM·🎬 流媒体
+routing = 0
+# 导入后指派：手动指派日本节点（顺位：日→新→美…无港台）
+2, primevideo.com
+2, hulu.com
+2, twitch.tv
+2, vimeo.com
+2, tidal.com
+2, deezer.com
+2, soundcloud.com
+2, emby.media

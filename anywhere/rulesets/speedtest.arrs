@@ -1,0 +1,8 @@
+name = YM·⏩ 测速
+routing = 0
+# 导入后指派：手动指派新加坡节点（顺位：新→日→美…无港台）
+2, fast.com
+2, ooklaserver.net
+2, speed.cloudflare.com
+2, speedtest.net
+2, ookla.com

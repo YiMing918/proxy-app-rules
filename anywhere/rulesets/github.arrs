@@ -1,0 +1,7 @@
+name = YM·🐙 GitHub
+routing = 0
+# 导入后指派：手动指派美国节点（顺位：美→日→新…无港台）
+2, github.com
+2, githubusercontent.com
+2, githubassets.com
+2, ghcr.io

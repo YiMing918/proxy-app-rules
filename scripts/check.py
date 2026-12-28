@@ -520,7 +520,7 @@ def check_content_parity():
         text = open(path, encoding="utf-8").read()
         if "\\\\/" in text or "\\\\." in text:
             bad.append(f"{os.path.relpath(path, ROOT)} pattern 仍有双反斜杠（脚本匹配不上）")
-        if "c.tieba.baidu.com" not in text:
+        if "Extended" not in path and "c.tieba.baidu.com" not in text:
             bad.append(f"{os.path.relpath(path, ROOT)} hostname 缺 c.tieba.baidu.com")
     if bad:
         FAILURES.append("内容对账失败：\n  - " + "\n  - ".join(bad[:40]))
@@ -1090,6 +1090,24 @@ def check_region_exit_priority():
               "（CN 出口不进地区/AI、HKG-CN 算香港、港台不进自动池）")
 
 
+def check_anywhere_index():
+    """Anywhere降级覆盖+导入索引页防漂移（2026-12-29）。"""
+    bad=[]
+    for path in ("anywhere/YM-Anywhere.amod","anywhere/README.md","导入索引.html","scripts/gen_anywhere.py"):
+        if read_work(path) is None: bad.append(f"{path} 缺失")
+    amod=read_work("anywhere/YM-Anywhere.amod") or ""
+    for kw in ("openai","anthropic","meta.ai"):
+        if kw not in amod: bad.append(f"Anywhere模块缺AI核心域名 {kw}")
+    idx=read_work("导入索引.html") or ""
+    if "gcore" in idx or "testingcf" in idx: bad.append("导入索引含gcore/testingcf链接")
+    for path in ("modules/surge/YM-AdClean-Extended.sgmodule","modules/loon/YM-AdClean-Extended.plugin","modules/quantumultx/YM-AdClean-Extended.conf","modules/shadowrocket/YM-AdClean-Extended.sgmodule","modules/stash/YM-AdClean-Extended.stoverride","modules/clash/YM-AdClean-Extended.sgmodule"):
+        txt=read_work(path)
+        if txt is None: bad.append(f"{path} 缺失")
+        elif any(x in txt for x in ("wyy.js","supervip","bought_vip","imagefeed")): bad.append(f"{path} 合规剔除回潮")
+    if bad: FAILURES.append("Anywhere/索引对账失败：\n  - "+"\n  - ".join(bad))
+    else: print("Anywhere/索引对账 OK：模块+说明+索引页齐全，AI核心域名在，链接全cdn")
+
+
 def main():
     files = changed_files()
     print("本轮改动文件：", files if files else "（无）")
@@ -1103,6 +1121,7 @@ def main():
     check_default_chain()
     check_registry()
     check_modules_parity()
+    check_anywhere_index()
     check_pin_only_diff(files)
     check_parseable()
     check_reachable()
