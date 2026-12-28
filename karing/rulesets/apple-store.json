@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "domain_suffix": [
+        "testflight.apple.com",
+        "itunes.apple.com",
+        "apps.apple.com",
+        "appstoreconnect.apple.com"
+      ]
+    }
+  ]
+}
