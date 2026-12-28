@@ -367,6 +367,13 @@ function main(config) {
     // 去广告: 程序广告(APP开屏/内嵌) + 秋风去广告补强 + 广告域名 + EasyList + 内置广告分类
     "RULE-SET,BanProgramAD,🍃 应用净化",
     // TikTok 功能域名防误杀（2026-12-16 真机）：log/tnc 被广告集误拦（tnc 断了观看记录/推荐坏），须压在广告集之前走社交媒体；ads/analytics 等广告域名仍拦
+    // TestFlight/App Store 接口国内直连白屏转圈（2026-12-28 真机）：接口走节点选择，下载 CDN 留苹果服务直连不烧节点额度；压广告集之前防误杀
+    "DOMAIN-SUFFIX,testflight.apple.com,🚀 节点选择",
+    "DOMAIN-SUFFIX,itunes.apple.com,🚀 节点选择",
+    "DOMAIN-SUFFIX,apps.apple.com,🚀 节点选择",
+    "DOMAIN-SUFFIX,appstoreconnect.apple.com,🚀 节点选择",
+    "DOMAIN-SUFFIX,mzstatic.com,🍎 苹果服务",
+    "DOMAIN-SUFFIX,cdn-apple.com,🍎 苹果服务",
     "DOMAIN-WILDCARD,log*-normal-*.tiktokv.us,📱 社交媒体",
     "DOMAIN-WILDCARD,log*-normal-*.tiktokv.com,📱 社交媒体",
     "DOMAIN-WILDCARD,log*-normal-*.tiktokv.eu,📱 社交媒体",
