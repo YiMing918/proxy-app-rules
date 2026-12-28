@@ -10,7 +10,7 @@ cfg = json.load(open(os.path.join(ROOT, "sing-box/sing-box-config.json"), encodi
 GROUPS = {
     "🤖 AI服务": "ai", "📱 社交媒体": "social", "🎬 流媒体": "streaming",
     "🎮 游戏平台": "games", "💰 支付平台": "payment", "₿ 加密货币": "crypto",
-    "⏩ 测速": "speedtest", "✈️ Telegram": "telegram", "🖥️ 远控工具": "remote", "direct": "cn-direct",
+    "⏩ 测速": "speedtest", "🚀 节点选择": "apple-store", "✈️ Telegram": "telegram", "🖥️ 远控工具": "remote", "direct": "cn-direct",
 }
 data = {v: {"domain_suffix": [], "domain": [], "domain_keyword": [], "domain_regex": [], "ip_cidr": []} for v in GROUPS.values()}
 # Cloudflare 全段直连单独一组：Karing 国内直连组排在 AI 等服务组之前，
