@@ -1600,28 +1600,28 @@
     behavior: classical
     format: text
     interval: 86400
-    url: https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@c694e7b496ca/Clash/UnBan.list
+    url: https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@a901ebd628df/Clash/UnBan.list
     path: ./ruleset/UnBan.list
   BanAD:
     type: http
     behavior: classical
     format: text
     interval: 86400
-    url: https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@c694e7b496ca/Clash/BanAD.list
+    url: https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@a901ebd628df/Clash/BanAD.list
     path: ./ruleset/BanAD.list
   BanProgramAD:
     type: http
     behavior: classical
     format: text
     interval: 86400
-    url: https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@c694e7b496ca/Clash/BanProgramAD.list
+    url: https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@a901ebd628df/Clash/BanProgramAD.list
     path: ./ruleset/BanProgramAD.list
   BanEasyList:
     type: http
     behavior: classical
     format: text
     interval: 86400
-    url: https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@c694e7b496ca/Clash/BanEasyList.list
+    url: https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@a901ebd628df/Clash/BanEasyList.list
     path: ./ruleset/BanEasyList.list
   TelegramBM:
     type: http
