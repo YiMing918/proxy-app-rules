@@ -1217,6 +1217,24 @@ rules:
       match: 127.0.0.0/8
       policy: DIRECT
       no_resolve: true
+  - domain_suffix:
+      match: "testflight.apple.com"
+      policy: "🚀 节点选择"
+  - domain_suffix:
+      match: "itunes.apple.com"
+      policy: "🚀 节点选择"
+  - domain_suffix:
+      match: "apps.apple.com"
+      policy: "🚀 节点选择"
+  - domain_suffix:
+      match: "appstoreconnect.apple.com"
+      policy: "🚀 节点选择"
+  - domain_suffix:
+      match: "mzstatic.com"
+      policy: "🍎 苹果服务"
+  - domain_suffix:
+      match: "cdn-apple.com"
+      policy: "🍎 苹果服务"
   - domain_regex:
       match: "^log.*\\-normal\\-.*\\.tiktokv\\.us$"
       policy: "📱 社交媒体"
