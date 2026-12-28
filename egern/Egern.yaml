@@ -1417,6 +1417,192 @@ rules:
       match: "generativelanguage.googleapis.com"
       policy: "🤖 AI服务"
   - domain_suffix:
+      match: "aicode.clients.google.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "aicode.clients6.google.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "aicode.googleapis.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "aida.googleapis.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "aisandbox-pa.googleapis.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "alkalicore-pa.clients.google.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "alkalimakersuite-pa.clients.google.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "alkalimakersuiteapplets.pa.clients.google.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "alkalimakersuiteapplets.pa.clients6.google.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "antigravity-pa.googleapis.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "antigravity.googleapis.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "antigravity.google"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "cloudaicompanion.googleapis.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "cloudcode-pa.googleapis.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "daily-cloudcode-pa.googleapis.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "geminiweb-pa.clients.google.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "notebooklm.googleapis.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "labstailwind.pa.googleapis.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "flow.google"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "jules.google"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "opal.google"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "stitch.withgoogle.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "notebook.google"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "claude.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "clau.de"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "claude.dev"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "claudeusercontent.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "oaiusercontent.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "openai.org"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "searchgpt.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "chatgpt.site"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "githubcopilot.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "copilot-proxy.githubusercontent.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "sydney.bing.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "imagine.meta.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "aidemos.meta.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "metaaiusercontent.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "grokipedia.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "grokusercontent.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "perplexity.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "poecdn.net"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "hf.space"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "ollama.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "lmstudio.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "arena.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "civitai.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "duck.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "coze.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "dify.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "langchain.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "zed.dev"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "cline.bot"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "coderabbit.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "windsurf.build"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "lovable.app"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "v0.app"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "suno.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "elevenlabs.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "manuscdn.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "kiro.dev"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "webchannel-alkalimakersuite-pa.clients.google.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "appsgenaiserver-pa.clients.google.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
       match: "notebooklm.google.com"
       policy: "🤖 AI服务"
   - domain_suffix:
