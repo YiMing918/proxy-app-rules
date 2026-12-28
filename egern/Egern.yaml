@@ -1369,6 +1369,48 @@ rules:
       match: "gemini.google.com"
       policy: "🤖 AI服务"
   - domain_suffix:
+      match: "bard.google.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "gemini.gstatic.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "ai.studio"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "alkalimakersuite-pa.clients6.google.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "alkalicore-pa.clients6.google.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "webchannel-alkalimakersuite-pa.clients6.google.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "geminiweb-pa.clients6.google.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "appsgenaiserver-pa.clients6.google.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "appsgenaiserver-pa.googleapis.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "geller-pa.googleapis.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "robinfrontend-pa.googleapis.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "notebooklm-pa.googleapis.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "assistant.google.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "aiplatform.googleapis.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
       match: "aistudio.google.com"
       policy: "🤖 AI服务"
   - domain_suffix:
