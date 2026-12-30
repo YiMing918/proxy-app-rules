@@ -1,5 +1,5 @@
 {
- "source": "../repo/shadowrocket/Shadowrocket.conf",
+ "source": "shadowrocket/Shadowrocket.conf",
  "remote_rule_sets": [
   {
    "url": "https://testingcf.jsdelivr.net/gh/QuixoticHeart/rule-set@1188b19f0a67/shadowrocket/adrules.list",
