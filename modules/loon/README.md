@@ -10,7 +10,7 @@
 
 ## 版本兼容
 
-全文件旧语法（Rewrite/Script legacy），Loon 3.3.5 及以上都能用，不用更新到 3.5.1；新版 Loon 同样可解析。
+核心176包全文件旧语法（Rewrite/Script legacy），Loon 3.3.5 及以上都能用，不用更新到 3.5.1；新版 Loon 同样可解析。**约730款扩展包（YM-AdClean-Extended.plugin）是上游新语法，需 Loon 3.5.1 (978) 及以上，老版本装不了。**
 
 ## 装（三步）
 
@@ -26,7 +26,7 @@
 
 ## hostname 说明
 
-插件自带 `[Mitm] hostname` 共 467 个域名（各 App 的接口域名）。游戏时光那条是 http 明文接口，不在名单里、也不需要。
+插件自带 `[Mitm] hostname` 共 465 个域名（各 App 的接口域名）。游戏时光那条是 http 明文接口，不在名单里、也不需要。
 
 ## 常见坑
 

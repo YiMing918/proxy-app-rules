@@ -538,7 +538,9 @@ WATCH_REPOS = ["DustinWin/ruleset_geodata",
                "xingjiu29/SamsClub", "xingjiu29/Damai", "xingjiu29/Freshippo",
                "xingjiu29/Fliggy",
                "limbopro/Adblock4limbo", "SukkaW/Surge", "VenenoSix24/Ivy-Script", "zirawell/R-Store",
-               "sub-store-org/Sub-Store", "Script-Hub-Org/Script-Hub"]
+               "sub-store-org/Sub-Store", "Script-Hub-Org/Script-Hub",
+               "LOWERTOP/ShadowRule", "luestr/ProxyResource", "mingforge/ios-rules",
+               "SynlenceLab/SynlenceRule", "VPSDance/ai-proxy-rules", "hoobnn/fly-rule"]
 
 
 def check_tuning_parity():

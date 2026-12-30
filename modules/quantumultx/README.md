@@ -28,7 +28,7 @@ https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/quantumultx/Y
 
 ## hostname 说明
 
-文件开头 `hostname =` 共 510 个域名（含 B站 PCDN 五个通配），即各 App 的接口域名。游戏时光那条是 http 明文接口，不在名单里、也不需要。贴吧的域名级广告拦截在本仓主配置 `QuantumultX.conf` 的规则集里已有，本文件只补脚本净化，两边别互相删。
+文件开头 `hostname =` 共 508 个域名（含 B站 PCDN 五个通配），即各 App 的接口域名。游戏时光那条是 http 明文接口，不在名单里、也不需要。贴吧的域名级广告拦截在本仓主配置 `QuantumultX.conf` 的规则集里已有，本文件只补脚本净化，两边别互相删。
 
 ## 常见坑
 

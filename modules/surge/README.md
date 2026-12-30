@@ -22,7 +22,7 @@
 
 ## hostname 说明
 
-模块自带 `[MITM] hostname = %APPEND% …` 共 467 个域名（各 App 的接口域名），`%APPEND%` 是往你现有 MitM 名单后面追加、不覆盖。游戏时光那条是 http 明文接口，不在名单里、也不需要。
+模块自带 `[MITM] hostname = %APPEND% …` 共 465 个域名（各 App 的接口域名），`%APPEND%` 是往你现有 MitM 名单后面追加、不覆盖。游戏时光那条是 http 明文接口，不在名单里、也不需要。
 
 ## 常见坑
 

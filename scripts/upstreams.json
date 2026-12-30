@@ -89,7 +89,7 @@
    "repo": "Maasea/sgmodule",
    "branch": "master",
    "mode": "watch",
-   "note": "净化模块 YouTube/微信读书在用源（2026-12-15 扩容新增微信读书；最后推送 2026-07-19 偏旧，watch 探活，超 180 天未更新会报警）。"
+   "note": "净化模块 YouTube/微信读书在用源（2026-12-15 扩容新增微信读书；最后推送 2026-12-21，watch 探活，超 180 天未更新会报警）。"
   },
   {
    "repo": "limbopro/Adblock4limbo",
@@ -210,6 +210,24 @@
    "mode": "watch",
    "repo": "mingforge/ios-rules",
    "note": "watch：Ordiluna聚合（11客户端1772服务/762去广告，2026-12-28对照），Anywhere转换与净化长尾对照候选；只探活报警、不自动跟随、不整包收（底子blackmatrix7冻结、含签到/VIP脚本不收）。"
+  },
+  {
+   "repo": "SynlenceLab/SynlenceRule",
+   "branch": "main",
+   "mode": "watch",
+   "note": "2026-12-30 全网对照新发现：blackmatrix7 继承维护，每日从活跃上游重建去重，约1829个活跃服务、8平台（小火箭/Surge/Loon/圈X/Clash/Stash/sing-box/Egern），仅内容变化才提交；与 QuixoticHeart 定位重叠，只观察不跟随。"
+  },
+  {
+   "repo": "VPSDance/ai-proxy-rules",
+   "branch": "main",
+   "mode": "watch",
+   "note": "2026-12-30 全网对照新发现：AI 服务分流规则集，每日更新，标称覆盖200+ AI 服务（我们 AI 组34家），9客户端格式含 Surfboard；国内 AI 必须直连需逐条核对，暂只观察不跟随。"
+  },
+  {
+   "repo": "hoobnn/fly-rule",
+   "branch": "main",
+   "mode": "watch",
+   "note": "2026-12-30 全网对照新发现：聚合 MetaCubeX+Sukka+Aethersailor 出 Surge/mihomo 双端，geosite 1800+类；与现行源重叠，只观察不跟随。"
   }
  ]
 }

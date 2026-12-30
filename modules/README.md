@@ -32,7 +32,7 @@
 | Quantumult X | KOP-XIAO/QuantumultX（resource-parser.js 资源解析器） | 订阅资源解析基础设施 | 已在主配置里用（钉版跟随中） |
 | Loon 等五平台 | fmz200/wool_scripts（奶思 split 单 App 模块） | 去广告聚合 | **已收 176 App 主力单 App 条目**（2026-12-15 换源、12-16 两轮扩容）；blockAds 整包已合规清洗作可选扩展包（约730款，见文末扩展包节），核心176默认不变 |
 | Loon/Surge/QX/Stash | app2smile/rules（单 App 深度去广告） | 单 App 脚本净化 | **部分保留**：2026-03-04 后停更，2026-12-15 起只剩贴吧/腾讯新闻/游戏时光三条（无活跃替代），其余换活跃源 |
-| Surge | Maasea/sgmodule（YouTube.Enhance） | YouTube 增强 | **已收 YouTube 条目**（2026-12-15 换源，五平台同步）；仓最后推送 2026-07-19 偏旧，watch 探活 |
+| Surge | Maasea/sgmodule（YouTube.Enhance） | YouTube 增强 | **已收 YouTube 条目**（2026-12-15 换源，五平台同步）；仓最后推送 2026-12-21，watch 探活 |
 | 全 iOS 端 | blackmatrix7/ios_rule_script 的 rule/（分流规则全集） | 分流＋去广告规则源 | ⚠️ 已归档（2026-10-27）：分流已换 QuixoticHeart，仅圈X默认关 AllInOne 与可选链接保留钉版防死链 |
 | 全 iOS 端 | kokoryh/Sparkle（Bilibili json/protobuf 脚本） | B站净化 | **已收净化核心条目**（2026-12-15 换源；伪造大会员/空降助手/CDN 改写未收） |
 | Shadowrocket | blackmatrix7 的 rewrite/Shadowrocket（直接放 .sgmodule） | 证明小火箭吃 Surge 格式模块 | 格式依据来源 |
@@ -58,7 +58,7 @@
 - 2026-12-15 换源构建：五份文件 pattern 全部单反斜杠且逐条正则可编译（Surge/小火箭各 87 条、Loon 97 条、QX 90 条、Stash 92 条）；13 个样本 URL（B站信息流/开屏/protobuf、知乎推荐/悬浮、起点开屏、贴吧同步、腾讯新闻、YouTube browse、游戏时光、穿山甲 get_ads、优量汇 gdt_mview、快手 ad 接口）在五份文件里逐个真匹配通过；全部脚本 URL 实测 200（Sparkle 2 个、fmz200 zhihu.js、Maasea 2 个、app2smile 保留 4 个＋贴吧规则集）；Stash 版 YAML 真解析（rules 19、url-rewrite 63、body-rewrite 8、script 22、providers 9 一一对应）；文件内无伪造会员条目、无未替换的参数占位符。
 - 2026-12-15 扩容构建（8 App → 41 App + 广告联盟）：全网对照 fmz200（约 730 款合集/单 App 拆分）、Hey-sayiwanna、杏九 xingjiu29、Maasea、墨鱼、ZenmoFeiShi、Biliverse、可莉（闭源不可审计未收）后选源——fmz200 拆分五平台原生打底，微博/京东/拼多多/腾讯视频/淘宝闪购/高德用 Hey 专项（适配新版 App），淘宝/天猫/大众点评/山姆/大麦/盒马/飞猪用杏九，微信读书用 Maasea。合规剔除：网易云脚本整段（伪 VIP 在脚本内）只留规则/本地响应；小红书去水印/下载触发接口全剔（脚本本体含该逻辑、触发行删后不会执行到，上游改触发范围需复查）；QQ音乐 2 行畸形域名修好；百度整域静态 CDN 规则剔除防误杀；美团外卖补上原文件漏写的 wmapi.meituan.com hostname。验证：五份 pattern 全部单反斜杠且逐条正则可编译；38 个样本 URL（每 App 至少一条真实接口形态）在五份文件里逐个真匹配通过；56 个正常域名误杀自测零命中（淘宝/京东/美团/百度/微博等主域名不被 REJECT 规则拦）；37 个脚本 URL 实测全 200 并扫过会员解锁关键词（除小红书脚本本体外无伪 VIP 逻辑）；Stash YAML 真解析、script 与 provider 一一对应；脚本名/tag 重名已改唯一。
 - **未收与原因**：抖音/今日头条（信息流与正常内容共用通道、MITM 被禁，无可靠合规方案，只靠主配置规则层拦广告 SDK 域名）；微信朋友圈（无稳定模块，只收公众号）；支付宝/BOSS直聘/智联/得到/探探/陌陌（全网无可信现维护条目）；饿了么旧版条目被淘宝闪购（Hey）替代不叠加；可莉 Loon 插件中心（闭源加密、无法审计剔解锁行，Loon 用户可自行去装）；墨鱼/ZenmoFeiShi 的会员解锁类、fmz200 unlock 目录一律不收。
-- **未验**：真机导入未验——需在小火箭/Loon 等更新模块后逐 App 看去广告是否真生效；Hey/杏九在 QX/Stash/小火箭为 YM 转写（参数取默认值、本地空响应 reject-dict 近似、Stash 未转 Header 改写），这三平台个别 App 可能弱于 Surge/Loon 原生版；Loon 版腾讯视频脚本为作者 v1.21（Surge 版 v1.31，作者 Loon 版滞后，已补 rdelivery 一条）；467 个 MITM 域名全开的耗电/风控未真机观察，不用的 App 建议删对应段。
+- **未验**：真机导入未验——需在小火箭/Loon 等更新模块后逐 App 看去广告是否真生效；Hey/杏九在 QX/Stash/小火箭为 YM 转写（参数取默认值、本地空响应 reject-dict 近似、Stash 未转 Header 改写），这三平台个别 App 可能弱于 Surge/Loon 原生版；Loon 版腾讯视频脚本为作者 v1.21（Surge 版 v1.31，作者 Loon 版滞后，已补 rdelivery 一条）；465 个 MITM 域名全开的耗电/风控未真机观察，不用的 App 建议删对应段。
 
 ## 2026-12-16 全网对照扩容（53 → 92 App）
 

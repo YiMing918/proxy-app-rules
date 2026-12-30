@@ -279,13 +279,16 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 | fmz200（wool_scripts） | Loon/Surge/圈X/小火箭/Egern 配置与去广告合集 | ✅ 在用（单 App 条目）+ watch | 2026-12-15 起知乎/起点/广告联盟条目进 modules/ 五平台；整包已合规清洗作可选扩展包（约730款，见文末扩展包节；破解会员类条目剔除），watch 探活 |
 | 墨鱼（ddgksf2013 等） | iOS 脚本/重写合集 | ❌ 未收 | 以破解会员/签到类为主，与本仓口径不符；去作者仓/社区自取，不给链接 |
 | Tartarus | Surge 模块/脚本 | ❌ 未收 | 含破解会员类；净化层已有现行一套，不叠第二套 |
-| Maasea（sgmodule） | Surge 模块集 | ✅ 在用（YouTube 条目）+ watch | 2026-12-15 起 YouTube.Enhance 进 modules/ 五平台；最后推送 2026-07-19 偏旧，watch 探活 |
+| Maasea（sgmodule） | Surge 模块集 | ✅ 在用（YouTube 条目）+ watch | 2026-12-15 起 YouTube.Enhance 进 modules/ 五平台；最后推送 2026-12-21，watch 探活 |
 | limbopro（Adblock4limbo） | 毒奶去网页广告用户脚本 | 👀 watch | 网页净化候选；与现有净化层重叠，先观察 |
 | Kelee | Loon/Surge 插件资源站 | ❌ 未收 | 聚合站含破解会员类；只作情报参考，不进配置、不给链接 |
 | Sub-Store（sub-store-org） | 订阅管理器（圈X/Loon/Surge/Stash/Egern/小火箭） | 🛠️ 工具（见下节） | 不是规则源，是管订阅的工具；已登记 watch 探活 |
 | Script-Hub（Script-Hub-Org） | 重写/脚本格式转换工具 | 🛠️ 工具（见下节） | 把别家模块转成自己 APP 格式的工具；已登记 watch 探活 |
 | BoxJs（chavyleung） | 脚本变量/订阅管理面板 | 🛠️ 工具（见下节） | 管脚本参数的面板；本仓模块无可调参数，暂不需要 |
 | Ordiluna（mingforge/ios-rules） | 11客户端1772分流服务+762去广告条目聚合站 | 👀 watch | 2026-12-28对照：Anywhere .arrs转换法与净化多源最新胜出可借，整仓573MB/底子blackmatrix7冻结/项目新0星不整包收；已登记watch探活 |
+| SynlenceRule（SynlenceLab） | blackmatrix7 继承维护的纯净规则集，约1829个活跃服务、8平台 | 👀 watch | 2026-12-30对照新发现：每日从活跃上游重建去重、仅内容变化才提交；与 QuixoticHeart 定位重叠，先观察不换源 |
+| VPSDance（ai-proxy-rules） | AI 服务分流规则集，标称200+ AI 服务、9客户端格式 | 👀 watch | 2026-12-30对照新发现：我们 AI 组34家，覆盖差距明显；国内 AI 须直连需逐条核对，暂观察不整组换源 |
+| fly-rule（hoobnn） | 聚合 MetaCubeX+Sukka+Aethersailor，Surge/mihomo 双端 | 👀 watch | 2026-12-30对照新发现：geosite 1800+类，与现行源重叠，先观察 |
 | yfamily（deezertidal/yfamilys.com） | iOS五件套约270模块一键直装站 | ❌ 未收 | 大头解锁会员+机场邀请码+巨魔IPA、无LICENSE，与本仓口径不符；只借一键直装UX/强度分档思路，不进配置、不给链接 |
 | [LOWERTOP](https://github.com/LOWERTOP/Shadowrocket-First)（Shadowrocket-First / ShadowStore） | 小火箭原创配色 30 套 + 本仓/社区模块规则收集 + 资源中心索引 | 👀 推荐链接（不镜像） | 配色、一键安装 scheme、ShadowStore 只在《使用说明》第九节给原仓链接；净化层已有本仓五平台版不叠装，其解锁/破解类条目不收 |
 
@@ -327,7 +330,7 @@ Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、
 
 ## 扩展包（约730款，可选，2026-12-29）
 
-核心176默认不变。扩展包覆盖向700量级：原作者奶思/fmz200约730款合集，YM合规清洗（伪VIP/解锁/去水印触发/网易云脚本剔除，Loon剔16行/QX剔12行），Loon/QX原生清洗，Surge/小火箭/Clash/Stash由QX版机械转写（规则2693/重写1437/脚本257/MITM域名1055）。生成脚本 `scripts/gen_extended.py` 已挂每日 06:40 管线自动重生成跟上游（拉不到保旧版不挡发布）；Anywhere 模块同轮由 `scripts/gen_anywhere.py` 从小火箭现行规则机械重生成。MITM域名多、耗电与误杀风险高于核心包，与核心包二选一或叠加自担；逐App真机未验。
+核心176默认不变。扩展包覆盖向700量级：原作者奶思/fmz200约730款合集，YM合规清洗（伪VIP/解锁/去水印触发/网易云脚本剔除，Loon剔16行/QX剔12行），Loon/QX原生清洗，Surge/小火箭/Clash/Stash由QX版机械转写（规则2693/重写1437/脚本257/MITM域名1055）。生成脚本 `scripts/gen_extended.py` 已挂每日 06:40 管线自动重生成跟上游（拉不到保旧版不挡发布）；Anywhere 模块同轮由 `scripts/gen_anywhere.py` 从小火箭现行规则机械重生成。MITM域名多、耗电与误杀风险高于核心包，与核心包二选一或叠加自担；逐App真机未验。**Loon 版扩展包是上游新语法，需 Loon 3.5.1 (978) 及以上，老版本装不了；核心176包旧语法，3.3.5 可用。**
 
 | 平台 | 扩展包链接 |
 |---|---|
