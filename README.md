@@ -8,41 +8,82 @@
 
 > 📖 **第一次用先看[详细使用说明](使用说明.md)**：哪个软件用哪条链接、净化模块在哪装、每个分组干什么默认走哪、证书怎么开、怎么看生效、测速为什么数不一样，全中文写清，照着做不用问人。
 
-## 直接用（打开就能用）
+## 直接用（打开就能用，分两片）
 
-**按你用的 APP 找链接，复制后在 APP 里「从 URL 导入」即可**（本仓库只给规则配置、不含节点，节点用你自己的订阅，先导入节点订阅、再把本配置点选启用）：
+本仓库只给规则配置、不含节点：**先导入你自己的节点订阅，再导下面配置并点选启用**（导入了不点选等于没生效）。链接全是 cdn 永久链接（`cdn.jsdelivr.net/gh/...@main/...`），更新不用换链接，在 APP 里对它点重新获取/更新即可；不要用 gcore 镜像。第一次用先看[详细使用说明](使用说明.md)，一键导入可用[导入索引页](https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/导入索引.html)（搜 APP 名一键导入或复制直链，真机一键未逐家验）。
 
-- **FlClash**：用下面「⭐ FlClash 永久链接」那条，填到 FlClash → 覆写 → 通过 URL 导入。
-- **Bettbox**：用下面「⭐ Bettbox 永久链接」那条（专用版，别和 FlClash 的混用），导入步骤见 mihomo/README.md 的 Bettbox 小节。
-- **其他 APP**（Clash Meta、sing-box、Surge、Shadowrocket、Loon、Quantumult X 等共 39 个）：在下面「📦 全家总表」里按 APP 名找它的一键链接，每个家族文件夹的 README 里有点击级导入步骤。
+### 第一片：分流规则（管国内直连 / 国外走哪个节点组）
 
-## ⭐ FlClash 永久链接（站长主入口）
+#### 安卓
 
-```
-https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/FlClash_override.js
-```
+| 软件 | 干啥用 | 链接（cdn 永久，复制粘贴） | 在哪导入 |
+|---|---|---|---|
+| FlClash | 覆写脚本：套你现有订阅加全套分组分流，不用换订阅 | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/FlClash_override.js | FlClash→覆写→通过 URL 导入粘贴；更新在覆写页点「通过URL重新获取」 |
+| Bettbox | 专用覆写脚本：同上，Bettbox 专用写法，别和 FlClash 版混用 | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/Bettbox_override.js | Bettbox→自用分流/覆写→从 URL 导入粘贴（步骤见 mihomo/README.md Bettbox 小节） |
+| Clash Meta for Android / Clash Plus | 整份 mihomo 配置 ⚠️需换成你的订阅 | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/mihomo-universal.yaml | APP→配置→从 URL 导入；导入前把占位订阅换成你的，或用填空生成页 |
+| Surfboard | Surfboard 专用整份配置（勿用 Surge 版） | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/surfboard/Surfboard.conf | Surfboard→配置→从 URL 下载粘贴 |
+| sing-box 官方端 SFA / Hiddify | 整份 sing-box 配置 ⚠️需换节点；Hiddify 须开 Enable Full Config | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/sing-box/sing-box-config.json | APP→配置→从 URL 导入，换上你的节点 |
+| NekoBox | 专用变体配置 ⚠️需换节点 | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/sing-box/nekobox-config.json | NekoBox→自定义配置→导入，换上你的节点 |
+| Karing | 备份包整包导入：18 分流组+8 地区自动组，不用手动建组；更新须重导备份包 | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/karing/YM-Karing.backup.zip | Karing→备份/恢复→导入备份包 |
+| v2rayNG / AnXray | 路由规则：国内直连、国外走节点 | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/v2rayNG-V2rayN-routing.json | APP→路由设置→导入规则粘贴/选文件 |
+| Exclave | 规则备份整包（30 条，未真机验） | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/YM-Exclave-rules-backup.json | Exclave→规则→导入备份；失败用 xray/README.md 逐条清单 |
+| Happ | 整份 Xray 配置 ⚠️需换节点 | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/xray-full-config.json | Happ→配置→从 URL 导入，换上你的节点 |
 
-FlClash →「覆写」→「通过 URL 导入」粘贴上面这条即可。脚本有新版时，在覆写页对它点一次**「通过URL重新获取」**——链接永远不变，不用换。
+#### 苹果（iOS / iPadOS / Mac）
 
-## ⭐ Bettbox 永久链接
+| 软件 | 干啥用 | 链接（cdn 永久，复制粘贴） | 在哪导入 |
+|---|---|---|---|
+| Clash 蓝猫（iOS/Mac） | 覆写脚本套现有订阅分流；净化模块见下面第二片 | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/FlClash_override.js | 蓝猫→配置页→覆写脚本→从 URL 导入粘贴 |
+| Shadowrocket 小火箭 | 整份配置：分组分流+去广告规则 | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/shadowrocket/Shadowrocket.conf | 小火箭→配置→右上角＋→从 URL 下载粘贴，再点选启用 |
+| Loon | 整份配置：分组分流+预置秋风去广告插件 | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/loon/Loon.conf | Loon→配置→从 URL 导入粘贴，再点选启用 |
+| Quantumult X 圈X | 整份配置：分组分流+去广告分流/重写 | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/quantumultx/QuantumultX.conf | 圈X→设置→配置文件→下载→粘贴链接（别在订阅页加） |
+| Surge（iOS/Mac） | 整份配置：分组分流+规则 | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/surge/Surge.conf | Surge→配置→从 URL 安装粘贴 |
+| Stash | 专用整份配置 ⚠️需换订阅（勿用 mihomo 通用版） | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/stash/Stash.yaml | Stash→配置→从 URL 导入，换上你的订阅 |
+| Egern | 整份配置：分组规则同 Surge 口径 | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/egern/Egern.yaml | Egern→配置→从 URL 导入粘贴 |
+| Anywhere | 模块 .amod（降级覆盖：无分组/测速/顺位，逐集手动指派节点，真机未验） | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/anywhere/YM-Anywhere.amod | Anywhere→模块→导入粘贴，逐集手动指派 |
+| Karing | 备份包整包导入，更新须重导 | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/karing/YM-Karing.backup.zip | Karing→备份/恢复→导入备份包 |
+| sing-box 官方端 SFI / Hiddify | 整份 sing-box 配置 ⚠️需换节点；Hiddify 须开 Enable Full Config | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/sing-box/sing-box-config.json | APP→配置→从 URL 导入，换上你的节点 |
+| Streisand / FoXray / Happ / V2Box | 整份 Xray 配置 ⚠️需换节点 | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/xray-full-config.json | APP→配置→从 URL 导入，换上你的节点 |
+| Loon / Shadowrocket（Mac） | 同 iOS 版配置 | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/loon/Loon.conf | 同 iOS；小火箭 Mac 用 shadowrocket/Shadowrocket.conf 同法导入 |
 
-```
-https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/Bettbox_override.js
-```
+#### 电脑
 
-Bettbox 专用版（它不认 FlClash 那份脚本的写法，内容同口径、形式按 Bettbox 约定，已实测可跑）。导入步骤见 [mihomo/README.md](mihomo/README.md) 的 Bettbox 小节。
+| 软件 | 干啥用 | 链接（cdn 永久，复制粘贴） | 在哪导入 |
+|---|---|---|---|
+| FlClash / Clash Verge Rev / Mihomo Party | 覆写脚本套现有订阅（推荐，不用换订阅） | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/FlClash_override.js | APP→覆写/脚本→从 URL 导入粘贴 |
+| GUI.for.Clash / ClashX Meta | 整份 mihomo 配置 ⚠️需换订阅 | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/mihomo-universal.yaml | APP→配置→从 URL 导入，换上你的订阅 |
+| sing-box 官方端 / GUI.for.SingBox / Hiddify | 整份 sing-box 配置 ⚠️需换节点 | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/sing-box/sing-box-config.json | APP→配置→从 URL 导入，换上你的节点 |
+| V2rayN | 路由规则 | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/v2rayNG-V2rayN-routing.json | V2rayN→路由设置→导入规则 |
+| Throne / NekoRay / v2rayA | 整份 Xray 配置 ⚠️需换节点 | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/xray-full-config.json | APP→配置→从 URL 导入，换上你的节点 |
+| Karing | 备份包整包导入，更新须重导 | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/karing/YM-Karing.backup.zip | Karing→备份/恢复→导入备份包 |
 
-> **CDN 缓存提醒**：永久链接走 jsDelivr `@main`，刚更新的版本最长可能滞后约 12 小时才在 CDN 上生效。急用最新版时，把链接里的 `cdn.jsdelivr.net/gh/` 换成 `raw.githubusercontent.com/`、去掉 `@main` 改成 `/main/` 重新导入；日常用永久链接即可，不用换。
+#### 软路由
 
-## ⚡ 一键导入索引
+| 软件 | 干啥用 | 链接（cdn 永久，复制粘贴） | 在哪导入 |
+|---|---|---|---|
+| OpenClash | 覆写模块叠加现有订阅（推荐，不用换） | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/openclash/openclash-rules-module.yaml | OpenClash→覆写设置→添加模块粘贴链接 |
+| Nikki（mihomo 内核） | 整份 mihomo 配置 ⚠️需换订阅 | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/mihomo-universal.yaml | 配置→从 URL 导入，换上你的订阅 |
+| HomeProxy（sing-box 内核） | 整份 sing-box 配置 ⚠️需换节点 | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/sing-box/sing-box-config.json | 配置→从 URL 导入，换上你的节点 |
+| PassWall / SSR-Plus | 无整份文件：订阅照常加，模式选「大陆白名单/绕过大陆」 | — | 路由器后台模式里选，不用导文件 |
 
-打开[导入索引页](https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/%E5%AF%BC%E5%85%A5%E7%B4%A2%E5%BC%95.html)：搜你的 APP，一键导入或复制直链，净化模块也能一键装（各家 scheme 官方核实情况与未验项在页内标注；真机一键未逐家验）。
+> ⚠️需换＝文件里是占位订阅/占位节点，导入前换成你的；不想手改用[填空生成页](https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/填空生成.html)粘链接本地生成（不上传）。老版 v2rayNG 三栏粘贴版：`https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/v2rayNG-custom-rules.txt` ；mihomo 二进制规则版：`https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/mihomo-mrs.yaml` 。
+>
+> **CDN 缓存提醒**：刚更新的版本最长可能滞后约 12 小时才在 CDN 上生效。急用最新版把链接里 `cdn.jsdelivr.net/gh/` 换成 `raw.githubusercontent.com/`、去掉 `@main` 改成 `/main/` 重新导入；日常用永久链接即可。
 
-## 🚀 快速开始（三步）
+### 第二片：去广告模块 / 扩展 / 插件（管 App 开屏和信息流广告净化）
 
-1. 在下面**全家总表**里找到你用的 APP，复制它的一键链接。
-2. 打开 APP，用「从 URL 导入配置 / 覆写」粘贴链接导入（每个家族文件夹的 README 里有点击级步骤）。
-3. 先导入**你自己的节点订阅**，再把这份配置**点选启用**——导入了不点选等于没生效，这是最容易漏的一步。
+分流管「走哪条路」，这一片管「App 里广告干不干净」，两片都要装才完整。**只有下面 6 个软件有净化模块**（核心包 176 个 App 默认装这个；扩展包约 730 款可选、MITM 域名多更耗电误杀风险高，与核心包二选一或叠加自担，逐 App 真机未验）。**不装并信任 MitM 证书，脚本类去广告一条都不生效**（证书装法：APP 里生成证书→装描述文件→系统设置→通用→关于本机→证书信任设置打开完全信任→回 APP 开 MitM 开关）。成功标志：冷启动 Bilibili/知乎没有开屏广告、信息流没有广告卡片。模块详情与原作者见 [modules/README.md](modules/README.md)。
+
+| 软件 | 形式 | 核心包链接（176 App，默认装这个） | 扩展包链接（约730款，可选） | 在哪装 |
+|---|---|---|---|---|
+| Surge | 模块 .sgmodule | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/surge/YM-AdClean.sgmodule | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/surge/YM-AdClean-Extended.sgmodule | Surge→模块→安装新模块→粘贴链接→启用；再装 MitM 证书并信任 |
+| Loon | 插件 .plugin | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/loon/YM-AdClean.plugin | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/loon/YM-AdClean-Extended.plugin | Loon→配置→插件→右上角＋→粘贴链接→保存启用；再装 MitM 证书并信任。核心包 Loon 3.3.5+ 可用，扩展包需 3.5.1 (978)+ |
+| Quantumult X 圈X | 重写 .conf | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/quantumultx/YM-AdClean.conf | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/quantumultx/YM-AdClean-Extended.conf | 编辑配置在 [rewrite_remote] 段加一行：链接, tag=YM净化模块, update-interval=86400, opt-parser=false, enabled=true；再生成并信任 MitM 证书 |
+| Shadowrocket 小火箭 | 模块 .sgmodule | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/shadowrocket/YM-AdClean.sgmodule | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/shadowrocket/YM-AdClean-Extended.sgmodule | 小火箭→配置→模块→右上角＋→粘贴链接→保存启用；再装 MitM 证书并信任 |
+| Clash 蓝猫 | 模块 .sgmodule | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/clash/YM-AdClean.sgmodule | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/clash/YM-AdClean-Extended.sgmodule | 蓝猫首页点配置名进配置中心→模块→添加模块→粘贴链接；模块页点安装证书并到系统设置信任 |
+| Stash | 覆写 .stoverride | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/stash/YM-AdClean.stoverride | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/stash/YM-AdClean-Extended.stoverride | Stash→设置→覆写→添加覆写文件→粘贴链接→下载启用；再装 MitM 证书并信任 |
+
+**没有净化模块的软件**（FlClash、Bettbox、Clash Meta、Surfboard、sing-box、NekoBox、Karing、v2rayNG、Exclave、Happ、Egern、Anywhere、OpenClash 等）：这些软件没有逐 App 模块/插件机制，靠第一片分流配置里的去广告规则集（秋风完整版等）拦广告域名，没有第二片可装，别去别处找来路不明的模块往里塞。Anywhere 的 .amod 本身就是它的模块形式，链接在第一片苹果表里。
 
 ## 📦 全家总表（平台 / APP / 文件 / 一键链接）
 
