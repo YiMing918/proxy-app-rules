@@ -119,8 +119,10 @@ def parse_rules(lines, report, origin, fixed_target=None):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--src", required=True, help="Shadowrocket.conf 路径")
-    ap.add_argument("--out", required=True, help="输出目录")
+    ap.add_argument("--src", default="shadowrocket/Shadowrocket.conf",
+                    help="Shadowrocket.conf 路径（默认仓内现行版，每日管线直接跑）")
+    ap.add_argument("--out", default="anywhere",
+                    help="输出目录（默认仓内 anywhere/）")
     ap.add_argument("--expand-dir", help="本地已下载的 .list 目录（按 URL 文件名匹配）")
     a = ap.parse_args()
 
