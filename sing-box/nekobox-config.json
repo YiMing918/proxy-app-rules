@@ -113,7 +113,7 @@
       "outbounds": [
         "🇭🇰 香港·示例节点（请替换）"
       ],
-      "interval": "35m",
+      "interval": "120m",
       "tolerance": 50
     },
     {
@@ -131,7 +131,7 @@
       "outbounds": [
         "🇹🇼 台湾·示例节点（请替换）"
       ],
-      "interval": "35m",
+      "interval": "120m",
       "tolerance": 50
     },
     {
@@ -149,7 +149,7 @@
       "outbounds": [
         "🇯🇵 日本·示例节点（请替换）"
       ],
-      "interval": "35m",
+      "interval": "120m",
       "tolerance": 50
     },
     {
@@ -167,7 +167,7 @@
       "outbounds": [
         "🇰🇷 韩国·示例节点（请替换）"
       ],
-      "interval": "35m",
+      "interval": "120m",
       "tolerance": 50
     },
     {
@@ -185,7 +185,7 @@
       "outbounds": [
         "🇸🇬 新加坡·示例节点（请替换）"
       ],
-      "interval": "35m",
+      "interval": "120m",
       "tolerance": 50
     },
     {
@@ -203,7 +203,7 @@
       "outbounds": [
         "🇺🇸 美国·示例节点（请替换）"
       ],
-      "interval": "35m",
+      "interval": "120m",
       "tolerance": 100
     },
     {
@@ -221,7 +221,7 @@
       "outbounds": [
         "🇬🇧 英国·示例节点（请替换）"
       ],
-      "interval": "35m",
+      "interval": "120m",
       "tolerance": 100
     },
     {
@@ -239,7 +239,7 @@
       "outbounds": [
         "🇩🇪 德国·示例节点（请替换）"
       ],
-      "interval": "35m",
+      "interval": "120m",
       "tolerance": 100
     },
     {
@@ -257,7 +257,7 @@
       "outbounds": [
         "🌍 其他·示例节点（请替换）"
       ],
-      "interval": "35m",
+      "interval": "120m",
       "tolerance": 100
     },
     {
@@ -281,7 +281,7 @@
         "🇩🇪 德国·示例节点（请替换）",
         "🌍 其他·示例节点（请替换）"
       ],
-      "interval": "35m",
+      "interval": "120m",
       "tolerance": 50
     },
     {
@@ -360,7 +360,7 @@
         "🇩🇪 德国",
         "🚀 节点选择"
       ],
-      "interval": "35m",
+      "interval": "120m",
       "tolerance": 50
     },
     {
@@ -396,7 +396,7 @@
         "🇩🇪 德国",
         "🚀 节点选择"
       ],
-      "interval": "35m",
+      "interval": "120m",
       "tolerance": 50
     },
     {
@@ -432,7 +432,7 @@
         "🇩🇪 德国",
         "🚀 节点选择"
       ],
-      "interval": "35m",
+      "interval": "120m",
       "tolerance": 50
     },
     {
@@ -468,7 +468,7 @@
         "🇩🇪 德国",
         "🚀 节点选择"
       ],
-      "interval": "35m",
+      "interval": "120m",
       "tolerance": 50
     },
     {
@@ -504,7 +504,7 @@
         "🇩🇪 德国",
         "🚀 节点选择"
       ],
-      "interval": "35m",
+      "interval": "120m",
       "tolerance": 50
     },
     {
@@ -540,7 +540,7 @@
         "🇩🇪 德国",
         "🚀 节点选择"
       ],
-      "interval": "35m",
+      "interval": "120m",
       "tolerance": 50
     },
     {
@@ -576,7 +576,7 @@
         "🇩🇪 德国",
         "🚀 节点选择"
       ],
-      "interval": "35m",
+      "interval": "120m",
       "tolerance": 50
     },
     {
@@ -612,7 +612,7 @@
         "🇩🇪 德国",
         "🚀 节点选择"
       ],
-      "interval": "35m",
+      "interval": "120m",
       "tolerance": 50
     },
     {
@@ -648,7 +648,7 @@
         "🇩🇪 德国",
         "🚀 节点选择"
       ],
-      "interval": "35m",
+      "interval": "120m",
       "tolerance": 50
     },
     {
@@ -681,7 +681,7 @@
         "🇩🇪 德国",
         "🚀 节点选择"
       ],
-      "interval": "35m",
+      "interval": "120m",
       "tolerance": 50
     },
     {
@@ -717,7 +717,7 @@
         "🇩🇪 德国",
         "🚀 节点选择"
       ],
-      "interval": "35m",
+      "interval": "120m",
       "tolerance": 50
     },
     {
@@ -754,7 +754,7 @@
         "🇩🇪 德国",
         "🚀 节点选择"
       ],
-      "interval": "35m",
+      "interval": "120m",
       "tolerance": 50
     },
     {
@@ -875,7 +875,7 @@
         "🇩🇪 德国",
         "🚀 节点选择"
       ],
-      "interval": "35m",
+      "interval": "120m",
       "tolerance": 50
     },
     {

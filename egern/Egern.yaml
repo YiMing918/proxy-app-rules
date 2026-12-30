@@ -3,7 +3,7 @@
 # 由 scripts/gen_egern.py 从 surge/Surge.conf 机械生成，勿手改：
 # 分组/默认/顺位链/地区识别/规则顺序/兜底与 Surge 家族逐项一致。
 # QuixoticHeart 规则集引 Egern 原生 .yaml（Surge .list 路径机械映射），钉版同 Surge，
-# 每日自动更新同轮前移。测速分档（2026-12-21 站长定）：自动+地区/故障转移/负载均衡 interval=2400 秒（40 分钟）、顺位 3600 秒（60 分钟）；tolerance=50 毫秒真选最快。
+# 每日自动更新同轮前移。测速分档（2026-12-31 站长定）：自动+核心8区+13顺位 interval=7200 秒（120 分钟）、故障转移/负载均衡 interval=0（停自动测速）；tolerance=50 毫秒真选最快。
 # 用法：把下面「📥 订阅节点」的 url 换成你自己的订阅链接，其余不用动。
 # 导入步骤与各家族出入见本文件夹 README.md。
 # ============================================================
@@ -93,7 +93,7 @@ policy_groups:
         - "📥 订阅节点"
       flatten: true
       filter: "(?i)^(?:(?!(?:剩余流量|流量剩余|距离下次重置|下次重置|流量重置|重置时间|到期|过期|有效期|官网|官方网站|请更新订阅|更新订阅|订阅信息|账户信息|套餐[:：]|续费|倍率提示|剩余天数|剩余[:：]|已用流量|总流量|余额[:：]|expire|remaining traffic|traffic reset|subscription info|家宽|住宅|家庭宽带|家用宽带|家庭网络|Residential|Home Broadband|Home IP|🇭🇰|香港|港线|Hong ?Kong|(?:^|[^A-Za-z0-9])HKG(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])HKCN(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])(?-i:HK)(?:[^A-Za-z]|$)|🇹🇼|台湾|臺灣|台北|臺北|台中|高雄|新北|桃园|Taiwan|Taichung|(?:^|[^A-Za-z0-9])TPE(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])KHH(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])RMQ(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])TSA(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])TWCN(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])(?-i:TW)(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])[A-Z]{3}-CN(?:[^A-Za-z]|$))).)*$"
-      interval: 2400
+      interval: 7200
       tolerance: 50
       timeout: 3
   - fallback:
@@ -102,7 +102,7 @@ policy_groups:
         - "📥 订阅节点"
       flatten: true
       filter: "(?i)^(?:(?!(?:剩余流量|流量剩余|距离下次重置|下次重置|流量重置|重置时间|到期|过期|有效期|官网|官方网站|请更新订阅|更新订阅|订阅信息|账户信息|套餐[:：]|续费|倍率提示|剩余天数|剩余[:：]|已用流量|总流量|余额[:：]|expire|remaining traffic|traffic reset|subscription info|家宽|住宅|家庭宽带|家用宽带|家庭网络|Residential|Home Broadband|Home IP|🇭🇰|香港|港线|Hong ?Kong|(?:^|[^A-Za-z0-9])HKG(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])HKCN(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])(?-i:HK)(?:[^A-Za-z]|$)|🇹🇼|台湾|臺灣|台北|臺北|台中|高雄|新北|桃园|Taiwan|Taichung|(?:^|[^A-Za-z0-9])TPE(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])KHH(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])RMQ(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])TSA(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])TWCN(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])(?-i:TW)(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])[A-Z]{3}-CN(?:[^A-Za-z]|$))).)*$"
-      interval: 2400
+      interval: 0
       timeout: 3
   - load_balance:
       name: "⚖️ 负载均衡"
@@ -110,7 +110,7 @@ policy_groups:
         - "📥 订阅节点"
       flatten: true
       filter: "(?i)^(?:(?!(?:剩余流量|流量剩余|距离下次重置|下次重置|流量重置|重置时间|到期|过期|有效期|官网|官方网站|请更新订阅|更新订阅|订阅信息|账户信息|套餐[:：]|续费|倍率提示|剩余天数|剩余[:：]|已用流量|总流量|余额[:：]|expire|remaining traffic|traffic reset|subscription info|家宽|住宅|家庭宽带|家用宽带|家庭网络|Residential|Home Broadband|Home IP|🇭🇰|香港|港线|Hong ?Kong|(?:^|[^A-Za-z0-9])HKG(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])HKCN(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])(?-i:HK)(?:[^A-Za-z]|$)|🇹🇼|台湾|臺灣|台北|臺北|台中|高雄|新北|桃园|Taiwan|Taichung|(?:^|[^A-Za-z0-9])TPE(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])KHH(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])RMQ(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])TSA(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])TWCN(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])(?-i:TW)(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])[A-Z]{3}-CN(?:[^A-Za-z]|$))).)*$"
-      interval: 2400
+      interval: 0
       timeout: 3
   - select:
       name: "👋 手动选择"
@@ -124,7 +124,7 @@ policy_groups:
         - "📥 订阅节点"
       flatten: true
       filter: "(?i)^(?!.*(?:^|[^A-Za-z0-9])[A-Z]{3}-(?!(?:HK|CN)(?:[^A-Za-z]|$))[A-Z]{2}(?:[^A-Za-z]|$))(?!.*(?:剩余流量|流量剩余|距离下次重置|下次重置|流量重置|重置时间|到期|过期|有效期|官网|官方网站|请更新订阅|更新订阅|订阅信息|账户信息|套餐[:：]|续费|倍率提示|剩余天数|剩余[:：]|已用流量|总流量|余额[:：]|expire|remaining traffic|traffic reset|subscription info|家宽|住宅|家庭宽带|家用宽带|家庭网络|Residential|Home Broadband|Home IP|North\\s?Korea|朝鲜|北韩)).*?(?:🇭🇰|(?:^|[^A-Za-z0-9])HKG(?:[^A-Za-z]|$)|香港|港线|(?:^|[^A-Za-z0-9])HKCN(?:[^A-Za-z]|$)|Hong\\s?Kong|(?:^|[^A-Za-z0-9])(?-i:HK)(?:[^A-Za-z]|$))"
-      interval: 2400
+      interval: 7200
       tolerance: 50
       timeout: 3
   - auto_test:
@@ -133,7 +133,7 @@ policy_groups:
         - "📥 订阅节点"
       flatten: true
       filter: "(?i)^(?!.*(?:^|[^A-Za-z0-9])[A-Z]{3}-(?!(?:TW|CN)(?:[^A-Za-z]|$))[A-Z]{2}(?:[^A-Za-z]|$))(?!.*(?:剩余流量|流量剩余|距离下次重置|下次重置|流量重置|重置时间|到期|过期|有效期|官网|官方网站|请更新订阅|更新订阅|订阅信息|账户信息|套餐[:：]|续费|倍率提示|剩余天数|剩余[:：]|已用流量|总流量|余额[:：]|expire|remaining traffic|traffic reset|subscription info|家宽|住宅|家庭宽带|家用宽带|家庭网络|Residential|Home Broadband|Home IP|North\\s?Korea|朝鲜|北韩)).*?(?:🇹🇼|(?:^|[^A-Za-z0-9])TNN(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])TXG(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])HUN(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])CYI(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Tainan(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Taoyuan(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Hsinchu(?:[^A-Za-z]|$)|台南|桃园|新竹|彰化|(?:^|[^A-Za-z0-9])TPE(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])KHH(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])RMQ(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])TSA(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Taichung(?:[^A-Za-z]|$)|台中|台湾|(?:^|[^A-Za-z0-9])TWCN(?:[^A-Za-z]|$)|臺灣|台北|臺北|高雄|新北|桃园|(?:^|[^A-Za-z])Taiwan(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])(?-i:TW)(?:[^A-Za-z]|$))"
-      interval: 2400
+      interval: 7200
       tolerance: 50
       timeout: 3
   - auto_test:
@@ -142,7 +142,7 @@ policy_groups:
         - "📥 订阅节点"
       flatten: true
       filter: "(?i)^(?!.*(?:^|[^A-Za-z0-9])[A-Z]{3}-(?!(?:JP)(?:[^A-Za-z]|$))[A-Z]{2}(?:[^A-Za-z]|$))(?!.*(?:剩余流量|流量剩余|距离下次重置|下次重置|流量重置|重置时间|到期|过期|有效期|官网|官方网站|请更新订阅|更新订阅|订阅信息|账户信息|套餐[:：]|续费|倍率提示|剩余天数|剩余[:：]|已用流量|总流量|余额[:：]|expire|remaining traffic|traffic reset|subscription info|家宽|住宅|家庭宽带|家用宽带|家庭网络|Residential|Home Broadband|Home IP|North\\s?Korea|朝鲜|北韩)).*?(?:🇯🇵|(?:^|[^A-Za-z0-9])ITM(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])UKB(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])HIJ(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])TAK(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])AOJ(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])HKD(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])KMJ(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])KOJ(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])KMI(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])OIT(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])NGS(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])TOY(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])KMQ(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])FSZ(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])IBR(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])HSG(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])MMY(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])ISG(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Kobe(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Hiroshima(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Takamatsu(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Aomori(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Hakodate(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Kumamoto(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Kagoshima(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Miyazaki(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Oita(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Nagasaki(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Toyama(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Komatsu(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Shizuoka(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Ibaraki(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Saga(?:[^A-Za-z]|$)|神户|广岛|高松|青森|函馆|熊本|鹿儿岛|宫崎|大分|长崎|富山|小松|静冈|茨城|佐贺|埼玉|川日|沪日|深日|(?:^|[^A-Za-z0-9])NRT(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])HND(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])KIX(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])NGO(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])FUK(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])CTS(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])OKA(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])SDJ(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Sapporo(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Okinawa(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Sendai(?:[^A-Za-z]|$)|札幌|冲绳|仙台|日本|(?:^|[^A-Za-z0-9])JPCN(?:[^A-Za-z]|$)|东京|東京|大阪|名古屋|福冈|(?:^|[^A-Za-z])Japan(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Tokyo(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Osaka(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Fukuoka(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Nagoya(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])(?-i:JP)(?:[^A-Za-z]|$))"
-      interval: 2400
+      interval: 7200
       tolerance: 50
       timeout: 3
   - auto_test:
@@ -151,7 +151,7 @@ policy_groups:
         - "📥 订阅节点"
       flatten: true
       filter: "(?i)^(?!.*(?:^|[^A-Za-z0-9])[A-Z]{3}-(?!(?:KR)(?:[^A-Za-z]|$))[A-Z]{2}(?:[^A-Za-z]|$))(?!.*(?:剩余流量|流量剩余|距离下次重置|下次重置|流量重置|重置时间|到期|过期|有效期|官网|官方网站|请更新订阅|更新订阅|订阅信息|账户信息|套餐[:：]|续费|倍率提示|剩余天数|剩余[:：]|已用流量|总流量|余额[:：]|expire|remaining traffic|traffic reset|subscription info|家宽|住宅|家庭宽带|家用宽带|家庭网络|Residential|Home Broadband|Home IP|North\\s?Korea|朝鲜|北韩)).*?(?:🇰🇷|(?:^|[^A-Za-z0-9])TAE(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])KWJ(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])RSU(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])USN(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])CJJ(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])MWX(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Daegu(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Gwangju(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Yeosu(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Ulsan(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Cheongju(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Incheon(?:[^A-Za-z]|$)|大邱|光州|丽水|蔚山|清州|仁川|春川|(?:^|[^A-Za-z0-9])ICN(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])GMP(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])PUS(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])CJU(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Busan(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Jeju(?:[^A-Za-z]|$)|济州|韩国|(?:^|[^A-Za-z0-9])KRCN(?:[^A-Za-z]|$)|韓國|首尔|首爾|釜山|(?:^|[^A-Za-z])Korea(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Seoul(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])(?-i:KR)(?:[^A-Za-z]|$))"
-      interval: 2400
+      interval: 7200
       tolerance: 50
       timeout: 3
   - auto_test:
@@ -160,7 +160,7 @@ policy_groups:
         - "📥 订阅节点"
       flatten: true
       filter: "(?i)^(?!.*(?:^|[^A-Za-z0-9])[A-Z]{3}-(?!(?:SG)(?:[^A-Za-z]|$))[A-Z]{2}(?:[^A-Za-z]|$))(?!.*(?:剩余流量|流量剩余|距离下次重置|下次重置|流量重置|重置时间|到期|过期|有效期|官网|官方网站|请更新订阅|更新订阅|订阅信息|账户信息|套餐[:：]|续费|倍率提示|剩余天数|剩余[:：]|已用流量|总流量|余额[:：]|expire|remaining traffic|traffic reset|subscription info|家宽|住宅|家庭宽带|家用宽带|家庭网络|Residential|Home Broadband|Home IP|North\\s?Korea|朝鲜|北韩)).*?(?:🇸🇬|(?:^|[^A-Za-z0-9])SIN(?:[^A-Za-z]|$)|新加坡|(?:^|[^A-Za-z0-9])SGCN(?:[^A-Za-z]|$)|狮城|獅城|(?:^|[^A-Za-z])Singapore(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])(?-i:SG)(?:[^A-Za-z]|$))"
-      interval: 2400
+      interval: 7200
       tolerance: 50
       timeout: 3
   - select:
@@ -211,7 +211,7 @@ policy_groups:
         - "📥 订阅节点"
       flatten: true
       filter: "(?i)^(?!.*(?:^|[^A-Za-z0-9])[A-Z]{3}-(?!(?:US)(?:[^A-Za-z]|$))[A-Z]{2}(?:[^A-Za-z]|$))(?!.*(?:剩余流量|流量剩余|距离下次重置|下次重置|流量重置|重置时间|到期|过期|有效期|官网|官方网站|请更新订阅|更新订阅|订阅信息|账户信息|套餐[:：]|续费|倍率提示|剩余天数|剩余[:：]|已用流量|总流量|余额[:：]|expire|remaining traffic|traffic reset|subscription info|家宽|住宅|家庭宽带|家用宽带|家庭网络|Residential|Home Broadband|Home IP|North\\s?Korea|朝鲜|北韩)).*?(?:🇺🇸|(?:^|[^A-Za-z0-9])LGA(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])SNA(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])ONT(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])BUR(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])LGB(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])OAK(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])SMF(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])RNO(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])BOI(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])ABQ(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])TUS(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])ELP(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])(?-i:SAT)(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])OKC(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])TUL(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])MCI(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])STL(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])IND(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])CMH(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])CLE(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])PIT(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])CVG(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])MEM(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])SDF(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])BHM(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])MSY(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])JAX(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])FLL(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])TPA(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])MCO(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])RDU(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])ORF(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])RIC(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])BUF(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])ALB(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])PVD(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])BDL(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])PWM(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])GRR(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])DSM(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])OMA(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])ICT(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])FAR(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])BIL(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])GEG(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])EUG(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])(?-i:FAT)(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])PSP(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])SBA(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Fremont(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Santa\\s?Clara(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Oregon(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Virginia(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Texas(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Florida(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])California(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Nevada(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Arizona(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Colorado(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Utah(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Georgia(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Illinois(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Ohio(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Michigan(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Pennsylvania(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Tennessee(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Kentucky(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Louisiana(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Alabama(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Mississippi(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Arkansas(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Missouri(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Kansas(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Nebraska(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Iowa(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Wisconsin(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Minnesota(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Indiana(?:[^A-Za-z]|$)|波特兰|俄勒冈|凤凰城|费利蒙|圣克拉拉|拉斯维加斯|休斯顿|波士顿|丹佛|亚特兰大|华盛顿|奥斯汀|圣地亚哥|底特律|明尼阿波利斯|夏洛特|纳什维尔|费城|巴尔的摩|檀香山|萨克拉门托|盐湖城|美西|美东|美中|(?:^|[^A-Za-z0-9])LAX(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])SFO(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])SJC(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])SEA(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])ORD(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])DFW(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])JFK(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])EWR(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])IAD(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])MIA(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])ATL(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])PHX(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])IAH(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])BOS(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])DEN(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])PDX(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])SLC(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])LAS(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])SAN(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])DTW(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])MSP(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])CLT(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])BNA(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])AUS(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])DAL(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])HOU(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])PHL(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])BWI(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])DCA(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])MDW(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])HNL(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])ANC(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Austin(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Denver(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Boston(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Phoenix(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Houston(?:[^A-Za-z]|$)|Las\\s?Vegas|San\\s?Diego|(?:^|[^A-Za-z])Detroit(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Minneapolis(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Charlotte(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Nashville(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Philadelphia(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Baltimore(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Honolulu(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Sacramento(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Portland(?:[^A-Za-z]|$)|Salt\\s?Lake\\s?City|美国|(?:^|[^A-Za-z0-9])USCN(?:[^A-Za-z]|$)|美國|旧金山|舊金山|洛杉矶|洛杉磯|纽约|紐約|硅谷|矽谷|圣何塞|聖何塞|西雅图|芝加哥|达拉斯|達拉斯|迈阿密|United\\s?States|(?:^|[^A-Za-z])Miami(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Atlanta(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Washington(?:[^A-Za-z]|$)|Los\\s?Angeles|New\\s?York|San\\s?Jose|San\\s?Francisco|(?:^|[^A-Za-z])Seattle(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Chicago(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Dallas(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])(?-i:US)(?:[^A-Za-z]|$))"
-      interval: 2400
+      interval: 7200
       tolerance: 50
       timeout: 3
   - select:
@@ -226,7 +226,7 @@ policy_groups:
         - "📥 订阅节点"
       flatten: true
       filter: "(?i)^(?!.*(?:^|[^A-Za-z0-9])[A-Z]{3}-(?!(?:GB|UK)(?:[^A-Za-z]|$))[A-Z]{2}(?:[^A-Za-z]|$))(?!.*(?:剩余流量|流量剩余|距离下次重置|下次重置|流量重置|重置时间|到期|过期|有效期|官网|官方网站|请更新订阅|更新订阅|订阅信息|账户信息|套餐[:：]|续费|倍率提示|剩余天数|剩余[:：]|已用流量|总流量|余额[:：]|expire|remaining traffic|traffic reset|subscription info|家宽|住宅|家庭宽带|家用宽带|家庭网络|Residential|Home Broadband|Home IP|North\\s?Korea|朝鲜|北韩)).*?(?:🇬🇧|(?:^|[^A-Za-z0-9])LGW(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])STN(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])LTN(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])(?-i:MAN)(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])BRS(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])LPL(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])NCL(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])LBA(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])EMA(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])SOU(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])ABZ(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])INV(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])BFS(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])BHD(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])CWL(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Birmingham(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Bristol(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Liverpool(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Newcastle(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Leeds(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Southampton(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Aberdeen(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Inverness(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Belfast(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Cardiff(?:[^A-Za-z]|$)|伯明翰|布里斯托|利物浦|纽卡斯尔|利兹|南安普顿|阿伯丁|贝尔法斯特|加的夫|(?:^|[^A-Za-z0-9])LHR(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])EDI(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])GLA(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])BHX(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Manchester(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Edinburgh(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Glasgow(?:[^A-Za-z]|$)|曼彻斯特|爱丁堡|格拉斯哥|英国|英國|伦敦|倫敦|(?:^|[^A-Za-z])London(?:[^A-Za-z]|$)|United\\s?Kingdom|(?:^|[^A-Za-z])Britain(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])British(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])(?-i:UK)(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])(?-i:GB)(?:[^A-Za-z]|$))"
-      interval: 2400
+      interval: 7200
       tolerance: 50
       timeout: 3
   - auto_test:
@@ -235,7 +235,7 @@ policy_groups:
         - "📥 订阅节点"
       flatten: true
       filter: "(?i)^(?!.*(?:^|[^A-Za-z0-9])[A-Z]{3}-(?!(?:DE)(?:[^A-Za-z]|$))[A-Z]{2}(?:[^A-Za-z]|$))(?!.*(?:剩余流量|流量剩余|距离下次重置|下次重置|流量重置|重置时间|到期|过期|有效期|官网|官方网站|请更新订阅|更新订阅|订阅信息|账户信息|套餐[:：]|续费|倍率提示|剩余天数|剩余[:：]|已用流量|总流量|余额[:：]|expire|remaining traffic|traffic reset|subscription info|家宽|住宅|家庭宽带|家用宽带|家庭网络|Residential|Home Broadband|Home IP|North\\s?Korea|朝鲜|北韩)).*?(?:🇩🇪|(?:^|[^A-Za-z0-9])CGN(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])HAJ(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])NUE(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])LEJ(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])DRS(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])DTM(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])HHN(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])FKB(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])NRN(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Dusseldorf(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Hannover(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Nuremberg(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Leipzig(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Dresden(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Dortmund(?:[^A-Za-z]|$)|杜塞尔多夫|汉诺威|纽伦堡|莱比锡|德累斯顿|多特蒙德|(?:^|[^A-Za-z0-9])FRA(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])MUC(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])BER(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])HAM(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])DUS(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])STR(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Berlin(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Munich(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Hamburg(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Stuttgart(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Cologne(?:[^A-Za-z]|$)|柏林|汉堡|斯图加特|科隆|德国|德國|法兰克福|法蘭克福|慕尼黑|(?:^|[^A-Za-z])Germany(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])German(?:[^A-Za-z]|$)|(?:^|[^A-Za-z])Frankfurt(?:[^A-Za-z]|$)|(?:^|[^A-Za-z0-9])(?-i:DE)(?:[^A-Za-z]|$))"
-      interval: 2400
+      interval: 7200
       tolerance: 50
       timeout: 3
   - select:
@@ -355,7 +355,7 @@ policy_groups:
         - "🇹🇷 土耳其"
         - "🇧🇷 巴西"
         - "🚀 节点选择"
-      interval: 3600
+      interval: 7200
       timeout: 3
   - select:
       name: "📺 YouTube"
@@ -414,7 +414,7 @@ policy_groups:
         - "🇹🇷 土耳其"
         - "🇧🇷 巴西"
         - "🚀 节点选择"
-      interval: 3600
+      interval: 7200
       timeout: 3
   - select:
       name: "🔍 Google服务"
@@ -473,7 +473,7 @@ policy_groups:
         - "🇹🇷 土耳其"
         - "🇧🇷 巴西"
         - "🚀 节点选择"
-      interval: 3600
+      interval: 7200
       timeout: 3
   - select:
       name: "🔔 FCM推送"
@@ -532,7 +532,7 @@ policy_groups:
         - "🇹🇷 土耳其"
         - "🇧🇷 巴西"
         - "🚀 节点选择"
-      interval: 3600
+      interval: 7200
       timeout: 3
   - select:
       name: "✈️ Telegram"
@@ -591,7 +591,7 @@ policy_groups:
         - "🇹🇷 土耳其"
         - "🇧🇷 巴西"
         - "🚀 节点选择"
-      interval: 3600
+      interval: 7200
       timeout: 3
   - select:
       name: "🎬 流媒体"
@@ -650,7 +650,7 @@ policy_groups:
         - "🇹🇷 土耳其"
         - "🇧🇷 巴西"
         - "🚀 节点选择"
-      interval: 3600
+      interval: 7200
       timeout: 3
   - select:
       name: "🎮 游戏平台"
@@ -709,7 +709,7 @@ policy_groups:
         - "🇹🇷 土耳其"
         - "🇧🇷 巴西"
         - "🚀 节点选择"
-      interval: 3600
+      interval: 7200
       timeout: 3
   - select:
       name: "🐙 GitHub"
@@ -768,7 +768,7 @@ policy_groups:
         - "🇹🇷 土耳其"
         - "🇧🇷 巴西"
         - "🚀 节点选择"
-      interval: 3600
+      interval: 7200
       timeout: 3
   - select:
       name: "📱 社交媒体"
@@ -827,7 +827,7 @@ policy_groups:
         - "🇹🇷 土耳其"
         - "🇧🇷 巴西"
         - "🚀 节点选择"
-      interval: 3600
+      interval: 7200
       timeout: 3
   - select:
       name: "💰 支付平台"
@@ -871,7 +871,7 @@ policy_groups:
         - "🇬🇧 英国"
         - "🇩🇪 德国"
         - "🚀 节点选择"
-      interval: 3600
+      interval: 7200
       timeout: 3
   - select:
       name: "₿ 加密货币"
@@ -930,7 +930,7 @@ policy_groups:
         - "🇹🇷 土耳其"
         - "🇧🇷 巴西"
         - "🚀 节点选择"
-      interval: 3600
+      interval: 7200
       timeout: 3
   - select:
       name: "⏩ 测速"
@@ -990,7 +990,7 @@ policy_groups:
         - "🇹🇷 土耳其"
         - "🇧🇷 巴西"
         - "🚀 节点选择"
-      interval: 3600
+      interval: 7200
       timeout: 3
   - select:
       name: "📺 哔哩哔哩"
@@ -1197,7 +1197,7 @@ policy_groups:
         - "🇹🇷 土耳其"
         - "🇧🇷 巴西"
         - "🚀 节点选择"
-      interval: 3600
+      interval: 7200
       timeout: 3
 
 rules:

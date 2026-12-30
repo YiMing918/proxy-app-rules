@@ -581,10 +581,11 @@ def check_tuning_parity():
     共 54 组、顺位 fallback expected-status: 204 共 13 组（OpenClash 无
     provider，provider health-check 只在通用/mrs 各 1 处）；Stash 官方
     文档未列 empty-fallback/expected-status，故 Stash 两项必须为 0；
-    iOS 六家族（Loon/Surge/小火箭/圈X/Egern/Surfboard）2026-12-17 再调
-    测速分档（2026-12-21 站长定苹果默认 40/顺位 60 分钟、圈X 40 分钟）：自动+地区 25 组
-    interval=2400、故障转移/负载均衡 2 组（Surfboard 负载均衡无 interval
-    故 1 组）2400、顺位 13 组 3600（圈X 只有 25 组 benchmark 全 2400）；
+    iOS 六家族（Loon/Surge/小火箭/圈X/Egern/Surfboard）测速
+    （2026-12-31 站长定全家族统一 120 分钟 + 故障/负载停测）：自动+核心8区 9 组
+    与顺位 13 组 interval=7200、故障转移/负载均衡停测（Egern interval=0，
+    Surge/小火箭/Loon/Surfboard interval=604800 近乎停测，Surfboard 负载
+    无 interval；圈X 只有 9 组 benchmark 全 7200）；
     tolerance=50 各 25 组；其余家族远区 tolerance=100（mihomo/Stash/
     OpenClash 各 12 组，sing-box 只有 4 个远区组）；Bettbox 首行 GUI
     开关声明必须在。"""
@@ -631,42 +632,50 @@ def check_tuning_parity():
             ("stash/Stash.yaml", "tolerance: 100"),
             ("openclash/openclash-rules-module.yaml", "tolerance: 100")]:
         expect(path, needle, 12, "远区 tolerance=100")
-    # iOS 六家族测速分档（2026-12-21 定档、2026-12-22 收窄范围）：自动+核心8区
-    # 2400×9、故障/负载 2400×2（Surfboard 1）、顺位 3600×9；圈X benchmark 2400×9；
-    # 稀有地区/其他/低倍率/优选IP 转手动 select（空组不再 Failed、不重复测大池子）；
-    # Clash/mihomo/Stash/OpenClash 默认 2100×27、顺位 3600×13；sing-box 35m×23
+    # 测速统一档（2026-12-31 站长定）：自动+核心8区 9 组与顺位 13 组全 7200，
+    # 故障/负载停测（Egern interval=0×2、Surge/小火箭/Loon interval=604800×2、
+    # Surfboard 故障 604800×1 负载无参数）；圈X benchmark 7200×9；
+    # 稀有地区/其他/低倍率/优选IP 手动 select（空组不再 Failed、不重复测大池子）；
+    # Clash/mihomo/OpenClash 7200×38 + 故障/负载 interval=0×2，Stash 7200×38
+    # + 故障/负载 604800×2；sing-box 120m×23；Karing auto_select 7200
     for path, tol, ivs in [
             ("surge/Surge.conf", "tolerance=50",
-             [("interval=2400", 11), ("interval=3600", 13)]),
+             [("interval=7200", 22), ("interval=604800", 2)]),
             ("surfboard/Surfboard.conf", "tolerance=50",
-             [("interval=2400", 10), ("interval=3600", 13)]),
+             [("interval=7200", 22), ("interval=604800", 1)]),
             ("shadowrocket/Shadowrocket.conf", "tolerance=50",
-             [("interval=2400", 11), ("interval=3600", 13)]),
+             [("interval=7200", 22), ("interval=604800", 2)]),
             ("loon/Loon.conf", "tolerance = 50",
-             [("interval = 2400", 11), ("interval = 3600", 13)]),
+             [("interval = 7200", 22), ("interval = 604800", 2)]),
             ("quantumultx/QuantumultX.conf", "tolerance=50",
-             [("check-interval=2400", 9)]),
+             [("check-interval=7200", 9)]),
             ("egern/Egern.yaml", "tolerance: 50",
-             [("interval: 2400", 11), ("interval: 3600", 13)])]:
+             [("interval: 7200", 22), ("interval: 0", 2)])]:
         expect(path, tol, 9, "六家族 tolerance=50")
         for iv, niv in ivs:
             expect(path, iv, niv, f"六家族 {iv}")
     for path in ("sing-box/sing-box-config.json", "sing-box/nekobox-config.json"):
         expect(path, '"tolerance": 100', 4, "远区 tolerance=100")
-        expect(path, '"interval": "35m"', 23, "sing-box 测速 35m")
+        expect(path, '"interval": "120m"', 23, "sing-box 测速 120m")
     for path in ("mihomo/mihomo-universal.yaml", "mihomo/mihomo-mrs.yaml",
-                 "stash/Stash.yaml", "openclash/openclash-rules-module.yaml"):
-        expect(path, "interval: 2100", 27, "Clash 默认测速 2100")
-        expect(path, "interval: 3600", 13, "Clash 顺位测速 3600")
+                 "openclash/openclash-rules-module.yaml"):
+        expect(path, "interval: 7200", 38, "Clash 自动/顺位测速 7200")
+        expect(path, "interval: 0", 2, "Clash 故障/负载停测 interval=0")
+    expect("stash/Stash.yaml", "interval: 7200", 38, "Stash 自动/顺位测速 7200")
+    expect("stash/Stash.yaml", "interval: 604800", 2, "Stash 故障/负载近乎停测 604800")
+    if '"interval": 7200' not in (read_work("scripts/karing_setting_template.json") or ""):
+        bad.append("scripts/karing_setting_template.json Karing auto_select 应 7200 秒（120 分钟）")
     for path in ("mihomo/FlClash_override.js", "mihomo/Bettbox_override.js"):
         text = read_work(path) or ""
         for needle in ("FAR_REGIONS", '"expected-status": 204'):
             if needle not in text:
                 bad.append(f"{path} 缺调优标记 {needle}")
-        if not re.search(r"FALLBACK.*?interval: 2100.*?max-failed-times\W+2", text, re.S):
-            bad.append(f"{path} 故障转移应 interval: 2100 + max-failed-times: 2")
-        if not re.search(r"·顺位.*?interval: 3600.*?expected-status", text, re.S):
-            bad.append(f"{path} 顺位链应 interval: 3600 + expected-status: 204")
+        if not re.search(r"FALLBACK.*?interval: 0.*?max-failed-times\W+2", text, re.S):
+            bad.append(f"{path} 故障转移应 interval: 0（停测）+ max-failed-times: 2")
+        if not re.search(r"LB.*?interval: 0", text, re.S):
+            bad.append(f"{path} 负载均衡应 interval: 0（停测）")
+        if not re.search(r"·顺位.*?interval: 7200.*?expected-status", text, re.S):
+            bad.append(f"{path} 顺位链应 interval: 7200 + expected-status: 204")
     bett = (read_work("mihomo/Bettbox_override.js") or "").splitlines()
     if not bett or bett[0].strip() != "const Compatible_With_Bettbox = { ruleOptionsEnable: true };":
         bad.append("mihomo/Bettbox_override.js 首行缺 Bettbox GUI 开关声明 Compatible_With_Bettbox")
@@ -700,14 +709,15 @@ def check_tuning_parity():
     # 文档数字防漂移（2026-12-17）：使用说明第六节/README 的测速间隔
     # 必须与配置现行分档一致，改间隔忘了改文档当场失败。
     doc = read_work("使用说明.md") or ""
-    for needle in ("2400 秒 = 40 分钟", "3600 秒 = 60 分钟",
-                   "27 组 interval=2100 秒 = 35 分钟", "interval=35m = 35 分钟",
-                   "144000 秒 = 40 小时", "没有自动测速"):
+    for needle in ("7200 秒 = 120 分钟", "interval=0（停自动测速）",
+                   "604800 秒 = 7 天", "interval=120m = 120 分钟",
+                   "重新导入备份包", "没有自动测速"):
         if needle not in doc:
             bad.append(f"使用说明.md 测速说明缺现行数字「{needle}」（文档与配置漂移）")
     readme = read_work("README.md") or ""
-    for needle in ("2100 秒（35 分钟）", "2400 秒（40 分钟）", "3600 秒（60 分钟）",
-                   "144000 秒（40 小时）"):
+    for needle in ("7200 秒（120 分钟）", "interval=0 停自动测速",
+                   "604800 秒（7 天）", "120m（120 分钟",
+                   "Karing 须重新导入备份包"):
         if needle not in readme:
             bad.append(f"README.md 测速摘要缺现行数字「{needle}」（文档与配置漂移）")
     # 分组顺序（2026-12-18 YM 定）：主组在上、顺位紧跟其下，全家族一致
@@ -741,7 +751,7 @@ def check_tuning_parity():
     if bad:
         FAILURES.append("调优对账失败：\n  - " + "\n  - ".join(bad[:40]))
     else:
-        print("调优对账 OK：empty-fallback/expected-status/六家族测速分档2400/3600+tolerance=50/"
+        print("调优对账 OK：empty-fallback/expected-status/全家族测速7200+故障负载停测+tolerance=50/"
               "其余远区 tolerance/Bettbox 声明/Surfboard 形态逐家族数清")
 
 
