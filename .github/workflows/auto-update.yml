@@ -84,10 +84,13 @@ jobs:
         if: steps.update.outputs.exit_code == '0' && steps.module.outputs.exit_code == '0'
         run: |
           set -o pipefail
-          for s in gen_egern gen_mrs gen_surfboard gen_karing gen_karing_backup gen_exclave_backup; do
+          for s in gen_egern gen_mrs gen_surfboard gen_karing gen_karing_backup gen_exclave_backup gen_anywhere; do
             echo "== $s" | tee -a gen.log
             python3 "scripts/$s.py" 2>&1 | tee -a gen.log
           done
+          # 扩展包要拉 fmz200 上游：拉不到保旧版不挡发布，明日重试
+          echo "== gen_extended" | tee -a gen.log
+          python3 scripts/gen_extended.py 2>&1 | tee -a gen.log || echo "扩展包本轮生成失败保旧版，明日自动重试" | tee -a gen.log
 
       - name: 发布前自检（逐组对账等）
         id: check
