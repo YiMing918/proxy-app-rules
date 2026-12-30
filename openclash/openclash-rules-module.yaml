@@ -1635,11 +1635,11 @@
     behavior: classical
     format: yaml
     interval: 86400
-    url: https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@b70d71b65b83/Filters/AWAvenue-Ads-Rule-Clash-Classical.yaml
+    url: https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@0e8b7f9f4853/Filters/AWAvenue-Ads-Rule-Clash-Classical.yaml
     # 秋风三档可选（默认完整版1000条不动；换档只换上面url文件名、只用一份，换后删本地缓存强制更新）：
-    # 纯广告: https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@b70d71b65b83/Filters/AWAvenue-Ads-Rule-Clash-Classical-Only.Ads.yaml
-    # 广告+隐私: https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@b70d71b65b83/Filters/AWAvenue-Ads-Rule-Clash-Classical-No.Unwelcome.yaml
-    # 广告+不受欢迎: https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@b70d71b65b83/Filters/AWAvenue-Ads-Rule-Clash-Classical-No.Privacy.yaml
+    # 纯广告: https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@0e8b7f9f4853/Filters/AWAvenue-Ads-Rule-Clash-Classical-Only.Ads.yaml
+    # 广告+隐私: https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@0e8b7f9f4853/Filters/AWAvenue-Ads-Rule-Clash-Classical-No.Unwelcome.yaml
+    # 广告+不受欢迎: https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@0e8b7f9f4853/Filters/AWAvenue-Ads-Rule-Clash-Classical-No.Privacy.yaml
     path: ./ruleset/AWAvenue.yaml
 +rules:
 - RULE-SET,UnBan,DIRECT
