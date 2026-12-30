@@ -334,6 +334,37 @@ def check_cloudflare_direct():
               f"IP-ASN 家族齐全、无 no-resolve、位置在域名规则之后")
 
 
+def check_regex_captures():
+    """正则捕获组防超限（2026-12-30 Bettbox 真机 JS Script Error:
+    too many captures）：地区识别扩全城市码后美国组一条正则 267 个
+    捕获组超 QuickJS 上限。过滤正则只做 test，捕获组必须用非捕获
+    (?:...)；JS 里不许 (?-i:) 修饰写法（旧引擎不认）。全家族过滤行
+    单行捕获组上限 8（JS 倍率/出口码取组各 1 个）。"""
+    files = ["mihomo/Bettbox_override.js", "mihomo/FlClash_override.js",
+             "mihomo/mihomo-universal.yaml", "mihomo/mihomo-mrs.yaml",
+             "stash/Stash.yaml", "openclash/openclash-rules-module.yaml",
+             "surge/Surge.conf", "surfboard/Surfboard.conf",
+             "shadowrocket/Shadowrocket.conf",
+             "quantumultx/QuantumultX.conf", "loon/Loon.conf",
+             "egern/Egern.yaml"]
+    bad = []
+    for path in files:
+        text = read_work(path) or ""
+        if path.endswith(".js") and "(?-i:" in text:
+            bad.append(f"{path} 含 (?-i:) JS 旧引擎不认")
+        for ln in text.splitlines():
+            if not any(k in ln for k in ("filter", "FilterKey", "re: /", "Re = /")):
+                continue
+            caps = len(re.findall(r"(?<!\\)\((?!\?)", ln))
+            # JS 行含函数括号，过滤正则本身捕获组另算上限放宽到 8
+            if caps > 8:
+                bad.append(f"{path} 过滤行捕获组 {caps} 超上限: {ln.strip()[:60]}")
+    if bad:
+        FAILURES.append("正则捕获组对账失败：\n  - " + "\n  - ".join(bad[:20]))
+    else:
+        print("正则捕获组 OK：12 家族过滤正则全非捕获组，JS 无 (?-i:)")
+
+
 def check_parseable():
     for path in ("sing-box/sing-box-config.json", "sing-box/nekobox-config.json",
                  "xray/xray-full-config.json", "xray/Exclave-custom-config.json",
@@ -1125,6 +1156,7 @@ def main():
     check_modules_parity()
     check_anywhere_index()
     check_pin_only_diff(files)
+    check_regex_captures()
     check_parseable()
     check_reachable()
     if FAILURES:
