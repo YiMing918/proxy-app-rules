@@ -72,7 +72,7 @@
 
 ### 第二片：去广告模块 / 扩展 / 插件（管 App 开屏和信息流广告净化）
 
-分流管「走哪条路」，这一片管「App 里广告干不干净」，两片都要装才完整。**只有下面 6 个软件有净化模块**（核心包 176 个 App 默认装这个；扩展包约 730 款可选、MITM 域名多更耗电误杀风险高，与核心包二选一或叠加自担，逐 App 真机未验）。**不装并信任 MitM 证书，脚本类去广告一条都不生效**（证书装法：APP 里生成证书→装描述文件→系统设置→通用→关于本机→证书信任设置打开完全信任→回 APP 开 MitM 开关）。成功标志：冷启动 Bilibili/知乎没有开屏广告、信息流没有广告卡片。模块详情与原作者见 [modules/README.md](modules/README.md)。
+分流管「走哪条路」，这一片管「App 里广告干不干净」，两片都要装才完整。**下面 8 个软件有净化模块**（FlClash 0.9.6+、Egern 为 2026-12-30 补齐）（核心包 176 个 App 默认装这个；扩展包约 730 款可选、MITM 域名多更耗电误杀风险高，与核心包二选一或叠加自担，逐 App 真机未验）。**不装并信任 MitM 证书，脚本类去广告一条都不生效**（证书装法：APP 里生成证书→装描述文件→系统设置→通用→关于本机→证书信任设置打开完全信任→回 APP 开 MitM 开关）。成功标志：冷启动 Bilibili/知乎没有开屏广告、信息流没有广告卡片。模块详情与原作者见 [modules/README.md](modules/README.md)。
 
 | 软件 | 形式 | 核心包链接（176 App，默认装这个） | 扩展包链接（约730款，可选） | 在哪装 |
 |---|---|---|---|---|
@@ -82,8 +82,10 @@
 | Shadowrocket 小火箭 | 模块 .sgmodule | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/shadowrocket/YM-AdClean.sgmodule | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/shadowrocket/YM-AdClean-Extended.sgmodule | 小火箭→配置→模块→右上角＋→粘贴链接→保存启用；再装 MitM 证书并信任 |
 | Clash 蓝猫 | 模块 .sgmodule | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/clash/YM-AdClean.sgmodule | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/clash/YM-AdClean-Extended.sgmodule | 蓝猫首页点配置名进配置中心→模块→添加模块→粘贴链接；模块页点安装证书并到系统设置信任 |
 | Stash | 覆写 .stoverride | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/stash/YM-AdClean.stoverride | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/stash/YM-AdClean-Extended.stoverride | Stash→设置→覆写→添加覆写文件→粘贴链接→下载启用；再装 MitM 证书并信任 |
+| FlClash（安卓/Windows/Mac/Linux，须 0.9.6+） | 模块 .sgmodule | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/flclash/YM-AdClean.sgmodule | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/flclash/YM-AdClean-Extended.sgmodule | 先启动代理→工具→MITM→模块→添加粘贴链接启用；工具→MITM→证书生成 CA 安装信任。安卓未 Root 多数 App 不认用户证书、脚本净化可能不生效，桌面端可用，见 modules/flclash/README.md |
+| Egern | 模块 .sgmodule | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/egern/YM-AdClean.sgmodule | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/egern/YM-AdClean-Extended.sgmodule | Egern→模块→＋→粘贴链接导入启用；设置→MitM 生成自己的 CA 并信任（别用别的 App 证书） |
 
-**没有净化模块的软件**（FlClash、Bettbox、Clash Meta、Surfboard、sing-box、NekoBox、Karing、v2rayNG、Exclave、Happ、Egern、Anywhere、OpenClash 等）：这些软件没有逐 App 模块/插件机制，靠第一片分流配置里的去广告规则集（秋风完整版等）拦广告域名，没有第二片可装，别去别处找来路不明的模块往里塞。Anywhere 的 .amod 本身就是它的模块形式，链接在第一片苹果表里。
+**没有净化模块的软件**（Bettbox、Clash Meta、Clash Verge Rev、Mihomo Party、Surfboard、sing-box、NekoBox、Hiddify、Karing、v2rayNG、Exclave、Happ、OpenClash 等，2026-12-30 逐个查官网核实）：这些软件没有 MITM 逐 App 模块/插件机制（Bettbox 最新 1.20.6 只有覆写脚本、Surfboard 官方明写安卓不支持 MITM），靠第一片分流配置里的去广告规则集（秋风完整版等）拦广告域名，没有第二片可装，别去别处找来路不明的模块往里塞。Anywhere 的 .amod 本身就是它的模块形式，链接在第一片苹果表里。想要逐 App 净化：安卓/桌面用 FlClash 0.9.6+，iPhone 用上面 8 家里的苹果软件。
 
 ## 📦 全家总表（平台 / APP / 文件 / 一键链接）
 

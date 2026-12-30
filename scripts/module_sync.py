@@ -52,6 +52,8 @@ MODULE_FILES = [
     "modules/loon/YM-AdClean.plugin",
     "modules/quantumultx/YM-AdClean.conf",
     "modules/stash/YM-AdClean.stoverride",
+    "modules/flclash/YM-AdClean.sgmodule",
+    "modules/egern/YM-AdClean.sgmodule",
 ]
 SELF_REPO = "YiMing918/proxy-app-rules"
 URL_RE = re.compile(

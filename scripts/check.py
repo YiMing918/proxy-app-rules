@@ -797,7 +797,9 @@ def check_registry():
                 "modules/clash/YM-AdClean.sgmodule",
                 "modules/loon/YM-AdClean.plugin",
                 "modules/quantumultx/YM-AdClean.conf",
-                "modules/stash/YM-AdClean.stoverride"):
+                "modules/stash/YM-AdClean.stoverride",
+                "modules/flclash/YM-AdClean.sgmodule",
+                "modules/egern/YM-AdClean.sgmodule"):
         text = read_work(rel) or ""
         for m in ext_re.finditer(text):
             repo = m.group(1) or m.group(3) or m.group(5)
@@ -826,6 +828,8 @@ MODULE_FILES = {
     "quantumultx": "modules/quantumultx/YM-AdClean.conf",
     "stash": "modules/stash/YM-AdClean.stoverride",
     "clash": "modules/clash/YM-AdClean.sgmodule",
+    "flclash": "modules/flclash/YM-AdClean.sgmodule",
+    "egern": "modules/egern/YM-AdClean.sgmodule",
 }
 # 176 App + 广告联盟（2026-12-16 扩容二）：每平台文件头 desc 与段落标注都必须齐全
 MODULE_APPS = ["广告联盟", "Bilibili", "贴吧", "知乎", "起点", "腾讯新闻", "YouTube",
@@ -845,7 +849,7 @@ def check_modules_parity():
         _t = read_work(_p) or ''
         if 'request if' in _t or 'reject_dict(' in _t:
             FAILURES.append(_p + ' 误植 Loon 新语法（request if/reject_dict）')
-    """净化模块六平台对账（2026-12-16 扩容）：App 数/条目对齐，手工改漏一平台当场失败。"""
+    """净化模块八平台对账（2026-12-16 扩容）：App 数/条目对齐，手工改漏一平台当场失败。"""
     bad = []
     texts = {}
     for plat, path in MODULE_FILES.items():
@@ -894,7 +898,7 @@ def check_modules_parity():
             r"match:\s*\^https?|^http-(?:request|response)\s+(?:\(\?i\))?\^https?)",
             text, re.M))
     if counts and max(counts.values()) - min(counts.values()) > 80:
-        bad.append(f"模块 pattern 条目数六平台差太多：{counts}")
+        bad.append(f"模块 pattern 条目数八平台差太多：{counts}")
     # hostname 数对齐（QX 含规则域名登记，允许多；其余四平台必须相等）
     hosts = {}
     for plat, text in texts.items():
@@ -903,9 +907,9 @@ def check_modules_parity():
             hosts[plat] = len([h for h in m.group(1).split(",") if h.strip()])
     if "stash" in texts:
         hosts["stash"] = len(re.findall(r"^\s+- '[^']+'$", texts["stash"], re.M))
-    core = [hosts.get(p) for p in ("surge", "shadowrocket", "loon", "stash", "clash")]
+    core = [hosts.get(p) for p in ("surge", "shadowrocket", "loon", "stash", "clash", "flclash", "egern")]
     if len(set(core)) != 1:
-        bad.append(f"模块 hostname 数五平台不一致：{hosts}")
+        bad.append(f"模块 hostname 数七平台不一致：{hosts}")
     if hosts.get("quantumultx", 0) < (core[0] or 0):
         bad.append(f"QX hostname 数少于其余平台：{hosts}")
     # hostname 条目格式（FlClash/Concord 严格解析）：条目内不许空格/粘连
@@ -927,7 +931,7 @@ def check_modules_parity():
     if bad:
         FAILURES.append("净化模块对账失败：\n  - " + "\n  - ".join(bad[:40]))
     else:
-        print(f"净化模块对账 OK：176 App 六平台齐全，pattern 条目 {counts}，"
+        print(f"净化模块对账 OK：176 App 八平台齐全，pattern 条目 {counts}，"
               f"hostname {hosts}，合规剔除未回潮")
 
 
@@ -1133,7 +1137,7 @@ def check_anywhere_index():
         if kw not in amod: bad.append(f"Anywhere模块缺AI核心域名 {kw}")
     idx=read_work("导入索引.html") or ""
     if "gcore" in idx or "testingcf" in idx: bad.append("导入索引含gcore/testingcf链接")
-    for path in ("modules/surge/YM-AdClean-Extended.sgmodule","modules/loon/YM-AdClean-Extended.plugin","modules/quantumultx/YM-AdClean-Extended.conf","modules/shadowrocket/YM-AdClean-Extended.sgmodule","modules/stash/YM-AdClean-Extended.stoverride","modules/clash/YM-AdClean-Extended.sgmodule"):
+    for path in ("modules/surge/YM-AdClean-Extended.sgmodule","modules/loon/YM-AdClean-Extended.plugin","modules/quantumultx/YM-AdClean-Extended.conf","modules/shadowrocket/YM-AdClean-Extended.sgmodule","modules/stash/YM-AdClean-Extended.stoverride","modules/clash/YM-AdClean-Extended.sgmodule","modules/flclash/YM-AdClean-Extended.sgmodule","modules/egern/YM-AdClean-Extended.sgmodule"):
         txt=read_work(path)
         if txt is None: bad.append(f"{path} 缺失")
         elif any(x in txt for x in ("wyy.js","supervip","bought_vip","imagefeed")): bad.append(f"{path} 合规剔除回潮")

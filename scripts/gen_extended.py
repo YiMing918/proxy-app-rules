@@ -75,7 +75,7 @@ def main():
         sg.append(f"ext{i} = type={typ},pattern={pat},requires-body=1,max-size=-1,script-path={url},script-update-interval=86400")
     sg+=["[MITM]","hostname = %APPEND% "+", ".join(qhosts),""]
     sg_text="\n".join(sg)
-    for d in ("surge","shadowrocket","clash"):
+    for d in ("surge","shadowrocket","clash","flclash","egern"):
         (ROOT/f"modules/{d}/YM-AdClean-Extended.sgmodule").write_text(sg_text,encoding="utf-8")
     # Stash YAML (manual, quoted)
     def q(x): return "'"+x.replace("'","''")+"'"
