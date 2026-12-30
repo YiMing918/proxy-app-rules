@@ -4,7 +4,7 @@
 
 - **文件**：`Surfboard.conf` —— Surfboard 专用完整配置（2026-12-15 新增，此前与 Surge 共用一份）。
   由 `scripts/gen_surfboard.py` 从 `surge/Surge.conf` 机械生成，勿手改：
-  分组、默认线路、顺位链、地区识别、规则顺序、兜底与 Surge 家族逐组一致（59 组）。
+  分组、默认线路、顺位链、地区识别、规则顺序、兜底与 Surge 家族逐组一致（63 组，Surge 64 组差订阅入口组）。
 - **仓库链接**（两个域名是同一份文件，哪个能打开用哪个）：
   - `https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/surfboard/Surfboard.conf`
   - `https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/surfboard/Surfboard.conf`

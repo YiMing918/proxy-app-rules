@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""净化模块（modules/，176 App 六平台）上游每日同步（2026-12-16 新增）。
+"""净化模块（modules/，176 App 八平台）上游每日同步（2026-12-16 新增）。
 
 背景：模块里的规则/重写是转写进仓的，但脚本运行时直连作者仓分支
 （fmz200 / Hey-sayiwanna / xingjiu29 / Maasea / kokoryh / app2smile 等），
@@ -9,11 +9,11 @@ upstream_health.py 探活报警，死脚本最长挂 7 天，且版本化文件�
 （WeiboPure.v28.js 这类）上游发新版后引用永远停在旧版、靠人工跟进。
 
 本脚本每天在 auto-update.yml 里、发布前自检之前跑：
-1. 清点六平台模块文件里全部外部脚本/规则 URL，逐条对 scripts/upstreams.json
+1. 清点八平台模块文件里全部外部脚本/规则 URL，逐条对 scripts/upstreams.json
    登记表：未登记的上游仓、或分支与登记不符 → 硬失败不发布（防擅自跟随
    来历不明的源，与 update_pins.py 同口径）；
 2. 逐条实拉验活（jsDelivr 失败用 raw 兜底判存在性，同 check.py 口径）；
-   确认 404（原通道与 raw 都 404）→ 自动剔除六平台里引用该 URL 的条目
+   确认 404（原通道与 raw 都 404）→ 自动剔除八平台里引用该 URL 的条目
    （Stash 连 script-provider 与引用它的 script 条目一起剔），留标记注释，
    工作流开 issue 留痕——失效剔除不等人工；
 3. 脚本内容合规扫描：解锁会员/伪 VIP/去水印/RevenueCat 解锁等强信号
@@ -22,7 +22,7 @@ upstream_health.py 探活报警，死脚本最长挂 7 天，且版本化文件�
    唯一登记豁免：fmz200 小红书脚本本体含去水印逻辑、但触发行已全剔
    （check.py 守触发行不回潮），只豁免它的 watermark 一项；
 4. 版本化文件名自动跟新版：查上游目录同前缀更高版本，实拉 200 且合规
-   扫描干净才把引用前移（六平台同步）。只前移「已在追最新版」的引用，
+   扫描干净才把引用前移（八平台同步）。只前移「已在追最新版」的引用，
    故意滞后的引用（如 Loon 版腾讯视频 v1.21 落后 Surge 版 v1.31）
    不擅自拉齐，保持基本模式不动；
 5. 网络抖动等无法确认的（非 404）：不剔除、不硬失败，摘要留痕开 issue，
@@ -178,7 +178,7 @@ def inventory():
 
 
 def remove_url(url, reason):
-    """六平台剔除引用该 URL 的条目，返回剔除行数。Stash 特殊处理。"""
+    """八平台剔除引用该 URL 的条目，返回剔除行数。Stash 特殊处理。"""
     removed = 0
     for rel in MODULE_FILES:
         full = os.path.join(ROOT, rel)
@@ -362,7 +362,7 @@ def main():
             n = remove_url(url, "失效")
             summary["removed_dead"].append({"url": url, "refs_removed": n})
             summary["notes"].append(
-                f"自动剔除失效上游引用（{via}）：{url}（六平台共剔 {n} 处）")
+                f"自动剔除失效上游引用（{via}）：{url}（八平台共剔 {n} 处）")
             summary["changed"] = True
         elif hits:
             n = remove_url(url, "合规")
@@ -370,7 +370,7 @@ def main():
                 {"url": url, "hits": hits, "refs_removed": n})
             summary["notes"].append(
                 f"自动剔除合规命中上游脚本（{'/'.join(hits)}，解锁/伪VIP/去水印不收）："
-                f"{url}（六平台共剔 {n} 处）")
+                f"{url}（八平台共剔 {n} 处）")
             summary["changed"] = True
         elif status == 200:
             summary["ok"] += 1

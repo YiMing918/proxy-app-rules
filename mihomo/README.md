@@ -4,16 +4,16 @@
 
 这一家都用同一个内核（mihomo，原 Clash.Meta），所以一份文件全家通用：
 
-- **文件 1**：`FlClash_override.js` —— FlClash 覆写脚本（v3.10，已落实两条硬规矩与 2026-12-08 新默认口径）。入口约定是 `main(config)`：**FlClash 专用**；另外 **Clash Verge Rev、Mihomo Party 的 JS 扩展脚本吃的是同一套约定，这份脚本在它们里也原样能跑**（已实跑验证，见下面各自的小节）。
+- **文件 1**：`FlClash_override.js` —— FlClash 覆写脚本（v3.10，已落实两条硬规矩与 2026-12-08 新默认口径）。入口约定是 `main(config)`：**FlClash 专用**；另外 **Clash Verge Rev、Clash Party（原 Mihomo Party）的 JS 扩展脚本吃的是同一套约定，这份脚本在它们里也原样能跑**（已实跑验证，见下面各自的小节）。
 - **文件 1b**：`Bettbox_override.js` —— **Bettbox 专用版**。Bettbox 不认 FlClash 那份脚本的写法，所以单独出了一份：内容（分组/规则/默认口径/两条硬规矩）与 FlClash 版逐项一致，形式按 Bettbox 的约定写，已在 Bettbox 的脚本引擎里实测可跑。**Bettbox 只能用这份，别拿 FlClash 那份去导。**
 - **文件 2**：`mihomo-universal.yaml` —— 把 v3.9 的全部分组、规则、DNS、网速设置翻译成的通用配置，**下面这些 APP 都能用**：
   - **FlClash**（安卓/电脑）：优先用文件 1；也可以用文件 2。
   - **Clash Verge Rev**（电脑 Windows/Mac/Linux）
-  - **Mihomo Party**（电脑 Windows/Mac/Linux）
+  - **Clash Party（原 Mihomo Party）**（电脑 Windows/Mac/Linux）
   - **ClashMeta**（安卓，ClashMeta for Android）
   - **OpenClash**（路由器，OpenWrt）：整份当配置导入；另有覆写模块版，见 [openclash/](../openclash/README.md)
   - **Stash**（苹果，付费）：**不要用这份**，用按 Stash 方言裁剪过的专用版，见 [stash/](../stash/README.md)
-- **文件 2b**：`mihomo-mrs.yaml` —— 通用 YAML 的 **mrs 二进制规则版**（2026-12-12 新增）：分组/默认/顺位/兜底/DNS 与文件 2 逐项一致，唯一差别是 GEOSITE/GEOIP 规则换成 MetaCubeX 官方 `meta-rules-dat` 的 `.mrs` 二进制 rule-providers（27 个，加载更快、占内存更小、不用下载 geodata 库；去广告 classical 文本集照旧，mrs 只支持 domain/ipcidr 两类行为）。由 `scripts/gen_mrs.py` 从文件 2 机械生成、每日自动更新同轮重生成，钉版每日跟随上游 meta 分支。**新版 mihomo 内核的 APP（Clash Verge Rev / Mihomo Party / 新版 FlClash）优先用这份；老内核不认 mrs 的用文件 2。**
+- **文件 2b**：`mihomo-mrs.yaml` —— 通用 YAML 的 **mrs 二进制规则版**（2026-12-12 新增）：分组/默认/顺位/兜底/DNS 与文件 2 逐项一致，唯一差别是 GEOSITE/GEOIP 规则换成 MetaCubeX 官方 `meta-rules-dat` 的 `.mrs` 二进制 rule-providers（27 个，加载更快、占内存更小、不用下载 geodata 库；去广告 classical 文本集照旧，mrs 只支持 domain/ipcidr 两类行为）。由 `scripts/gen_mrs.py` 从文件 2 机械生成、每日自动更新同轮重生成，钉版每日跟随上游 meta 分支。**新版 mihomo 内核的 APP（Clash Verge Rev / Clash Party（原 Mihomo Party）/ 新版 FlClash）优先用这份；老内核不认 mrs 的用文件 2。**
 - **仓库链接**（统一 cdn 永久链接；不要用 gcore 镜像，缓存清不掉、容易拉到旧版）：
   - FlClash 脚本：`https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/FlClash_override.js`
   - Bettbox 脚本：`https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/Bettbox_override.js`
@@ -54,14 +54,14 @@
 ### Clash Verge Rev（电脑）—— 推荐：用 JS 扩展脚本（套现有订阅，不用换）
 给现有订阅套规则就用文件 1 的脚本，这是推荐路线。左侧「订阅」→ 全局扩展脚本（或目标订阅右键的「扩展脚本」）→ 粘贴 `FlClash_override.js` 内容保存即可，入口约定同款、原样能跑（已实跑验证）。注意端口、模式、TUN 这些是 Verge 自己接管的，在它的设置界面里改，脚本/YAML 里写了也会被覆盖。
 
-### Mihomo Party（电脑）—— 备选：用 YAML（⚠️需换订阅链接）
+### Clash Party（原 Mihomo Party，电脑）—— 备选：用 YAML（⚠️需换订阅链接）
 1. 左侧「订阅」→ 右上角「+」→ 可以粘贴订阅链接先加节点。
 2. 再用「+」→「导入本地文件」选 `mihomo-universal.yaml`。
 3. **在订阅列表里点这份配置切换为当前配置** —— 不切换不生效。
 4. 「代理组」页确认分组和默认线路；需要全局接管时打开 TUN。
 5. 更新：订阅卡片上点更新；本地配置重新导入。
 
-### Mihomo Party（电脑）—— 推荐：用 JS 覆写（套现有订阅，不用换）
+### Clash Party（原 Mihomo Party，电脑）—— 推荐：用 JS 覆写（套现有订阅，不用换）
 左侧「覆写」页新建 JS 覆写、粘贴 `FlClash_override.js`（或用链接导入），再到「订阅管理」里目标订阅的「编辑信息」勾上这个覆写（或在覆写卡上开全局启用）。入口约定与 FlClash 一字不差，原样能跑（已实跑验证）。
 
 ### ClashMeta（安卓）—— 用 YAML

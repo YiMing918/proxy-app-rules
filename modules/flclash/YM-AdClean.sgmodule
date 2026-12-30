@@ -30,7 +30,7 @@
 #   个别 App 在这两平台效果可能弱于 Surge/Loon/小火箭，未真机验。
 # 注意：京东/微博/淘宝闪购/拼多多等条目带 DOMAIN-SUFFIX … DIRECT 规则（作者设计，
 #   保证接口直连可解密、防节点 IP 风控），会覆盖你对这些域名的分流选择；
-#   MITM 名单约 467 个域名全开耗电与风控风险自担，不用的 App 可在模块里删对应段。
+#   MITM 名单 465 个域名全开耗电与风控风险自担，不用的 App 可在模块里删对应段。
 # 我们仓永久链接：https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/flclash/YM-AdClean.sgmodule
 # 备用域名：https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/flclash/YM-AdClean.sgmodule
 # 怎么用：FlClash 0.9.6+（Concord 内核，0.9.5 及更早没有模块功能，先更新）→ 工具 → MITM → 模块 → 添加/导入 → 粘贴上面链接 → 启用；

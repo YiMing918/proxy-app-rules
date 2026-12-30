@@ -26,9 +26,9 @@ AI 主用美国；YouTube / 流媒体 / 社交 主用 🚀 节点选择、顺位
 | 私有地址直连 | Surge 用内置 `RULE-SET,LAN`；Egern 无 LAN 内置集，改用 4 条 `ip_cidr`（192.168/10/172.16/127）等价落地，排在规则最前 |
 | DNS | Surge 是统一国内加密 DNS；Egern 支持按域名转发，本版 `.cn` 走国内加密、其余走国外加密（与 mihomo 家族同口径，比 Surge 版更细） |
 | 去广告 | 与 Surge 版同为 QuixoticHeart adrules 一层；mihomo 家族的 ACL4SSR 四件套+秋风补强层在 Surge/Egern 形态下没有对应件，不假装等效 |
-| 懒测速 | Egern 的 auto_test 没有懒测速参数，全量定时测速（interval=2400 秒（40 分钟）、tolerance=20 毫秒，2026-12-21 站长定默认 40 分钟、顺位 60 分钟），节点额度紧的留意 |
+| 懒测速 | Egern 的 auto_test 没有懒测速参数，全量定时测速（interval=2400 秒（40 分钟）、tolerance=50 毫秒，2026-12-21 站长定默认 40 分钟、顺位 60 分钟），节点额度紧的留意 |
 | 模块/净化 | Egern 官方支持 Surge 模块，`modules/` 里的 Surge 净化模块可按 Surge 的装法在 Egern「工具 → 模块」添加（需 MITM 证书）；本配置本体不用装证书 |
 
 ## 验证边界
 
-本文件经 YAML 真解析 + 生成器引用闭环自检（组内引用、规则策略、兜底压尾逐项核对）+ 每日自检的跨家族分组对账（Egern = Surge 59 组 + 订阅入口组）。Egern 是 iOS 独占 App、没有桌面内核可跑，真导入需在 iPhone/iPad 上实测——这一步没做，不冒充已验。
+本文件经 YAML 真解析 + 生成器引用闭环自检（组内引用、规则策略、兜底压尾逐项核对）+ 每日自检的跨家族分组对账（Egern 与 Surge 同为 64 组）。Egern 是 iOS 独占 App、没有桌面内核可跑，真导入需在 iPhone/iPad 上实测——这一步没做，不冒充已验。

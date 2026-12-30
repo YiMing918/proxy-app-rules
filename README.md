@@ -50,7 +50,7 @@
 
 | 软件 | 干啥用 | 链接（cdn 永久，复制粘贴） | 在哪导入 |
 |---|---|---|---|
-| FlClash / Clash Verge Rev / Mihomo Party | 覆写脚本套现有订阅（推荐，不用换订阅） | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/FlClash_override.js | APP→覆写/脚本→从 URL 导入粘贴 |
+| FlClash / Clash Verge Rev / Clash Party（原 Mihomo Party） | 覆写脚本套现有订阅（推荐，不用换订阅） | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/FlClash_override.js | APP→覆写/脚本→从 URL 导入粘贴 |
 | GUI.for.Clash / ClashX Meta | 整份 mihomo 配置 ⚠️需换订阅 | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/mihomo-universal.yaml | APP→配置→从 URL 导入，换上你的订阅 |
 | sing-box 官方端 / GUI.for.SingBox / Hiddify | 整份 sing-box 配置 ⚠️需换节点 | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/sing-box/sing-box-config.json | APP→配置→从 URL 导入，换上你的节点 |
 | V2rayN | 路由规则 | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/v2rayNG-V2rayN-routing.json | V2rayN→路由设置→导入规则 |
@@ -85,7 +85,7 @@
 | FlClash（安卓/Windows/Mac/Linux，须 0.9.6+） | 模块 .sgmodule | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/flclash/YM-AdClean.sgmodule | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/flclash/YM-AdClean-Extended.sgmodule | 先启动代理→工具→MITM→模块→添加粘贴链接启用；工具→MITM→证书生成 CA 安装信任。安卓未 Root 多数 App 不认用户证书、脚本净化可能不生效，桌面端可用，见 modules/flclash/README.md |
 | Egern | 模块 .sgmodule | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/egern/YM-AdClean.sgmodule | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/egern/YM-AdClean-Extended.sgmodule | Egern→模块→＋→粘贴链接导入启用；设置→MitM 生成自己的 CA 并信任（别用别的 App 证书） |
 
-**没有净化模块的软件**（Bettbox、Clash Meta、Clash Verge Rev、Mihomo Party、Surfboard、sing-box、NekoBox、Hiddify、Karing、v2rayNG、Exclave、Happ、OpenClash 等，2026-12-30 逐个查官网核实）：这些软件没有 MITM 逐 App 模块/插件机制（Bettbox 最新 1.20.6 只有覆写脚本、Surfboard 官方明写安卓不支持 MITM），靠第一片分流配置里的去广告规则集（秋风完整版等）拦广告域名，没有第二片可装，别去别处找来路不明的模块往里塞。Anywhere 的 .amod 本身就是它的模块形式，链接在第一片苹果表里。想要逐 App 净化：安卓/桌面用 FlClash 0.9.6+，iPhone 用上面 8 家里的苹果软件。
+**没有净化模块的软件**（Bettbox、Clash Meta、Clash Verge Rev、Clash Party（原 Mihomo Party）、Surfboard、sing-box、NekoBox、Hiddify、Karing、v2rayNG、Exclave、Happ、OpenClash 等，2026-12-30 逐个查官网核实）：这些软件没有 MITM 逐 App 模块/插件机制（Bettbox 最新 1.20.6 只有覆写脚本、Surfboard 官方明写安卓不支持 MITM），靠第一片分流配置里的去广告规则集（秋风完整版等）拦广告域名，没有第二片可装，别去别处找来路不明的模块往里塞。Anywhere 的 .amod 本身就是它的模块形式，链接在第一片苹果表里。想要逐 App 净化：安卓/桌面用 FlClash 0.9.6+，iPhone 用上面 8 家里的苹果软件。
 
 ## 📦 全家总表（平台 / APP / 文件 / 一键链接）
 
@@ -136,7 +136,7 @@
 |---|---|---|---|
 | FlClash | mihomo/FlClash_override.js（覆写脚本） | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/FlClash_override.js | [mihomo/README.md](mihomo/README.md) |
 | Clash Verge Rev | B 覆写脚本 mihomo/FlClash_override.js（推荐，套现有订阅不用换；整份 YAML 为备选 D ⚠️需换订阅） | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/FlClash_override.js | [mihomo/README.md](mihomo/README.md) |
-| Mihomo Party | B 覆写脚本 mihomo/FlClash_override.js（推荐，套现有订阅不用换；整份 YAML 为备选 D ⚠️需换订阅） | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/FlClash_override.js | [mihomo/README.md](mihomo/README.md) |
+| Clash Party（原 Mihomo Party） | B 覆写脚本 mihomo/FlClash_override.js（推荐，套现有订阅不用换；整份 YAML 为备选 D ⚠️需换订阅） | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/mihomo/FlClash_override.js | [mihomo/README.md](mihomo/README.md) |
 | sing-box 官方端 | sing-box/sing-box-config.json D ⚠️需换节点 | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/sing-box/sing-box-config.json | [sing-box/README.md](sing-box/README.md) |
 | V2rayN | xray/v2rayNG-V2rayN-routing.json | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/xray/v2rayNG-V2rayN-routing.json | [xray/README.md](xray/README.md) |
 | Hiddify | sing-box/sing-box-config.json（须开 Enable Full Config）D ⚠️需换节点 | 同上 | [sing-box/README.md](sing-box/README.md) |
@@ -177,7 +177,7 @@
 | [xray/](xray/README.md) | v2rayNG / V2rayN 路由 + 完整 Xray 配置（FoXray/Streisand）+ Exclave 两件套 |
 | [anywhere/](anywhere/README.md) | Anywhere 模块 .amod + 逐集 .arrs（降级覆盖，无分组/测速/顺位，手动指派） |
 | [egern/](egern/README.md) | Egern 完整配置（2026-12-12 新增家族）：分组/规则与 Surge 逐项一致，规则集引 Surge 格式 .list，每日自动更新同轮机械重生成 |
-| [modules/](modules/README.md) | **YM 模块集（净化层）**：Surge/Loon/Quantumult X/Shadowrocket/Stash/Clash 各一份去广告合集模块（176 个 App 的开屏/信息流广告净化，原作者 kokoryh/fmz200/Hey-sayiwanna/xingjiu29/Maasea/app2smile 等分 App 标注，YM 整理）；主配置管分流、模块管净化，需开 MITM 证书 |
+| [modules/](modules/README.md) | **YM 模块集（净化层）**：Surge/Loon/Quantumult X/Shadowrocket/Stash/Clash/FlClash/Egern 八平台各一份去广告合集模块（176 个 App 的开屏/信息流广告净化，原作者 kokoryh/fmz200/Hey-sayiwanna/xingjiu29/Maasea/app2smile 等分 App 标注，YM 整理）；主配置管分流、模块管净化，需开 MITM 证书 |
 
 **秋风去广告三档可选**：默认完整版（广告+隐私+不受欢迎 1031 条，秋风 1.8.0）不动；另有纯广告（698）、广告+隐私（933，保留更新/推送）、广告+不受欢迎（796，保留统计）三档，Loon/圈X 配置内已预置 enabled=false 行切换，其余家族换法见各 README/配置注释。只许一份开着。
 
@@ -265,6 +265,8 @@
 - 除引用版本外，本仓库的文件有更新时：在 APP 里对这份配置点一次「更新 / 重新导入」即可；FlClash 覆写脚本点一次「通过URL重新获取」。
 - 本仓库的每份配置都经过对应内核或结构校验才发布（mihomo / sing-box / Xray 官方内核实测，其余做分组引用闭环核对）。
 
+- **软件新版兼容核对（2026-12-30 逐个查官网/商店/官方发布页）**：Surge 6.1.0（Smart 组更稳、Linked Profiles 可选同步段、[IP Rewrite] reflect 已移除——本仓配置没用 reflect，不用改）；Quantumult X 1.9.1（1.9.0 起原生 Hysteria 2/mieru，reflected_routes 已移除——本仓没用，不用改）；Loon 3.5.2（核心包旧语法仍兼容，扩展包需 3.5.1 (978)+）；Shadowrocket 2.2.94（TLS 强制指纹/Chrome 155 指纹为软件内开关，配置不用改）；Stash 5.1.2（新增 smart 策略组，本仓基本模式不变、不启用）；Karing 1.2.29、sing-box 1.14.12（iOS/tvOS 商店版拒绝 tun.loopback_address——本仓配置没写该字段）、mihomo v1.19.36、Clash Verge Rev v2.6.0、Clash Party v2.0.6（原 Mihomo Party 改名，覆写用法不变）、Clash Meta for Android v2.11.39、Surfboard 2.38.2（仍不支持 VLESS 与 MITM，专用版口径不变）、v2rayNG 稳定版 2.3.15（2.4.9 为预发布、新增 MASQUE，路由规则文件不用改）、Hiddify 5.9.15、Anywhere 3.0（需 iOS 18+）。以上均为版本兼容结论，真机逐软件导入未验。
+
 ## 📚 规则来源与致谢
 
 规则版权归各原作者，本仓库只是把它们按统一分组编排进各 APP 的配置。
@@ -313,27 +315,27 @@
 | 秋风（TG-Twilight/AWAvenue） | 去广告规则（多平台） | ✅ 在用 | 全家族广告补强层，持续更新 |
 | KOP-XIAO | Quantumult X 分流规则 | ✅ 在用 | 圈 X 家族规则来源 |
 | app2smile | 开屏/信息流广告净化脚本 | ⚠️ 部分保留（已停更） | 2026-03-04 后未更新；2026-12-15 起只剩贴吧/腾讯新闻/游戏时光三条无替代保留，其余换活跃源 |
-| kokoryh（Sparkle） | Bilibili 净化脚本 | ✅ 在用 | 2026-12-15 换入 modules/ 五平台；伪造大会员条目与空降助手未收，watch 探活 |
+| kokoryh（Sparkle） | Bilibili 净化脚本 | ✅ 在用 | 2026-12-15 换入 modules/（现八平台）；伪造大会员条目与空降助手未收，watch 探活 |
 | QuixoticHeart（rule-set） | 多平台定制规则集（Surge/Loon/小火箭/圈X/Egern 原生集） | ✅ 在用 | 2026-12-15 换源落地：ruleset 分支每日构建、pin 自动跟随、坏版自动跳过保旧版；无 Telegram/Emby/TeamViewer 集，Telegram 改显式域名+网段 |
 | DustinWin（ruleset_geodata） | Clash/mihomo/sing-box ruleset 与 geodata | 👀 watch | 分类/geo 备选，与现行源重叠，先观察 |
 | Sukka（SukkaW/Surge） | Surge/mihomo/sing-box 规则片段与规则集 | 👀 watch | 口碑好的分类备选，与现行源重叠，先观察 |
 | Cats-Team（AdRules） | 中文区广告/追踪/HTTPDNS/PCDN 拦截表 | 👀 watch | 去广告补强候选；与 ACL4SSR+秋风重叠度待评估 |
 | Aethersailor | OpenClash 自定义规则 | ❌ 未收 | OpenClash 已有通用 YAML + 覆写模块两条路，再叠一套会打架 |
-| fmz200（wool_scripts） | Loon/Surge/圈X/小火箭/Egern 配置与去广告合集 | ✅ 在用（单 App 条目）+ watch | 2026-12-15 起知乎/起点/广告联盟条目进 modules/ 五平台；整包已合规清洗作可选扩展包（约730款，见文末扩展包节；破解会员类条目剔除），watch 探活 |
+| fmz200（wool_scripts） | Loon/Surge/圈X/小火箭/Egern 配置与去广告合集 | ✅ 在用（单 App 条目）+ watch | 2026-12-15 起知乎/起点/广告联盟条目进 modules/（现八平台）；整包已合规清洗作可选扩展包（约730款，见文末扩展包节；破解会员类条目剔除），watch 探活 |
 | 墨鱼（ddgksf2013 等） | iOS 脚本/重写合集 | ❌ 未收 | 以破解会员/签到类为主，与本仓口径不符；去作者仓/社区自取，不给链接 |
 | Tartarus | Surge 模块/脚本 | ❌ 未收 | 含破解会员类；净化层已有现行一套，不叠第二套 |
-| Maasea（sgmodule） | Surge 模块集 | ✅ 在用（YouTube 条目）+ watch | 2026-12-15 起 YouTube.Enhance 进 modules/ 五平台；最后推送 2026-12-21，watch 探活 |
+| Maasea（sgmodule） | Surge 模块集 | ✅ 在用（YouTube 条目）+ watch | 2026-12-15 起 YouTube.Enhance 进 modules/（现八平台）；最后推送 2026-12-21，watch 探活 |
 | limbopro（Adblock4limbo） | 毒奶去网页广告用户脚本 | 👀 watch | 网页净化候选；与现有净化层重叠，先观察 |
 | Kelee | Loon/Surge 插件资源站 | ❌ 未收 | 聚合站含破解会员类；只作情报参考，不进配置、不给链接 |
 | Sub-Store（sub-store-org） | 订阅管理器（圈X/Loon/Surge/Stash/Egern/小火箭） | 🛠️ 工具（见下节） | 不是规则源，是管订阅的工具；已登记 watch 探活 |
 | Script-Hub（Script-Hub-Org） | 重写/脚本格式转换工具 | 🛠️ 工具（见下节） | 把别家模块转成自己 APP 格式的工具；已登记 watch 探活 |
-| BoxJs（chavyleung） | 脚本变量/订阅管理面板 | 🛠️ 工具（见下节） | 管脚本参数的面板；本仓模块无可调参数，暂不需要 |
+| BoxJs（chavyleung） | 脚本变量/订阅管理面板 | 🛠️ 工具（见下节） | 管脚本参数的面板；本仓核心模块带参数默认值、APP 内可改，暂不需要 |
 | Ordiluna（mingforge/ios-rules） | 11客户端1772分流服务+762去广告条目聚合站 | 👀 watch | 2026-12-28对照：Anywhere .arrs转换法与净化多源最新胜出可借，整仓573MB/底子blackmatrix7冻结/项目新0星不整包收；已登记watch探活 |
 | SynlenceRule（SynlenceLab） | blackmatrix7 继承维护的纯净规则集，约1829个活跃服务、8平台 | 👀 watch | 2026-12-30对照新发现：每日从活跃上游重建去重、仅内容变化才提交；与 QuixoticHeart 定位重叠，先观察不换源 |
 | VPSDance（ai-proxy-rules） | AI 服务分流规则集，标称200+ AI 服务、9客户端格式 | 👀 watch | 2026-12-30对照新发现：我们 AI 组34家，覆盖差距明显；国内 AI 须直连需逐条核对，暂观察不整组换源 |
 | fly-rule（hoobnn） | 聚合 MetaCubeX+Sukka+Aethersailor，Surge/mihomo 双端 | 👀 watch | 2026-12-30对照新发现：geosite 1800+类，与现行源重叠，先观察 |
 | yfamily（deezertidal/yfamilys.com） | iOS五件套约270模块一键直装站 | ❌ 未收 | 大头解锁会员+机场邀请码+巨魔IPA、无LICENSE，与本仓口径不符；只借一键直装UX/强度分档思路，不进配置、不给链接 |
-| [LOWERTOP](https://github.com/LOWERTOP/Shadowrocket-First)（Shadowrocket-First / ShadowStore） | 小火箭原创配色 30 套 + 本仓/社区模块规则收集 + 资源中心索引 | 👀 推荐链接（不镜像） | 配色、一键安装 scheme、ShadowStore 只在《使用说明》第九节给原仓链接；净化层已有本仓五平台版不叠装，其解锁/破解类条目不收 |
+| [LOWERTOP](https://github.com/LOWERTOP/Shadowrocket-First)（Shadowrocket-First / ShadowStore） | 小火箭原创配色 30 套 + 本仓/社区模块规则收集 + 资源中心索引 | 👀 推荐链接（不镜像） | 配色、一键安装 scheme、ShadowStore 只在《使用说明》第九节给原仓链接；净化层已有本仓八平台版不叠装，其解锁/破解类条目不收 |
 
 ### Sub-Store / Script-Hub / BoxJs 怎么用（工具节）
 
@@ -346,7 +348,7 @@
   按其官方文档装好后，把原模块链接喂给它转换，再把转换结果装进自己的 APP。
   转换不改变脚本内容本身，来源不可信的模块转完一样不可信；破解会员类本仓不提供链接。
 - **BoxJs**：脚本参数面板。适合「装了带可调参数的脚本、想在图形界面改参数」：
-  本仓 modules/ 净化模块没有可调参数，装不装都不影响本仓配置；以后若收带参数的模块再补说明。
+  本仓 modules/ 核心净化模块带参数默认值、在各 APP 模块页可改，装不装 BoxJs 都不影响本仓配置。
 
 ## 🤖 自动化程度（如实标注）
 
@@ -373,7 +375,7 @@
 
 ## 扩展包（约730款，可选，2026-12-29）
 
-核心176默认不变。扩展包覆盖向700量级：原作者奶思/fmz200约730款合集，YM合规清洗（伪VIP/解锁/去水印触发/网易云脚本剔除，Loon剔16行/QX剔12行），Loon/QX原生清洗，Surge/小火箭/Clash/Stash由QX版机械转写（规则2693/重写1437/脚本257/MITM域名1055）。生成脚本 `scripts/gen_extended.py` 已挂每日 06:40 管线自动重生成跟上游（拉不到保旧版不挡发布）；Anywhere 模块同轮由 `scripts/gen_anywhere.py` 从小火箭现行规则机械重生成。MITM域名多、耗电与误杀风险高于核心包，与核心包二选一或叠加自担；逐App真机未验。**Loon 版扩展包是上游新语法，需 Loon 3.5.1 (978) 及以上，老版本装不了；核心176包旧语法，3.3.5 可用。**
+核心176默认不变。扩展包覆盖向700量级：原作者奶思/fmz200约730款合集，YM合规清洗（伪VIP/解锁/去水印触发/网易云脚本剔除，Loon剔16行/QX剔12行），Loon/QX原生清洗，Surge/小火箭/Clash/Stash/FlClash/Egern由QX版机械转写（规则2693/重写1437/脚本257/MITM域名1055）。生成脚本 `scripts/gen_extended.py` 已挂每日 06:40 管线自动重生成跟上游（拉不到保旧版不挡发布）；Anywhere 模块同轮由 `scripts/gen_anywhere.py` 从小火箭现行规则机械重生成。MITM域名多、耗电与误杀风险高于核心包，与核心包二选一或叠加自担；逐App真机未验。**Loon 版扩展包是上游新语法，需 Loon 3.5.1 (978) 及以上，老版本装不了；核心176包旧语法，3.3.5 可用。**
 
 | 平台 | 扩展包链接 |
 |---|---|
@@ -383,3 +385,5 @@
 | Shadowrocket | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/shadowrocket/YM-AdClean-Extended.sgmodule |
 | Clash（蓝猫） | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/clash/YM-AdClean-Extended.sgmodule |
 | Stash | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/stash/YM-AdClean-Extended.stoverride |
+| FlClash（0.9.6+） | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/flclash/YM-AdClean-Extended.sgmodule |
+| Egern | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/egern/YM-AdClean-Extended.sgmodule |

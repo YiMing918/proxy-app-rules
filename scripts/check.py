@@ -15,10 +15,10 @@
    远区 tolerance / 故障转移与 iOS 顺位 interval / Bettbox GUI 开关声明 /
    Surfboard 专用版形态 / upstreams.json watch 登记与防误跟随，逐项数清，
    手工改漏一个家族当场判失败；
-6. 净化模块对账（2026-12-16 扩容二 176 App）：五平台 App 清单齐全、desc 计数一致、
+6. 净化模块对账（2026-12-16 扩容二 176 App）：八平台 App 清单齐全、desc 计数一致、
    pattern 条目数同量级、hostname 数对齐、合规剔除（网易云伪 VIP 脚本/小红书
    去水印触发行）不回潮、占位符不残留、Surge 脚本名不重名；
-7. 模块上游登记全覆盖（2026-12-16）：六平台模块里每条外部脚本/规则引用
+7. 模块上游登记全覆盖（2026-12-16）：八平台模块里每条外部脚本/规则引用
    的上游仓必须在 upstreams.json 登记（watch/branch-ref）且分支一致，
    未登记即失败——每日 module_sync.py 据此实拉验活/合规扫描/失效剔除/
    版本化文件名跟新版，登记漏一个就等于那条引用没人管。
@@ -786,7 +786,7 @@ def check_registry():
                 if re.search(r"gh/" + re.escape(repo) + r"@[0-9a-f]{12}/", text):
                     bad.append(f"{os.path.relpath(os.path.join(dirpath, name), ROOT)} "
                                f"钉版引用了 watch 源 {repo}（watch 只报警不跟随）")
-    # 模块外部引用登记全覆盖：六平台每条外部脚本/规则 URL 的仓+分支必须登记
+    # 模块外部引用登记全覆盖：八平台每条外部脚本/规则 URL 的仓+分支必须登记
     ext_re = re.compile(
         r"https://(?:raw\.githubusercontent\.com/([^/]+/[^/]+)/(?:refs/heads/)?([^/]+)/"
         r"|github\.com/([^/]+/[^/]+)/raw/([^/]+)/"
@@ -890,7 +890,7 @@ def check_modules_parity():
                     ("imagefeed", "live_photo", "videofeed", "comment\\/list")):
                 bad.append(f"{path} 小红书去水印/下载触发行回潮：{ln.strip()[:80]}")
                 break
-    # pattern 条目数同量级（五平台格式不同不强求相等，差太多=漏转一整段）
+    # pattern 条目数同量级（八平台格式不同不强求相等，差太多=漏转一整段）
     counts = {}
     for plat, text in texts.items():
         counts[plat] = len(re.findall(
@@ -899,7 +899,7 @@ def check_modules_parity():
             text, re.M))
     if counts and max(counts.values()) - min(counts.values()) > 80:
         bad.append(f"模块 pattern 条目数八平台差太多：{counts}")
-    # hostname 数对齐（QX 含规则域名登记，允许多；其余四平台必须相等）
+    # hostname 数对齐（QX 含规则域名登记，允许多；其余七平台必须相等）
     hosts = {}
     for plat, text in texts.items():
         m = re.search(r"^hostname = (?:%APPEND% )?(.+)$", text, re.M)
@@ -922,8 +922,8 @@ def check_modules_parity():
         for h in entries:
             if not re.fullmatch(r"-?[*?A-Za-z0-9._-]+(?::\\d+)?|<\\S+>", h):
                 bad.append(f"{plat} hostname 条目畸形：{h[:80]}")
-    # Surge/小火箭脚本名不重名（重名会互相覆盖）
-    for plat in ("surge", "shadowrocket"):
+    # Surge 格式五平台脚本名不重名（重名会互相覆盖）
+    for plat in ("surge", "shadowrocket", "clash", "flclash", "egern"):
         names = re.findall(r"^([^=\n#]+)=\s*type=http-", texts.get(plat, ""), re.M)
         dup = sorted({n.strip() for n in names if names.count(n) > 1})
         if dup:
@@ -1141,6 +1141,9 @@ def check_anywhere_index():
         txt=read_work(path)
         if txt is None: bad.append(f"{path} 缺失")
         elif any(x in txt for x in ("wyy.js","supervip","bought_vip","imagefeed")): bad.append(f"{path} 合规剔除回潮")
+        # Surge 格式扩展包不许带 IP-CIDR6：FlClash IPv6 关闭时整模块报错（核心包同规矩）
+        if txt and path.endswith(".sgmodule") and re.search(r"(?m)^\s*-?\s*(?:IP-CIDR6|IP6-CIDR),", txt):
+            bad.append(f"{path} 含 IP-CIDR6/IP6-CIDR 规则（FlClash IPv6 关闭时整模块报错，禁止回潮）")
     if bad: FAILURES.append("Anywhere/索引对账失败：\n  - "+"\n  - ".join(bad))
     else: print("Anywhere/索引对账 OK：模块+说明+索引页齐全，AI核心域名在，链接全cdn")
 
