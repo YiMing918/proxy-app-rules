@@ -112,7 +112,19 @@ def format_ok(path, data):
     except UnicodeDecodeError:
         return False
     if path.endswith((".yaml", ".yml")):
-        return "_set:" in text
+        # 两种合法版式：Egern/mihomo 的 *_set: 与 Clash classical 的
+        # payload:（秋风 AWAvenue 即此版式，2026-12-30 核实 1.8.0
+        # 997→1031 条为真更新，此前只认 *_set: 把它误杀钉旧数日）
+        if "_set:" in text:
+            return True
+        if "payload:" not in text:
+            return False
+        lines = [ln.strip().lstrip("- ").strip() for ln in text.splitlines()
+                 if ln.strip().startswith("- ")][:500]
+        if not lines:
+            return False
+        good = sum(1 for ln in lines if RULE_LINE_RE.match(ln))
+        return good / len(lines) >= 0.9
     lines = [ln.strip() for ln in text.splitlines()
              if ln.strip() and not ln.strip().startswith(("#", "//", ";"))][:500]
     if not lines:
