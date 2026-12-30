@@ -364,10 +364,10 @@ function main(config) {
     // format 为 yaml(与 YAML 版一致), 规则位置见下面 rules(白名单之后、服务分流之前)。
     TelegramBM: adProvider("https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@0b6897dc17e0/rule/Clash/Telegram/Telegram.yaml", "TelegramBM.yaml", "yaml"),
     // 秋风三档可选（默认完整版不动；换档只换下一行文件名、只用一份）：
-    // 纯广告: https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@0e8b7f9f4853/Filters/AWAvenue-Ads-Rule-Clash-Classical-Only.Ads.yaml
-    // 广告+隐私: https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@0e8b7f9f4853/Filters/AWAvenue-Ads-Rule-Clash-Classical-No.Unwelcome.yaml
-    // 广告+不受欢迎: https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@0e8b7f9f4853/Filters/AWAvenue-Ads-Rule-Clash-Classical-No.Privacy.yaml
-    AWAvenue: adProvider("https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@0e8b7f9f4853/Filters/AWAvenue-Ads-Rule-Clash-Classical.yaml", "AWAvenue.yaml", "yaml")
+    // 纯广告: https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@0fa882e1479d/Filters/AWAvenue-Ads-Rule-Clash-Classical-Only.Ads.yaml
+    // 广告+隐私: https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@0fa882e1479d/Filters/AWAvenue-Ads-Rule-Clash-Classical-No.Unwelcome.yaml
+    // 广告+不受欢迎: https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@0fa882e1479d/Filters/AWAvenue-Ads-Rule-Clash-Classical-No.Privacy.yaml
+    AWAvenue: adProvider("https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@0fa882e1479d/Filters/AWAvenue-Ads-Rule-Clash-Classical.yaml", "AWAvenue.yaml", "yaml")
   };
 
   // ---------- 分流规则(顺序即优先级) ----------

@@ -145,7 +145,7 @@ Stash 的内核不是 mihomo，通用 YAML 里的系统层字段和 DNS 写法�
 |---|---|---|---|
 | ACL4SSR 规则四件套（UnBan/BanAD/BanProgramAD/BanEasyList） | 白名单防误杀 + 广告拦截 + 应用广告净化，和 FlClash 版同源 | 不用 | https://github.com/ACL4SSR/ACL4SSR |
 | MetaCubeX meta-rules-dat（.mrs 二进制集，仅文件 2b） | AI/YouTube/Google/Telegram/流媒体/社交/支付/加密货币/国内等分类域名与 IP 段，官方每日构建 | 不用 | https://github.com/MetaCubeX/meta-rules-dat |
-| 秋风去广告（AWAvenue）Clash 版规则集 | 在四件套之外再补一层 App 广告拦截 | 不用 | https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@0e8b7f9f4853/Filters/AWAvenue-Ads-Rule-Clash-Classical.yaml |
+| 秋风去广告（AWAvenue）Clash 版规则集 | 在四件套之外再补一层 App 广告拦截 | 不用 | https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@0fa882e1479d/Filters/AWAvenue-Ads-Rule-Clash-Classical.yaml |
 
 提醒：规则集是远程引用的公开名单，**只用上面这种长期维护的知名源，别乱加来路不明的规则链接**。
 

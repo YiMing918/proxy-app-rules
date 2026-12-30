@@ -1464,7 +1464,7 @@
         "type": "remote",
         "tag": "ads-awa",
         "format": "source",
-        "url": "https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@0e8b7f9f4853/Filters/AWAvenue-Ads-Rule-Singbox.json",
+        "url": "https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@0fa882e1479d/Filters/AWAvenue-Ads-Rule-Singbox.json",
         "download_detour": "direct",
         "update_interval": "24h"
       },
