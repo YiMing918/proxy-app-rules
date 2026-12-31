@@ -74,7 +74,7 @@ def main():
     out.append("# 由 scripts/gen_egern.py 从 surge/Surge.conf 机械生成，勿手改：")
     out.append("# 分组/默认/顺位链/地区识别/规则顺序/兜底与 Surge 家族逐项一致。")
     out.append("# QuixoticHeart 规则集引 Egern 原生 .yaml（Surge .list 路径机械映射），钉版同 Surge，")
-    out.append("# 每日自动更新同轮前移。测速分档（2026-12-31 站长定）：自动+核心8区+13顺位 interval=7200 秒（120 分钟）、故障转移/负载均衡 interval=0（停自动测速）；tolerance=50 毫秒真选最快。")
+    out.append("# 每日自动更新同轮前移。测速分档（2026-12-31 站长定）：自动+核心8区+13顺位 interval=7200 秒（120 分钟）、故障转移 interval=0（停自动健康检查）；负载均衡 Egern 官方无 interval/timeout 字段，不写（无停测开关）；tolerance=50 毫秒真选最快。")
     out.append("# 用法：把下面「📥 订阅节点」的 url 换成你自己的订阅链接，其余不用动。")
     out.append("# 导入步骤与各家族出入见本文件夹 README.md。")
     out.append("# ============================================================")
@@ -135,12 +135,21 @@ def main():
             out.append("      policies:")
             for m in members:
                 out.append(f"        - {q(m)}")
-        if etype in ("auto_test", "fallback", "load_balance"):
-            out.append(f"      interval: {g['opts'].get('interval', '7200')}")
+        if etype in ("auto_test", "fallback"):
+            interval = g["opts"].get("interval", "7200")
+            if interval == "604800":
+                # Surge 系无停测开关，用 604800（7 天）近乎停测；Egern
+                # 官方 fallback interval=0 即停自动健康检查，映射为 0，
+                # 不许把 Surge 的 604800 照抄进 Egern（2026-12-31 事故）。
+                interval = "0"
+            out.append(f"      interval: {interval}")
             if etype == "auto_test":
                 out.append(
                     f"      tolerance: {g['opts'].get('tolerance', '20')}")
             out.append(f"      timeout: {g['opts'].get('timeout', '5')}")
+        # load_balance：Egern 官方文档只有 algorithm，无 interval/timeout
+        # 字段（interval 仅 auto_test/fallback 有效），不写无效字段；
+        # 其健康检查无停测开关，靠默认行为。
     out.append("")
     out.append("rules:")
     for cidr in ("192.168.0.0/16", "10.0.0.0/8", "172.16.0.0/12",

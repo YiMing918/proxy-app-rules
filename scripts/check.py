@@ -583,7 +583,8 @@ def check_tuning_parity():
     文档未列 empty-fallback/expected-status，故 Stash 两项必须为 0；
     iOS 六家族（Loon/Surge/小火箭/圈X/Egern/Surfboard）测速
     （2026-12-31 站长定全家族统一 120 分钟 + 故障/负载停测）：自动+核心8区 9 组
-    与顺位 13 组 interval=7200、故障转移/负载均衡停测（Egern interval=0，
+    与顺位 13 组 interval=7200、故障转移/负载均衡停测（Egern 故障转移 interval=0、
+    负载均衡官方无 interval 字段不写，
     Surge/小火箭/Loon/Surfboard interval=604800 近乎停测，Surfboard 负载
     无 interval；圈X 只有 9 组 benchmark 全 7200）；
     tolerance=50 各 25 组；其余家族远区 tolerance=100（mihomo/Stash/
@@ -633,7 +634,8 @@ def check_tuning_parity():
             ("openclash/openclash-rules-module.yaml", "tolerance: 100")]:
         expect(path, needle, 12, "远区 tolerance=100")
     # 测速统一档（2026-12-31 站长定）：自动+核心8区 9 组与顺位 13 组全 7200，
-    # 故障/负载停测（Egern interval=0×2、Surge/小火箭/Loon interval=604800×2、
+    # 故障/负载停测（Egern 故障 interval=0×1 且无 604800 残留、负载均衡无 interval
+    # 字段、Surge/小火箭/Loon interval=604800×2、
     # Surfboard 故障 604800×1 负载无参数）；圈X benchmark 7200×9；
     # 稀有地区/其他/低倍率/优选IP 手动 select（空组不再 Failed、不重复测大池子）；
     # Clash/mihomo/OpenClash 7200×38 + 故障/负载 interval=0×2，Stash 7200×38
@@ -650,10 +652,18 @@ def check_tuning_parity():
             ("quantumultx/QuantumultX.conf", "tolerance=50",
              [("check-interval=7200", 9)]),
             ("egern/Egern.yaml", "tolerance: 50",
-             [("interval: 7200", 22), ("interval: 0", 2)])]:
+             [("interval: 7200", 22), ("interval: 0", 1),
+              ("interval: 604800", 0)])]:
         expect(path, tol, 9, "六家族 tolerance=50")
         for iv, niv in ivs:
             expect(path, iv, niv, f"六家族 {iv}")
+    # Egern load_balance 官方无 interval/timeout 字段，生成器不许再塞
+    egern_text = read_work("egern/Egern.yaml") or ""
+    for block in re.findall(r"(?ms)^  - load_balance:\n(.*?)(?=^  - |\Z)",
+                            egern_text):
+        if "interval:" in block or "timeout:" in block:
+            bad.append("egern/Egern.yaml load_balance 组含官方未列的 "
+                       "interval/timeout 字段")
     for path in ("sing-box/sing-box-config.json", "sing-box/nekobox-config.json"):
         expect(path, '"tolerance": 100', 4, "远区 tolerance=100")
         expect(path, '"interval": "120m"', 23, "sing-box 测速 120m")
