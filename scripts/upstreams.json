@@ -65,7 +65,7 @@
    "repo": "QuixoticHeart/rule-set",
    "branch": "ruleset",
    "mode": "pin",
-   "note": "iOS 四端+Egern+Surfboard 分流规则源（2026-12-15 由 blackmatrix7 换入，ruleset 分支每日构建）；pin 跟随，坏版自动跳过保旧钉版并报警（update_pins.py）。"
+   "note": "iOS 四端+Egern+Surfboard 分流规则源（2026-12-15 由 blackmatrix7 换入，ruleset 分支每日构建）；pin 跟随，坏版自动跳过保旧钉版并报警（update_pins.py）。 2027-01-01 决策跟进：2026-12-17 上游主动移除未维护规则源（master e5eb1b5）致 bilibili/googlefcm/hbo/netflix/gits 五集骤降 32%–87%（netflix 1104 条 IP 改聚合 CIDR、bilibili 随机 PCDN 域名、FCM /32、HBO/GitHub CDN 主机名），核心域名保留、量级稳定 14 天非掏空；旧钉版已漏 ai/games/socialmedia 增长与 12-21 telegram/cloudflare/finance 新增、12-30 域名解析修复。故人工接受新基线前移至 27c6f90444ef，30% 骤降闸门不变、以后仍按新基线判。"
   },
   {
    "repo": "DustinWin/ruleset_geodata",
