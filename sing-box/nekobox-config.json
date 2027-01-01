@@ -114,7 +114,8 @@
         "🇭🇰 香港·示例节点（请替换）"
       ],
       "interval": "120m",
-      "tolerance": 50
+      "tolerance": 50,
+      "url": "https://www.bing.com/favicon.ico"
     },
     {
       "tag": "🇭🇰 香港",
@@ -132,7 +133,8 @@
         "🇹🇼 台湾·示例节点（请替换）"
       ],
       "interval": "120m",
-      "tolerance": 50
+      "tolerance": 50,
+      "url": "https://www.bing.com/favicon.ico"
     },
     {
       "tag": "🇹🇼 台湾",
@@ -150,7 +152,8 @@
         "🇯🇵 日本·示例节点（请替换）"
       ],
       "interval": "120m",
-      "tolerance": 50
+      "tolerance": 50,
+      "url": "https://www.bing.com/favicon.ico"
     },
     {
       "tag": "🇯🇵 日本",
@@ -168,7 +171,8 @@
         "🇰🇷 韩国·示例节点（请替换）"
       ],
       "interval": "120m",
-      "tolerance": 50
+      "tolerance": 50,
+      "url": "https://www.bing.com/favicon.ico"
     },
     {
       "tag": "🇰🇷 韩国",
@@ -186,7 +190,8 @@
         "🇸🇬 新加坡·示例节点（请替换）"
       ],
       "interval": "120m",
-      "tolerance": 50
+      "tolerance": 50,
+      "url": "https://www.bing.com/favicon.ico"
     },
     {
       "tag": "🇸🇬 新加坡",
@@ -204,7 +209,8 @@
         "🇺🇸 美国·示例节点（请替换）"
       ],
       "interval": "120m",
-      "tolerance": 100
+      "tolerance": 100,
+      "url": "https://www.bing.com/favicon.ico"
     },
     {
       "tag": "🇺🇸 美国",
@@ -222,7 +228,8 @@
         "🇬🇧 英国·示例节点（请替换）"
       ],
       "interval": "120m",
-      "tolerance": 100
+      "tolerance": 100,
+      "url": "https://www.bing.com/favicon.ico"
     },
     {
       "tag": "🇬🇧 英国",
@@ -240,7 +247,8 @@
         "🇩🇪 德国·示例节点（请替换）"
       ],
       "interval": "120m",
-      "tolerance": 100
+      "tolerance": 100,
+      "url": "https://www.bing.com/favicon.ico"
     },
     {
       "tag": "🇩🇪 德国",
@@ -258,7 +266,8 @@
         "🌍 其他·示例节点（请替换）"
       ],
       "interval": "120m",
-      "tolerance": 100
+      "tolerance": 100,
+      "url": "https://www.bing.com/favicon.ico"
     },
     {
       "tag": "🌍 其他",
@@ -282,7 +291,8 @@
         "🌍 其他·示例节点（请替换）"
       ],
       "interval": "120m",
-      "tolerance": 50
+      "tolerance": 50,
+      "url": "https://www.bing.com/favicon.ico"
     },
     {
       "tag": "👋 手动选择",
@@ -361,7 +371,8 @@
         "🚀 节点选择"
       ],
       "interval": "120m",
-      "tolerance": 50
+      "tolerance": 50,
+      "url": "https://www.bing.com/favicon.ico"
     },
     {
       "tag": "📺 YouTube",
@@ -397,7 +408,8 @@
         "🚀 节点选择"
       ],
       "interval": "120m",
-      "tolerance": 50
+      "tolerance": 50,
+      "url": "https://www.bing.com/favicon.ico"
     },
     {
       "tag": "🔍 Google服务",
@@ -433,7 +445,8 @@
         "🚀 节点选择"
       ],
       "interval": "120m",
-      "tolerance": 50
+      "tolerance": 50,
+      "url": "https://www.bing.com/favicon.ico"
     },
     {
       "tag": "🔔 FCM推送",
@@ -469,7 +482,8 @@
         "🚀 节点选择"
       ],
       "interval": "120m",
-      "tolerance": 50
+      "tolerance": 50,
+      "url": "https://www.bing.com/favicon.ico"
     },
     {
       "tag": "✈️ Telegram",
@@ -505,7 +519,8 @@
         "🚀 节点选择"
       ],
       "interval": "120m",
-      "tolerance": 50
+      "tolerance": 50,
+      "url": "https://www.bing.com/favicon.ico"
     },
     {
       "tag": "🎬 流媒体",
@@ -541,7 +556,8 @@
         "🚀 节点选择"
       ],
       "interval": "120m",
-      "tolerance": 50
+      "tolerance": 50,
+      "url": "https://www.bing.com/favicon.ico"
     },
     {
       "tag": "🎮 游戏平台",
@@ -577,7 +593,8 @@
         "🚀 节点选择"
       ],
       "interval": "120m",
-      "tolerance": 50
+      "tolerance": 50,
+      "url": "https://www.bing.com/favicon.ico"
     },
     {
       "tag": "🐙 GitHub",
@@ -613,7 +630,8 @@
         "🚀 节点选择"
       ],
       "interval": "120m",
-      "tolerance": 50
+      "tolerance": 50,
+      "url": "https://www.bing.com/favicon.ico"
     },
     {
       "tag": "📱 社交媒体",
@@ -649,7 +667,8 @@
         "🚀 节点选择"
       ],
       "interval": "120m",
-      "tolerance": 50
+      "tolerance": 50,
+      "url": "https://www.bing.com/favicon.ico"
     },
     {
       "tag": "💰 支付平台",
@@ -682,7 +701,8 @@
         "🚀 节点选择"
       ],
       "interval": "120m",
-      "tolerance": 50
+      "tolerance": 50,
+      "url": "https://www.bing.com/favicon.ico"
     },
     {
       "tag": "₿ 加密货币",
@@ -718,7 +738,8 @@
         "🚀 节点选择"
       ],
       "interval": "120m",
-      "tolerance": 50
+      "tolerance": 50,
+      "url": "https://www.bing.com/favicon.ico"
     },
     {
       "tag": "⏩ 测速",
@@ -755,7 +776,8 @@
         "🚀 节点选择"
       ],
       "interval": "120m",
-      "tolerance": 50
+      "tolerance": 50,
+      "url": "https://www.bing.com/favicon.ico"
     },
     {
       "tag": "📺 哔哩哔哩",
@@ -876,7 +898,8 @@
         "🚀 节点选择"
       ],
       "interval": "120m",
-      "tolerance": 50
+      "tolerance": 50,
+      "url": "https://www.bing.com/favicon.ico"
     },
     {
       "tag": "🇭🇰 香港·示例节点（请替换）",

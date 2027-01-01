@@ -1,4 +1,4 @@
-// ★ YM版本 2027-01-01 · 指纹 0adf8b89（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
+// ★ YM版本 2027-01-01 · 指纹 a6f8fe1d（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
 // FlClash 覆写脚本 - qi 全功能版 v3.10 (省额度版, 基于 v3.7 改)
 // v3.10: 只修正则捕获组超限 (2026-12-30 Bettbox 真机报 JS Script Error:
 //       too many captures): 地区识别扩到全城市码后美国组一条正则 267 个
@@ -231,11 +231,11 @@ function main(config) {
   groups.push(autoGroup(AUTO, autoMembers, 50));
   groups.push({
     name: FALLBACK, type: "fallback", proxies: autoMembers.slice(),
-    url: TEST_URL, interval: 0, lazy: true, timeout: 5000, "max-failed-times": 2
+    url: TEST_URL, interval: 0, lazy: true, timeout: 5000, "max-failed-times": 2, "expected-status": 200
   });
   groups.push({
     name: LB, type: "load-balance", strategy: "consistent-hashing", proxies: autoMembers.slice(),
-    url: TEST_URL, interval: 0, lazy: true, timeout: 5000
+    url: TEST_URL, interval: 0, lazy: true, timeout: 5000, "expected-status": 200
   });
   groups.push({ name: MANUAL, type: "select", proxies: pool.slice() });
 
@@ -285,7 +285,7 @@ function main(config) {
     members.push(MAIN);
     return {
       name: svcName + "·顺位", type: "fallback", proxies: members,
-      url: TEST_URL, interval: 7200, lazy: true, timeout: 5000, "max-failed-times": 3, "expected-status": 200
+      url: TEST_URL, interval: 7200, lazy: true, timeout: 5000, "expected-status": 200, "max-failed-times": 3, "expected-status": 200
     };
   }
   var serviceGroups = [
@@ -975,13 +975,13 @@ function main(config) {
     "DOMAIN-SUFFIX,anydesk.com,🖥️ 远控工具",
     "DOMAIN-SUFFIX,todesk.com,🖥️ 远控工具",
     // 国内外分流兜底
-    "GEOSITE,cn,DIRECT",
-    "GEOIP,CN,DIRECT",
     // YouTube 本地兜底
     "DOMAIN-SUFFIX,youtube.com,📺 YouTube",
     "DOMAIN-SUFFIX,youtu.be,📺 YouTube",
     "DOMAIN-SUFFIX,googlevideo.com,📺 YouTube",
     "DOMAIN-SUFFIX,ytimg.com,📺 YouTube",
+    "GEOSITE,cn,DIRECT",
+    "GEOIP,CN,DIRECT",
     // Cloudflare 自有域名直连（2027-01-01 真机：远程 proxy.list/geolocation 名单含 cloudflare.com 走节点，域名规则优先于 CF IP 直连，dash 被送进坏节点报 SSL；本地域名直连压远程名单，gateway.ai/speed 两个更具体例外在前照旧；pages.dev/workers.dev 同理）
     "DOMAIN-SUFFIX,cloudflare.com,DIRECT",
     "DOMAIN-SUFFIX,pages.dev,DIRECT",

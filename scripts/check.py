@@ -1295,10 +1295,26 @@ def check_regression_gates():
     # Loon fallback 必须 max-timeout；General 官方写法
     loon = read_work("loon/Loon.conf") or ""
     for ln in loon.splitlines():
-        if " = fallback," in ln and "max-timeout" not in ln:
+        if " = fallback," in ln and "max-timeout = 2000" not in ln:
             bad.append(f"loon fallback 无 max-timeout：{ln[:40]}")
     if "ip-mode = v4-only" not in loon or "ipv6-vif = off" not in loon:
         bad.append("loon General 未对齐官方 v4-only/ipv6-vif=off")
+    # sing-box urltest 必须显式 url（缺省回落 generate_204 假活）
+    for path in ("sing-box/sing-box-config.json", "sing-box/nekobox-config.json"):
+        doc = json.loads(read_work(path) or "{}")
+        for o in doc.get("outbounds", []):
+            if o.get("type") == "urltest" and "bing.com" not in o.get("url", ""):
+                bad.append(f"{path} urltest {o.get('tag')} 未显式非204测速url")
+    # 圈X host-suffix 重复
+    qx = read_work("quantumultx/QuantumultX.conf") or ""
+    seen = {}
+    for ln in qx.splitlines():
+        m = re.match(r"host-suffix,\s*([a-z0-9.-]+),\s*(.+)", ln.strip())
+        if m:
+            seen[m.group(1)] = seen.get(m.group(1), 0) + 1
+    dups = [k for k, v in seen.items() if v > 1]
+    if dups:
+        bad.append(f"quantumultx host-suffix 重复 {dups[:5]}")
     # 筛选隔离口径文档在位（配置无法绑未知别名，靠文档+手动关坏订阅）
     readme = read_work("loon/README.md") or ""
     if "先隔离坏订阅" not in readme:

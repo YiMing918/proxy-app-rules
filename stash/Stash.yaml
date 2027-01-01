@@ -1,4 +1,4 @@
-# ★ YM版本 2027-01-01 · 指纹 a75089e2（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
+# ★ YM版本 2027-01-01 · 指纹 d0b8f7b9（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
 # ============================================================
 # Stash 专用配置（按 Stash 官方 Wiki 的字段集，从 mihomo 通用版裁剪）
 # 与通用版的出入：删掉 Stash 不认的系统层字段（端口/allow-lan/嗅探/
@@ -767,13 +767,13 @@ rules:
   - DOMAIN-SUFFIX,teamviewer.com,🖥️ 远控工具
   - DOMAIN-SUFFIX,anydesk.com,🖥️ 远控工具
   - DOMAIN-SUFFIX,todesk.com,🖥️ 远控工具
-  - GEOSITE,cn,DIRECT
-  - GEOIP,CN,DIRECT
   - # YouTube 本地兜底（远程名单没拉到也不落漏网之鱼）
   - DOMAIN-SUFFIX,youtube.com,📺 YouTube
   - DOMAIN-SUFFIX,youtu.be,📺 YouTube
   - DOMAIN-SUFFIX,googlevideo.com,📺 YouTube
   - DOMAIN-SUFFIX,ytimg.com,📺 YouTube
+  - GEOSITE,cn,DIRECT
+  - GEOIP,CN,DIRECT
   - # Cloudflare 自有域名直连（2027-01-01 真机：远程 proxy.list/geolocation 名单含 cloudflare.com 走节点，域名规则优先于 CF IP 直连，dash 被送进坏节点报 SSL；本地域名直连压远程名单，gateway.ai/speed 两个更具体例外在前照旧；pages.dev/workers.dev 同理）
   - DOMAIN-SUFFIX,cloudflare.com,DIRECT
   - DOMAIN-SUFFIX,pages.dev,DIRECT
