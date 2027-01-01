@@ -92,6 +92,12 @@ jobs:
           echo "== gen_extended" | tee -a gen.log
           python3 scripts/gen_extended.py 2>&1 | tee -a gen.log || echo "扩展包本轮生成失败保旧版，明日自动重试" | tee -a gen.log
 
+      # 版本戳：文件头盖「★ YM版本 日期·指纹」一眼识别最新（2027-01-01 YM定）；
+      # 内容没变不刷日期，VERSIONS.md 清单同轮刷新
+      - name: 文件头版本戳（一眼识别最新）
+        if: steps.update.outputs.exit_code == '0' && steps.module.outputs.exit_code == '0'
+        run: python3 scripts/stamp_versions.py
+
       - name: 发布前自检（逐组对账等）
         id: check
         if: steps.update.outputs.exit_code == '0' && steps.module.outputs.exit_code == '0'
