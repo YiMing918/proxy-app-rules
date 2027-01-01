@@ -1316,6 +1316,501 @@ rules:
       policy: "🛑 广告拦截"
       update_interval: 86400
   - domain_suffix:
+      match: "302.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "firefly.adobe.io"
+      policy: "🤖 AI服务"
+  - domain:
+      match: "api.inferera.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "aihubmix.com"
+      policy: "🤖 AI服务"
+  - domain:
+      match: "aws-language-servers.us-east-1.amazonaws.com"
+      policy: "🤖 AI服务"
+  - domain:
+      match: "aws-toolkit-language-servers.amazonaws.com"
+      policy: "🤖 AI服务"
+  - domain:
+      match: "client-telemetry.us-east-1.amazonaws.com"
+      policy: "🤖 AI服务"
+  - domain:
+      match: "codewhisperer.us-east-1.amazonaws.com"
+      policy: "🤖 AI服务"
+  - domain:
+      match: "cognito-identity.us-east-1.amazonaws.com"
+      policy: "🤖 AI服务"
+  - domain:
+      match: "idetoolkits-hostedfiles.amazonaws.com"
+      policy: "🤖 AI服务"
+  - domain:
+      match: "idetoolkits.amazonwebservices.com"
+      policy: "🤖 AI服务"
+  - domain:
+      match: "q-developer-integration.us-east-1.api.aws"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "augmentcode.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "bfl.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "bytegate-sg.byteintlapi.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "cici.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "ciciai.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "ciciaicdn.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "dola.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "marscode.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "trae-api-sg.mchost.guru"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "trae.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "traecdn.ai"
+      policy: "🤖 AI服务"
+  - domain:
+      match: "ark.ap-southeast.bytepluses.com"
+      policy: "🤖 AI服务"
+  - domain:
+      match: "ark-acg-ap-southeast-1.tos-ap-southeast-1.volces.com"
+      policy: "🤖 AI服务"
+  - domain:
+      match: "ark-content-generation-ap-southeast-1.tos-ap-southeast-1.volces.com"
+      policy: "🤖 AI服务"
+  - domain:
+      match: "ark-content-generation-v2-ap-southeast-1.tos-ap-southeast-1.volces.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "cartesia.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "chutes.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "continue.dev"
+      policy: "🤖 AI服务"
+  - domain:
+      match: "d-id-animations-prod.s3.us-west-2.amazonaws.com"
+      policy: "🤖 AI服务"
+  - domain:
+      match: "d-id-clips-prod.s3.us-west-2.amazonaws.com"
+      policy: "🤖 AI服务"
+  - domain:
+      match: "d-id-public-bucket.s3.us-west-2.amazonaws.com"
+      policy: "🤖 AI服务"
+  - domain:
+      match: "d-id-talks-prod.s3.us-west-2.amazonaws.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "d-id.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "deepgram.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "deepinfra.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "descript.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "elevenlabsusercontent.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "elevenmusic.io"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "factory.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "fal.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "fal.media"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "fal.run"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "falrun.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "fish.audio"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "gamma.app"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "grammarly.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "h2o.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "heygen.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "heygen.com"
+      policy: "🤖 AI服务"
+  - domain:
+      match: "images.higgs.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "higgsfield.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "inflection.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "pi.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "invideo.io"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "jasper.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "grazie.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "grazie.aws.intellij.net"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "jetbrains.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "kie.ai"
+      policy: "🤖 AI服务"
+  - domain:
+      match: "kieai.redpandaai.co"
+      policy: "🤖 AI服务"
+  - domain:
+      match: "static.aiquickdraw.com"
+      policy: "🤖 AI服务"
+  - domain:
+      match: "tempfile.aiquickdraw.com"
+      policy: "🤖 AI服务"
+  - domain:
+      match: "tempfile.redpandaai.co"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "kilo.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "kilo.codes"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "krea.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "lmarena.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "ltx.io"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "ltx.studio"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "cdn-luma.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "lumalabs.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "murf.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "novelai.net"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "novita.ai"
+      policy: "🤖 AI服务"
+  - domain:
+      match: "build.nvidia.com"
+      policy: "🤖 AI服务"
+  - domain:
+      match: "integrate.api.nvidia.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "openart.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "opencode.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "opus.pro"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "otter.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "pixverse.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "qoder.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "replicate.delivery"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "replicateassets.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "repl.co"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "repl.it"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "replit.app"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "replit.dev"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "runway.com"
+      policy: "🤖 AI服务"
+  - domain:
+      match: "dnznrvs05pmza.cloudfront.net"
+      policy: "🤖 AI服务"
+  - domain:
+      match: "runway-static-assets.s3.amazonaws.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "seaart.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "seaart.me"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "skyreels.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "ampcode.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "ampworkers.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "cody.dev"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "sourcegraph.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "speechify.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "speechify.com"
+      policy: "🤖 AI服务"
+  - domain:
+      match: "us-central1-speechifymobile.cloudfunctions.net"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "stableaudio.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "synthesia.io"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "tabnine.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "together.xyz"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "tripo3d.ai"
+      policy: "🤖 AI服务"
+  - domain:
+      match: "ai-gateway.vercel.sh"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "viggle.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "voyageai.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "codeiumdata.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "anythingllm.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "creatify.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "crewai.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "hedra.com"
+      policy: "🤖 AI服务"
+  - domain:
+      match: "arpeggi-prod-public.s3.us-west-2.amazonaws.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "arpeggi.io"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "kits.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "kitsstorage.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "magnific.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "magnific.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "mureka.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "notegpt.io"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "notegpt.jp"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "rask.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "recraft.ai"
+      policy: "🤖 AI服务"
+  - domain:
+      match: "rh-hk-canvas-files.xiaoyaoyou.com"
+      policy: "🤖 AI服务"
+  - domain:
+      match: "rh-hk-images.xiaoyaoyou.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "runninghub.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "tapnow.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "tapnow.plus"
+      policy: "🤖 AI服务"
+  - domain:
+      match: "aigc.s3.amazonaws.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "topview.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "topviewai.app"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "typecast.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "vidnoz.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "vidu.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "vidu.studio"
+      policy: "🤖 AI服务"
+  - domain:
+      match: "cdn.wanxai.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "wan.video"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "wavespeed.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "youmind.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "youmind.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "youmind.site"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "sider.ai"
+      policy: "🤖 AI服务"
+  - domain:
+      match: "clawhub.com"
+      policy: "🤖 AI服务"
+  - domain:
+      match: "www.clawhub.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "clawhub.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "openclaw.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "hermes-agent.nousresearch.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "diabrowser.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "diabrowser.engineering"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "artificialanalysis.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "acestudio.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "tdacestudio.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "aiva.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "akool.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "clipdrop.co"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "comfy.org"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "comfyci.org"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "context7.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "lovart.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "flora.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "florafauna.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
       match: "openai.com"
       policy: "🤖 AI服务"
   - domain_suffix:
@@ -1756,6 +2251,420 @@ rules:
   - domain_suffix:
       match: "cerebras.ai"
       policy: "🤖 AI服务"
+  - domain:
+      match: "nls-gateway-cn-beijing.aliyuncs.com"
+      policy: "DIRECT"
+  - domain:
+      match: "nls-gateway-cn-shanghai.aliyuncs.com"
+      policy: "DIRECT"
+  - domain:
+      match: "nls-gateway-cn-shenzhen.aliyuncs.com"
+      policy: "DIRECT"
+  - domain:
+      match: "nls-meta.cn-shanghai.aliyuncs.com"
+      policy: "DIRECT"
+  - domain:
+      match: "ernie.baidu.com"
+      policy: "DIRECT"
+  - domain:
+      match: "qianfan.baidubce.com"
+      policy: "DIRECT"
+  - domain:
+      match: "wenxin.baidu.com"
+      policy: "DIRECT"
+  - domain:
+      match: "aip.baidubce.com"
+      policy: "DIRECT"
+  - domain:
+      match: "tsn.baidu.com"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "codebuddy.ai"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "codebuddy.cn"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "workbuddy.ai"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "workbuddy.cn"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "workbuddy.host"
+      policy: "DIRECT"
+  - domain:
+      match: "api.modelarts-maas.com"
+      policy: "DIRECT"
+  - domain:
+      match: "agent.xfyun.cn"
+      policy: "DIRECT"
+  - domain:
+      match: "maas-api.cn-huabei-1.xf-yun.com"
+      policy: "DIRECT"
+  - domain:
+      match: "maas-coding-api.cn-huabei-1.xf-yun.com"
+      policy: "DIRECT"
+  - domain:
+      match: "maas-token-api-lac.xf-yun.com"
+      policy: "DIRECT"
+  - domain:
+      match: "maas-token-api.cn-huabei-1.xf-yun.com"
+      policy: "DIRECT"
+  - domain:
+      match: "maas.xfyun.cn"
+      policy: "DIRECT"
+  - domain:
+      match: "spark-api-open.xf-yun.com"
+      policy: "DIRECT"
+  - domain:
+      match: "spark-api.xf-yun.com"
+      policy: "DIRECT"
+  - domain:
+      match: "spark-openapi-n.cn-huabei-1.xf-yun.com"
+      policy: "DIRECT"
+  - domain:
+      match: "xingchen-api.xf-yun.com"
+      policy: "DIRECT"
+  - domain:
+      match: "console.xfyun.cn"
+      policy: "DIRECT"
+  - domain:
+      match: "sso.xfyun.cn"
+      policy: "DIRECT"
+  - domain:
+      match: "avatarcdn.xfyousheng.com"
+      policy: "DIRECT"
+  - domain:
+      match: "openstorage.xfyousheng.com"
+      policy: "DIRECT"
+  - domain:
+      match: "peiyin.xunfei.cn"
+      policy: "DIRECT"
+  - domain:
+      match: "static-openstorage.xfyousheng.com"
+      policy: "DIRECT"
+  - domain:
+      match: "api-dx.xf-yun.com"
+      policy: "DIRECT"
+  - domain:
+      match: "cbm01.cn-huabei-1.xf-yun.com"
+      policy: "DIRECT"
+  - domain:
+      match: "tts-api.xfyun.cn"
+      policy: "DIRECT"
+  - domain:
+      match: "avatar-hci.xfyousheng.com"
+      policy: "DIRECT"
+  - domain:
+      match: "cn-huabei-1.xf-yun.com"
+      policy: "DIRECT"
+  - domain:
+      match: "opentrain.xfyousheng.com"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "jimeng.jianying.com"
+      policy: "DIRECT"
+  - domain:
+      match: "frontier.jianying.com"
+      policy: "DIRECT"
+  - domain:
+      match: "lf3-lv-buz.vlabstatic.com"
+      policy: "DIRECT"
+  - domain:
+      match: "p11-artist-safe-sign.byteimg.com"
+      policy: "DIRECT"
+  - domain:
+      match: "p11-dreamina-safe-sign.byteimg.com"
+      policy: "DIRECT"
+  - domain:
+      match: "p11-seeyou-cn.byteimg.com"
+      policy: "DIRECT"
+  - domain:
+      match: "p26-artist-safe-sign.byteimg.com"
+      policy: "DIRECT"
+  - domain:
+      match: "p26-dreamina-safe-sign.byteimg.com"
+      policy: "DIRECT"
+  - domain:
+      match: "p26-dreamina-sign.byteimg.com"
+      policy: "DIRECT"
+  - domain:
+      match: "p3-artist-safe-sign.byteimg.com"
+      policy: "DIRECT"
+  - domain:
+      match: "p3-dreamina-safe-sign.byteimg.com"
+      policy: "DIRECT"
+  - domain:
+      match: "p3-dreamina-sign.byteimg.com"
+      policy: "DIRECT"
+  - domain:
+      match: "p9-dreamina-sign.byteimg.com"
+      policy: "DIRECT"
+  - domain:
+      match: "v3-artist.vlabvod.com"
+      policy: "DIRECT"
+  - domain:
+      match: "v6-artist.vlabvod.com"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "liblib.art"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "liblib.tv"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "libtv.com"
+      policy: "DIRECT"
+  - domain:
+      match: "liblibai-online.liblib.cloud"
+      policy: "DIRECT"
+  - domain:
+      match: "liblibai-web-static.liblib.cloud"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "longcat.ai"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "longcat.chat"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "longcat.com"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "metaso.cn"
+      policy: "DIRECT"
+  - domain:
+      match: "api-inference.modelscope.ai"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "modelscope.cn"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "modelscope.com"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "sensenova.cn"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "tiangong.cn"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "miaibox.com"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "mimo.mi.com"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "xiaoaiassist.com"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "xiaomimimo.com"
+      policy: "DIRECT"
+  - domain:
+      match: "ai.youdao.com"
+      policy: "DIRECT"
+  - domain:
+      match: "openapi.youdao.com"
+      policy: "DIRECT"
+  - domain:
+      match: "qanything.ai"
+      policy: "DIRECT"
+  - domain:
+      match: "qanything.youdao.com"
+      policy: "DIRECT"
+  - domain:
+      match: "tokenplan.youdao.com"
+      policy: "DIRECT"
+  - domain:
+      match: "aicloud-fe.ydstatic.com"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "dui.ai"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "duiopen.com"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "askdiandian.com"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "diandianlife.top"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "dumate.cn"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "miaoda.cn"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "appmiaoda.com"
+      policy: "DIRECT"
+  - domain:
+      match: "mcpworld.bdstatic.com"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "mcpworld.com"
+      policy: "DIRECT"
+  - domain:
+      match: "ai.zhaomi.cn"
+      policy: "DIRECT"
+  - domain:
+      match: "qcdn.zhaomi.cn"
+      policy: "DIRECT"
+  - domain:
+      match: "qncdn-file.zhaomi.cn"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "namiso.com"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "tianyin.163.com"
+      policy: "DIRECT"
+  - domain:
+      match: "nie.res.netease.com"
+      policy: "DIRECT"
+  - domain:
+      match: "nos.netease.com"
+      policy: "DIRECT"
+  - domain:
+      match: "tianyin.nos-jd.163yun.com"
+      policy: "DIRECT"
+  - domain:
+      match: "vodkgeyttp9c.vod.126.net"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "ppio.cn"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "ppio.com"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "rwkv.cn"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "rwkv.com"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "tabbit.ai"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "tabbit.com"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "tts.tencentcloudapi.com"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "vrs.tencentcloudapi.com"
+      policy: "DIRECT"
+  - domain:
+      match: "tts.cloud.tencent.com"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "hivoice.cn"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "unisound.com"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "yunzhisheng.cn"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "haimian.com"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "haimianyinyue.com"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "moyin.com"
+      policy: "DIRECT"
+  - domain:
+      match: "tc-nj-backend-ms-pub-cdn.mobvoi.com"
+      policy: "DIRECT"
+  - domain:
+      match: "rh-canvas-files.xiaoyaoyou.com"
+      policy: "DIRECT"
+  - domain:
+      match: "rh-canvas-static.xiaoyaoyou.com"
+      policy: "DIRECT"
+  - domain:
+      match: "rh-images.xiaoyaoyou.com"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "runninghub.cn"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "tapnow.top"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "vidu.cn"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "vidu.zone"
+      policy: "DIRECT"
+  - domain:
+      match: "cdn.wanx.aliyuncs.com"
+      policy: "DIRECT"
+  - domain:
+      match: "wanx.biz.aliyun.com"
+      policy: "DIRECT"
+  - domain:
+      match: "wanxiang.aliyun.com"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "mureka.cn"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "aorizon.cn"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "happyhorse.cn"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "happyshrimp.cn"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "happywan.cn"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "sleeplesshorizon.cn"
+      policy: "DIRECT"
+  - domain:
+      match: "seko-resource.sensetime.com"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "seko.sensetime.com"
+      policy: "DIRECT"
+  - domain:
+      match: "dwg-aigc-paas.oss-cn-hangzhou.aliyuncs.com"
+      policy: "DIRECT"
+  - domain:
+      match: "senseavatar.sensetime.com"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "senseavatar.ai"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "senseavatar.com"
+      policy: "DIRECT"
+  - domain:
+      match: "shunjingai.oss-cn-chengdu.aliyuncs.com"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "shunjing.xin"
+      policy: "DIRECT"
+  - domain:
+      match: "updream.bilibili.com"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "updream.cn"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "butterflyai.cn"
+      policy: "DIRECT"
+  - domain_suffix:
+      match: "hailuoai.video"
+      policy: "DIRECT"
   - domain_suffix:
       match: "deepseek.com"
       policy: "DIRECT"

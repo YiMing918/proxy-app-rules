@@ -265,6 +265,171 @@ rules:
   - RULE-SET,geosite-category-ads-all,🛑 广告拦截
   - RULE-SET,geoip-private,DIRECT,no-resolve
   - RULE-SET,geosite-private,DIRECT
+  - DOMAIN-SUFFIX,302.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,firefly.adobe.io,🤖 AI服务
+  - DOMAIN,api.inferera.com,🤖 AI服务
+  - DOMAIN-SUFFIX,aihubmix.com,🤖 AI服务
+  - DOMAIN,aws-language-servers.us-east-1.amazonaws.com,🤖 AI服务
+  - DOMAIN,aws-toolkit-language-servers.amazonaws.com,🤖 AI服务
+  - DOMAIN,client-telemetry.us-east-1.amazonaws.com,🤖 AI服务
+  - DOMAIN,codewhisperer.us-east-1.amazonaws.com,🤖 AI服务
+  - DOMAIN,cognito-identity.us-east-1.amazonaws.com,🤖 AI服务
+  - DOMAIN,idetoolkits-hostedfiles.amazonaws.com,🤖 AI服务
+  - DOMAIN,idetoolkits.amazonwebservices.com,🤖 AI服务
+  - DOMAIN,q-developer-integration.us-east-1.api.aws,🤖 AI服务
+  - DOMAIN-SUFFIX,augmentcode.com,🤖 AI服务
+  - DOMAIN-SUFFIX,bfl.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,bytegate-sg.byteintlapi.com,🤖 AI服务
+  - DOMAIN-SUFFIX,cici.com,🤖 AI服务
+  - DOMAIN-SUFFIX,ciciai.com,🤖 AI服务
+  - DOMAIN-SUFFIX,ciciaicdn.com,🤖 AI服务
+  - DOMAIN-SUFFIX,dola.com,🤖 AI服务
+  - DOMAIN-SUFFIX,marscode.com,🤖 AI服务
+  - DOMAIN-SUFFIX,trae-api-sg.mchost.guru,🤖 AI服务
+  - DOMAIN-SUFFIX,trae.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,traecdn.ai,🤖 AI服务
+  - DOMAIN,ark.ap-southeast.bytepluses.com,🤖 AI服务
+  - DOMAIN,ark-acg-ap-southeast-1.tos-ap-southeast-1.volces.com,🤖 AI服务
+  - DOMAIN,ark-content-generation-ap-southeast-1.tos-ap-southeast-1.volces.com,🤖 AI服务
+  - DOMAIN,ark-content-generation-v2-ap-southeast-1.tos-ap-southeast-1.volces.com,🤖 AI服务
+  - DOMAIN-SUFFIX,cartesia.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,chutes.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,continue.dev,🤖 AI服务
+  - DOMAIN,d-id-animations-prod.s3.us-west-2.amazonaws.com,🤖 AI服务
+  - DOMAIN,d-id-clips-prod.s3.us-west-2.amazonaws.com,🤖 AI服务
+  - DOMAIN,d-id-public-bucket.s3.us-west-2.amazonaws.com,🤖 AI服务
+  - DOMAIN,d-id-talks-prod.s3.us-west-2.amazonaws.com,🤖 AI服务
+  - DOMAIN-SUFFIX,d-id.com,🤖 AI服务
+  - DOMAIN-SUFFIX,deepgram.com,🤖 AI服务
+  - DOMAIN-SUFFIX,deepinfra.com,🤖 AI服务
+  - DOMAIN-SUFFIX,descript.com,🤖 AI服务
+  - DOMAIN-SUFFIX,elevenlabsusercontent.com,🤖 AI服务
+  - DOMAIN-SUFFIX,elevenmusic.io,🤖 AI服务
+  - DOMAIN-SUFFIX,factory.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,fal.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,fal.media,🤖 AI服务
+  - DOMAIN-SUFFIX,fal.run,🤖 AI服务
+  - DOMAIN-SUFFIX,falrun.com,🤖 AI服务
+  - DOMAIN-SUFFIX,fish.audio,🤖 AI服务
+  - DOMAIN-SUFFIX,gamma.app,🤖 AI服务
+  - DOMAIN-SUFFIX,grammarly.com,🤖 AI服务
+  - DOMAIN-SUFFIX,h2o.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,heygen.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,heygen.com,🤖 AI服务
+  - DOMAIN,images.higgs.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,higgsfield.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,inflection.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,pi.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,invideo.io,🤖 AI服务
+  - DOMAIN-SUFFIX,jasper.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,grazie.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,grazie.aws.intellij.net,🤖 AI服务
+  - DOMAIN-SUFFIX,jetbrains.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,kie.ai,🤖 AI服务
+  - DOMAIN,kieai.redpandaai.co,🤖 AI服务
+  - DOMAIN,static.aiquickdraw.com,🤖 AI服务
+  - DOMAIN,tempfile.aiquickdraw.com,🤖 AI服务
+  - DOMAIN,tempfile.redpandaai.co,🤖 AI服务
+  - DOMAIN-SUFFIX,kilo.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,kilo.codes,🤖 AI服务
+  - DOMAIN-SUFFIX,krea.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,lmarena.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,ltx.io,🤖 AI服务
+  - DOMAIN-SUFFIX,ltx.studio,🤖 AI服务
+  - DOMAIN-SUFFIX,cdn-luma.com,🤖 AI服务
+  - DOMAIN-SUFFIX,lumalabs.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,murf.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,novelai.net,🤖 AI服务
+  - DOMAIN-SUFFIX,novita.ai,🤖 AI服务
+  - DOMAIN,build.nvidia.com,🤖 AI服务
+  - DOMAIN,integrate.api.nvidia.com,🤖 AI服务
+  - DOMAIN-SUFFIX,openart.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,opencode.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,opus.pro,🤖 AI服务
+  - DOMAIN-SUFFIX,otter.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,pixverse.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,qoder.com,🤖 AI服务
+  - DOMAIN-SUFFIX,replicate.delivery,🤖 AI服务
+  - DOMAIN-SUFFIX,replicateassets.com,🤖 AI服务
+  - DOMAIN-SUFFIX,repl.co,🤖 AI服务
+  - DOMAIN-SUFFIX,repl.it,🤖 AI服务
+  - DOMAIN-SUFFIX,replit.app,🤖 AI服务
+  - DOMAIN-SUFFIX,replit.dev,🤖 AI服务
+  - DOMAIN-SUFFIX,runway.com,🤖 AI服务
+  - DOMAIN,dnznrvs05pmza.cloudfront.net,🤖 AI服务
+  - DOMAIN,runway-static-assets.s3.amazonaws.com,🤖 AI服务
+  - DOMAIN-SUFFIX,seaart.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,seaart.me,🤖 AI服务
+  - DOMAIN-SUFFIX,skyreels.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,ampcode.com,🤖 AI服务
+  - DOMAIN-SUFFIX,ampworkers.com,🤖 AI服务
+  - DOMAIN-SUFFIX,cody.dev,🤖 AI服务
+  - DOMAIN-SUFFIX,sourcegraph.com,🤖 AI服务
+  - DOMAIN-SUFFIX,speechify.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,speechify.com,🤖 AI服务
+  - DOMAIN,us-central1-speechifymobile.cloudfunctions.net,🤖 AI服务
+  - DOMAIN-SUFFIX,stableaudio.com,🤖 AI服务
+  - DOMAIN-SUFFIX,synthesia.io,🤖 AI服务
+  - DOMAIN-SUFFIX,tabnine.com,🤖 AI服务
+  - DOMAIN-SUFFIX,together.xyz,🤖 AI服务
+  - DOMAIN-SUFFIX,tripo3d.ai,🤖 AI服务
+  - DOMAIN,ai-gateway.vercel.sh,🤖 AI服务
+  - DOMAIN-SUFFIX,viggle.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,voyageai.com,🤖 AI服务
+  - DOMAIN-SUFFIX,codeiumdata.com,🤖 AI服务
+  - DOMAIN-SUFFIX,anythingllm.com,🤖 AI服务
+  - DOMAIN-SUFFIX,creatify.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,crewai.com,🤖 AI服务
+  - DOMAIN-SUFFIX,hedra.com,🤖 AI服务
+  - DOMAIN,arpeggi-prod-public.s3.us-west-2.amazonaws.com,🤖 AI服务
+  - DOMAIN-SUFFIX,arpeggi.io,🤖 AI服务
+  - DOMAIN-SUFFIX,kits.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,kitsstorage.com,🤖 AI服务
+  - DOMAIN-SUFFIX,magnific.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,magnific.com,🤖 AI服务
+  - DOMAIN-SUFFIX,mureka.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,notegpt.io,🤖 AI服务
+  - DOMAIN-SUFFIX,notegpt.jp,🤖 AI服务
+  - DOMAIN-SUFFIX,rask.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,recraft.ai,🤖 AI服务
+  - DOMAIN,rh-hk-canvas-files.xiaoyaoyou.com,🤖 AI服务
+  - DOMAIN,rh-hk-images.xiaoyaoyou.com,🤖 AI服务
+  - DOMAIN-SUFFIX,runninghub.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,tapnow.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,tapnow.plus,🤖 AI服务
+  - DOMAIN,aigc.s3.amazonaws.com,🤖 AI服务
+  - DOMAIN-SUFFIX,topview.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,topviewai.app,🤖 AI服务
+  - DOMAIN-SUFFIX,typecast.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,vidnoz.com,🤖 AI服务
+  - DOMAIN-SUFFIX,vidu.com,🤖 AI服务
+  - DOMAIN-SUFFIX,vidu.studio,🤖 AI服务
+  - DOMAIN,cdn.wanxai.com,🤖 AI服务
+  - DOMAIN-SUFFIX,wan.video,🤖 AI服务
+  - DOMAIN-SUFFIX,wavespeed.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,youmind.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,youmind.com,🤖 AI服务
+  - DOMAIN-SUFFIX,youmind.site,🤖 AI服务
+  - DOMAIN-SUFFIX,sider.ai,🤖 AI服务
+  - DOMAIN,clawhub.com,🤖 AI服务
+  - DOMAIN,www.clawhub.com,🤖 AI服务
+  - DOMAIN-SUFFIX,clawhub.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,openclaw.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,hermes-agent.nousresearch.com,🤖 AI服务
+  - DOMAIN-SUFFIX,diabrowser.com,🤖 AI服务
+  - DOMAIN-SUFFIX,diabrowser.engineering,🤖 AI服务
+  - DOMAIN-SUFFIX,artificialanalysis.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,acestudio.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,tdacestudio.com,🤖 AI服务
+  - DOMAIN-SUFFIX,aiva.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,akool.com,🤖 AI服务
+  - DOMAIN-SUFFIX,clipdrop.co,🤖 AI服务
+  - DOMAIN-SUFFIX,comfy.org,🤖 AI服务
+  - DOMAIN-SUFFIX,comfyci.org,🤖 AI服务
+  - DOMAIN-SUFFIX,context7.com,🤖 AI服务
+  - DOMAIN-SUFFIX,lovart.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,flora.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,florafauna.ai,🤖 AI服务
   - DOMAIN-SUFFIX,openai.com,🤖 AI服务
   - DOMAIN-SUFFIX,chatgpt.com,🤖 AI服务
   - DOMAIN-SUFFIX,oaistatic.com,🤖 AI服务
@@ -412,6 +577,144 @@ rules:
   - DOMAIN-SUFFIX,deepmind.google,🤖 AI服务
   - DOMAIN-SUFFIX,labs.google,🤖 AI服务
   - DOMAIN-SUFFIX,cerebras.ai,🤖 AI服务
+  - DOMAIN,nls-gateway-cn-beijing.aliyuncs.com,DIRECT
+  - DOMAIN,nls-gateway-cn-shanghai.aliyuncs.com,DIRECT
+  - DOMAIN,nls-gateway-cn-shenzhen.aliyuncs.com,DIRECT
+  - DOMAIN,nls-meta.cn-shanghai.aliyuncs.com,DIRECT
+  - DOMAIN,ernie.baidu.com,DIRECT
+  - DOMAIN,qianfan.baidubce.com,DIRECT
+  - DOMAIN,wenxin.baidu.com,DIRECT
+  - DOMAIN,aip.baidubce.com,DIRECT
+  - DOMAIN,tsn.baidu.com,DIRECT
+  - DOMAIN-SUFFIX,codebuddy.ai,DIRECT
+  - DOMAIN-SUFFIX,codebuddy.cn,DIRECT
+  - DOMAIN-SUFFIX,workbuddy.ai,DIRECT
+  - DOMAIN-SUFFIX,workbuddy.cn,DIRECT
+  - DOMAIN-SUFFIX,workbuddy.host,DIRECT
+  - DOMAIN,api.modelarts-maas.com,DIRECT
+  - DOMAIN,agent.xfyun.cn,DIRECT
+  - DOMAIN,maas-api.cn-huabei-1.xf-yun.com,DIRECT
+  - DOMAIN,maas-coding-api.cn-huabei-1.xf-yun.com,DIRECT
+  - DOMAIN,maas-token-api-lac.xf-yun.com,DIRECT
+  - DOMAIN,maas-token-api.cn-huabei-1.xf-yun.com,DIRECT
+  - DOMAIN,maas.xfyun.cn,DIRECT
+  - DOMAIN,spark-api-open.xf-yun.com,DIRECT
+  - DOMAIN,spark-api.xf-yun.com,DIRECT
+  - DOMAIN,spark-openapi-n.cn-huabei-1.xf-yun.com,DIRECT
+  - DOMAIN,xingchen-api.xf-yun.com,DIRECT
+  - DOMAIN,console.xfyun.cn,DIRECT
+  - DOMAIN,sso.xfyun.cn,DIRECT
+  - DOMAIN,avatarcdn.xfyousheng.com,DIRECT
+  - DOMAIN,openstorage.xfyousheng.com,DIRECT
+  - DOMAIN,peiyin.xunfei.cn,DIRECT
+  - DOMAIN,static-openstorage.xfyousheng.com,DIRECT
+  - DOMAIN,api-dx.xf-yun.com,DIRECT
+  - DOMAIN,cbm01.cn-huabei-1.xf-yun.com,DIRECT
+  - DOMAIN,tts-api.xfyun.cn,DIRECT
+  - DOMAIN,avatar-hci.xfyousheng.com,DIRECT
+  - DOMAIN,cn-huabei-1.xf-yun.com,DIRECT
+  - DOMAIN,opentrain.xfyousheng.com,DIRECT
+  - DOMAIN-SUFFIX,jimeng.jianying.com,DIRECT
+  - DOMAIN,frontier.jianying.com,DIRECT
+  - DOMAIN,lf3-lv-buz.vlabstatic.com,DIRECT
+  - DOMAIN,p11-artist-safe-sign.byteimg.com,DIRECT
+  - DOMAIN,p11-dreamina-safe-sign.byteimg.com,DIRECT
+  - DOMAIN,p11-seeyou-cn.byteimg.com,DIRECT
+  - DOMAIN,p26-artist-safe-sign.byteimg.com,DIRECT
+  - DOMAIN,p26-dreamina-safe-sign.byteimg.com,DIRECT
+  - DOMAIN,p26-dreamina-sign.byteimg.com,DIRECT
+  - DOMAIN,p3-artist-safe-sign.byteimg.com,DIRECT
+  - DOMAIN,p3-dreamina-safe-sign.byteimg.com,DIRECT
+  - DOMAIN,p3-dreamina-sign.byteimg.com,DIRECT
+  - DOMAIN,p9-dreamina-sign.byteimg.com,DIRECT
+  - DOMAIN,v3-artist.vlabvod.com,DIRECT
+  - DOMAIN,v6-artist.vlabvod.com,DIRECT
+  - DOMAIN-SUFFIX,liblib.art,DIRECT
+  - DOMAIN-SUFFIX,liblib.tv,DIRECT
+  - DOMAIN-SUFFIX,libtv.com,DIRECT
+  - DOMAIN,liblibai-online.liblib.cloud,DIRECT
+  - DOMAIN,liblibai-web-static.liblib.cloud,DIRECT
+  - DOMAIN-SUFFIX,longcat.ai,DIRECT
+  - DOMAIN-SUFFIX,longcat.chat,DIRECT
+  - DOMAIN-SUFFIX,longcat.com,DIRECT
+  - DOMAIN-SUFFIX,metaso.cn,DIRECT
+  - DOMAIN,api-inference.modelscope.ai,DIRECT
+  - DOMAIN-SUFFIX,modelscope.cn,DIRECT
+  - DOMAIN-SUFFIX,modelscope.com,DIRECT
+  - DOMAIN-SUFFIX,sensenova.cn,DIRECT
+  - DOMAIN-SUFFIX,tiangong.cn,DIRECT
+  - DOMAIN-SUFFIX,miaibox.com,DIRECT
+  - DOMAIN-SUFFIX,mimo.mi.com,DIRECT
+  - DOMAIN-SUFFIX,xiaoaiassist.com,DIRECT
+  - DOMAIN-SUFFIX,xiaomimimo.com,DIRECT
+  - DOMAIN,ai.youdao.com,DIRECT
+  - DOMAIN,openapi.youdao.com,DIRECT
+  - DOMAIN,qanything.ai,DIRECT
+  - DOMAIN,qanything.youdao.com,DIRECT
+  - DOMAIN,tokenplan.youdao.com,DIRECT
+  - DOMAIN,aicloud-fe.ydstatic.com,DIRECT
+  - DOMAIN-SUFFIX,dui.ai,DIRECT
+  - DOMAIN-SUFFIX,duiopen.com,DIRECT
+  - DOMAIN-SUFFIX,askdiandian.com,DIRECT
+  - DOMAIN-SUFFIX,diandianlife.top,DIRECT
+  - DOMAIN-SUFFIX,dumate.cn,DIRECT
+  - DOMAIN-SUFFIX,miaoda.cn,DIRECT
+  - DOMAIN-SUFFIX,appmiaoda.com,DIRECT
+  - DOMAIN,mcpworld.bdstatic.com,DIRECT
+  - DOMAIN-SUFFIX,mcpworld.com,DIRECT
+  - DOMAIN,ai.zhaomi.cn,DIRECT
+  - DOMAIN,qcdn.zhaomi.cn,DIRECT
+  - DOMAIN,qncdn-file.zhaomi.cn,DIRECT
+  - DOMAIN-SUFFIX,namiso.com,DIRECT
+  - DOMAIN-SUFFIX,tianyin.163.com,DIRECT
+  - DOMAIN,nie.res.netease.com,DIRECT
+  - DOMAIN,nos.netease.com,DIRECT
+  - DOMAIN,tianyin.nos-jd.163yun.com,DIRECT
+  - DOMAIN,vodkgeyttp9c.vod.126.net,DIRECT
+  - DOMAIN-SUFFIX,ppio.cn,DIRECT
+  - DOMAIN-SUFFIX,ppio.com,DIRECT
+  - DOMAIN-SUFFIX,rwkv.cn,DIRECT
+  - DOMAIN-SUFFIX,rwkv.com,DIRECT
+  - DOMAIN-SUFFIX,tabbit.ai,DIRECT
+  - DOMAIN-SUFFIX,tabbit.com,DIRECT
+  - DOMAIN-SUFFIX,tts.tencentcloudapi.com,DIRECT
+  - DOMAIN-SUFFIX,vrs.tencentcloudapi.com,DIRECT
+  - DOMAIN,tts.cloud.tencent.com,DIRECT
+  - DOMAIN-SUFFIX,hivoice.cn,DIRECT
+  - DOMAIN-SUFFIX,unisound.com,DIRECT
+  - DOMAIN-SUFFIX,yunzhisheng.cn,DIRECT
+  - DOMAIN-SUFFIX,haimian.com,DIRECT
+  - DOMAIN-SUFFIX,haimianyinyue.com,DIRECT
+  - DOMAIN-SUFFIX,moyin.com,DIRECT
+  - DOMAIN,tc-nj-backend-ms-pub-cdn.mobvoi.com,DIRECT
+  - DOMAIN,rh-canvas-files.xiaoyaoyou.com,DIRECT
+  - DOMAIN,rh-canvas-static.xiaoyaoyou.com,DIRECT
+  - DOMAIN,rh-images.xiaoyaoyou.com,DIRECT
+  - DOMAIN-SUFFIX,runninghub.cn,DIRECT
+  - DOMAIN-SUFFIX,tapnow.top,DIRECT
+  - DOMAIN-SUFFIX,vidu.cn,DIRECT
+  - DOMAIN-SUFFIX,vidu.zone,DIRECT
+  - DOMAIN,cdn.wanx.aliyuncs.com,DIRECT
+  - DOMAIN,wanx.biz.aliyun.com,DIRECT
+  - DOMAIN,wanxiang.aliyun.com,DIRECT
+  - DOMAIN-SUFFIX,mureka.cn,DIRECT
+  - DOMAIN-SUFFIX,aorizon.cn,DIRECT
+  - DOMAIN-SUFFIX,happyhorse.cn,DIRECT
+  - DOMAIN-SUFFIX,happyshrimp.cn,DIRECT
+  - DOMAIN-SUFFIX,happywan.cn,DIRECT
+  - DOMAIN-SUFFIX,sleeplesshorizon.cn,DIRECT
+  - DOMAIN,seko-resource.sensetime.com,DIRECT
+  - DOMAIN-SUFFIX,seko.sensetime.com,DIRECT
+  - DOMAIN,dwg-aigc-paas.oss-cn-hangzhou.aliyuncs.com,DIRECT
+  - DOMAIN,senseavatar.sensetime.com,DIRECT
+  - DOMAIN-SUFFIX,senseavatar.ai,DIRECT
+  - DOMAIN-SUFFIX,senseavatar.com,DIRECT
+  - DOMAIN,shunjingai.oss-cn-chengdu.aliyuncs.com,DIRECT
+  - DOMAIN-SUFFIX,shunjing.xin,DIRECT
+  - DOMAIN,updream.bilibili.com,DIRECT
+  - DOMAIN-SUFFIX,updream.cn,DIRECT
+  - DOMAIN-SUFFIX,butterflyai.cn,DIRECT
+  - DOMAIN-SUFFIX,hailuoai.video,DIRECT
   - DOMAIN-SUFFIX,deepseek.com,DIRECT
   - DOMAIN-SUFFIX,doubao.com,DIRECT
   - DOMAIN-SUFFIX,kimi.com,DIRECT

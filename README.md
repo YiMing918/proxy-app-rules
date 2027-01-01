@@ -332,7 +332,7 @@
 | BoxJs（chavyleung） | 脚本变量/订阅管理面板 | 🛠️ 工具（见下节） | 管脚本参数的面板；本仓核心模块带参数默认值、APP 内可改，暂不需要 |
 | Ordiluna（mingforge/ios-rules） | 11客户端1772分流服务+762去广告条目聚合站 | 👀 watch | 2026-12-28对照：Anywhere .arrs转换法与净化多源最新胜出可借，整仓573MB/底子blackmatrix7冻结/项目新0星不整包收；已登记watch探活 |
 | SynlenceRule（SynlenceLab） | blackmatrix7 继承维护的纯净规则集，约1829个活跃服务、8平台 | 👀 watch | 2026-12-30对照新发现：每日从活跃上游重建去重、仅内容变化才提交；与 QuixoticHeart 定位重叠，先观察不换源 |
-| VPSDance（ai-proxy-rules） | AI 服务分流规则集，标称200+ AI 服务、9客户端格式 | 👀 watch | 2026-12-30对照新发现：我们 AI 组34家，覆盖差距明显；国内 AI 须直连需逐条核对，暂观察不整组换源 |
+| VPSDance（ai-proxy-rules） | AI 服务分流规则集，标称200+ AI 服务、9客户端格式 | 👀 watch | 2027-01-01逐家复核部分跟随：全球114家进AI组、国内44家直连，全部软件家族同步，AI覆盖约34家→约190家；不整包自动跟随，国内直连逐条核 |
 | fly-rule（hoobnn） | 聚合 MetaCubeX+Sukka+Aethersailor，Surge/mihomo 双端 | 👀 watch | 2026-12-30对照新发现：geosite 1800+类，与现行源重叠，先观察 |
 | yfamily（deezertidal/yfamilys.com） | iOS五件套约270模块一键直装站 | ❌ 未收 | 大头解锁会员+机场邀请码+巨魔IPA、无LICENSE，与本仓口径不符；只借一键直装UX/强度分档思路，不进配置、不给链接 |
 | [LOWERTOP](https://github.com/LOWERTOP/Shadowrocket-First)（Shadowrocket-First / ShadowStore） | 小火箭原创配色 30 套 + 本仓/社区模块规则收集 + 资源中心索引 | 👀 推荐链接（不镜像） | 配色、一键安装 scheme、ShadowStore 只在《使用说明》第九节给原仓链接；净化层已有本仓八平台版不叠装，其解锁/破解类条目不收 |
