@@ -34,6 +34,8 @@ def main():
     # Loon
     loon=re.sub(r"^#!name=.*$",f"#!name=YM净化模块（738款·默认版）",loon,flags=re.M)
     loon=re.sub(r"^#!desc=.*$",f"#!desc={desc}",loon,flags=re.M)
+    if "c.tieba.baidu.com" not in loon:
+        loon=re.sub(r"(?m)^(hostname\s*=.*)$", r"\1, c.tieba.baidu.com", loon, count=1)
     for _n in ("YM-AdClean.plugin","YM-AdClean-Extended.plugin"): (ROOT/f"modules/loon/{_n}").write_text(loon,encoding="utf-8")
     # QX merge cleanup body (strip its header/hostname handled: keep both hostname lines? QX allows one; merge)
     def hosts(t):
@@ -42,8 +44,6 @@ def main():
     # 保住贴吧净化域名：上游2027-01-01删了c.tieba.baidu.com，738默认版
     # 不能比核心176少贴吧（check.py内容对账硬断言，删了整轮不发布）
     if "c.tieba.baidu.com" not in qhosts: qhosts.append("c.tieba.baidu.com")
-    if "c.tieba.baidu.com" not in loon:
-        loon=re.sub(r"(?m)^(hostname\s*=.*)$", r"\1, c.tieba.baidu.com", loon, count=1)
     qx_body=re.sub(r"^hostname\s*=.*$","",qx,flags=re.M)
     cl_body="\n".join(l for l in cl.splitlines() if not l.startswith("#!") and not l.startswith("hostname"))
     qx_out=header("YM净化模块（738款·默认版）",desc)+qx_body+"\n# —— 小程序净化合集（fmz200 cleanup）\n"+cl_body+"\nhostname = "+", ".join(qhosts)+"\n"
