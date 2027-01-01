@@ -334,12 +334,55 @@ def check_cloudflare_direct():
         if path != "xray/v2rayNG-custom-rules.txt" and \
                 pos_cf >= 0 and pos_ai >= 0 and pos_cf < pos_ai:
             bad.append(f"{path} CF 直连排在 AI 域名规则之前（会抢 AI 流量）")
+    # 第二层（2027-01-01 真机）：CF 自有域名本地域名直连防远程名单送节点
+    for path in FAMILY_FILES + ["karing/rulesets/cloudflare.json",
+                                "anywhere/rulesets/direct.arrs"]:
+        text = read_work(path) or ""
+        for d in ("cloudflare.com", "pages.dev", "workers.dev"):
+            forms = (f"DOMAIN-SUFFIX,{d},DIRECT", f"host-suffix, {d}, direct",
+                     f'"domain:{d}"', f"domain:{d}", f"2, {d}",
+                     f'match: "{d}"', f'"{d}",', f'"{d}"')
+            hit = [ln for ln in text.splitlines()
+                   if not ln.strip().startswith(("#", "//"))
+                   and any(f in ln for f in forms)
+                   and "gateway" not in ln and "speed." not in ln]
+            if not hit:
+                bad.append(f"{path} 缺 CF 自有域名直连 {d}")
+        if path not in ("loon/Loon.conf", "quantumultx/QuantumultX.conf",
+                        "xray/v2rayNG-custom-rules.txt",
+                        "karing/rulesets/cloudflare.json",
+                        "anywhere/rulesets/direct.arrs"):
+            pos_dom = text.find("cloudflare.com,DIRECT")
+            if pos_dom < 0: pos_dom = text.find('"cloudflare.com"')
+            if pos_dom < 0: pos_dom = text.find("domain:cloudflare.com")
+            markers = ("/proxy.list,🚀", "GEOSITE,geolocation-!cn,🚀",
+                       "RULE-SET,geosite-geolocation-not-cn,🚀",
+                       '"geosite:geolocation-!cn"', "geosite:geolocation-!cn\n",
+                       'proxy.yaml"\n      policy: "🚀')
+            pos_gen = min((text.find(m) for m in markers if text.find(m) >= 0),
+                          default=-1)
+            m_sb = re.search(r'"geosite-geolocation-not-cn"\s*\],\s*'
+                             r'"outbound": "🚀', text)
+            if m_sb and (pos_gen < 0 or m_sb.start() < pos_gen):
+                pos_gen = m_sb.start()
+            if pos_dom < 0 or pos_gen < 0:
+                bad.append(f"{path} CF 域名直连/通用名单定位失败（格式变了，对账失效）")
+            elif pos_dom > pos_gen:
+                bad.append(f"{path} CF 域名直连排在通用国外名单之后（压不过远程名单）")
+            for exc in ("gateway.ai.cloudflare.com", "speed.cloudflare.com"):
+                if 0 <= pos_dom < text.find(exc):
+                    bad.append(f"{path} CF 域名直连排在 {exc} 例外之前（会吞例外）")
+        if path not in ("karing/rulesets/cloudflare.json",
+                        "anywhere/rulesets/direct.arrs") and \
+                "gateway.ai.cloudflare.com" not in text:
+            bad.append(f"{path} 缺 gateway.ai.cloudflare.com AI 例外")
     if bad:
         FAILURES.append("Cloudflare 全段直连对账失败：\n  - " + "\n  - ".join(bad[:30]))
     else:
         print(f"Cloudflare 全段直连 OK：{len(FAMILY_FILES) + 1} 家族全含官方 "
               f"{len(store['ipv4'])} 段 IPv4 + {len(store['ipv6'])} 段 IPv6，"
-              f"IP-ASN 家族齐全、无 no-resolve、位置在域名规则之后")
+              f"IP-ASN 家族齐全、无 no-resolve、位置在域名规则之后；"
+              f"CF 自有域名本地域名直连全家族齐全且压通用国外名单、例外在位")
 
 
 def check_regex_captures():

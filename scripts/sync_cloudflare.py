@@ -8,8 +8,13 @@
   IP-ASN,13335,DIRECT：CF 未来新增段当天就覆盖、双栈全覆盖；
 - 全部客户端再加官方静态段（ips-v4 15 段 + ips-v6 7 段）作双保险：
   ASN 库没下下来/过期时静态段照样命中，所见即所得；
-- 位置压在全部域名规则（含 AI/YouTube/通用国外名单）之后、兜底之前，
-  且不带 no-resolve（带了域名请求直接跳过、等于没加）；
+- IP 块位置压在全部域名规则之后、兜底之前，且不带 no-resolve；
+- 2027-01-01 真机补第二层：远程 proxy.list/geolocation 名单含
+  cloudflare.com 走节点，Loon/小火箭/圈X 域名类天生优先于 IP 类、
+  顺序型家族远程名单行又在 IP 块之前，dash 被送进坏节点报 SSL，
+  IP 直连根本轮不到。故各家族本地另加 cloudflare.com/pages.dev/
+  workers.dev 域名直连，压在通用国外名单之前（Loon/圈X 靠本地优先
+  于订阅/远程），gateway.ai/speed 两个更具体例外保持在前；
 - 本脚本每日在 auto-update 工作流里拉官方 ips-v4/ips-v6 对账更新静态段，
   校验不过（段数骤变/含私有段/拉不到）保旧版并以非零码留痕，绝不写坏。
 
@@ -32,7 +37,8 @@ SRC_V6 = "https://www.cloudflare.com/ips-v6"
 BEGIN = "cloudflare-direct >>>"
 END = "<<< cloudflare-direct"
 COMMENT = ("Cloudflare 全段直连：挂 CF 的站不再被送进自有 CF 节点绕圈报 SSL 错误；"
-           "域名规则优先（AI/YouTube 等照走节点），只有没被域名规则接住的 CF 站才直连；"
+           "cloudflare.com/pages.dev/workers.dev 已另有本地域名直连压远程名单（2027-01-01），"
+           "其余域名规则优先（AI/YouTube 等照走节点），只有没被域名规则接住的 CF 站才靠本块直连；"
            "不带 no-resolve；静态段由 scripts/sync_cloudflare.py 每日拉官方自动更新，勿手改标记块内。")
 
 
@@ -178,14 +184,18 @@ def apply_singbox(path, v4, v6):
     full = os.path.join(ROOT, path)
     doc = json.load(open(full, encoding="utf-8"))
     rules = doc["route"]["rules"]
-    cf = {"ip_cidr": v4 + v6, "outbound": "direct"}
+    # 直连出站 tag 按文件区分：sing-box=direct、nekobox=bypass（写错指向不存在出站）
+    tag = "bypass" if "nekobox" in path else "direct"
+    cf = {"ip_cidr": v4 + v6, "outbound": tag}
     rules[:] = [r for r in rules if not (
-        set(r) <= {"ip_cidr", "outbound"} and r.get("outbound") == "direct"
-        and r.get("ip_cidr"))]
+        set(r) <= {"ip_cidr", "outbound"} and r.get("outbound") in ("direct", "bypass")
+        and r.get("ip_cidr")) and r.get("action") != "resolve"]
     idx = next((i for i, r in enumerate(rules)
                 if r.get("rule_set") == ["geosite-geolocation-not-cn"]),
                len(rules) - 1)
-    rules.insert(idx + 1, cf)  # 通用国外域名名单之后、兜底之前
+    # resolve 必须在 ip_cidr 之前：sing-box 域名请求不自动解析
+    rules.insert(idx + 1, {"action": "resolve"})
+    rules.insert(idx + 2, cf)  # 通用国外域名名单之后、兜底之前
     return dump_json(full, doc)
 
 

@@ -1722,10 +1722,21 @@
         "outbound": "direct"
       },
       {
+        "domain_suffix": [
+          "cloudflare.com",
+          "pages.dev",
+          "workers.dev"
+        ],
+        "outbound": "direct"
+      },
+      {
         "rule_set": [
           "geosite-geolocation-not-cn"
         ],
         "outbound": "🚀 节点选择"
+      },
+      {
+        "action": "resolve"
       },
       {
         "ip_cidr": [

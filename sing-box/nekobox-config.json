@@ -1722,10 +1722,21 @@
         "outbound": "bypass"
       },
       {
+        "domain_suffix": [
+          "cloudflare.com",
+          "pages.dev",
+          "workers.dev"
+        ],
+        "outbound": "bypass"
+      },
+      {
         "rule_set": [
           "geosite-geolocation-not-cn"
         ],
         "outbound": "🚀 节点选择"
+      },
+      {
+        "action": "resolve"
       },
       {
         "ip_cidr": [
@@ -1752,7 +1763,7 @@
           "2a06:98c0::/29",
           "2c0f:f248::/32"
         ],
-        "outbound": "direct"
+        "outbound": "bypass"
       }
     ],
     "rule_set": [

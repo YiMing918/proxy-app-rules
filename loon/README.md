@@ -47,7 +47,10 @@
 - **规则不生效**：先查配置有没有被设为「当前配置」；再查主页模式是不是「规则模式」（全局代理/全局直连会绕过分流）。
 - **节点不进组（地区组是空的）**：Loon 靠 `[Remote Filter]` 按节点名里的地区词筛选（香港/🇭🇰/HK 都认）。节点名完全不带地区信息的认不出来，去「👋 手动选择」直接挑节点。
 - **某个网站打不开**：把「🛑 广告拦截」分组临时改成 DIRECT，能打开就是被去广告误拦了。
-- **挂 Cloudflare 的网站报「连接不安全 / ERR_SSL_PROTOCOL_ERROR」**：2026-12-21 已修——配置里把 Cloudflare 整段设为直连（IP-ASN,13335 一条 + 官方 IPv4 15 段/IPv6 7 段，每日自动跟官方更新；其余全部软件同口径），任何挂 CF 的站（包括 pages.dev / workers.dev 和自有域名挂 CF 的站）自动直连，不用逐站加规则；AI、YouTube 等明确走节点的域名规则优先，不受影响。更新到最新配置后刷新页面即可，更新时记得关掉「全覆盖更新」，不然节点和证书会被覆盖掉。
+- **挂 Cloudflare 的网站报「连接不安全 / ERR_SSL_PROTOCOL_ERROR」**：分两层看，别混。①规则层（2026-12-21 + 2027-01-01 两次修）：Cloudflare 整段 IP 直连（IP-ASN,13335 + 官方 IPv4 15 段/IPv6 7 段，每日自动跟官方更新）；2027-01-01 再补 `cloudflare.com` / `pages.dev` / `workers.dev` 本地域名直连——远程通用名单里有 cloudflare.com 走节点，Loon 域名类规则天生优先于 IP 类，只靠 IP 段压不过，dash.cloudflare.com 会被送进节点。`gateway.ai.cloudflare.com`（AI）和 `speed.cloudflare.com`（测速）两个例外照旧走分组。其余全部软件同口径。②节点层：不止 CF 站、连 YouTube 和普通国外站一起报 SSL 错误/连接关闭，先看节点——测速整组 Failed 说明当前节点在 Loon 里协议不通，规则再对也打不开，见下面「节点整组 Failed」。更新配置时关掉「全覆盖更新」，不然节点和证书会被覆盖掉。
+- **节点整组 Failed、别的软件正常（2027-01-01 真机）**：同一批 VLESS+WebSocket 节点在小火箭/蓝猫/FlClash 正常、Loon 整组 Failed（Connection refused / Socket closed / tlsv1 alert internal error / websocket Invalid frame RSV bits），多半是订阅格式字段对不上。已知坑：自建面板（如 CFnew 系）的 Loon 专用订阅曾把 UUID 位置写成 `udp=true` 整组错位；换通用 v2ray 链接订阅（`vless://` 列表）导入 Loon 才是绕法。排查：①点开 Failed 节点看 UUID 是否标准格式、host/path/SNI/TLS 有没有错位为空，path 有没有被截断，alpn 有没有 h3/h2、ech 有没有开；②换通用格式重新导入；③自动选择可能选中坏节点（跨订阅混测、2 小时才刷新），先手动切到测速正常的节点验证，再修订阅，日常只开自己 1–2 条订阅、免费大池子关掉；④请求记录下行固定 230B 反复重试＝握手没完成，别在规则里找原因。
+- **刷新配置后分组逐组点回顺位**：Loon 手动选择跨刷新保留，刷新不会自动变回默认。更新后逐组检查主组选自己的「·顺位」，尤其 Telegram 和社交——停在「🚀 节点选择」或单个地区组都不走顺位链。AI 顺位美国、YouTube 顺位日本、Google/FCM 顺位新加坡、GitHub/支付/加密顺位美国。
+- **插件报「脚本无法解析」**：如 BoxJS 多条异常脚本无法解析，先更新插件，仍报就停用验证网站恢复再重装；别和节点问题混查。
 - **udp-fallback-mode 不认识**：那是 Loon 3.2.0+ 的字段，旧版会自己忽略，不影响使用，升级到新版即可。
 
 ## 分组默认表（默认口径与 FlClash v3.8 一致）

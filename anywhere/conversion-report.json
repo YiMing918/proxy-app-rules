@@ -785,10 +785,24 @@
    "note": "Anywhere 深后缀恒胜，与源顺序无关"
   },
   {
+   "deeper": "gateway.ai.cloudflare.com",
+   "deeper_target": "🤖 AI服务",
+   "ancestor": "cloudflare.com",
+   "ancestor_target": "DIRECT",
+   "note": "Anywhere 深后缀恒胜，与源顺序无关"
+  },
+  {
    "deeper": "copilot-proxy.githubusercontent.com",
    "deeper_target": "🤖 AI服务",
    "ancestor": "githubusercontent.com",
    "ancestor_target": "🐙 GitHub",
+   "note": "Anywhere 深后缀恒胜，与源顺序无关"
+  },
+  {
+   "deeper": "speed.cloudflare.com",
+   "deeper_target": "⏩ 测速",
+   "ancestor": "cloudflare.com",
+   "ancestor_target": "DIRECT",
    "note": "Anywhere 深后缀恒胜，与源顺序无关"
   }
  ],
@@ -813,7 +827,7 @@
   },
   "DIRECT": {
    "file": "rulesets/direct.arrs",
-   "rules": 204,
+   "rules": 207,
    "seed_routing": 1,
    "assignment": "DIRECT（routing=1 首次导入自动种下）"
   },
@@ -880,8 +894,8 @@
  },
  "totals": {
   "sets": 14,
-  "rules": 631,
-  "module_json_estimate_bytes": 22085,
+  "rules": 634,
+  "module_json_estimate_bytes": 22190,
   "module_json_limit_bytes": 900000
  }
 }

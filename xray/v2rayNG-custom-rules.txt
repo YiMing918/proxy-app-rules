@@ -1,4 +1,4 @@
-★ YM版本 2027-01-01 · 指纹 9a0c7c0e（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
+★ YM版本 2027-01-01 · 指纹 2d0f3b25（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
 # v2rayNG 旧版「设置 → 自定义规则」三栏清单（新版请用同文件夹的 JSON 导入）
 # 用法：把每一栏下面的行，原样粘到对应栏里（拦截 / 直连 / 代理），一行一条。
 # 兜底说明：三栏都没列出的流量默认走哪，取决于 APP 的代理模式——v2rayNG 默认走代理出站；若你在 APP 里设了全局直连，则走直连。
@@ -8,6 +8,10 @@
 geosite:category-ads-all
 
 ===== 直连（DIRECT） =====
+# Cloudflare 自有域名直连（2027-01-01 真机：远程 proxy.list/geolocation 名单含 cloudflare.com 走节点，域名规则优先于 CF IP 直连，dash 被送进坏节点报 SSL；本地域名直连压远程名单，gateway.ai/speed 两个更具体例外在前照旧；pages.dev/workers.dev 同理）
+domain:cloudflare.com
+domain:pages.dev
+domain:workers.dev
 # >>> cloudflare-direct >>>（直连栏，挂 CF 的站防绕圈 SSL 错误）
 173.245.48.0/20
 103.21.244.0/22
@@ -215,6 +219,7 @@ domain:eccdnx.com
 domain:pinyuncloud.com
 domain:wmsj.cn
 domain:steamusercontent.com
+domain:speed.cloudflare.com
 domain:speedtest.net
 domain:ookla.com
 geosite:bilibili

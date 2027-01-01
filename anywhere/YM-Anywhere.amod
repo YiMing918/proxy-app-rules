@@ -1,6 +1,6 @@
 name = YM 分流（Anywhere）
 description = 由 Shadowrocket 现行规则机械转换；国内直连靠 Country Bypass=中国，AI 等业务集导入后在 App 内手动指派节点（顺位/测速文件表达不了）。
-# ★ YM版本 2027-01-01 · 指纹 7c6ec1d8（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
+# ★ YM版本 2027-01-01 · 指纹 d9c5e3f9（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
 
 [Routing]
 
@@ -233,6 +233,9 @@ routing = 1
 2, pinyuncloud.com
 2, wmsj.cn
 2, steamusercontent.com
+2, cloudflare.com
+2, pages.dev
+2, workers.dev
 0, 173.245.48.0/20
 0, 103.21.244.0/22
 0, 103.22.200.0/22

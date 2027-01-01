@@ -1,5 +1,5 @@
 const Compatible_With_Bettbox = { ruleOptionsEnable: true };
-// ★ YM版本 2027-01-01 · 指纹 929c787a（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
+// ★ YM版本 2027-01-01 · 指纹 dbbf93ef（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
 // Bettbox 覆写脚本 - 与 FlClash 版 v3.10 同一套规则的 Bettbox 专用版（含 v3.9 兜底口径：漏网之鱼默认压 🚀 节点选择）
 // v3.10: 修真机 JS Script Error: too many captures——地区正则捕获组
 //       全转非捕获组 (?:...), 美国组 267 组降到 0, QuickJS 可跑; 语义不变。
@@ -935,8 +935,12 @@ function main(config) {
     // 国内外分流兜底
     "GEOSITE,cn,DIRECT",
     "GEOIP,CN,DIRECT",
+    // Cloudflare 自有域名直连（2027-01-01 真机：远程 proxy.list/geolocation 名单含 cloudflare.com 走节点，域名规则优先于 CF IP 直连，dash 被送进坏节点报 SSL；本地域名直连压远程名单，gateway.ai/speed 两个更具体例外在前照旧；pages.dev/workers.dev 同理）
+    "DOMAIN-SUFFIX,cloudflare.com,DIRECT",
+    "DOMAIN-SUFFIX,pages.dev,DIRECT",
+    "DOMAIN-SUFFIX,workers.dev,DIRECT",
     "GEOSITE,geolocation-!cn,🚀 节点选择",
-    // >>> cloudflare-direct >>>（Cloudflare 全段直连：挂 CF 的站不再被送进自有 CF 节点绕圈报 SSL 错误；域名规则优先（AI/YouTube 等照走节点），只有没被域名规则接住的 CF 站才直连；不带 no-resolve；静态段由 scripts/sync_cloudflare.py 每日拉官方自动更新，勿手改标记块内。）
+    // >>> cloudflare-direct >>>（Cloudflare 全段直连：挂 CF 的站不再被送进自有 CF 节点绕圈报 SSL 错误；cloudflare.com/pages.dev/workers.dev 已另有本地域名直连压远程名单（2027-01-01），其余域名规则优先（AI/YouTube 等照走节点），只有没被域名规则接住的 CF 站才靠本块直连；不带 no-resolve；静态段由 scripts/sync_cloudflare.py 每日拉官方自动更新，勿手改标记块内。）
     "IP-ASN,13335,DIRECT",
     "IP-CIDR,173.245.48.0/20,DIRECT",
     "IP-CIDR,103.21.244.0/22,DIRECT",

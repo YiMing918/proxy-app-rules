@@ -1,4 +1,4 @@
-# ★ YM版本 2027-01-01 · 指纹 e4f5917a（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
+# ★ YM版本 2027-01-01 · 指纹 3ed26b54（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
 # ============================================================
 # mihomo 家族通用分流配置（与 FlClash 覆写脚本 v3.9 同口径，2026-12-15 分组调优）
 # 默认口径（与实际分组逐项一致）：国内直连、国外未被分组接住走「🚀 节点选择」；
@@ -796,8 +796,12 @@ rules:
   - DOMAIN-SUFFIX,todesk.com,🖥️ 远控工具
   - GEOSITE,cn,DIRECT
   - GEOIP,CN,DIRECT
+  - # Cloudflare 自有域名直连（2027-01-01 真机：远程 proxy.list/geolocation 名单含 cloudflare.com 走节点，域名规则优先于 CF IP 直连，dash 被送进坏节点报 SSL；本地域名直连压远程名单，gateway.ai/speed 两个更具体例外在前照旧；pages.dev/workers.dev 同理）
+  - DOMAIN-SUFFIX,cloudflare.com,DIRECT
+  - DOMAIN-SUFFIX,pages.dev,DIRECT
+  - DOMAIN-SUFFIX,workers.dev,DIRECT
   - GEOSITE,geolocation-!cn,🚀 节点选择
-  - # >>> cloudflare-direct >>>（Cloudflare 全段直连：挂 CF 的站不再被送进自有 CF 节点绕圈报 SSL 错误；域名规则优先（AI/YouTube 等照走节点），只有没被域名规则接住的 CF 站才直连；不带 no-resolve；静态段由 scripts/sync_cloudflare.py 每日拉官方自动更新，勿手改标记块内。）
+  - # >>> cloudflare-direct >>>（Cloudflare 全段直连：挂 CF 的站不再被送进自有 CF 节点绕圈报 SSL 错误；cloudflare.com/pages.dev/workers.dev 已另有本地域名直连压远程名单（2027-01-01），其余域名规则优先（AI/YouTube 等照走节点），只有没被域名规则接住的 CF 站才靠本块直连；不带 no-resolve；静态段由 scripts/sync_cloudflare.py 每日拉官方自动更新，勿手改标记块内。）
   - IP-ASN,13335,DIRECT
   - IP-CIDR,173.245.48.0/20,DIRECT
   - IP-CIDR,103.21.244.0/22,DIRECT

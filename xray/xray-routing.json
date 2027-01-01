@@ -664,6 +664,7 @@
       "type": "field",
       "outboundTag": "direct",
       "domain": [
+        "domain:speed.cloudflare.com",
         "domain:speedtest.net",
         "domain:ookla.com",
         "keyword:speedtest"
@@ -711,6 +712,16 @@
       "outboundTag": "direct",
       "ip": [
         "geoip:cn"
+      ]
+    },
+    {
+      "type": "field",
+      "remarks": "Cloudflare 自有域名直连（防远程名单送进坏节点报 SSL）",
+      "outboundTag": "direct",
+      "domain": [
+        "domain:cloudflare.com",
+        "domain:pages.dev",
+        "domain:workers.dev"
       ]
     },
     {

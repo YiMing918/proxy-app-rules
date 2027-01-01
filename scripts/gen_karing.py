@@ -16,8 +16,13 @@ data = {v: {"domain_suffix": [], "domain": [], "domain_keyword": [], "domain_reg
 # Cloudflare 全段直连单独一组：Karing 国内直连组排在 AI 等服务组之前，
 # CF 段塞进去会把走 CF 的 AI/YouTube 域名提前直连；独立组在备份包里
 # 压在全部服务组之后、国外兜底之前（gen_karing_backup.py 的 G 顺序）
-data["cloudflare"] = {"ip_cidr": []}
+data["cloudflare"] = {"domain_suffix": [], "ip_cidr": []}
 for r in cfg["route"]["rules"]:
+    if r.get("outbound") == "direct" and "cloudflare.com" in r.get("domain_suffix", []):
+        for d in r["domain_suffix"]:
+            if d not in data["cloudflare"]["domain_suffix"]:
+                data["cloudflare"]["domain_suffix"].append(d)
+        continue
     if r.get("ip_cidr") and r.get("outbound") == "direct":
         for d in r["ip_cidr"]:
             if d not in data["cloudflare"]["ip_cidr"]:

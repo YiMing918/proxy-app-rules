@@ -2,6 +2,11 @@
   "version": 1,
   "rules": [
     {
+      "domain_suffix": [
+        "cloudflare.com",
+        "pages.dev",
+        "workers.dev"
+      ],
       "ip_cidr": [
         "173.245.48.0/20",
         "103.21.244.0/22",
