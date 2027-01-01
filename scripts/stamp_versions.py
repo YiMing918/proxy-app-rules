@@ -168,10 +168,13 @@ def main():
         rel, date, fp = manifest_entry(p)
         rows.append((rel, date, fp, "清单（JSON/ZIP不能加注释）"))
     rows.sort()
+    stamped = sum(1 for r in rows if r[3] == "文件头")
     lines = [
         "# 版本清单 · 一眼看是不是最新",
         "",
         "自动管线每轮刷新本清单；内容没变清单不变，不制造无意义提交。",
+        f"现行清单共 {len(rows)} 个用户面文件：{stamped} 个文件头盖戳，"
+        f"{len(rows) - stamped} 个 JSON/ZIP 只进清单。",
         "",
         "**怎么看**：打开你手机里的配置/脚本/模块，看文件头前几行"
         "「★ YM版本 日期 · 指纹 xxxxxxxx」。日期=该文件内容最后更新日；"
