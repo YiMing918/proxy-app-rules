@@ -1,5 +1,6 @@
 name = YM·🎬 流媒体
 routing = 0
+# ★ YM版本 2026-12-29 · 指纹 fe4cd393（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
 # 导入后指派：手动指派日本节点（顺位：日→新→美…无港台）
 2, primevideo.com
 2, hulu.com

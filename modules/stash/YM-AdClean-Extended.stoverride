@@ -1,5 +1,6 @@
 name: YM净化模块（738款·默认版）
 desc: 738款App/小程序去广告默认版（2027-01-01 YM定默认装这个；上游fmz200合集口径，合规清洗：伪VIP/解锁/去水印触发已剔）；MITM域名多耗电误杀风险高于核心176可选版，逐App真机未验，需开启MITM并信任证书
+# ★ YM版本 2027-01-01 · 指纹 9578fe83（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
 rules:
   - 'DOMAIN-SUFFIX,v3.fstats.xyz,REJECT'
   - 'DOMAIN-SUFFIX,wss.haoyundmn.com,REJECT'
@@ -6764,3 +6765,4 @@ mitm:
     - 'wp3.lobdol.cn'
     - 'wx.wxqqurl.cn'
     - 'www.bbkj.work'
+    - 'c.tieba.baidu.com'

@@ -1,5 +1,6 @@
 name = YM·国内直连
 routing = 1
+# ★ YM版本 2027-01-01 · 指纹 96dea3c0（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
 # 导入后指派：DIRECT（routing=1 首次导入自动种下）
 2, jsdelivr.net
 2, nls-gateway-cn-beijing.aliyuncs.com

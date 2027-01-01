@@ -1,5 +1,6 @@
 name = YM·🖥️ 远控工具
 routing = 1
+# ★ YM版本 2026-12-29 · 指纹 0a904314（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
 # 导入后指派：DIRECT（现行组默认 DIRECT，routing=1 种下）
 2, teamviewer.com
 2, anydesk.com

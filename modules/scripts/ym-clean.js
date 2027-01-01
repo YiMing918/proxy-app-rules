@@ -1,3 +1,4 @@
+// ★ YM版本 2026-12-15 · 指纹 cfd30abb（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
 /*
  * YM 净化脚本（自有实现，五平台通用：Surge / Shadowrocket / Loon / Quantumult X / Stash）
  * 用法：响应脚本，argument 传模式名。只做去广告/去推广，不解锁任何付费功能。

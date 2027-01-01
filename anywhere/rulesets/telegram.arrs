@@ -1,5 +1,6 @@
 name = YM·✈️ Telegram
 routing = 0
+# ★ YM版本 2026-12-29 · 指纹 9af2418b（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
 # 导入后指派：手动指派新加坡节点（顺位：新→美→日…无港台）
 2, telegram.org
 2, telegram.me
