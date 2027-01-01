@@ -179,7 +179,7 @@
 | [xray/](xray/README.md) | v2rayNG / V2rayN 路由 + 完整 Xray 配置（FoXray/Streisand）+ Exclave 两件套 |
 | [anywhere/](anywhere/README.md) | Anywhere 模块 .amod + 逐集 .arrs（降级覆盖，无分组/测速/顺位，手动指派） |
 | [egern/](egern/README.md) | Egern 完整配置（2026-12-12 新增家族）：分组/规则与 Surge 逐项一致，规则集引 Surge 格式 .list，每日自动更新同轮机械重生成 |
-| [modules/](modules/README.md) | **YM 模块集（净化层）**：Surge/Loon/Quantumult X/Shadowrocket/Stash/Clash/FlClash/Egern 八平台各一份去广告合集模块（176 个 App 的开屏/信息流广告净化，原作者 kokoryh/fmz200/Hey-sayiwanna/xingjiu29/Maasea/app2smile 等分 App 标注，YM 整理）；主配置管分流、模块管净化，需开 MITM 证书 |
+| [modules/](modules/README.md) | **YM 模块集（净化层）**：Surge/Loon/Quantumult X/Shadowrocket/Stash/Clash/FlClash/Egern 八平台各一份去广告合集模块（默认 738 款、核心 176 可选，App 开屏/信息流广告净化，原作者 kokoryh/fmz200/Hey-sayiwanna/xingjiu29/Maasea/app2smile 等分 App 标注，YM 整理）；主配置管分流、模块管净化，需开 MITM 证书 |
 
 **秋风去广告三档可选**：默认完整版（广告+隐私+不受欢迎 1031 条，秋风 1.8.0）不动；另有纯广告（698）、广告+隐私（933，保留更新/推送）、广告+不受欢迎（796，保留统计）三档，Loon/圈X 配置内已预置 enabled=false 行切换，其余家族换法见各 README/配置注释。只许一份开着。
 
@@ -323,7 +323,7 @@
 | Sukka（SukkaW/Surge） | Surge/mihomo/sing-box 规则片段与规则集 | 👀 watch | 口碑好的分类备选，与现行源重叠，先观察 |
 | Cats-Team（AdRules） | 中文区广告/追踪/HTTPDNS/PCDN 拦截表 | 👀 watch | 去广告补强候选；与 ACL4SSR+秋风重叠度待评估 |
 | Aethersailor | OpenClash 自定义规则 | ❌ 未收 | OpenClash 已有通用 YAML + 覆写模块两条路，再叠一套会打架 |
-| fmz200（wool_scripts） | Loon/Surge/圈X/小火箭/Egern 配置与去广告合集 | ✅ 在用（单 App 条目）+ watch | 2026-12-15 起知乎/起点/广告联盟条目进 modules/（现八平台）；整包已合规清洗作可选扩展包（约730款，见文末扩展包节；破解会员类条目剔除），watch 探活 |
+| fmz200（wool_scripts） | Loon/Surge/圈X/小火箭/Egern 配置与去广告合集 | ✅ 在用（单 App 条目）+ watch | 2026-12-15 起知乎/起点/广告联盟条目进 modules/（现八平台）；整包已合规清洗作默认版（738 款，见文末扩展包节；破解会员类条目剔除），watch 探活 |
 | 墨鱼（ddgksf2013 等） | iOS 脚本/重写合集 | ❌ 未收 | 以破解会员/签到类为主，与本仓口径不符；去作者仓/社区自取，不给链接 |
 | Tartarus | Surge 模块/脚本 | ❌ 未收 | 含破解会员类；净化层已有现行一套，不叠第二套 |
 | Maasea（sgmodule） | Surge 模块集 | ✅ 在用（YouTube 条目）+ watch | 2026-12-15 起 YouTube.Enhance 进 modules/（现八平台）；最后推送 2026-12-21，watch 探活 |
@@ -358,7 +358,7 @@
 |---|---|---|
 | 在用上游钉版同步 | ✅ 已自动 | 每天 06:40 前移钉版、重生成 Egern/mrs/Surfboard、发布前自检（分组/调优/登记逐项对账）、失败开 issue 不发布 |
 | 扩展包/Anywhere 重生成 | ✅ 已自动 | 每天 06:40 同轮：扩展包拉 fmz200 上游合规清洗重生成（失败保旧版），Anywhere 由小火箭现行规则机械转换 |
-| 净化模块上游同步（176 App） | ✅ 已自动 | 每天 06:40 清点外部脚本引用对登记表、实拉验活、合规扫描（解锁/伪VIP/去水印命中自动剔除）、确认 404 自动剔除、版本化文件名自动跟新版；剔除/升级/无法确认开 issue 留痕 |
+| 净化模块上游同步（738 默认/176 核心） | ✅ 已自动 | 每天 06:40 清点外部脚本引用对登记表、实拉验活、合规扫描（解锁/伪VIP/去水印命中自动剔除）、确认 404 自动剔除、版本化文件名自动跟新版；剔除/升级/无法确认开 issue 留痕 |
 | 上游归档/404/停更/死链报警 | ✅ 已自动 | 每周一健康检查，含 watch 观察源；异常开 issue 去重，恢复自动关 |
 | 发布后 CDN purge | ✅ 已自动 | 推送/auto-update 发布后 purge jsDelivr（cdn/fastly）并回读逐字节比对，退避重试约 10 分钟；过期排队轮次自动跳过防假红；仍不一致开 issue、次日自愈。gcore purge 清不到、最长 12 小时自然过期，只报状态 |
 | 新同类源发现 | ⚠️ 半自动 | watch 名单靠人工登记、健康检查只报警；新源是否收需人工确认后才动配置（blackmatrix7→QuixoticHeart 已于 2026-12-15 换完） |
