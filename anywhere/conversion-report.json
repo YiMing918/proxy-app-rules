@@ -831,7 +831,7 @@
   },
   "🤖 AI服务": {
    "file": "rulesets/ai.arrs",
-   "rules": 312,
+   "rules": 313,
    "seed_routing": 0,
    "assignment": "手动指派美国节点（顺位：美→新→日→韩…无港台，文件表达不了）"
   },
@@ -880,8 +880,8 @@
  },
  "totals": {
   "sets": 14,
-  "rules": 630,
-  "module_json_estimate_bytes": 22050,
+  "rules": 631,
+  "module_json_estimate_bytes": 22085,
   "module_json_limit_bytes": 900000
  }
 }
