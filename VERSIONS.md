@@ -37,7 +37,7 @@ JSON/ZIP 文件格式不能加注释（硬加字段会让 sing-box 等导入报�
 | karing/rulesets/speedtest.json | 2027-01-01 | 94e241f7 | 清单（JSON/ZIP不能加注释） |
 | karing/rulesets/streaming.json | 2027-01-01 | 868f4b9e | 清单（JSON/ZIP不能加注释） |
 | karing/rulesets/telegram.json | 2027-01-01 | 0ff85b51 | 清单（JSON/ZIP不能加注释） |
-| loon/Loon.conf | 2027-01-01 | 8586c523 | 文件头 |
+| loon/Loon.conf | 2027-01-01 | 0fbd2932 | 文件头 |
 | mihomo/Bettbox_override.js | 2027-01-01 | dbbf93ef | 文件头 |
 | mihomo/FlClash_override.js | 2027-01-01 | 837f7604 | 文件头 |
 | mihomo/mihomo-mrs.yaml | 2027-01-01 | 0b38ae57 | 文件头 |
