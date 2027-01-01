@@ -204,6 +204,561 @@
    "rule": "DOMAIN,api.swiftgram.app,✈️ Telegram",
    "origin": "shadowrocket [Rule]",
    "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,api.inferera.com,🤖 AI服务",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,aws-language-servers.us-east-1.amazonaws.com,🤖 AI服务",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,aws-toolkit-language-servers.amazonaws.com,🤖 AI服务",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,client-telemetry.us-east-1.amazonaws.com,🤖 AI服务",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,codewhisperer.us-east-1.amazonaws.com,🤖 AI服务",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,cognito-identity.us-east-1.amazonaws.com,🤖 AI服务",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,idetoolkits-hostedfiles.amazonaws.com,🤖 AI服务",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,idetoolkits.amazonwebservices.com,🤖 AI服务",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,q-developer-integration.us-east-1.api.aws,🤖 AI服务",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,ark.ap-southeast.bytepluses.com,🤖 AI服务",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,ark-acg-ap-southeast-1.tos-ap-southeast-1.volces.com,🤖 AI服务",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,ark-content-generation-ap-southeast-1.tos-ap-southeast-1.volces.com,🤖 AI服务",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,ark-content-generation-v2-ap-southeast-1.tos-ap-southeast-1.volces.com,🤖 AI服务",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,d-id-animations-prod.s3.us-west-2.amazonaws.com,🤖 AI服务",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,d-id-clips-prod.s3.us-west-2.amazonaws.com,🤖 AI服务",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,d-id-public-bucket.s3.us-west-2.amazonaws.com,🤖 AI服务",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,d-id-talks-prod.s3.us-west-2.amazonaws.com,🤖 AI服务",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,images.higgs.ai,🤖 AI服务",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,kieai.redpandaai.co,🤖 AI服务",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,static.aiquickdraw.com,🤖 AI服务",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,tempfile.aiquickdraw.com,🤖 AI服务",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,tempfile.redpandaai.co,🤖 AI服务",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,build.nvidia.com,🤖 AI服务",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,integrate.api.nvidia.com,🤖 AI服务",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,dnznrvs05pmza.cloudfront.net,🤖 AI服务",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,runway-static-assets.s3.amazonaws.com,🤖 AI服务",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,us-central1-speechifymobile.cloudfunctions.net,🤖 AI服务",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,ai-gateway.vercel.sh,🤖 AI服务",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,arpeggi-prod-public.s3.us-west-2.amazonaws.com,🤖 AI服务",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,rh-hk-canvas-files.xiaoyaoyou.com,🤖 AI服务",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,rh-hk-images.xiaoyaoyou.com,🤖 AI服务",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,aigc.s3.amazonaws.com,🤖 AI服务",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,cdn.wanxai.com,🤖 AI服务",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,clawhub.com,🤖 AI服务",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,www.clawhub.com,🤖 AI服务",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,nls-gateway-cn-beijing.aliyuncs.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,nls-gateway-cn-shanghai.aliyuncs.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,nls-gateway-cn-shenzhen.aliyuncs.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,nls-meta.cn-shanghai.aliyuncs.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,ernie.baidu.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,qianfan.baidubce.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,wenxin.baidu.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,aip.baidubce.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,tsn.baidu.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,api.modelarts-maas.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,agent.xfyun.cn,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,maas-api.cn-huabei-1.xf-yun.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,maas-coding-api.cn-huabei-1.xf-yun.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,maas-token-api-lac.xf-yun.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,maas-token-api.cn-huabei-1.xf-yun.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,maas.xfyun.cn,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,spark-api-open.xf-yun.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,spark-api.xf-yun.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,spark-openapi-n.cn-huabei-1.xf-yun.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,xingchen-api.xf-yun.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,console.xfyun.cn,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,sso.xfyun.cn,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,avatarcdn.xfyousheng.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,openstorage.xfyousheng.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,peiyin.xunfei.cn,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,static-openstorage.xfyousheng.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,api-dx.xf-yun.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,cbm01.cn-huabei-1.xf-yun.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,tts-api.xfyun.cn,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,avatar-hci.xfyousheng.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,cn-huabei-1.xf-yun.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,opentrain.xfyousheng.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,frontier.jianying.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,lf3-lv-buz.vlabstatic.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,p11-artist-safe-sign.byteimg.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,p11-dreamina-safe-sign.byteimg.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,p11-seeyou-cn.byteimg.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,p26-artist-safe-sign.byteimg.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,p26-dreamina-safe-sign.byteimg.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,p26-dreamina-sign.byteimg.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,p3-artist-safe-sign.byteimg.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,p3-dreamina-safe-sign.byteimg.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,p3-dreamina-sign.byteimg.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,p9-dreamina-sign.byteimg.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,v3-artist.vlabvod.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,v6-artist.vlabvod.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,liblibai-online.liblib.cloud,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,liblibai-web-static.liblib.cloud,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,api-inference.modelscope.ai,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,ai.youdao.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,openapi.youdao.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,qanything.ai,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,qanything.youdao.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,tokenplan.youdao.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,aicloud-fe.ydstatic.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,mcpworld.bdstatic.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,ai.zhaomi.cn,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,qcdn.zhaomi.cn,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,qncdn-file.zhaomi.cn,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,nie.res.netease.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,nos.netease.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,tianyin.nos-jd.163yun.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,vodkgeyttp9c.vod.126.net,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,tts.cloud.tencent.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,tc-nj-backend-ms-pub-cdn.mobvoi.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,rh-canvas-files.xiaoyaoyou.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,rh-canvas-static.xiaoyaoyou.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,rh-images.xiaoyaoyou.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,cdn.wanx.aliyuncs.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,wanx.biz.aliyun.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,wanxiang.aliyun.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,seko-resource.sensetime.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,dwg-aigc-paas.oss-cn-hangzhou.aliyuncs.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,senseavatar.sensetime.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,shunjingai.oss-cn-chengdu.aliyuncs.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,updream.bilibili.com,DIRECT",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
   }
  ],
  "duplicates_removed": [],
@@ -237,7 +792,7 @@
   },
   "DIRECT": {
    "file": "rulesets/direct.arrs",
-   "rules": 66,
+   "rules": 204,
    "seed_routing": 1,
    "assignment": "DIRECT（routing=1 首次导入自动种下）"
   },
@@ -255,7 +810,7 @@
   },
   "🤖 AI服务": {
    "file": "rulesets/ai.arrs",
-   "rules": 147,
+   "rules": 312,
    "seed_routing": 0,
    "assignment": "手动指派美国节点（顺位：美→新→日→韩…无港台，文件表达不了）"
   },
@@ -304,7 +859,7 @@
  },
  "totals": {
   "sets": 14,
-  "rules": 327,
+  "rules": 630,
   "module_json_estimate_bytes": 11445,
   "module_json_limit_bytes": 900000
  }

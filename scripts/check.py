@@ -227,9 +227,11 @@ def check_pin_only_diff(files):
             continue
         if path in ("egern/Egern.yaml", "surfboard/Surfboard.conf",
                     "mihomo/mihomo-mrs.yaml",
-                    "xray/YM-Exclave-rules-backup.json") \
-                or path.startswith("karing/rulesets/"):
-            # 机械生成件（Egern/mrs/Surfboard/Karing 规则集/Exclave 备份，
+                    "xray/YM-Exclave-rules-backup.json",
+                    "anywhere/YM-Anywhere.amod",
+                    "anywhere/conversion-report.json") \
+                or path.startswith(("karing/rulesets/", "anywhere/rulesets/")):
+            # 机械生成件（Egern/mrs/Surfboard/Karing/Anywhere 规则集/Exclave 备份，
             # 2026-12-16 补齐后两类，此前漏豁免卡死发布）：源配置已过
             # 钉版外零改动+分组对账，生成器输出
             # 自动发布（生成器改版/源结构变化同轮跟上，不卡发布等人）
