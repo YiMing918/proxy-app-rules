@@ -666,7 +666,13 @@ def check_tuning_parity():
         # 顺位 9 处 + 头注释里可能提到 1 处，按组行形态数
         got = len(re.findall(r"·顺位.*expected-status: 200", read_work(path) or ""))
         if path.startswith("openclash"):
-            got = count_groups(path, "expected-status: 200")
+            # OpenClash 块式写法：数「·顺位」组块内含 expected-status 的组数
+            seg = (read_work(path) or "").split("+proxy-groups:", 1)[-1] \
+                .split("+rule-providers:", 1)[0]
+            blocks = re.split(r"(?m)^- name: ", seg)
+            got = sum(1 for b in blocks[1:]
+                      if b.splitlines()[0].endswith("·顺位")
+                      and "expected-status: 200" in b)
         if got != 13:
             bad.append(f"{path} 顺位 expected-status 应 13 组、实 {got} 组")
     for path in ("mihomo/mihomo-universal.yaml", "mihomo/mihomo-mrs.yaml"):
@@ -1305,6 +1311,13 @@ def check_regression_gates():
         for o in doc.get("outbounds", []):
             if o.get("type") == "urltest" and "bing.com" not in o.get("url", ""):
                 bad.append(f"{path} urltest {o.get('tag')} 未显式非204测速url")
+    # 圈X server_check_url/network_check_url 格式硬要求（2027-01-02 真机实锤）：
+    # 必须紧贴等号且 plain http://，https 或等号带空格整份配置被拒导入
+    qx_general = read_work("quantumultx/QuantumultX.conf") or ""
+    for key in ("server_check_url", "network_check_url"):
+        if len(re.findall(rf"^{key}\s*=", qx_general, re.M)) != 1 or \
+                not re.search(rf"^{key}=http://[^\s]+$", qx_general, re.M):
+            bad.append(f"quantumultx {key} 格式错误（须 {key}=http://... 紧贴等号）")
     # 圈X host-suffix 重复
     qx = read_work("quantumultx/QuantumultX.conf") or ""
     seen = {}

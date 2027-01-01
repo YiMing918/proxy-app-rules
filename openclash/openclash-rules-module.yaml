@@ -1,4 +1,4 @@
-# ★ YM版本 2027-01-01 · 指纹 0a31d88a（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
+# ★ YM版本 2027-01-02 · 指纹 aa7cac0b（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
 # OpenClash 覆写模块（[YAML] 段）：把本仓的分组/规则集/规则合并进你现有的订阅配置。
 # 用法与坑（Emoji 组名在个别环境可能被模块处理损坏、别粘进 .sh 脚本）见同目录 README.md。
 # 推荐路线其实是整份 mihomo/mihomo-universal.yaml 当配置导入（已实测校验）。
@@ -720,7 +720,6 @@
   timeout: 3000
   max-failed-times: 3
   include-all: true
-  expected-status: 200
 
 - name: 📺 YouTube
   type: select
@@ -787,7 +786,6 @@
   timeout: 3000
   max-failed-times: 3
   include-all: true
-  expected-status: 200
 
 - name: 🔍 Google服务
   type: select
@@ -854,7 +852,6 @@
   timeout: 3000
   max-failed-times: 3
   include-all: true
-  expected-status: 200
 
 - name: 🔔 FCM推送
   type: select
@@ -922,7 +919,6 @@
   timeout: 3000
   max-failed-times: 3
   include-all: true
-  expected-status: 200
 - name: ✈️ Telegram
   type: select
   proxies:
@@ -988,7 +984,6 @@
   timeout: 3000
   max-failed-times: 3
   include-all: true
-  expected-status: 200
 
 - name: 🎬 流媒体
   type: select
@@ -1055,7 +1050,6 @@
   timeout: 3000
   max-failed-times: 3
   include-all: true
-  expected-status: 200
 
 - name: 🎮 游戏平台
   type: select
@@ -1122,7 +1116,6 @@
   timeout: 3000
   max-failed-times: 3
   include-all: true
-  expected-status: 200
 
 - name: 🐙 GitHub
   type: select
@@ -1190,7 +1183,6 @@
   timeout: 3000
   max-failed-times: 3
   include-all: true
-  expected-status: 200
 - name: 📱 社交媒体
   type: select
   proxies:
@@ -1256,7 +1248,6 @@
   timeout: 3000
   max-failed-times: 3
   include-all: true
-  expected-status: 200
 
 - name: 💰 支付平台
   type: select
@@ -1308,7 +1299,6 @@
   timeout: 3000
   max-failed-times: 3
   include-all: true
-  expected-status: 200
 
 - name: ₿ 加密货币
   type: select
@@ -1375,7 +1365,6 @@
   timeout: 3000
   max-failed-times: 3
   include-all: true
-  expected-status: 200
 
 - name: ⏩ 测速
   type: select
@@ -1444,7 +1433,6 @@
   timeout: 3000
   max-failed-times: 3
   include-all: true
-  expected-status: 200
 - name: 📺 哔哩哔哩
   type: select
   proxies:
@@ -1633,6 +1621,36 @@
   - ⭐ 优选IP
   - 👋 手动选择
   - DIRECT
+  include-all: true
+- name: 🐟 漏网之鱼·顺位
+  type: fallback
+  proxies:
+  - 🇸🇬 新加坡
+  - 🇯🇵 日本
+  - 🇺🇸 美国
+  - 🇰🇷 韩国
+  - 🇲🇾 马来西亚
+  - 🇹🇭 泰国
+  - 🇻🇳 越南
+  - 🇮🇩 印尼
+  - 🇵🇭 菲律宾
+  - 🇮🇳 印度
+  - 🇦🇺 澳大利亚
+  - 🇨🇦 加拿大
+  - 🇬🇧 英国
+  - 🇩🇪 德国
+  - 🇫🇷 法国
+  - 🇳🇱 荷兰
+  - 🇷🇺 俄罗斯
+  - 🇹🇷 土耳其
+  - 🇧🇷 巴西
+  - 🚀 节点选择
+  url: https://www.bing.com/favicon.ico
+  expected-status: 200
+  interval: 7200
+  lazy: true
+  timeout: 3000
+  max-failed-times: 3
   include-all: true
 +rule-providers:
   UnBan:
@@ -2335,34 +2353,3 @@
 # <<< cloudflare-direct
 - MATCH,🐟 漏网之鱼
 
-- name: 🐟 漏网之鱼·顺位
-  type: fallback
-  proxies:
-  - 🇸🇬 新加坡
-  - 🇯🇵 日本
-  - 🇺🇸 美国
-  - 🇰🇷 韩国
-  - 🇲🇾 马来西亚
-  - 🇹🇭 泰国
-  - 🇻🇳 越南
-  - 🇮🇩 印尼
-  - 🇵🇭 菲律宾
-  - 🇮🇳 印度
-  - 🇦🇺 澳大利亚
-  - 🇨🇦 加拿大
-  - 🇬🇧 英国
-  - 🇩🇪 德国
-  - 🇫🇷 法国
-  - 🇳🇱 荷兰
-  - 🇷🇺 俄罗斯
-  - 🇹🇷 土耳其
-  - 🇧🇷 巴西
-  - 🚀 节点选择
-  url: https://www.bing.com/favicon.ico
-  expected-status: 200
-  interval: 7200
-  lazy: true
-  timeout: 3000
-  max-failed-times: 3
-  include-all: true
-  expected-status: 200

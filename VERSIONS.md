@@ -41,8 +41,8 @@ JSON/ZIP 文件格式不能加注释（硬加字段会让 sing-box 等导入报�
 | loon/Loon.conf | 2027-01-01 | 3cd855f6 | 文件头 |
 | mihomo/Bettbox_override.js | 2027-01-01 | 092f6287 | 文件头 |
 | mihomo/FlClash_override.js | 2027-01-01 | a6f8fe1d | 文件头 |
-| mihomo/mihomo-mrs.yaml | 2027-01-01 | 989542d3 | 文件头 |
-| mihomo/mihomo-universal.yaml | 2027-01-01 | 896234e5 | 文件头 |
+| mihomo/mihomo-mrs.yaml | 2027-01-02 | 2fdb63f6 | 文件头 |
+| mihomo/mihomo-universal.yaml | 2027-01-02 | 5b2601f3 | 文件头 |
 | modules/clash/YM-AdClean-Core176.sgmodule | 2027-01-01 | 3eff827d | 文件头 |
 | modules/clash/YM-AdClean-Extended.sgmodule | 2027-01-01 | 6d015be2 | 文件头 |
 | modules/clash/YM-AdClean.sgmodule | 2027-01-01 | 6d015be2 | 文件头 |
@@ -69,8 +69,8 @@ JSON/ZIP 文件格式不能加注释（硬加字段会让 sing-box 等导入报�
 | modules/surge/YM-AdClean-Core176.sgmodule | 2027-01-01 | 8f5d23ec | 文件头 |
 | modules/surge/YM-AdClean-Extended.sgmodule | 2027-01-01 | 6d015be2 | 文件头 |
 | modules/surge/YM-AdClean.sgmodule | 2027-01-01 | 6d015be2 | 文件头 |
-| openclash/openclash-rules-module.yaml | 2027-01-01 | 0a31d88a | 文件头 |
-| quantumultx/QuantumultX.conf | 2027-01-01 | c3873f6e | 文件头 |
+| openclash/openclash-rules-module.yaml | 2027-01-02 | aa7cac0b | 文件头 |
+| quantumultx/QuantumultX.conf | 2027-01-02 | cf6ce93f | 文件头 |
 | shadowrocket/Shadowrocket.conf | 2027-01-01 | a3eaa095 | 文件头 |
 | sing-box/nekobox-config.json | 2027-01-01 | 6a8588c7 | 清单（JSON/ZIP不能加注释） |
 | sing-box/sing-box-config.json | 2027-01-01 | bd4d5778 | 清单（JSON/ZIP不能加注释） |
