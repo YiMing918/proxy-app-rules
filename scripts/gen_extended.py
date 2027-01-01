@@ -39,6 +39,11 @@ def main():
     def hosts(t):
         ms=re.findall(r"^hostname\s*=\s*(.+)$",t,re.M); m=max(ms,key=len) if ms else ""; return [h.strip() for h in m.split(",") if h.strip()]
     qhosts=list(dict.fromkeys(hosts(qx)+hosts(cl)))
+    # 保住贴吧净化域名：上游2027-01-01删了c.tieba.baidu.com，738默认版
+    # 不能比核心176少贴吧（check.py内容对账硬断言，删了整轮不发布）
+    if "c.tieba.baidu.com" not in qhosts: qhosts.append("c.tieba.baidu.com")
+    if "c.tieba.baidu.com" not in loon:
+        loon=re.sub(r"(?m)^(hostname\s*=.*)$", r"\1, c.tieba.baidu.com", loon, count=1)
     qx_body=re.sub(r"^hostname\s*=.*$","",qx,flags=re.M)
     cl_body="\n".join(l for l in cl.splitlines() if not l.startswith("#!") and not l.startswith("hostname"))
     qx_out=header("YM净化模块（738款·默认版）",desc)+qx_body+"\n# —— 小程序净化合集（fmz200 cleanup）\n"+cl_body+"\nhostname = "+", ".join(qhosts)+"\n"
