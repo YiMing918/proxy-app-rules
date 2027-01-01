@@ -1,4 +1,4 @@
-★ YM版本 2027-01-01 · 指纹 423170cc（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
+★ YM版本 2027-01-01 · 指纹 cecc6e9e（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
 Exclave 逐条建规则清单（共 27 条，顺序即优先级，从上往下建）
 建法：Exclave → Route → 右上角 + 新建规则；域名栏一行一条粘（带 domain:/geosite:/full: 前缀的原样粘），
 IP 栏同理（geoip: 开头）；动作（outbound）按每条标注选 PROXY / BYPASS（直连）/ BLOCK（拦截）。
@@ -368,6 +368,7 @@ IP 栏同理（geoip: 开头）；动作（outbound）按每条标注选 PROXY /
    域名： domain:lovart.ai
    域名： domain:flora.ai
    域名： domain:florafauna.ai
+   域名： domain:adaptionlabs.ai
    域名： domain:openai.com
    域名： domain:chatgpt.com
    域名： domain:oaistatic.com

@@ -1,5 +1,5 @@
 const Compatible_With_Bettbox = { ruleOptionsEnable: true };
-// ★ YM版本 2027-01-01 · 指纹 6e6e027d（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
+// ★ YM版本 2027-01-01 · 指纹 929c787a（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
 // Bettbox 覆写脚本 - 与 FlClash 版 v3.10 同一套规则的 Bettbox 专用版（含 v3.9 兜底口径：漏网之鱼默认压 🚀 节点选择）
 // v3.10: 修真机 JS Script Error: too many captures——地区正则捕获组
 //       全转非捕获组 (?:...), 美国组 267 组降到 0, QuickJS 可跑; 语义不变。
@@ -523,6 +523,7 @@ function main(config) {
     "DOMAIN-SUFFIX,lovart.ai,🤖 AI服务",
     "DOMAIN-SUFFIX,flora.ai,🤖 AI服务",
     "DOMAIN-SUFFIX,florafauna.ai,🤖 AI服务",
+    "DOMAIN-SUFFIX,adaptionlabs.ai,🤖 AI服务",
     "DOMAIN-SUFFIX,openai.com,🤖 AI服务",
     "DOMAIN-SUFFIX,chatgpt.com,🤖 AI服务",
     "DOMAIN-SUFFIX,oaistatic.com,🤖 AI服务",

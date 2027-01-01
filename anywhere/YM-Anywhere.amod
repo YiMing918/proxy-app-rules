@@ -1,6 +1,6 @@
 name = YM 分流（Anywhere）
 description = 由 Shadowrocket 现行规则机械转换；国内直连靠 Country Bypass=中国，AI 等业务集导入后在 App 内手动指派节点（顺位/测速文件表达不了）。
-# ★ YM版本 2027-01-01 · 指纹 78030b7a（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
+# ★ YM版本 2027-01-01 · 指纹 7c6ec1d8（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
 
 [Routing]
 
@@ -451,6 +451,7 @@ routing = 0
 2, lovart.ai
 2, flora.ai
 2, florafauna.ai
+2, adaptionlabs.ai
 2, openai.com
 2, chatgpt.com
 2, oaistatic.com

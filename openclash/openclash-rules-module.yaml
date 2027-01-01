@@ -1,4 +1,4 @@
-# ★ YM版本 2027-01-01 · 指纹 fc4fa29b（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
+# ★ YM版本 2027-01-01 · 指纹 3d17d54b（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
 # OpenClash 覆写模块（[YAML] 段）：把本仓的分组/规则集/规则合并进你现有的订阅配置。
 # 用法与坑（Emoji 组名在个别环境可能被模块处理损坏、别粘进 .sh 脚本）见同目录 README.md。
 # 推荐路线其实是整份 mihomo/mihomo-universal.yaml 当配置导入（已实测校验）。
@@ -1850,6 +1850,7 @@
 - DOMAIN-SUFFIX,lovart.ai,🤖 AI服务
 - DOMAIN-SUFFIX,flora.ai,🤖 AI服务
 - DOMAIN-SUFFIX,florafauna.ai,🤖 AI服务
+- DOMAIN-SUFFIX,adaptionlabs.ai,🤖 AI服务
 - DOMAIN-SUFFIX,openai.com,🤖 AI服务
 - DOMAIN-SUFFIX,chatgpt.com,🤖 AI服务
 - DOMAIN-SUFFIX,oaistatic.com,🤖 AI服务

@@ -1,4 +1,4 @@
-// ★ YM版本 2027-01-01 · 指纹 c1802cb2（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
+// ★ YM版本 2027-01-01 · 指纹 381b67a1（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
 // FlClash 覆写脚本 - qi 全功能版 v3.10 (省额度版, 基于 v3.7 改)
 // v3.10: 只修正则捕获组超限 (2026-12-30 Bettbox 真机报 JS Script Error:
 //       too many captures): 地区识别扩到全城市码后美国组一条正则 267 个
@@ -565,6 +565,7 @@ function main(config) {
     "DOMAIN-SUFFIX,lovart.ai,🤖 AI服务",
     "DOMAIN-SUFFIX,flora.ai,🤖 AI服务",
     "DOMAIN-SUFFIX,florafauna.ai,🤖 AI服务",
+    "DOMAIN-SUFFIX,adaptionlabs.ai,🤖 AI服务",
     "DOMAIN-SUFFIX,openai.com,🤖 AI服务",
     "DOMAIN-SUFFIX,chatgpt.com,🤖 AI服务",
     "DOMAIN-SUFFIX,oaistatic.com,🤖 AI服务",

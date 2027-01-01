@@ -1,4 +1,4 @@
-# ★ YM版本 2027-01-01 · 指纹 33aae1e9（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
+# ★ YM版本 2027-01-01 · 指纹 e0f1c282（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
 # ============================================================
 # mihomo mrs 二进制规则版（2026-12-12 新增）
 # 由 scripts/gen_mrs.py 从 mihomo-universal.yaml 机械生成，勿手改：
@@ -431,6 +431,7 @@ rules:
   - DOMAIN-SUFFIX,lovart.ai,🤖 AI服务
   - DOMAIN-SUFFIX,flora.ai,🤖 AI服务
   - DOMAIN-SUFFIX,florafauna.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,adaptionlabs.ai,🤖 AI服务
   - DOMAIN-SUFFIX,openai.com,🤖 AI服务
   - DOMAIN-SUFFIX,chatgpt.com,🤖 AI服务
   - DOMAIN-SUFFIX,oaistatic.com,🤖 AI服务

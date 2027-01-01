@@ -1,4 +1,4 @@
-# ★ YM版本 2027-01-01 · 指纹 32ff2ec9（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
+# ★ YM版本 2027-01-01 · 指纹 e4f5917a（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
 # ============================================================
 # mihomo 家族通用分流配置（与 FlClash 覆写脚本 v3.9 同口径，2026-12-15 分组调优）
 # 默认口径（与实际分组逐项一致）：国内直连、国外未被分组接住走「🚀 节点选择」；
@@ -387,6 +387,7 @@ rules:
   - DOMAIN-SUFFIX,lovart.ai,🤖 AI服务
   - DOMAIN-SUFFIX,flora.ai,🤖 AI服务
   - DOMAIN-SUFFIX,florafauna.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,adaptionlabs.ai,🤖 AI服务
   - DOMAIN-SUFFIX,openai.com,🤖 AI服务
   - DOMAIN-SUFFIX,chatgpt.com,🤖 AI服务
   - DOMAIN-SUFFIX,oaistatic.com,🤖 AI服务
