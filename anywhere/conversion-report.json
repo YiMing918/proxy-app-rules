@@ -191,21 +191,6 @@
    "note": "DOMAIN-WILDCARD -> 3 关键词 'tiktokv'（近似，可能误命中）"
   },
   {
-   "rule": "DOMAIN,mtalk.google.com,🔔 FCM推送",
-   "origin": "shadowrocket [Rule]",
-   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
-  },
-  {
-   "rule": "DOMAIN,api.imem.app,✈️ Telegram",
-   "origin": "shadowrocket [Rule]",
-   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
-  },
-  {
-   "rule": "DOMAIN,api.swiftgram.app,✈️ Telegram",
-   "origin": "shadowrocket [Rule]",
-   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
-  },
-  {
    "rule": "DOMAIN,api.inferera.com,🤖 AI服务",
    "origin": "shadowrocket [Rule]",
    "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
@@ -759,10 +744,46 @@
    "rule": "DOMAIN,updream.bilibili.com,DIRECT",
    "origin": "shadowrocket [Rule]",
    "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,mtalk.google.com,🔔 FCM推送",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,api.imem.app,✈️ Telegram",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
+  },
+  {
+   "rule": "DOMAIN,api.swiftgram.app,✈️ Telegram",
+   "origin": "shadowrocket [Rule]",
+   "note": "DOMAIN 精确域名 -> 2 后缀，连子域名一起命中（变宽）"
   }
  ],
  "duplicates_removed": [],
  "overlaps": [
+  {
+   "deeper": "ark-acg-ap-southeast-1.tos-ap-southeast-1.volces.com",
+   "deeper_target": "🤖 AI服务",
+   "ancestor": "volces.com",
+   "ancestor_target": "DIRECT",
+   "note": "Anywhere 深后缀恒胜，与源顺序无关"
+  },
+  {
+   "deeper": "ark-content-generation-ap-southeast-1.tos-ap-southeast-1.volces.com",
+   "deeper_target": "🤖 AI服务",
+   "ancestor": "volces.com",
+   "ancestor_target": "DIRECT",
+   "note": "Anywhere 深后缀恒胜，与源顺序无关"
+  },
+  {
+   "deeper": "ark-content-generation-v2-ap-southeast-1.tos-ap-southeast-1.volces.com",
+   "deeper_target": "🤖 AI服务",
+   "ancestor": "volces.com",
+   "ancestor_target": "DIRECT",
+   "note": "Anywhere 深后缀恒胜，与源顺序无关"
+  },
   {
    "deeper": "copilot-proxy.githubusercontent.com",
    "deeper_target": "🤖 AI服务",
@@ -860,7 +881,7 @@
  "totals": {
   "sets": 14,
   "rules": 630,
-  "module_json_estimate_bytes": 11445,
+  "module_json_estimate_bytes": 22050,
   "module_json_limit_bytes": 900000
  }
 }
