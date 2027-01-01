@@ -72,12 +72,12 @@
 
 ### 第二片：去广告模块 / 扩展 / 插件（管 App 开屏和信息流广告净化）
 
-分流管「走哪条路」，这一片管「App 里广告干不干净」，两片都要装才完整。**下面 8 个软件有净化模块**（FlClash 0.9.6+、Egern 为 2026-12-30 补齐）（核心包 176 个 App 默认装这个；扩展包约 730 款可选、MITM 域名多更耗电误杀风险高，与核心包二选一或叠加自担，逐 App 真机未验）。**不装并信任 MitM 证书，脚本类去广告一条都不生效**（证书装法：APP 里生成证书→装描述文件→系统设置→通用→关于本机→证书信任设置打开完全信任→回 APP 开 MitM 开关）。成功标志：冷启动 Bilibili/知乎没有开屏广告、信息流没有广告卡片。模块详情与原作者见 [modules/README.md](modules/README.md)。
+分流管「走哪条路」，这一片管「App 里广告干不干净」，两片都要装才完整。**下面 8 个软件有净化模块**（FlClash 0.9.6+、Egern 为 2026-12-30 补齐）（**738 款默认版默认装这个**，2027-01-01 YM 定；核心 176 可选版文件 YM-AdClean-Core176.*，MITM 域名少更省电。738 版 MITM 域名多更耗电误杀风险高，逐 App 真机未验）。**不装并信任 MitM 证书，脚本类去广告一条都不生效**（证书装法：APP 里生成证书→装描述文件→系统设置→通用→关于本机→证书信任设置打开完全信任→回 APP 开 MitM 开关）。成功标志：冷启动 Bilibili/知乎没有开屏广告、信息流没有广告卡片。模块详情与原作者见 [modules/README.md](modules/README.md)。
 
-| 软件 | 形式 | 核心包链接（176 App，默认装这个） | 扩展包链接（约730款，可选） | 在哪装 |
+| 软件 | 形式 | 默认版链接（738 款，默认装这个；已装的刷新即升级不用重导） | 同内容 Extended 链接（738 款） | 在哪装 |
 |---|---|---|---|---|
 | Surge | 模块 .sgmodule | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/surge/YM-AdClean.sgmodule | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/surge/YM-AdClean-Extended.sgmodule | Surge→模块→安装新模块→粘贴链接→启用；再装 MitM 证书并信任 |
-| Loon | 插件 .plugin | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/loon/YM-AdClean.plugin | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/loon/YM-AdClean-Extended.plugin | Loon→配置→插件→右上角＋→粘贴链接→保存启用；再装 MitM 证书并信任。核心包 Loon 3.3.5+ 可用，扩展包需 3.5.1 (978)+ |
+| Loon | 插件 .plugin | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/loon/YM-AdClean.plugin | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/loon/YM-AdClean-Extended.plugin | Loon→配置→插件→右上角＋→粘贴链接→保存启用；再装 MitM 证书并信任。738默认版需 Loon 3.5.1 (978)+，老版本用核心176可选版 YM-AdClean-Core176.plugin（3.3.5+） |
 | Quantumult X 圈X | 重写 .conf | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/quantumultx/YM-AdClean.conf | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/quantumultx/YM-AdClean-Extended.conf | 编辑配置在 [rewrite_remote] 段加一行：链接, tag=YM净化模块, update-interval=86400, opt-parser=false, enabled=true；再生成并信任 MitM 证书 |
 | Shadowrocket 小火箭 | 模块 .sgmodule | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/shadowrocket/YM-AdClean.sgmodule | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/shadowrocket/YM-AdClean-Extended.sgmodule | 小火箭→配置→模块→右上角＋→粘贴链接→保存启用；再装 MitM 证书并信任 |
 | Clash 蓝猫 | 模块 .sgmodule | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/clash/YM-AdClean.sgmodule | https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/clash/YM-AdClean-Extended.sgmodule | 蓝猫首页点配置名进配置中心→模块→添加模块→粘贴链接；模块页点安装证书并到系统设置信任 |
@@ -373,9 +373,9 @@
 
 本仓库仅为个人自用的配置整理，不提供任何代理服务、节点或订阅，不保证适用于所有网络环境；使用第三方规则/插件的风险由使用者自行承担。
 
-## 扩展包（约730款，可选，2026-12-29）
+## 738 款默认版（2026-12-29 建扩展包，2027-01-01 改默认）
 
-核心176默认不变。扩展包覆盖向700量级：原作者奶思/fmz200约730款合集，YM合规清洗（伪VIP/解锁/去水印触发/网易云脚本剔除，Loon剔16行/QX剔12行），Loon/QX原生清洗，Surge/小火箭/Clash/Stash/FlClash/Egern由QX版机械转写（规则2693/重写1437/脚本257/MITM域名1055）。生成脚本 `scripts/gen_extended.py` 已挂每日 06:40 管线自动重生成跟上游（拉不到保旧版不挡发布）；Anywhere 模块同轮由 `scripts/gen_anywhere.py` 从小火箭现行规则机械重生成。MITM域名多、耗电与误杀风险高于核心包，与核心包二选一或叠加自担；逐App真机未验。**Loon 版扩展包是上游新语法，需 Loon 3.5.1 (978) 及以上，老版本装不了；核心176包旧语法，3.3.5 可用。**
+**738 款为默认版**（默认文件 YM-AdClean.* 与 Extended 同内容；核心176保留 YM-AdClean-Core176.* 可选，省电低误杀）。原作者奶思/fmz200合集，YM合规清洗（伪VIP/解锁/去水印触发/网易云脚本剔除，Loon剔16行/QX剔12行），Loon/QX原生清洗，Surge/小火箭/Clash/Stash/FlClash/Egern由QX版机械转写（规则2693/重写1437/脚本257/MITM域名1055）。生成脚本 `scripts/gen_extended.py` 已挂每日 06:40 管线自动重生成跟上游（拉不到保旧版不挡发布）；Anywhere 模块同轮由 `scripts/gen_anywhere.py` 从小火箭现行规则机械重生成。MITM域名多、耗电与误杀风险高于核心176可选版；逐App真机未验。**Loon 版738默认版是上游新语法，需 Loon 3.5.1 (978) 及以上，老版本装不了请用核心176可选版（旧语法，3.3.5 可用）。**
 
 | 平台 | 扩展包链接 |
 |---|---|

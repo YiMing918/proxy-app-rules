@@ -4,7 +4,7 @@ Egern 原生支持 Surge 格式模块（.sgmodule）和 MITM 脚本重写。
 
 ## 链接（cdn 永久）
 
-- 核心包 176 App（默认装这个）：https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/egern/YM-AdClean.sgmodule
+- 738 款默认版（默认装这个，已装刷新即升级）：https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/egern/YM-AdClean.sgmodule
 - 扩展包约 730 款（可选，与核心二选一或叠加）：https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/egern/YM-AdClean-Extended.sgmodule
 
 ## 怎么装

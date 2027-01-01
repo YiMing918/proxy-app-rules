@@ -716,7 +716,7 @@ def check_tuning_parity():
     # 3.5.1 版本门槛，3.3.5 真机报版本过旧，2026-12-16 实测）。
     if "https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/loon/YM-AdClean.plugin" not in loon_conf:
         bad.append("loon/Loon.conf 内置净化插件链接不是 cdn 新版链接")
-    if "testingcf.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/loon/YM-AdClean.plugin" in loon_conf:
+    if "testingcf.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/loon/YM-AdClean-Core176.plugin" in loon_conf:
         bad.append("loon/Loon.conf 内置净化插件仍走 testingcf 旧缓存")
     # 文档数字防漂移（2026-12-17）：使用说明第六节/README 的测速间隔
     # 必须与配置现行分档一致，改间隔忘了改文档当场失败。
@@ -814,14 +814,14 @@ def check_registry():
         r"|github\.com/([^/]+/[^/]+)/raw/([^/]+)/"
         r"|(?:cdn|fastly|testingcf|gcore)\.jsdelivr\.net/gh/([^/]+/[^/]+)@([^/]+)/)")
     seen_ext = set()
-    for rel in ("modules/surge/YM-AdClean.sgmodule",
-                "modules/shadowrocket/YM-AdClean.sgmodule",
-                "modules/clash/YM-AdClean.sgmodule",
-                "modules/loon/YM-AdClean.plugin",
-                "modules/quantumultx/YM-AdClean.conf",
-                "modules/stash/YM-AdClean.stoverride",
-                "modules/flclash/YM-AdClean.sgmodule",
-                "modules/egern/YM-AdClean.sgmodule"):
+    for rel in ("modules/surge/YM-AdClean-Core176.sgmodule",
+                "modules/shadowrocket/YM-AdClean-Core176.sgmodule",
+                "modules/clash/YM-AdClean-Core176.sgmodule",
+                "modules/loon/YM-AdClean-Core176.plugin",
+                "modules/quantumultx/YM-AdClean-Core176.conf",
+                "modules/stash/YM-AdClean-Core176.stoverride",
+                "modules/flclash/YM-AdClean-Core176.sgmodule",
+                "modules/egern/YM-AdClean-Core176.sgmodule"):
         text = read_work(rel) or ""
         for m in ext_re.finditer(text):
             repo = m.group(1) or m.group(3) or m.group(5)
@@ -844,14 +844,14 @@ def check_registry():
 
 
 MODULE_FILES = {
-    "surge": "modules/surge/YM-AdClean.sgmodule",
-    "shadowrocket": "modules/shadowrocket/YM-AdClean.sgmodule",
-    "loon": "modules/loon/YM-AdClean.plugin",
-    "quantumultx": "modules/quantumultx/YM-AdClean.conf",
-    "stash": "modules/stash/YM-AdClean.stoverride",
-    "clash": "modules/clash/YM-AdClean.sgmodule",
-    "flclash": "modules/flclash/YM-AdClean.sgmodule",
-    "egern": "modules/egern/YM-AdClean.sgmodule",
+    "surge": "modules/surge/YM-AdClean-Core176.sgmodule",
+    "shadowrocket": "modules/shadowrocket/YM-AdClean-Core176.sgmodule",
+    "loon": "modules/loon/YM-AdClean-Core176.plugin",
+    "quantumultx": "modules/quantumultx/YM-AdClean-Core176.conf",
+    "stash": "modules/stash/YM-AdClean-Core176.stoverride",
+    "clash": "modules/clash/YM-AdClean-Core176.sgmodule",
+    "flclash": "modules/flclash/YM-AdClean-Core176.sgmodule",
+    "egern": "modules/egern/YM-AdClean-Core176.sgmodule",
 }
 # 176 App + 广告联盟（2026-12-16 扩容二）：每平台文件头 desc 与段落标注都必须齐全
 MODULE_APPS = ["广告联盟", "Bilibili", "贴吧", "知乎", "起点", "腾讯新闻", "YouTube",
@@ -866,8 +866,8 @@ MODULE_APPS = ["广告联盟", "Bilibili", "贴吧", "知乎", "起点", "腾讯
 
 
 def check_modules_parity():
-    for _p in ('modules/surge/YM-AdClean.sgmodule', 'modules/shadowrocket/YM-AdClean.sgmodule',
-               'modules/stash/YM-AdClean.stoverride', 'modules/quantumultx/YM-AdClean.conf'):
+    for _p in ('modules/surge/YM-AdClean-Core176.sgmodule', 'modules/shadowrocket/YM-AdClean-Core176.sgmodule',
+               'modules/stash/YM-AdClean-Core176.stoverride', 'modules/quantumultx/YM-AdClean-Core176.conf'):
         _t = read_work(_p) or ''
         if 'request if' in _t or 'reject_dict(' in _t:
             FAILURES.append(_p + ' 误植 Loon 新语法（request if/reject_dict）')
@@ -912,6 +912,13 @@ def check_modules_parity():
                     ("imagefeed", "live_photo", "videofeed", "comment\\/list")):
                 bad.append(f"{path} 小红书去水印/下载触发行回潮：{ln.strip()[:80]}")
                 break
+    # 738默认版（2027-01-01 YM定）：默认文件必须标738款且与Extended同内容
+    for _plat,_path in MODULE_FILES.items():
+        _def=_path.replace("YM-AdClean-Core176.","YM-AdClean.")
+        _ext=_path.replace("YM-AdClean-Core176.","YM-AdClean-Extended.")
+        _dt=read_work(_def) or ""; _et=read_work(_ext) or ""
+        if "738款" not in _dt: bad.append(f"{_def} 未标738款默认版")
+        if _dt!=_et: bad.append(f"{_def} 与Extended内容不一致（738默认同步漏一平台）")
     # pattern 条目数同量级（八平台格式不同不强求相等，差太多=漏转一整段）
     counts = {}
     for plat, text in texts.items():
@@ -953,7 +960,7 @@ def check_modules_parity():
     if bad:
         FAILURES.append("净化模块对账失败：\n  - " + "\n  - ".join(bad[:40]))
     else:
-        print(f"净化模块对账 OK：176 App 八平台齐全，pattern 条目 {counts}，"
+        print(f"净化模块对账 OK：核心176可选版八平台齐全（738为默认版），pattern 条目 {counts}，"
               f"hostname {hosts}，合规剔除未回潮")
 
 

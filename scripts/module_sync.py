@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""净化模块（modules/，176 App 八平台）上游每日同步（2026-12-16 新增）。
+"""净化模块核心176可选版（modules/，八平台；738默认版由gen_extended每日重生成）上游每日同步（2026-12-16 新增）。
 
 背景：模块里的规则/重写是转写进仓的，但脚本运行时直连作者仓分支
 （fmz200 / Hey-sayiwanna / xingjiu29 / Maasea / kokoryh / app2smile 等），
@@ -46,14 +46,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST = os.path.join(ROOT, "scripts", "upstreams.json")
 SUMMARY_OUT = os.environ.get("SUMMARY_OUT", os.path.join(ROOT, "module-summary.json"))
 MODULE_FILES = [
-    "modules/surge/YM-AdClean.sgmodule",
-    "modules/shadowrocket/YM-AdClean.sgmodule",
-    "modules/clash/YM-AdClean.sgmodule",
-    "modules/loon/YM-AdClean.plugin",
-    "modules/quantumultx/YM-AdClean.conf",
-    "modules/stash/YM-AdClean.stoverride",
-    "modules/flclash/YM-AdClean.sgmodule",
-    "modules/egern/YM-AdClean.sgmodule",
+    "modules/surge/YM-AdClean-Core176.sgmodule",
+    "modules/shadowrocket/YM-AdClean-Core176.sgmodule",
+    "modules/clash/YM-AdClean-Core176.sgmodule",
+    "modules/loon/YM-AdClean-Core176.plugin",
+    "modules/quantumultx/YM-AdClean-Core176.conf",
+    "modules/stash/YM-AdClean-Core176.stoverride",
+    "modules/flclash/YM-AdClean-Core176.sgmodule",
+    "modules/egern/YM-AdClean-Core176.sgmodule",
 ]
 SELF_REPO = "YiMing918/proxy-app-rules"
 URL_RE = re.compile(

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""净化扩展包生成（2026-12-29）：fmz200 约730款合集合规清洗版。
-核心176默认不动；扩展包可选装，覆盖向700量级。清洗：伪VIP/解锁/去水印触发/网易云脚本剔除。
+"""净化738默认版生成（2026-12-29建，2027-01-01 YM定改默认）：fmz200 738款合集合规清洗版。
+默认文件 YM-AdClean.* 与 Extended 同内容738款；核心176保留 YM-AdClean-Core176.* 可选。清洗：伪VIP/解锁/去水印触发/网易云脚本剔除。
 Loon/QX 用上游原生清洗，Surge/小火箭/Clash/Stash 由 QX 版机械转写。逐App真机未验。
 """
 import re, pathlib, urllib.request, json
@@ -30,19 +30,19 @@ def main():
     loon,lr=clean(fetch(SRC["loon"]))
     qx,qr=clean(fetch(SRC["qx"]))
     cl,cr=clean(fetch(SRC["cleanup"]))
-    desc="扩展包约730款App/小程序去广告（上游口径，合规清洗：伪VIP/解锁/去水印触发已剔）；与核心176二选一或叠加，MITM域名多耗电自担，逐App真机未验"
+    desc="738款App/小程序去广告默认版（2027-01-01 YM定默认装这个；上游fmz200合集口径，合规清洗：伪VIP/解锁/去水印触发已剔）；MITM域名多耗电误杀风险高于核心176可选版，逐App真机未验，需开启MITM并信任证书"
     # Loon
-    loon=re.sub(r"^#!name=.*$",f"#!name=YM净化扩展包（约730款）",loon,flags=re.M)
+    loon=re.sub(r"^#!name=.*$",f"#!name=YM净化模块（738款·默认版）",loon,flags=re.M)
     loon=re.sub(r"^#!desc=.*$",f"#!desc={desc}",loon,flags=re.M)
-    (ROOT/"modules/loon/YM-AdClean-Extended.plugin").write_text(loon,encoding="utf-8")
+    for _n in ("YM-AdClean.plugin","YM-AdClean-Extended.plugin"): (ROOT/f"modules/loon/{_n}").write_text(loon,encoding="utf-8")
     # QX merge cleanup body (strip its header/hostname handled: keep both hostname lines? QX allows one; merge)
     def hosts(t):
         ms=re.findall(r"^hostname\s*=\s*(.+)$",t,re.M); m=max(ms,key=len) if ms else ""; return [h.strip() for h in m.split(",") if h.strip()]
     qhosts=list(dict.fromkeys(hosts(qx)+hosts(cl)))
     qx_body=re.sub(r"^hostname\s*=.*$","",qx,flags=re.M)
     cl_body="\n".join(l for l in cl.splitlines() if not l.startswith("#!") and not l.startswith("hostname"))
-    qx_out=header("YM净化扩展包（约730款）",desc)+qx_body+"\n# —— 小程序净化合集（fmz200 cleanup）\n"+cl_body+"\nhostname = "+", ".join(qhosts)+"\n"
-    (ROOT/"modules/quantumultx/YM-AdClean-Extended.conf").write_text(qx_out,encoding="utf-8")
+    qx_out=header("YM净化模块（738款·默认版）",desc)+qx_body+"\n# —— 小程序净化合集（fmz200 cleanup）\n"+cl_body+"\nhostname = "+", ".join(qhosts)+"\n"
+    for _n in ("YM-AdClean.conf","YM-AdClean-Extended.conf"): (ROOT/f"modules/quantumultx/{_n}").write_text(qx_out,encoding="utf-8")
     # Convert QX -> intermediate
     rules=[]; rewrites=[]; scripts=[]; body=[]
     for l in (qx+"\n"+cl).splitlines():
@@ -66,7 +66,7 @@ def main():
             continue
     rules=list(dict.fromkeys(rules)); rewrites=list(dict.fromkeys(rewrites))
     # Surge family
-    sg=[header("YM净化扩展包（约730款）",desc).rstrip(),"[Rule]"]+rules+["[URL Rewrite]"]+rewrites
+    sg=[header("YM净化模块（738款·默认版）",desc).rstrip(),"[Rule]"]+rules+["[URL Rewrite]"]+rewrites
     if body:
         sg.append("[Body Rewrite]")
         for pat,expr in body: sg.append(f"http-response-jq {pat} {expr}")
@@ -76,10 +76,10 @@ def main():
     sg+=["[MITM]","hostname = %APPEND% "+", ".join(qhosts),""]
     sg_text="\n".join(sg)
     for d in ("surge","shadowrocket","clash","flclash","egern"):
-        (ROOT/f"modules/{d}/YM-AdClean-Extended.sgmodule").write_text(sg_text,encoding="utf-8")
+        for _n in ("YM-AdClean.sgmodule","YM-AdClean-Extended.sgmodule"): (ROOT/f"modules/{d}/{_n}").write_text(sg_text,encoding="utf-8")
     # Stash YAML (manual, quoted)
     def q(x): return "'"+x.replace("'","''")+"'"
-    st=[f"name: YM净化扩展包（约730款）",f"desc: {desc}","rules:"]+[f"  - {q(r)}" for r in rules]
+    st=[f"name: YM净化模块（738款·默认版）",f"desc: {desc}","rules:"]+[f"  - {q(r)}" for r in rules]
     st.append("url-rewrite:"); st+=[f"  - {q(r)}" for r in rewrites]
     st.append("script-providers:")
     prov={}
@@ -90,7 +90,7 @@ def main():
     for i,(pat,url,typ) in enumerate(scripts):
         st+=[f"  - name: ext{i}",f"    type: {typ}",f"    match: {q(pat)}",f"    script: {prov[url]}","    require-body: true"]
     st.append("mitm:"); st.append("  hostname:"); st+=[f"    - {q(h)}" for h in qhosts]
-    (ROOT/"modules/stash/YM-AdClean-Extended.stoverride").write_text("\n".join(st)+"\n",encoding="utf-8")
+    for _n in ("YM-AdClean.stoverride","YM-AdClean-Extended.stoverride"): (ROOT/f"modules/stash/{_n}").write_text("\n".join(st)+"\n",encoding="utf-8")
     report={"loon_removed":lr,"qx_removed":qr,"cleanup_removed":cr,"rules":len(rules),"rewrites":len(rewrites),"scripts":len(scripts),"body_jq":len(body),"hosts":len(qhosts)}
     (ROOT/"modules/extended-report.json").write_text(json.dumps(report,ensure_ascii=False,indent=1),encoding="utf-8")
     print(report)

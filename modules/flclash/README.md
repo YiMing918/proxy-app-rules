@@ -4,7 +4,7 @@ FlClash 从 **0.9.6（2026-12-15，换 Concord 内核）**起原生支持 MITM �
 
 ## 链接（cdn 永久）
 
-- 核心包 176 App（默认装这个）：https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/flclash/YM-AdClean.sgmodule
+- 738 款默认版（默认装这个，已装刷新即升级）：https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/flclash/YM-AdClean.sgmodule
 - 扩展包约 730 款（可选，与核心二选一或叠加，MITM 域名多耗电、误杀风险高）：https://cdn.jsdelivr.net/gh/YiMing918/proxy-app-rules@main/modules/flclash/YM-AdClean-Extended.sgmodule
 
 ## 怎么装
