@@ -1,6 +1,6 @@
 name = YM 分流（Anywhere）
 description = 由 Shadowrocket 现行规则机械转换；国内直连靠 Country Bypass=中国，AI 等业务集导入后在 App 内手动指派节点（顺位/测速文件表达不了）。
-# ★ YM版本 2027-01-01 · 指纹 d9c5e3f9（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
+# ★ YM版本 2027-01-01 · 指纹 d1263b22（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
 
 [Routing]
 
@@ -719,3 +719,13 @@ routing = 0
 1, 2001:b28:f23c::/47
 1, 2001:b28:f23f::/48
 1, 2a0a:f280::/29
+
+[Routing]
+
+name = YM·📺 YouTube
+routing = 0
+# 导入后指派：手动指派日本节点（顺位：日→新→美…无港台）
+2, youtube.com
+2, youtu.be
+2, googlevideo.com
+2, ytimg.com

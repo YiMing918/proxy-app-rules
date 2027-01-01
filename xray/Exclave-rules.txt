@@ -1,5 +1,5 @@
-★ YM版本 2027-01-01 · 指纹 14ab0dd1（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
-Exclave 逐条建规则清单（共 31 条，顺序即优先级，从上往下建）
+★ YM版本 2027-01-01 · 指纹 e25eb45e（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
+Exclave 逐条建规则清单（共 32 条，顺序即优先级，从上往下建）
 建法：Exclave → Route → 右上角 + 新建规则；域名栏一行一条粘（带 domain:/geosite:/full: 前缀的原样粘），
 IP 栏同理（geoip: 开头）；动作（outbound）按每条标注选 PROXY / BYPASS（直连）/ BLOCK（拦截）。
 前提：先在 Route - Manage route assets 里备好 geosite.dat / geoip.dat。
@@ -579,6 +579,11 @@ IP 栏同理（geoip: 开头）；动作（outbound）按每条标注选 PROXY /
    域名： geosite:cn
 23. 国内 IP 直连 → BYPASS（直连）
    IP： geoip:cn
+23.4 YouTube 本地兜底（远程名单没拉到也不落漏网之鱼） → PROXY（代理）
+   域名： domain:youtube.com
+   域名： domain:youtu.be
+   域名： domain:googlevideo.com
+   域名： domain:ytimg.com
 23.5 Cloudflare 自有域名直连（cloudflare.com/pages.dev/workers.dev 防远程名单送进坏节点报 SSL；gateway.ai/speed 例外在前面照旧） → BYPASS（直连）
    域名： domain:cloudflare.com
    域名： domain:pages.dev

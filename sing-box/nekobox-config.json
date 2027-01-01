@@ -1723,6 +1723,15 @@
       },
       {
         "domain_suffix": [
+          "youtube.com",
+          "youtu.be",
+          "googlevideo.com",
+          "ytimg.com"
+        ],
+        "outbound": "📺 YouTube"
+      },
+      {
+        "domain_suffix": [
           "cloudflare.com",
           "pages.dev",
           "workers.dev"

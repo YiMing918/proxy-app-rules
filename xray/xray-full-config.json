@@ -825,6 +825,17 @@
       },
       {
         "type": "field",
+        "remarks": "YouTube 本地兜底",
+        "outboundTag": "proxy",
+        "domain": [
+          "domain:youtube.com",
+          "domain:youtu.be",
+          "domain:googlevideo.com",
+          "domain:ytimg.com"
+        ]
+      },
+      {
+        "type": "field",
         "remarks": "Cloudflare 自有域名直连（防远程名单送进坏节点报 SSL）",
         "outboundTag": "direct",
         "domain": [

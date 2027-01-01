@@ -16,7 +16,7 @@
 
 | 项目 | Surge 版 | 本文件（Surfboard） |
 |---|---|---|
-| 测速 URL | `https://www.gstatic.com/generate_204` | `http://www.gstatic.com/generate_204`（Surfboard 要求测速 URL 必须 http，https 不合规） |
+| 测速 URL | `https://www.bing.com/favicon.ico` | `https://www.bing.com/favicon.ico`（Surfboard 要求测速 URL 必须 http，https 不合规） |
 | 地区组取成员 | `policy-regex-filter` 过滤全部节点 | 补 `include-all-proxies=true` 再过滤（不补 filter 过滤不到成员、组会空） |
 | 负载均衡参数 | url/interval/timeout | 只留 `persistent=true`（Surfboard 的 load-balance 只有这个参数） |
 | 本地网段直连 | `RULE-SET,LAN,DIRECT` | 四条 `IP-CIDR,…,DIRECT,no-resolve`（Surfboard 不支持 RULE-SET,LAN） |

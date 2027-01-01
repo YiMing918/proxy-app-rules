@@ -1,11 +1,11 @@
-# ★ YM版本 2027-01-01 · 指纹 0beae52c（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
+# ★ YM版本 2027-01-01 · 指纹 d2103f4a（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
 # OpenClash 覆写模块（[YAML] 段）：把本仓的分组/规则集/规则合并进你现有的订阅配置。
 # 用法与坑（Emoji 组名在个别环境可能被模块处理损坏、别粘进 .sh 脚本）见同目录 README.md。
 # 推荐路线其实是整份 mihomo/mihomo-universal.yaml 当配置导入（已实测校验）。
 
 [YAML]
 # 2026-12-15 调优：OpenClash 内核即 mihomo，filter 组带 empty-fallback: REJECT，
-# 顺位 fallback 带 expected-status: 204，远区自动 tolerance=100；测速 2026-12-31 站长定：自动/地区/顺位 interval=7200 秒（120 分钟），故障转移/负载均衡 interval=0（停自动测速），故障转移 max-failed-times=2；
+# 顺位 fallback 带 expected-status: 200，远区自动 tolerance=100；测速 2026-12-31 站长定：自动/地区/顺位 interval=7200 秒（120 分钟），故障转移/负载均衡 interval=0（停自动测速），故障转移 max-failed-times=2；
 # 本模块没有 proxy-provider（用你现有订阅），provider health-check 无处可加。
 
 +proxy-groups:
@@ -46,7 +46,7 @@
   include-all: true
 - name: ♻️ 自动选择
   type: url-test
-  url: https://www.gstatic.com/generate_204
+  url: https://www.bing.com/favicon.ico
   interval: 7200
   tolerance: 50
   lazy: true
@@ -58,7 +58,7 @@
 
 - name: 🛡️ 故障转移
   type: fallback
-  url: https://www.gstatic.com/generate_204
+  url: https://www.bing.com/favicon.ico
   interval: 0
   lazy: true
   timeout: 3000
@@ -70,7 +70,7 @@
 - name: ⚖️ 负载均衡
   type: load-balance
   strategy: consistent-hashing
-  url: https://www.gstatic.com/generate_204
+  url: https://www.bing.com/favicon.ico
   interval: 0
   lazy: true
   timeout: 3000
@@ -86,7 +86,7 @@
 
 - name: 🇭🇰 香港自动
   type: url-test
-  url: https://www.gstatic.com/generate_204
+  url: https://www.bing.com/favicon.ico
   interval: 7200
   tolerance: 50
   lazy: true
@@ -108,7 +108,7 @@
 
 - name: 🇹🇼 台湾自动
   type: url-test
-  url: https://www.gstatic.com/generate_204
+  url: https://www.bing.com/favicon.ico
   interval: 7200
   tolerance: 50
   lazy: true
@@ -130,7 +130,7 @@
 
 - name: 🇯🇵 日本自动
   type: url-test
-  url: https://www.gstatic.com/generate_204
+  url: https://www.bing.com/favicon.ico
   interval: 7200
   tolerance: 50
   lazy: true
@@ -152,7 +152,7 @@
 
 - name: 🇰🇷 韩国自动
   type: url-test
-  url: https://www.gstatic.com/generate_204
+  url: https://www.bing.com/favicon.ico
   interval: 7200
   tolerance: 50
   lazy: true
@@ -174,7 +174,7 @@
 
 - name: 🇸🇬 新加坡自动
   type: url-test
-  url: https://www.gstatic.com/generate_204
+  url: https://www.bing.com/favicon.ico
   interval: 7200
   tolerance: 50
   lazy: true
@@ -196,7 +196,7 @@
 
 - name: 🇲🇾 马来西亚自动
   type: url-test
-  url: https://www.gstatic.com/generate_204
+  url: https://www.bing.com/favicon.ico
   interval: 7200
   tolerance: 50
   lazy: true
@@ -218,7 +218,7 @@
 
 - name: 🇹🇭 泰国自动
   type: url-test
-  url: https://www.gstatic.com/generate_204
+  url: https://www.bing.com/favicon.ico
   interval: 7200
   tolerance: 50
   lazy: true
@@ -240,7 +240,7 @@
 
 - name: 🇻🇳 越南自动
   type: url-test
-  url: https://www.gstatic.com/generate_204
+  url: https://www.bing.com/favicon.ico
   interval: 7200
   tolerance: 50
   lazy: true
@@ -262,7 +262,7 @@
 
 - name: 🇮🇩 印尼自动
   type: url-test
-  url: https://www.gstatic.com/generate_204
+  url: https://www.bing.com/favicon.ico
   interval: 7200
   tolerance: 50
   lazy: true
@@ -284,7 +284,7 @@
 
 - name: 🇵🇭 菲律宾自动
   type: url-test
-  url: https://www.gstatic.com/generate_204
+  url: https://www.bing.com/favicon.ico
   interval: 7200
   tolerance: 50
   lazy: true
@@ -306,7 +306,7 @@
 
 - name: 🇮🇳 印度自动
   type: url-test
-  url: https://www.gstatic.com/generate_204
+  url: https://www.bing.com/favicon.ico
   interval: 7200
   tolerance: 100
   lazy: true
@@ -328,7 +328,7 @@
 
 - name: 🇦🇺 澳大利亚自动
   type: url-test
-  url: https://www.gstatic.com/generate_204
+  url: https://www.bing.com/favicon.ico
   interval: 7200
   tolerance: 100
   lazy: true
@@ -350,7 +350,7 @@
 
 - name: 🇺🇸 美国自动
   type: url-test
-  url: https://www.gstatic.com/generate_204
+  url: https://www.bing.com/favicon.ico
   interval: 7200
   tolerance: 100
   lazy: true
@@ -372,7 +372,7 @@
 
 - name: 🇨🇦 加拿大自动
   type: url-test
-  url: https://www.gstatic.com/generate_204
+  url: https://www.bing.com/favicon.ico
   interval: 7200
   tolerance: 100
   lazy: true
@@ -394,7 +394,7 @@
 
 - name: 🇬🇧 英国自动
   type: url-test
-  url: https://www.gstatic.com/generate_204
+  url: https://www.bing.com/favicon.ico
   interval: 7200
   tolerance: 100
   lazy: true
@@ -416,7 +416,7 @@
 
 - name: 🇩🇪 德国自动
   type: url-test
-  url: https://www.gstatic.com/generate_204
+  url: https://www.bing.com/favicon.ico
   interval: 7200
   tolerance: 100
   lazy: true
@@ -438,7 +438,7 @@
 
 - name: 🇫🇷 法国自动
   type: url-test
-  url: https://www.gstatic.com/generate_204
+  url: https://www.bing.com/favicon.ico
   interval: 7200
   tolerance: 100
   lazy: true
@@ -460,7 +460,7 @@
 
 - name: 🇳🇱 荷兰自动
   type: url-test
-  url: https://www.gstatic.com/generate_204
+  url: https://www.bing.com/favicon.ico
   interval: 7200
   tolerance: 100
   lazy: true
@@ -482,7 +482,7 @@
 
 - name: 🇷🇺 俄罗斯自动
   type: url-test
-  url: https://www.gstatic.com/generate_204
+  url: https://www.bing.com/favicon.ico
   interval: 7200
   tolerance: 100
   lazy: true
@@ -504,7 +504,7 @@
 
 - name: 🇹🇷 土耳其自动
   type: url-test
-  url: https://www.gstatic.com/generate_204
+  url: https://www.bing.com/favicon.ico
   interval: 7200
   tolerance: 100
   lazy: true
@@ -526,7 +526,7 @@
 
 - name: 🇧🇷 巴西自动
   type: url-test
-  url: https://www.gstatic.com/generate_204
+  url: https://www.bing.com/favicon.ico
   interval: 7200
   tolerance: 100
   lazy: true
@@ -548,7 +548,7 @@
 
 - name: 🌍 其他自动
   type: url-test
-  url: https://www.gstatic.com/generate_204
+  url: https://www.bing.com/favicon.ico
   interval: 7200
   tolerance: 100
   lazy: true
@@ -577,7 +577,7 @@
 
 - name: 💰 低倍率自动
   type: url-test
-  url: https://www.gstatic.com/generate_204
+  url: https://www.bing.com/favicon.ico
   interval: 7200
   tolerance: 50
   lazy: true
@@ -608,7 +608,7 @@
 
 - name: ⭐ 优选IP自动
   type: url-test
-  url: https://www.gstatic.com/generate_204
+  url: https://www.bing.com/favicon.ico
   interval: 7200
   tolerance: 50
   lazy: true
@@ -686,13 +686,13 @@
   - 🇹🇷 土耳其
   - 🇧🇷 巴西
   - 🚀 节点选择
-  url: https://www.gstatic.com/generate_204
+  url: https://www.bing.com/favicon.ico
   interval: 7200
   lazy: true
   timeout: 3000
   max-failed-times: 3
   include-all: true
-  expected-status: 204
+  expected-status: 200
 
 - name: 📺 YouTube
   type: select
@@ -752,13 +752,13 @@
   - 🇹🇷 土耳其
   - 🇧🇷 巴西
   - 🚀 节点选择
-  url: https://www.gstatic.com/generate_204
+  url: https://www.bing.com/favicon.ico
   interval: 7200
   lazy: true
   timeout: 3000
   max-failed-times: 3
   include-all: true
-  expected-status: 204
+  expected-status: 200
 
 - name: 🔍 Google服务
   type: select
@@ -818,13 +818,13 @@
   - 🇹🇷 土耳其
   - 🇧🇷 巴西
   - 🚀 节点选择
-  url: https://www.gstatic.com/generate_204
+  url: https://www.bing.com/favicon.ico
   interval: 7200
   lazy: true
   timeout: 3000
   max-failed-times: 3
   include-all: true
-  expected-status: 204
+  expected-status: 200
 
 - name: 🔔 FCM推送
   type: select
@@ -885,13 +885,13 @@
   - 🇹🇷 土耳其
   - 🇧🇷 巴西
   - 🚀 节点选择
-  url: https://www.gstatic.com/generate_204
+  url: https://www.bing.com/favicon.ico
   interval: 7200
   lazy: true
   timeout: 3000
   max-failed-times: 3
   include-all: true
-  expected-status: 204
+  expected-status: 200
 - name: ✈️ Telegram
   type: select
   proxies:
@@ -950,13 +950,13 @@
   - 🇹🇷 土耳其
   - 🇧🇷 巴西
   - 🚀 节点选择
-  url: https://www.gstatic.com/generate_204
+  url: https://www.bing.com/favicon.ico
   interval: 7200
   lazy: true
   timeout: 3000
   max-failed-times: 3
   include-all: true
-  expected-status: 204
+  expected-status: 200
 
 - name: 🎬 流媒体
   type: select
@@ -1016,13 +1016,13 @@
   - 🇹🇷 土耳其
   - 🇧🇷 巴西
   - 🚀 节点选择
-  url: https://www.gstatic.com/generate_204
+  url: https://www.bing.com/favicon.ico
   interval: 7200
   lazy: true
   timeout: 3000
   max-failed-times: 3
   include-all: true
-  expected-status: 204
+  expected-status: 200
 
 - name: 🎮 游戏平台
   type: select
@@ -1082,13 +1082,13 @@
   - 🇹🇷 土耳其
   - 🇧🇷 巴西
   - 🚀 节点选择
-  url: https://www.gstatic.com/generate_204
+  url: https://www.bing.com/favicon.ico
   interval: 7200
   lazy: true
   timeout: 3000
   max-failed-times: 3
   include-all: true
-  expected-status: 204
+  expected-status: 200
 
 - name: 🐙 GitHub
   type: select
@@ -1149,13 +1149,13 @@
   - 🇹🇷 土耳其
   - 🇧🇷 巴西
   - 🚀 节点选择
-  url: https://www.gstatic.com/generate_204
+  url: https://www.bing.com/favicon.ico
   interval: 7200
   lazy: true
   timeout: 3000
   max-failed-times: 3
   include-all: true
-  expected-status: 204
+  expected-status: 200
 - name: 📱 社交媒体
   type: select
   proxies:
@@ -1214,13 +1214,13 @@
   - 🇹🇷 土耳其
   - 🇧🇷 巴西
   - 🚀 节点选择
-  url: https://www.gstatic.com/generate_204
+  url: https://www.bing.com/favicon.ico
   interval: 7200
   lazy: true
   timeout: 3000
   max-failed-times: 3
   include-all: true
-  expected-status: 204
+  expected-status: 200
 
 - name: 💰 支付平台
   type: select
@@ -1265,13 +1265,13 @@
   - 🇬🇧 英国
   - 🇩🇪 德国
   - 🚀 节点选择
-  url: https://www.gstatic.com/generate_204
+  url: https://www.bing.com/favicon.ico
   interval: 7200
   lazy: true
   timeout: 3000
   max-failed-times: 3
   include-all: true
-  expected-status: 204
+  expected-status: 200
 
 - name: ₿ 加密货币
   type: select
@@ -1331,13 +1331,13 @@
   - 🇹🇷 土耳其
   - 🇧🇷 巴西
   - 🚀 节点选择
-  url: https://www.gstatic.com/generate_204
+  url: https://www.bing.com/favicon.ico
   interval: 7200
   lazy: true
   timeout: 3000
   max-failed-times: 3
   include-all: true
-  expected-status: 204
+  expected-status: 200
 
 - name: ⏩ 测速
   type: select
@@ -1399,13 +1399,13 @@
   - 🇹🇷 土耳其
   - 🇧🇷 巴西
   - 🚀 节点选择
-  url: https://www.gstatic.com/generate_204
+  url: https://www.bing.com/favicon.ico
   interval: 7200
   lazy: true
   timeout: 3000
   max-failed-times: 3
   include-all: true
-  expected-status: 204
+  expected-status: 200
 - name: 📺 哔哩哔哩
   type: select
   proxies:
@@ -2259,6 +2259,11 @@
 - DOMAIN-SUFFIX,todesk.com,🖥️ 远控工具
 - GEOSITE,cn,DIRECT
 - GEOIP,CN,DIRECT
+- # YouTube 本地兜底（远程名单没拉到也不落漏网之鱼）
+- DOMAIN-SUFFIX,youtube.com,📺 YouTube
+- DOMAIN-SUFFIX,youtu.be,📺 YouTube
+- DOMAIN-SUFFIX,googlevideo.com,📺 YouTube
+- DOMAIN-SUFFIX,ytimg.com,📺 YouTube
 - # Cloudflare 自有域名直连（2027-01-01 真机：远程 proxy.list/geolocation 名单含 cloudflare.com 走节点，域名规则优先于 CF IP 直连，dash 被送进坏节点报 SSL；本地域名直连压远程名单，gateway.ai/speed 两个更具体例外在前照旧；pages.dev/workers.dev 同理）
 - DOMAIN-SUFFIX,cloudflare.com,DIRECT
 - DOMAIN-SUFFIX,pages.dev,DIRECT
@@ -2314,10 +2319,10 @@
   - 🇹🇷 土耳其
   - 🇧🇷 巴西
   - 🚀 节点选择
-  url: https://www.gstatic.com/generate_204
+  url: https://www.bing.com/favicon.ico
   interval: 7200
   lazy: true
   timeout: 3000
   max-failed-times: 3
   include-all: true
-  expected-status: 204
+  expected-status: 200

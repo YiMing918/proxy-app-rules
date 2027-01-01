@@ -629,7 +629,7 @@ def check_tuning_parity():
     """分组调优对账（2026-12-15）：逐家族数清，手工改漏当场失败。
 
     口径：mihomo 通用/mrs/OpenClash 的 use/filter 组 empty-fallback: REJECT
-    共 54 组、顺位 fallback expected-status: 204 共 13 组（OpenClash 无
+    共 54 组、顺位 fallback expected-status: 200 共 13 组（OpenClash 无
     provider，provider health-check 只在通用/mrs 各 1 处）；Stash 官方
     文档未列 empty-fallback/expected-status，故 Stash 两项必须为 0；
     iOS 六家族（Loon/Surge/小火箭/圈X/Egern/Surfboard）测速
@@ -664,16 +664,16 @@ def check_tuning_parity():
                  "openclash/openclash-rules-module.yaml"):
         expect(path, "empty-fallback: REJECT", 54, "empty-fallback")
         # 顺位 9 处 + 头注释里可能提到 1 处，按组行形态数
-        got = len(re.findall(r"·顺位.*expected-status: 204", read_work(path) or ""))
+        got = len(re.findall(r"·顺位.*expected-status: 200", read_work(path) or ""))
         if path.startswith("openclash"):
-            got = count_groups(path, "expected-status: 204")
+            got = count_groups(path, "expected-status: 200")
         if got != 13:
             bad.append(f"{path} 顺位 expected-status 应 13 组、实 {got} 组")
     for path in ("mihomo/mihomo-universal.yaml", "mihomo/mihomo-mrs.yaml"):
         # provider health-check 的 timeout/expected-status（组内 timeout 不带此形态）
-        if not re.search(r"health-check:\n(?:.*\n)*?\s+timeout: 3000\n\s+expected-status: 204",
+        if not re.search(r"health-check:\n(?:.*\n)*?\s+timeout: 3000\n\s+expected-status: 200",
                          read_work(path) or ""):
-            bad.append(f"{path} provider health-check 缺 timeout: 3000 + expected-status: 204")
+            bad.append(f"{path} provider health-check 缺 timeout: 3000 + expected-status: 200")
     expect("stash/Stash.yaml", "empty-fallback", 0, "Stash 不写 empty-fallback")
     got = len(re.findall(r"·顺位.*expected-status", read_work("stash/Stash.yaml") or ""))
     if got != 0:
@@ -728,7 +728,7 @@ def check_tuning_parity():
         bad.append("scripts/karing_setting_template.json Karing auto_select 应 7200 秒（120 分钟）")
     for path in ("mihomo/FlClash_override.js", "mihomo/Bettbox_override.js"):
         text = read_work(path) or ""
-        for needle in ("FAR_REGIONS", '"expected-status": 204'):
+        for needle in ("FAR_REGIONS", '"expected-status": 200'):
             if needle not in text:
                 bad.append(f"{path} 缺调优标记 {needle}")
         if not re.search(r"FALLBACK.*?interval: 0.*?max-failed-times\W+2", text, re.S):
@@ -736,7 +736,7 @@ def check_tuning_parity():
         if not re.search(r"LB.*?interval: 0", text, re.S):
             bad.append(f"{path} 负载均衡应 interval: 0（停测）")
         if not re.search(r"·顺位.*?interval: 7200.*?expected-status", text, re.S):
-            bad.append(f"{path} 顺位链应 interval: 7200 + expected-status: 204")
+            bad.append(f"{path} 顺位链应 interval: 7200 + expected-status: 200")
     bett = (read_work("mihomo/Bettbox_override.js") or "").splitlines()
     if not bett or bett[0].strip() != "const Compatible_With_Bettbox = { ruleOptionsEnable: true };":
         bad.append("mihomo/Bettbox_override.js 首行缺 Bettbox GUI 开关声明 Compatible_With_Bettbox")
@@ -1264,6 +1264,70 @@ def check_version_stamps():
 
 
 
+def check_regression_gates():
+    """2027-01-01 真机故障回归门禁（YM定：同类垃圾情况不许再出现）：
+    测速204假活/fallback无max-timeout/CF域名被远程截走/YouTube无本地
+    兜底/旧注释176/testingcf残留/本地重复规则/关键域名命中路径模拟。"""
+    bad = []
+    cfg_files = [f for f in FAMILY_FILES if not f.startswith("xray/")] + \
+        ["egern/Egern.yaml", "surfboard/Surfboard.conf"]
+    for path in sorted(set(cfg_files)):
+        text = read_work(path) or ""
+        if "generate_204" in text:
+            bad.append(f"{path} 含 generate_204 测速地址（假活门禁）")
+        if "testingcf.jsdelivr.net" in text:
+            bad.append(f"{path} 含 testingcf 残留（统一 cdn）")
+        if "176 App" in text or "兼容 Loon 3.3.5 旧语法" in text:
+            bad.append(f"{path} 含旧注释 176/3.3.5（现行738默认版）")
+        # YouTube 本地兜底
+        if "googlevideo.com" not in text:
+            bad.append(f"{path} 缺 YouTube 本地兜底 googlevideo.com")
+        # 本地重复 DOMAIN-SUFFIX 规则
+        seen = {}
+        for ln in text.splitlines():
+            m = re.search(r"DOMAIN-SUFFIX,([a-z0-9.-]+),([^,\"\]]+)", ln)
+            if m and not ln.strip().startswith(("#", "//")):
+                k = (m.group(1), m.group(2).strip())
+                seen[k] = seen.get(k, 0) + 1
+        dups = [k for k, v in seen.items() if v > 1]
+        if dups:
+            bad.append(f"{path} 本地重复规则 {dups[:5]}")
+    # Loon fallback 必须 max-timeout；General 官方写法
+    loon = read_work("loon/Loon.conf") or ""
+    for ln in loon.splitlines():
+        if " = fallback," in ln and "max-timeout" not in ln:
+            bad.append(f"loon fallback 无 max-timeout：{ln[:40]}")
+    if "ip-mode = v4-only" not in loon or "ipv6-vif = off" not in loon:
+        bad.append("loon General 未对齐官方 v4-only/ipv6-vif=off")
+    # 筛选隔离口径文档在位（配置无法绑未知别名，靠文档+手动关坏订阅）
+    readme = read_work("loon/README.md") or ""
+    if "先隔离坏订阅" not in readme:
+        bad.append("loon/README 缺筛选隔离坏订阅口径")
+    # 关键域名命中路径模拟（本地规则顺序，Loon/Surge/mihomo 三代表）
+    samples = [("dash.cloudflare.com", "DIRECT"), ("www.youtube.com", "📺 YouTube"),
+               ("github.com", "🐙 GitHub"), ("chatgpt.com", "🤖 AI服务"),
+               ("speed.cloudflare.com", "⏩ 测速"),
+               ("gateway.ai.cloudflare.com", "🤖 AI服务")]
+    for path in ("loon/Loon.conf", "surge/Surge.conf",
+                 "mihomo/mihomo-universal.yaml"):
+        text = read_work(path) or ""
+        rules = []
+        for ln in text.splitlines():
+            m = re.search(r"DOMAIN-SUFFIX,([a-z0-9.-]+),([^,\"\]]+)", ln)
+            if m and not ln.strip().startswith(("#", "//")):
+                rules.append((m.group(1), m.group(2).strip()))
+        for dom, want in samples:
+            hit = next((pol for suf, pol in rules
+                        if dom == suf or dom.endswith("." + suf)), None)
+            if hit != want:
+                bad.append(f"{path} 模拟命中 {dom}→{hit}，期望 {want}")
+    if bad:
+        FAILURES.append("回归门禁失败：\n  - " + "\n  - ".join(bad[:30]))
+    else:
+        print("回归门禁 OK：无204测速/testingcf/旧注释/重复规则，"
+              "fallback max-timeout齐，YouTube兜底齐，关键域名模拟命中全对")
+
+
 def main():
     files = changed_files()
     print("本轮改动文件：", files if files else "（无）")
@@ -1271,6 +1335,7 @@ def main():
     check_family_parity()
     check_content_parity()
     check_cloudflare_direct()
+    check_regression_gates()
     check_tuning_parity()
     check_auto_no_hktw()
     check_region_exit_priority()

@@ -1,4 +1,4 @@
-★ YM版本 2027-01-01 · 指纹 2d0f3b25（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
+★ YM版本 2027-01-01 · 指纹 a09c62ff（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
 # v2rayNG 旧版「设置 → 自定义规则」三栏清单（新版请用同文件夹的 JSON 导入）
 # 用法：把每一栏下面的行，原样粘到对应栏里（拦截 / 直连 / 代理），一行一条。
 # 兜底说明：三栏都没列出的流量默认走哪，取决于 APP 的代理模式——v2rayNG 默认走代理出站；若你在 APP 里设了全局直连，则走直连。
@@ -221,6 +221,10 @@ domain:wmsj.cn
 domain:steamusercontent.com
 domain:speed.cloudflare.com
 domain:speedtest.net
+domain:youtube.com
+domain:youtu.be
+domain:googlevideo.com
+domain:ytimg.com
 domain:ookla.com
 geosite:bilibili
 domain:mzstatic.com

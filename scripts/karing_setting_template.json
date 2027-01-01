@@ -225,7 +225,7 @@
  "speed_test": "https://speed.cloudflare.com/",
  "url_test_list": [],
  "url_test_timeout": 15,
- "url_test": "https://www.gstatic.com/generate_204",
+ "url_test": "https://www.bing.com/favicon.ico",
  "latency_check_concurrency": 20,
  "latency_check_resolve_ip": false,
  "auto_update_channel": "stable",

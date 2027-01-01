@@ -83,8 +83,8 @@ def main():
     out.append("vif_only: true")
     out.append("hijack_dns:")
     out.append("  - '*:53'")
-    out.append("proxy_latency_test_url: https://www.gstatic.com/generate_204")
-    out.append("direct_latency_test_url: https://www.gstatic.com/generate_204")
+    out.append("proxy_latency_test_url: https://www.bing.com/favicon.ico")
+    out.append("direct_latency_test_url: https://www.bing.com/favicon.ico")
     out.append("real_ip_domains:")
     for d in ("*.lan", "*.local", "*.msftconnecttest.com",
               "*.msftncsi.com", "*.srv.nintendo.net",

@@ -1,4 +1,4 @@
-// ★ YM版本 2027-01-01 · 指纹 837f7604（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
+// ★ YM版本 2027-01-01 · 指纹 0adf8b89（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
 // FlClash 覆写脚本 - qi 全功能版 v3.10 (省额度版, 基于 v3.7 改)
 // v3.10: 只修正则捕获组超限 (2026-12-30 Bettbox 真机报 JS Script Error:
 //       too many captures): 地区识别扩到全城市码后美国组一条正则 267 个
@@ -24,7 +24,7 @@
 //       Delhi, 越南补 Hanoi, 日本补 Fukuoka——这几个城市名以前靠代码
 //       子串命中, 加边界后改靠城市名命中, 不回退。
 // v3.6: 只改测速的两处毛病, 分组/规则/DNS/测速节奏与 v3.5 完全一致。
-//       ①测速地址 cp.cloudflare.com -> www.gstatic.com/generate_204:
+//       ①测速地址 cp.cloudflare.com -> 必应图标测速（非204路径防假活，2027-01-01同类审计）:
 //         同一订阅在 v2rayNG 里大半节点能测出延迟, 在 FlClash 里却全超时
 //         但实际能用——原测速地址经很多节点根本测不通, 误判成节点全死。
 //       ②测速超时 3000 -> 5000 毫秒: 节点一多批量测速时 3 秒太紧,
@@ -61,8 +61,8 @@
 // 注意: url-test 测的是响应延迟不是下载带宽, 已做容差优化防乱跳; 真实网速偶尔手测确认。
 
 // 2026-12-15 分组调优：远区地区自动 tolerance 50→100（印/澳/美/加/英/德/法/荷/俄/土/巴西/其他），
-// 🛡️ 故障转移 interval 600→300、max-failed-times 3→2，顺位 fallback 补 expected-status: 204；
-// 2026-12-31 站长定测速：自动/地区/顺位 interval=7200 秒（120 分钟），故障转移/负载均衡 interval=0（停自动测速）；generate_204、consistent-hashing、默认分组与兜底全不动。
+// 🛡️ 故障转移 interval 600→300、max-failed-times 3→2，顺位 fallback 补 expected-status: 200；
+// 2026-12-31 站长定测速：自动/地区/顺位 interval=7200 秒（120 分钟），故障转移/负载均衡 interval=0（停自动测速）；204路径、consistent-hashing、默认分组与兜底全不动。
 function main(config) {
   if (!config || !Array.isArray(config.proxies) || config.proxies.length === 0) {
     return config;
@@ -97,7 +97,7 @@ function main(config) {
   var globalAutoPool = autoPool.filter(function (n) { return !hkTwRe.test(n) && !cnExitRe.test(n); });
   var autoMembers = globalAutoPool.length > 0 ? globalAutoPool : (pool.some(isHome) ? ["🏠 家宽节点"] : ["👋 手动选择"]);
 
-  var TEST_URL = "https://www.gstatic.com/generate_204";
+  var TEST_URL = "https://www.bing.com/favicon.ico";
   function autoGroup(name, members, tolerance) {
     return {
       name: name, type: "url-test", proxies: members,
@@ -285,7 +285,7 @@ function main(config) {
     members.push(MAIN);
     return {
       name: svcName + "·顺位", type: "fallback", proxies: members,
-      url: TEST_URL, interval: 7200, lazy: true, timeout: 5000, "max-failed-times": 3, "expected-status": 204
+      url: TEST_URL, interval: 7200, lazy: true, timeout: 5000, "max-failed-times": 3, "expected-status": 200
     };
   }
   var serviceGroups = [
@@ -977,6 +977,11 @@ function main(config) {
     // 国内外分流兜底
     "GEOSITE,cn,DIRECT",
     "GEOIP,CN,DIRECT",
+    // YouTube 本地兜底
+    "DOMAIN-SUFFIX,youtube.com,📺 YouTube",
+    "DOMAIN-SUFFIX,youtu.be,📺 YouTube",
+    "DOMAIN-SUFFIX,googlevideo.com,📺 YouTube",
+    "DOMAIN-SUFFIX,ytimg.com,📺 YouTube",
     // Cloudflare 自有域名直连（2027-01-01 真机：远程 proxy.list/geolocation 名单含 cloudflare.com 走节点，域名规则优先于 CF IP 直连，dash 被送进坏节点报 SSL；本地域名直连压远程名单，gateway.ai/speed 两个更具体例外在前照旧；pages.dev/workers.dev 同理）
     "DOMAIN-SUFFIX,cloudflare.com,DIRECT",
     "DOMAIN-SUFFIX,pages.dev,DIRECT",

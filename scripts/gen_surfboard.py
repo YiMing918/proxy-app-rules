@@ -77,14 +77,14 @@ def convert(text):
             key = s.split("=", 1)[0].strip()
             if key not in GENERAL_KEEP:
                 continue
-            line = line.replace("https://www.gstatic.com/generate_204",
-                                "http://www.gstatic.com/generate_204")
+            line = line.replace("https://www.bing.com/favicon.ico",
+                                "http://www.bing.com/favicon.ico")
         elif section == "[proxy group]" and s and not s.startswith("#"):
             if s.startswith("📥 订阅节点"):
                 continue
             line = line.replace(',include-other-group="📥 订阅节点"', "")
-            line = line.replace("url=https://www.gstatic.com/generate_204",
-                                "url=http://www.gstatic.com/generate_204")
+            line = line.replace("url=https://www.bing.com/favicon.ico",
+                                "url=http://www.bing.com/favicon.ico")
             if "= load-balance," in line:
                 line = re.sub(r",url=http://[^,]+,interval=\d+,timeout=\d+",
                               ",persistent=true", line, count=1)

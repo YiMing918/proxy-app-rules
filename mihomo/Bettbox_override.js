@@ -1,5 +1,5 @@
 const Compatible_With_Bettbox = { ruleOptionsEnable: true };
-// ★ YM版本 2027-01-01 · 指纹 dbbf93ef（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
+// ★ YM版本 2027-01-01 · 指纹 0289e79b（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
 // Bettbox 覆写脚本 - 与 FlClash 版 v3.10 同一套规则的 Bettbox 专用版（含 v3.9 兜底口径：漏网之鱼默认压 🚀 节点选择）
 // v3.10: 修真机 JS Script Error: too many captures——地区正则捕获组
 //       全转非捕获组 (?:...), 美国组 267 组降到 0, QuickJS 可跑; 语义不变。
@@ -19,8 +19,8 @@ const Compatible_With_Bettbox = { ruleOptionsEnable: true };
 // 不是一回事,用本脚本时不要给配置开托管模式。
 
 // 2026-12-15 分组调优：远区地区自动 tolerance 50→100（印/澳/美/加/英/德/法/荷/俄/土/巴西/其他），
-// 🛡️ 故障转移 interval 600→300、max-failed-times 3→2，顺位 fallback 补 expected-status: 204；
-// 2026-12-31 站长定测速：自动/地区/顺位 interval=7200 秒（120 分钟），故障转移/负载均衡 interval=0（停自动测速）；generate_204、consistent-hashing、默认分组与兜底全不动。
+// 🛡️ 故障转移 interval 600→300、max-failed-times 3→2，顺位 fallback 补 expected-status: 200；
+// 2026-12-31 站长定测速：自动/地区/顺位 interval=7200 秒（120 分钟），故障转移/负载均衡 interval=0（停自动测速）；204路径、consistent-hashing、默认分组与兜底全不动。
 function main(config) {
   if (!config || !Array.isArray(config.proxies) || config.proxies.length === 0) {
     return config;
@@ -55,7 +55,7 @@ function main(config) {
   var globalAutoPool = autoPool.filter(function (n) { return !hkTwRe.test(n) && !cnExitRe.test(n); });
   var autoMembers = globalAutoPool.length > 0 ? globalAutoPool : (pool.some(isHome) ? ["🏠 家宽节点"] : ["👋 手动选择"]);
 
-  var TEST_URL = "https://www.gstatic.com/generate_204";
+  var TEST_URL = "https://www.bing.com/favicon.ico";
   function autoGroup(name, members, tolerance) {
     return {
       name: name, type: "url-test", proxies: members,
@@ -243,7 +243,7 @@ function main(config) {
     members.push(MAIN);
     return {
       name: svcName + "·顺位", type: "fallback", proxies: members,
-      url: TEST_URL, interval: 7200, lazy: true, timeout: 5000, "max-failed-times": 3, "expected-status": 204
+      url: TEST_URL, interval: 7200, lazy: true, timeout: 5000, "max-failed-times": 3, "expected-status": 200
     };
   }
   var serviceGroups = [
@@ -935,6 +935,11 @@ function main(config) {
     // 国内外分流兜底
     "GEOSITE,cn,DIRECT",
     "GEOIP,CN,DIRECT",
+    // YouTube 本地兜底
+    "DOMAIN-SUFFIX,youtube.com,📺 YouTube",
+    "DOMAIN-SUFFIX,youtu.be,📺 YouTube",
+    "DOMAIN-SUFFIX,googlevideo.com,📺 YouTube",
+    "DOMAIN-SUFFIX,ytimg.com,📺 YouTube",
     // Cloudflare 自有域名直连（2027-01-01 真机：远程 proxy.list/geolocation 名单含 cloudflare.com 走节点，域名规则优先于 CF IP 直连，dash 被送进坏节点报 SSL；本地域名直连压远程名单，gateway.ai/speed 两个更具体例外在前照旧；pages.dev/workers.dev 同理）
     "DOMAIN-SUFFIX,cloudflare.com,DIRECT",
     "DOMAIN-SUFFIX,pages.dev,DIRECT",
