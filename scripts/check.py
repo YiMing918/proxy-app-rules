@@ -38,6 +38,12 @@ PIN_RE = re.compile(r"@[0-9a-f]{12}")
 REF_RE = re.compile(r"https://(?:cdn|fastly|testingcf|gcore)\.jsdelivr\.net/gh/"
                     r"[^\s\"'\)\],\}#`\u0080-\uffff]+")  # 中文标点/汉字紧贴链接时不吞进 URL（2026-12-16 误判不可达）
 FAILURES = []
+STAMP_RE = re.compile(r"^.*★ YM版本 \d{4}-\d{2}-\d{2} · 指纹 [0-9a-f]{8}.*$", re.M)
+
+
+def strip_stamp_lines(text):
+    """版本戳行是登记内自动改动（stamp_versions.py），钉版比对时抹掉。"""
+    return "\n".join(l for l in text.splitlines() if "★ YM版本" not in l)
 
 
 def git_show(path):
@@ -210,7 +216,7 @@ def check_groups():
 def check_pin_only_diff(files):
     for path in files:
         if path.startswith(("scripts/", ".github/")) or path in (
-                "update-summary.json", "module-summary.json",
+                "update-summary.json", "module-summary.json", "VERSIONS.md",
                 "purge-summary.json", "gen.log", "check.log"):
             continue
         if path.endswith((".zip", ".png", ".jpg", ".jpeg", ".gif", ".ico")):
@@ -243,8 +249,8 @@ def check_pin_only_diff(files):
         if old is None or new is None:
             FAILURES.append(f"{path} 新增或被删（自动同步不许增删文件）")
             continue
-        if PIN_RE.sub("@PIN", strip_cf_lines(old)) == \
-                PIN_RE.sub("@PIN", strip_cf_lines(new)):
+        if PIN_RE.sub("@PIN", strip_cf_lines(strip_stamp_lines(old))) == \
+                PIN_RE.sub("@PIN", strip_cf_lines(strip_stamp_lines(new))):
             print(f"钉版外零改动 OK：{path}")
         elif cf_only_diff(old, new):
             print(f"Cloudflare 段同步改动（sync_cloudflare 口径内）：{path}")
@@ -1177,6 +1183,44 @@ def check_anywhere_index():
     else: print("Anywhere/索引对账 OK：模块+说明+索引页齐全，AI核心域名在，链接全cdn")
 
 
+def check_version_stamps():
+    """版本戳（2027-01-01 YM定一眼识别最新）：用户面文件头前8行须有
+    ★ YM版本 日期·指纹 且指纹与内容对得上；VERSIONS.md 清单齐全。"""
+    import glob as _glob
+    import hashlib
+    bad = []
+    globs = ["surge/*.conf", "shadowrocket/*.conf", "loon/*.conf",
+             "quantumultx/*.conf", "surfboard/*.conf", "egern/*.yaml",
+             "stash/*.yaml", "mihomo/*.yaml", "mihomo/*.js",
+             "openclash/*.yaml", "modules/**/*.sgmodule",
+             "modules/**/*.plugin", "modules/**/*.conf",
+             "modules/**/*.stoverride", "modules/scripts/*.js",
+             "anywhere/*.amod", "anywhere/rulesets/*.arrs", "xray/*.txt"]
+    files = sorted({os.path.relpath(f, ROOT) for g in globs
+                    for f in _glob.glob(os.path.join(ROOT, g), recursive=True)})
+    manifest = read_work("VERSIONS.md") or ""
+    if not manifest:
+        bad.append("VERSIONS.md 缺失（版本清单没生成）")
+    for rel in files:
+        text = read_work(rel) or ""
+        head = "\n".join(text.splitlines()[:8])
+        m = re.search(r"★ YM版本 (\d{4}-\d{2}-\d{2}) · 指纹 ([0-9a-f]{8})", head)
+        if not m:
+            bad.append(f"{rel} 文件头缺版本戳")
+            continue
+        body = "\n".join(l for l in text.splitlines() if "★ YM版本" not in l)
+        fp = hashlib.sha256(body.encode("utf-8")).hexdigest()[:8]
+        if fp != m.group(2):
+            bad.append(f"{rel} 版本戳指纹对不上（戳{m.group(2)}≠内容{fp}，漏盖戳）")
+        if rel not in manifest:
+            bad.append(f"{rel} 未进 VERSIONS.md 清单")
+    if bad:
+        FAILURES.append("版本戳对账失败：\n  - " + "\n  - ".join(bad[:40]))
+    else:
+        print(f"版本戳对账 OK：{len(files)} 个用户面文件头戳齐全、指纹全对、清单齐全")
+
+
+
 def main():
     files = changed_files()
     print("本轮改动文件：", files if files else "（无）")
@@ -1191,6 +1235,7 @@ def main():
     check_registry()
     check_modules_parity()
     check_anywhere_index()
+    check_version_stamps()
     check_pin_only_diff(files)
     check_regex_captures()
     check_parseable()
