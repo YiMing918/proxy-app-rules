@@ -805,7 +805,7 @@ def check_tuning_parity():
                      "⏩ 测速","🐟 漏网之鱼"):
             # 定义处：主组定义须在顺位定义之前（引用处不算，用定义形态找）
             pats_main = [main+" = select", main+" = fallback", 'name: "'+main+'"', "- name: "+main, "static = "+main+","]
-            pats_shun = [main+"·顺位 = ", 'name: "'+main+'·顺位"', "- name: "+main+"·顺位", "available = "+main+"·顺位,"]
+            pats_shun = [main+"·顺位 = ", 'name: "'+main+'·顺位"', "- name: "+main+"·顺位", "available = "+main+"·顺位,", "static = "+main+"·顺位,"]
             pm = min([text.find(x) for x in pats_main if text.find(x)>=0], default=-1)
             ps = min([text.find(x) for x in pats_shun if text.find(x)>=0], default=-1)
             if pm<0 or ps<0 or pm>ps:
@@ -1146,7 +1146,7 @@ def check_default_chain():
     qx = (read_work("quantumultx/QuantumultX.conf") or "").splitlines()
     for name in biz:
         main = [l for l in qx if l.startswith("static = " + name + ",")]
-        chain = [l for l in qx if l.startswith("available = " + name + "·顺位,")]
+        chain = [l for l in qx if l.startswith("available = " + name + "·顺位,") or l.startswith("static = " + name + "·顺位,")]
         if len(main) != 1 or len(chain) != 1:
             bad.append(f"quantumultx {name} 主组/顺位组应各 1、实 {len(main)}/{len(chain)}")
             continue
@@ -1154,6 +1154,9 @@ def check_default_chain():
             bad.append(f"quantumultx {name} 默认应走{want(name)}")
         if "🇭🇰 香港" in chain[0] or "🇹🇼 台湾" in chain[0]:
             bad.append(f"quantumultx {name}·顺位链不应含港台")
+    for l in qx:
+        if l.startswith("available = ") and "server-tag-regex=" not in l and len([x for x in l.split(",") if x.strip()]) < 3:
+            bad.append(f"quantumultx available 单候选语法错误: {l[:60]}")
     for path in ("mihomo/mihomo-universal.yaml", "mihomo/mihomo-mrs.yaml",
                  "stash/Stash.yaml"):
         lines = (read_work(path) or "").splitlines()
