@@ -1,4 +1,4 @@
-# ★ YM版本 2027-01-01 · 指纹 7439f9d8（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
+# ★ YM版本 2027-01-02 · 指纹 1ddd41fd（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
 # ============================================================
 # Egern 完整配置（iOS / iPadOS，2026-12-12 新增家族）
 # 由 scripts/gen_egern.py 从 surge/Surge.conf 机械生成，勿手改：
@@ -1313,7 +1313,7 @@ rules:
       match: "squareup.com"
       policy: "💰 支付平台"
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@27c6f90444ef/egern/adrules.yaml"
+      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f3448baca82d/egern/adrules.yaml"
       policy: "🛑 广告拦截"
       update_interval: 86400
   - domain_suffix:
@@ -1813,6 +1813,66 @@ rules:
       policy: "🤖 AI服务"
   - domain_suffix:
       match: "adaptionlabs.ai"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "mask-api.fe.apple-dns.net"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "mask-api.icloud.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "mask-t.apple-dns.net"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "mask.apple-dns.net"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "apple-relay.apple.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "apple-relay.cloudflare.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "apple-relay.fastly-edge.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "apple-relay.mask.apple-dns.net"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "cp4.cloudflare.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "gspe1-ssl.ls.apple.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "api-siri-prod.apple.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "smp-device-content.apple.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "issuer.apple.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "ropes.apple.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "mask-api.fe2.apple-dns.net"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "mask.icloud.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "mask-h2.icloud.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "app.apple.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "apple-carry-relay.cloudflare.com"
+      policy: "🤖 AI服务"
+  - domain_suffix:
+      match: "apple-relay.akamaized.net"
       policy: "🤖 AI服务"
   - domain_suffix:
       match: "openai.com"
@@ -2943,19 +3003,19 @@ rules:
       match: "todesk.com"
       policy: "🖥️ 远控工具"
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@27c6f90444ef/egern/ai.yaml"
+      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f3448baca82d/egern/ai.yaml"
       policy: "🤖 AI服务"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@27c6f90444ef/egern/youtube.yaml"
+      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f3448baca82d/egern/youtube.yaml"
       policy: "📺 YouTube"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@27c6f90444ef/egern/google.yaml"
+      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f3448baca82d/egern/google.yaml"
       policy: "🔍 Google服务"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@27c6f90444ef/egern/googlefcm.yaml"
+      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f3448baca82d/egern/googlefcm.yaml"
       policy: "🔔 FCM推送"
       update_interval: 86400
   - domain_suffix:
@@ -3107,27 +3167,27 @@ rules:
       policy: "✈️ Telegram"
       no_resolve: true
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@27c6f90444ef/egern/netflix.yaml"
+      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f3448baca82d/egern/netflix.yaml"
       policy: "🎬 流媒体"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@27c6f90444ef/egern/disney.yaml"
+      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f3448baca82d/egern/disney.yaml"
       policy: "🎬 流媒体"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@27c6f90444ef/egern/hbo.yaml"
+      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f3448baca82d/egern/hbo.yaml"
       policy: "🎬 流媒体"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@27c6f90444ef/egern/spotify.yaml"
+      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f3448baca82d/egern/spotify.yaml"
       policy: "🎬 流媒体"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@27c6f90444ef/egern/gits.yaml"
+      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f3448baca82d/egern/gits.yaml"
       policy: "🐙 GitHub"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@27c6f90444ef/egern/games.yaml"
+      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f3448baca82d/egern/games.yaml"
       policy: "🎮 游戏平台"
       update_interval: 86400
   - rule_set:
@@ -3135,39 +3195,39 @@ rules:
       policy: "✈️ Telegram"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@27c6f90444ef/egern/socialmedia.yaml"
+      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f3448baca82d/egern/socialmedia.yaml"
       policy: "📱 社交媒体"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@27c6f90444ef/egern/tiktok.yaml"
+      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f3448baca82d/egern/tiktok.yaml"
       policy: "📱 社交媒体"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@27c6f90444ef/egern/paypal.yaml"
+      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f3448baca82d/egern/paypal.yaml"
       policy: "💰 支付平台"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@27c6f90444ef/egern/crypto.yaml"
+      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f3448baca82d/egern/crypto.yaml"
       policy: "₿ 加密货币"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@27c6f90444ef/egern/speedtest.yaml"
+      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f3448baca82d/egern/speedtest.yaml"
       policy: "⏩ 测速"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@27c6f90444ef/egern/bilibili.yaml"
+      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f3448baca82d/egern/bilibili.yaml"
       policy: "📺 哔哩哔哩"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@27c6f90444ef/egern/apple.yaml"
+      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f3448baca82d/egern/apple.yaml"
       policy: "🍎 苹果服务"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@27c6f90444ef/egern/microsoft.yaml"
+      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f3448baca82d/egern/microsoft.yaml"
       policy: "Ⓜ️ 微软服务"
       update_interval: 86400
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@27c6f90444ef/egern/cn.yaml"
+      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f3448baca82d/egern/cn.yaml"
       policy: "DIRECT"
       update_interval: 86400
   - domain_suffix:
@@ -3192,7 +3252,7 @@ rules:
       match: "workers.dev"
       policy: "DIRECT"
   - rule_set:
-      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@27c6f90444ef/egern/proxy.yaml"
+      match: "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f3448baca82d/egern/proxy.yaml"
       policy: "🚀 节点选择"
       update_interval: 86400
   - asn:

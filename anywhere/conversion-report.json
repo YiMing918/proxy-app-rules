@@ -2,62 +2,62 @@
  "source": "shadowrocket/Shadowrocket.conf",
  "remote_rule_sets": [
   {
-   "url": "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@27c6f90444ef/shadowrocket/adrules.list",
+   "url": "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f3448baca82d/shadowrocket/adrules.list",
    "target": "🛑 广告拦截",
    "origin": "shadowrocket [Rule]"
   },
   {
-   "url": "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@27c6f90444ef/shadowrocket/private.list",
+   "url": "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f3448baca82d/shadowrocket/private.list",
    "target": "DIRECT",
    "origin": "shadowrocket [Rule]"
   },
   {
-   "url": "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@27c6f90444ef/shadowrocket/ai.list",
+   "url": "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f3448baca82d/shadowrocket/ai.list",
    "target": "🤖 AI服务",
    "origin": "shadowrocket [Rule]"
   },
   {
-   "url": "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@27c6f90444ef/shadowrocket/youtube.list",
+   "url": "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f3448baca82d/shadowrocket/youtube.list",
    "target": "📺 YouTube",
    "origin": "shadowrocket [Rule]"
   },
   {
-   "url": "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@27c6f90444ef/shadowrocket/google.list",
+   "url": "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f3448baca82d/shadowrocket/google.list",
    "target": "🔍 Google服务",
    "origin": "shadowrocket [Rule]"
   },
   {
-   "url": "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@27c6f90444ef/shadowrocket/googlefcm.list",
+   "url": "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f3448baca82d/shadowrocket/googlefcm.list",
    "target": "🔔 FCM推送",
    "origin": "shadowrocket [Rule]"
   },
   {
-   "url": "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@27c6f90444ef/shadowrocket/netflix.list",
+   "url": "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f3448baca82d/shadowrocket/netflix.list",
    "target": "🎬 流媒体",
    "origin": "shadowrocket [Rule]"
   },
   {
-   "url": "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@27c6f90444ef/shadowrocket/disney.list",
+   "url": "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f3448baca82d/shadowrocket/disney.list",
    "target": "🎬 流媒体",
    "origin": "shadowrocket [Rule]"
   },
   {
-   "url": "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@27c6f90444ef/shadowrocket/hbo.list",
+   "url": "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f3448baca82d/shadowrocket/hbo.list",
    "target": "🎬 流媒体",
    "origin": "shadowrocket [Rule]"
   },
   {
-   "url": "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@27c6f90444ef/shadowrocket/spotify.list",
+   "url": "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f3448baca82d/shadowrocket/spotify.list",
    "target": "🎬 流媒体",
    "origin": "shadowrocket [Rule]"
   },
   {
-   "url": "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@27c6f90444ef/shadowrocket/gits.list",
+   "url": "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f3448baca82d/shadowrocket/gits.list",
    "target": "🐙 GitHub",
    "origin": "shadowrocket [Rule]"
   },
   {
-   "url": "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@27c6f90444ef/shadowrocket/games.list",
+   "url": "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f3448baca82d/shadowrocket/games.list",
    "target": "🎮 游戏平台",
    "origin": "shadowrocket [Rule]"
   },
@@ -67,52 +67,52 @@
    "origin": "shadowrocket [Rule]"
   },
   {
-   "url": "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@27c6f90444ef/shadowrocket/socialmedia.list",
+   "url": "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f3448baca82d/shadowrocket/socialmedia.list",
    "target": "📱 社交媒体",
    "origin": "shadowrocket [Rule]"
   },
   {
-   "url": "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@27c6f90444ef/shadowrocket/tiktok.list",
+   "url": "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f3448baca82d/shadowrocket/tiktok.list",
    "target": "📱 社交媒体",
    "origin": "shadowrocket [Rule]"
   },
   {
-   "url": "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@27c6f90444ef/shadowrocket/paypal.list",
+   "url": "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f3448baca82d/shadowrocket/paypal.list",
    "target": "💰 支付平台",
    "origin": "shadowrocket [Rule]"
   },
   {
-   "url": "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@27c6f90444ef/shadowrocket/crypto.list",
+   "url": "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f3448baca82d/shadowrocket/crypto.list",
    "target": "₿ 加密货币",
    "origin": "shadowrocket [Rule]"
   },
   {
-   "url": "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@27c6f90444ef/shadowrocket/speedtest.list",
+   "url": "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f3448baca82d/shadowrocket/speedtest.list",
    "target": "⏩ 测速",
    "origin": "shadowrocket [Rule]"
   },
   {
-   "url": "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@27c6f90444ef/shadowrocket/bilibili.list",
+   "url": "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f3448baca82d/shadowrocket/bilibili.list",
    "target": "📺 哔哩哔哩",
    "origin": "shadowrocket [Rule]"
   },
   {
-   "url": "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@27c6f90444ef/shadowrocket/apple.list",
+   "url": "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f3448baca82d/shadowrocket/apple.list",
    "target": "🍎 苹果服务",
    "origin": "shadowrocket [Rule]"
   },
   {
-   "url": "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@27c6f90444ef/shadowrocket/microsoft.list",
+   "url": "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f3448baca82d/shadowrocket/microsoft.list",
    "target": "Ⓜ️ 微软服务",
    "origin": "shadowrocket [Rule]"
   },
   {
-   "url": "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@27c6f90444ef/shadowrocket/cn.list",
+   "url": "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f3448baca82d/shadowrocket/cn.list",
    "target": "DIRECT",
    "origin": "shadowrocket [Rule]"
   },
   {
-   "url": "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@27c6f90444ef/shadowrocket/proxy.list",
+   "url": "https://cdn.jsdelivr.net/gh/QuixoticHeart/rule-set@f3448baca82d/shadowrocket/proxy.list",
    "target": "🚀 节点选择",
    "origin": "shadowrocket [Rule]"
   }
@@ -785,6 +785,27 @@
    "note": "Anywhere 深后缀恒胜，与源顺序无关"
   },
   {
+   "deeper": "apple-relay.cloudflare.com",
+   "deeper_target": "🤖 AI服务",
+   "ancestor": "cloudflare.com",
+   "ancestor_target": "DIRECT",
+   "note": "Anywhere 深后缀恒胜，与源顺序无关"
+  },
+  {
+   "deeper": "cp4.cloudflare.com",
+   "deeper_target": "🤖 AI服务",
+   "ancestor": "cloudflare.com",
+   "ancestor_target": "DIRECT",
+   "note": "Anywhere 深后缀恒胜，与源顺序无关"
+  },
+  {
+   "deeper": "apple-carry-relay.cloudflare.com",
+   "deeper_target": "🤖 AI服务",
+   "ancestor": "cloudflare.com",
+   "ancestor_target": "DIRECT",
+   "note": "Anywhere 深后缀恒胜，与源顺序无关"
+  },
+  {
    "deeper": "gateway.ai.cloudflare.com",
    "deeper_target": "🤖 AI服务",
    "ancestor": "cloudflare.com",
@@ -845,7 +866,7 @@
   },
   "🤖 AI服务": {
    "file": "rulesets/ai.arrs",
-   "rules": 313,
+   "rules": 333,
    "seed_routing": 0,
    "assignment": "手动指派美国节点（顺位：美→新→日→韩…无港台，文件表达不了）"
   },
@@ -900,8 +921,8 @@
  },
  "totals": {
   "sets": 15,
-  "rules": 638,
-  "module_json_estimate_bytes": 22330,
+  "rules": 658,
+  "module_json_estimate_bytes": 23030,
   "module_json_limit_bytes": 900000
  }
 }

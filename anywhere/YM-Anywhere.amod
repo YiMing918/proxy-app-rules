@@ -1,6 +1,6 @@
 name = YM 分流（Anywhere）
 description = 由 Shadowrocket 现行规则机械转换；国内直连靠 Country Bypass=中国，AI 等业务集导入后在 App 内手动指派节点（顺位/测速文件表达不了）。
-# ★ YM版本 2027-01-01 · 指纹 d1263b22（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
+# ★ YM版本 2027-01-02 · 指纹 895ec84d（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
 
 [Routing]
 
@@ -455,6 +455,26 @@ routing = 0
 2, flora.ai
 2, florafauna.ai
 2, adaptionlabs.ai
+2, mask-api.fe.apple-dns.net
+2, mask-api.icloud.com
+2, mask-t.apple-dns.net
+2, mask.apple-dns.net
+2, apple-relay.apple.com
+2, apple-relay.cloudflare.com
+2, apple-relay.fastly-edge.com
+2, apple-relay.mask.apple-dns.net
+2, cp4.cloudflare.com
+2, gspe1-ssl.ls.apple.com
+2, api-siri-prod.apple.com
+2, smp-device-content.apple.com
+2, issuer.apple.com
+2, ropes.apple.com
+2, mask-api.fe2.apple-dns.net
+2, mask.icloud.com
+2, mask-h2.icloud.com
+2, app.apple.com
+2, apple-carry-relay.cloudflare.com
+2, apple-relay.akamaized.net
 2, openai.com
 2, chatgpt.com
 2, oaistatic.com

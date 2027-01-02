@@ -1,4 +1,4 @@
-# ★ YM版本 2027-01-02 · 指纹 43fb99ce（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
+# ★ YM版本 2027-01-02 · 指纹 ddb9c198（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
 # ============================================================
 # mihomo mrs 二进制规则版（2026-12-12 新增）
 # 由 scripts/gen_mrs.py 从 mihomo-universal.yaml 机械生成，勿手改：
@@ -432,6 +432,26 @@ rules:
   - DOMAIN-SUFFIX,flora.ai,🤖 AI服务
   - DOMAIN-SUFFIX,florafauna.ai,🤖 AI服务
   - DOMAIN-SUFFIX,adaptionlabs.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,mask-api.fe.apple-dns.net,🤖 AI服务
+  - DOMAIN-SUFFIX,mask-api.icloud.com,🤖 AI服务
+  - DOMAIN-SUFFIX,mask-t.apple-dns.net,🤖 AI服务
+  - DOMAIN-SUFFIX,mask.apple-dns.net,🤖 AI服务
+  - DOMAIN-SUFFIX,apple-relay.apple.com,🤖 AI服务
+  - DOMAIN-SUFFIX,apple-relay.cloudflare.com,🤖 AI服务
+  - DOMAIN-SUFFIX,apple-relay.fastly-edge.com,🤖 AI服务
+  - DOMAIN-SUFFIX,apple-relay.mask.apple-dns.net,🤖 AI服务
+  - DOMAIN-SUFFIX,cp4.cloudflare.com,🤖 AI服务
+  - DOMAIN-SUFFIX,gspe1-ssl.ls.apple.com,🤖 AI服务
+  - DOMAIN-SUFFIX,api-siri-prod.apple.com,🤖 AI服务
+  - DOMAIN-SUFFIX,smp-device-content.apple.com,🤖 AI服务
+  - DOMAIN-SUFFIX,issuer.apple.com,🤖 AI服务
+  - DOMAIN-SUFFIX,ropes.apple.com,🤖 AI服务
+  - DOMAIN-SUFFIX,mask-api.fe2.apple-dns.net,🤖 AI服务
+  - DOMAIN-SUFFIX,mask.icloud.com,🤖 AI服务
+  - DOMAIN-SUFFIX,mask-h2.icloud.com,🤖 AI服务
+  - DOMAIN-SUFFIX,app.apple.com,🤖 AI服务
+  - DOMAIN-SUFFIX,apple-carry-relay.cloudflare.com,🤖 AI服务
+  - DOMAIN-SUFFIX,apple-relay.akamaized.net,🤖 AI服务
   - DOMAIN-SUFFIX,openai.com,🤖 AI服务
   - DOMAIN-SUFFIX,chatgpt.com,🤖 AI服务
   - DOMAIN-SUFFIX,oaistatic.com,🤖 AI服务
