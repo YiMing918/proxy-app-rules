@@ -1157,6 +1157,19 @@ def check_default_chain():
     for l in qx:
         if l.startswith("available = ") and "server-tag-regex=" not in l and len([x for x in l.split(",") if x.strip()]) < 3:
             bad.append(f"quantumultx available 单候选语法错误: {l[:60]}")
+    # host-wildcard 总量门禁（2027-01-02 真机：上游 adrules 379 条通配
+    # 超圈X <100 上限拒启）：本地 + 自有瘦身版 adrules.list + ai.list
+    # 已知 1 条，合计须 <=90 留余量；配置不许直引上游 adrules
+    qx_wc = sum(1 for l in qx if l.lower().startswith("host-wildcard"))
+    ad = read_work("quantumultx/adrules.list") or ""
+    ad_wc = sum(1 for l in ad.splitlines()
+                if l.lower().startswith("host-wildcard"))
+    if qx_wc + ad_wc + 1 > 90:
+        bad.append(f"quantumultx host-wildcard 合计 {qx_wc + ad_wc + 1} "
+                   f"（本地 {qx_wc} + adrules {ad_wc} + ai 1）超 90 门禁")
+    if "QuixoticHeart/rule-set@" in "\n".join(qx) and \
+            any("QuixoticHeart" in l and "adrules" in l for l in qx):
+        bad.append("quantumultx 不许直引上游 adrules（通配超限，用自有瘦身版）")
     for path in ("mihomo/mihomo-universal.yaml", "mihomo/mihomo-mrs.yaml",
                  "stash/Stash.yaml"):
         lines = (read_work(path) or "").splitlines()

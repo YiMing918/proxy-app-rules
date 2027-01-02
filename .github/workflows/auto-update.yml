@@ -84,7 +84,7 @@ jobs:
         if: steps.update.outputs.exit_code == '0' && steps.module.outputs.exit_code == '0'
         run: |
           set -o pipefail
-          for s in gen_egern gen_mrs gen_surfboard gen_karing gen_karing_backup gen_exclave_backup gen_anywhere; do
+          for s in gen_egern gen_mrs gen_surfboard gen_karing gen_karing_backup gen_exclave_backup gen_anywhere gen_qx_adrules; do
             echo "== $s" | tee -a gen.log
             python3 "scripts/$s.py" 2>&1 | tee -a gen.log
           done
