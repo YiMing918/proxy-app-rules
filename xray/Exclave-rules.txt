@@ -369,6 +369,26 @@ IP 栏同理（geoip: 开头）；动作（outbound）按每条标注选 PROXY /
    域名： domain:flora.ai
    域名： domain:florafauna.ai
    域名： domain:adaptionlabs.ai
+   域名： domain:mask-api.fe.apple-dns.net
+   域名： domain:mask-api.icloud.com
+   域名： domain:mask-t.apple-dns.net
+   域名： domain:mask.apple-dns.net
+   域名： domain:apple-relay.apple.com
+   域名： domain:apple-relay.cloudflare.com
+   域名： domain:apple-relay.fastly-edge.com
+   域名： domain:apple-relay.mask.apple-dns.net
+   域名： domain:cp4.cloudflare.com
+   域名： domain:gspe1-ssl.ls.apple.com
+   域名： domain:api-siri-prod.apple.com
+   域名： domain:smp-device-content.apple.com
+   域名： domain:issuer.apple.com
+   域名： domain:ropes.apple.com
+   域名： domain:mask-api.fe2.apple-dns.net
+   域名： domain:mask.icloud.com
+   域名： domain:mask-h2.icloud.com
+   域名： domain:app.apple.com
+   域名： domain:apple-carry-relay.cloudflare.com
+   域名： domain:apple-relay.akamaized.net
    域名： domain:openai.com
    域名： domain:chatgpt.com
    域名： domain:oaistatic.com
