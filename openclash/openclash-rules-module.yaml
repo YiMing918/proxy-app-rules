@@ -5,7 +5,7 @@
 
 [YAML]
 # 2026-12-15 调优：OpenClash 内核即 mihomo，filter 组带 empty-fallback: REJECT，
-# 顺位 fallback 带 expected-status: 200，远区自动 tolerance=100；测速 2026-12-31 站长定：自动/地区/顺位 interval=7200 秒（120 分钟），故障转移/负载均衡 interval=0（停自动测速），故障转移 max-failed-times=2；
+# 顺位 fallback 带 expected-status: 200，远区自动 tolerance=100；测速 2026-12-31 站长定：自动/地区 interval=7200 秒（120 分钟）、13顺位 fallback interval=600 秒（10 分钟，2027-01-02 真机卡泰国修复：顺位只测地区代表、结果有效期 7200 秒太长会卡错地区），故障转移/负载均衡 interval=0（停自动测速），故障转移 max-failed-times=2；
 # 本模块没有 proxy-provider（用你现有订阅），provider health-check 无处可加。
 
 +proxy-groups:
@@ -715,7 +715,7 @@
   - 🚀 节点选择
   url: https://www.bing.com/favicon.ico
   expected-status: 200
-  interval: 7200
+  interval: 600
   lazy: true
   timeout: 3000
   max-failed-times: 3
@@ -781,7 +781,7 @@
   - 🚀 节点选择
   url: https://www.bing.com/favicon.ico
   expected-status: 200
-  interval: 7200
+  interval: 600
   lazy: true
   timeout: 3000
   max-failed-times: 3
@@ -847,7 +847,7 @@
   - 🚀 节点选择
   url: https://www.bing.com/favicon.ico
   expected-status: 200
-  interval: 7200
+  interval: 600
   lazy: true
   timeout: 3000
   max-failed-times: 3
@@ -914,7 +914,7 @@
   - 🚀 节点选择
   url: https://www.bing.com/favicon.ico
   expected-status: 200
-  interval: 7200
+  interval: 600
   lazy: true
   timeout: 3000
   max-failed-times: 3
@@ -979,7 +979,7 @@
   - 🚀 节点选择
   url: https://www.bing.com/favicon.ico
   expected-status: 200
-  interval: 7200
+  interval: 600
   lazy: true
   timeout: 3000
   max-failed-times: 3
@@ -1045,7 +1045,7 @@
   - 🚀 节点选择
   url: https://www.bing.com/favicon.ico
   expected-status: 200
-  interval: 7200
+  interval: 600
   lazy: true
   timeout: 3000
   max-failed-times: 3
@@ -1111,7 +1111,7 @@
   - 🚀 节点选择
   url: https://www.bing.com/favicon.ico
   expected-status: 200
-  interval: 7200
+  interval: 600
   lazy: true
   timeout: 3000
   max-failed-times: 3
@@ -1178,7 +1178,7 @@
   - 🚀 节点选择
   url: https://www.bing.com/favicon.ico
   expected-status: 200
-  interval: 7200
+  interval: 600
   lazy: true
   timeout: 3000
   max-failed-times: 3
@@ -1243,7 +1243,7 @@
   - 🚀 节点选择
   url: https://www.bing.com/favicon.ico
   expected-status: 200
-  interval: 7200
+  interval: 600
   lazy: true
   timeout: 3000
   max-failed-times: 3
@@ -1294,7 +1294,7 @@
   - 🚀 节点选择
   url: https://www.bing.com/favicon.ico
   expected-status: 200
-  interval: 7200
+  interval: 600
   lazy: true
   timeout: 3000
   max-failed-times: 3
@@ -1360,7 +1360,7 @@
   - 🚀 节点选择
   url: https://www.bing.com/favicon.ico
   expected-status: 200
-  interval: 7200
+  interval: 600
   lazy: true
   timeout: 3000
   max-failed-times: 3
@@ -1428,7 +1428,7 @@
   - 🚀 节点选择
   url: https://www.bing.com/favicon.ico
   expected-status: 200
-  interval: 7200
+  interval: 600
   lazy: true
   timeout: 3000
   max-failed-times: 3
@@ -1647,7 +1647,7 @@
   - 🚀 节点选择
   url: https://www.bing.com/favicon.ico
   expected-status: 200
-  interval: 7200
+  interval: 600
   lazy: true
   timeout: 3000
   max-failed-times: 3

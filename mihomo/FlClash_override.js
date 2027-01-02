@@ -62,7 +62,7 @@
 
 // 2026-12-15 分组调优：远区地区自动 tolerance 50→100（印/澳/美/加/英/德/法/荷/俄/土/巴西/其他），
 // 🛡️ 故障转移 interval 600→300、max-failed-times 3→2，顺位 fallback 补 expected-status: 200；
-// 2026-12-31 站长定测速：自动/地区/顺位 interval=7200 秒（120 分钟），故障转移/负载均衡 interval=0（停自动测速）；204路径、consistent-hashing、默认分组与兜底全不动。
+// 2026-12-31 站长定测速：自动/地区 interval=7200 秒（120 分钟）、13顺位 fallback interval=600 秒（10 分钟，2027-01-02 真机卡泰国修复：顺位只测地区代表、结果有效期 7200 秒太长会卡错地区），故障转移/负载均衡 interval=0（停自动测速）；204路径、consistent-hashing、默认分组与兜底全不动。
 function main(config) {
   if (!config || !Array.isArray(config.proxies) || config.proxies.length === 0) {
     return config;
@@ -285,7 +285,7 @@ function main(config) {
     members.push(MAIN);
     return {
       name: svcName + "·顺位", type: "fallback", proxies: members,
-      url: TEST_URL, interval: 7200, lazy: true, timeout: 5000, "expected-status": 200, "max-failed-times": 3, "expected-status": 200
+      url: TEST_URL, interval: 600, lazy: true, timeout: 5000, "expected-status": 200, "max-failed-times": 3, "expected-status": 200
     };
   }
   var serviceGroups = [
