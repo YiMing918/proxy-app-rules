@@ -822,6 +822,85 @@ def check_tuning_parity():
             bad.append(f"{path} jsdelivr 应直连（配置更新不依赖节点）")
         if "github.com" not in text or "tiktokcdn.com" not in text:
             bad.append(f"{path} 缺 GitHub/TikTok 本地规则（远程集失败落兜底）")
+    # 分组默认与顺位链（2027-01-02 YM 定）：主用第一、顺位第二；链全长写死无港台
+    _us, _jp, _sg, _kr = "🇺🇸 美国", "🇯🇵 日本", "🇸🇬 新加坡", "🇰🇷 韩国"
+    _my, _th, _ca, _uk, _de, _main = "🇲🇾 马来西亚", "🇹🇭 泰国", "🇨🇦 加拿大", "🇬🇧 英国", "🇩🇪 德国", "🚀 节点选择"
+    _spec = {
+        "🤖 AI服务": (_us, [_us, _jp, _sg, _kr, _my, _th, _main]),
+        "📺 YouTube": (_jp, [_jp, _sg, _us, _kr, _main]),
+        "🔍 Google服务": (_main, [_jp, _sg, _us, _kr, _main]),
+        "🎬 流媒体": (_main, [_jp, _sg, _us, _kr, _main]),
+        "🎮 游戏平台": (_main, [_jp, _sg, _us, _kr, _main]),
+        "🐙 GitHub": (_main, [_jp, _sg, _us, _kr, _main]),
+        "📱 社交媒体": (_jp, [_jp, _sg, _us, _kr, _main]),
+        "💰 支付平台": (_us, [_us, _ca, _uk, _de, _main]),
+        "₿ 加密货币": (_us, [_us, _ca, _uk, _de, _main]),
+        "⏩ 测速": (_main, [_main]),
+    }
+    def _members(text, name):
+        for line in text.split("\n"):
+            if line.startswith(name + " = select,"):
+                return line[len(name + " = select,"):].split(",")
+            if line.startswith(name + " = fallback,"):
+                return [x for x in line[len(name + " = fallback,"):].split(",") if "=" not in x]
+            if line.startswith("static = " + name + ", "):
+                return [x.strip() for x in line[len("static = " + name + ", "):].split(",")]
+            if line.startswith("available = " + name + ", "):
+                return [x.strip() for x in line[len("available = " + name + ", "):].split(",")]
+            m = re.match(r'\s*- \{name: "' + re.escape(name) + r'", type: (?:select|fallback), proxies: \[(.*?)\]', line)
+            if m:
+                return re.findall(r'"([^"]+)"', m.group(1))
+        # block yaml（openclash/egern）：name 行后 proxies:/policies: 下的 - 项
+        lines = text.split("\n")
+        for i, line in enumerate(lines):
+            if line.strip() in ("- name: " + name, 'name: "' + name + '"'):
+                out = []
+                for nxt in lines[i + 1:i + 60]:
+                    mm = re.match(r'\s+- "?([^"]+?)"?\s*$', nxt)
+                    if mm and nxt.strip() not in ("proxies:", "policies:"):
+                        out.append(mm.group(1))
+                    elif out:
+                        break
+                if out:
+                    return out
+        return None
+    for path in ("surge/Surge.conf", "loon/Loon.conf", "shadowrocket/Shadowrocket.conf",
+                 "surfboard/Surfboard.conf", "quantumultx/QuantumultX.conf", "egern/Egern.yaml",
+                 "mihomo/mihomo-universal.yaml", "mihomo/mihomo-mrs.yaml", "stash/Stash.yaml",
+                 "openclash/openclash-rules-module.yaml"):
+        text = read_work(path) or ""
+        for grp, (dflt, chain) in _spec.items():
+            mem = _members(text, grp)
+            if not mem or mem[:2] != [dflt, grp + "·顺位"]:
+                bad.append(f"{path} {grp} 默认应 {dflt} 第一、顺位第二，实为 {mem[:2] if mem else None}")
+            ch = _members(text, grp + "·顺位")
+            if ch != chain:
+                bad.append(f"{path} {grp}·顺位 链应 {'→'.join(chain)}，实为 {ch}")
+    for path in ("sing-box/sing-box-config.json", "sing-box/nekobox-config.json"):
+        try:
+            data = json.loads(read_work(path) or "{}")
+        except Exception:
+            bad.append(f"{path} JSON 解析失败（分组门禁）")
+            continue
+        tags = {o.get("tag") for o in data.get("outbounds", [])}
+        for o in data.get("outbounds", []):
+            tag = o.get("tag")
+            if tag in _spec:
+                dflt, chain = _spec[tag]
+                if o.get("default") != dflt or o.get("outbounds", [])[:2] != [dflt, tag + "·顺位"]:
+                    bad.append(f"{path} {tag} 默认应 {dflt}")
+            elif tag and tag.endswith("·顺位") and tag[:-3] in _spec:
+                want = [c for c in _spec[tag[:-3]][1] if c in tags]
+                if o.get("outbounds") != want:
+                    bad.append(f"{path} {tag} 链应 {want}，实为 {o.get('outbounds')}")
+    for path in ("mihomo/FlClash_override.js", "mihomo/Bettbox_override.js"):
+        text = read_work(path) or ""
+        for needle in ('"🤖 AI服务":   ["🇺🇸 美国", "🇯🇵 日本", "🇸🇬 新加坡", "🇰🇷 韩国", "🇲🇾 马来西亚", "🇹🇭 泰国"]',
+                       '"🐙 GitHub":   ["🇯🇵 日本", "🇸🇬 新加坡", "🇺🇸 美国", "🇰🇷 韩国"]',
+                       '"₿ 加密货币":   ["🇺🇸 美国", "🇨🇦 加拿大", "🇬🇧 英国", "🇩🇪 德国"]',
+                       '"⏩ 测速":   []', "NO_TAIL"):
+            if needle not in text:
+                bad.append(f"{path} 顺位链定义缺 {needle}")
     if bad:
         FAILURES.append("调优对账失败：\n  - " + "\n  - ".join(bad[:40]))
     else:
@@ -1027,13 +1106,19 @@ def check_modules_parity():
 
 
 def check_default_chain():
-    """全部默认顺位（2026-12-22 YM 定）：13 个业务组默认走各自·顺位，
+    """分组默认（2027-01-02 YM 定）：10 组主用第一、顺位第二，其余 3 组默认顺位，
     顺位链不含香港/台湾地区组、手动组保留港台；电报顺位链首新加坡
     （自动池个别节点连不上电报 DC 且 gstatic 测速测不出，地区组实测可用）。
     ♻️自动选择组定义本身不动，只不再是业务组默认出口。"""
     biz = ["🤖 AI服务", "📺 YouTube", "🔍 Google服务", "🔔 FCM推送",
            "✈️ Telegram", "🎬 流媒体", "🎮 游戏平台", "🐙 GitHub",
            "📱 社交媒体", "💰 支付平台", "₿ 加密货币", "⏩ 测速", "🐟 漏网之鱼"]
+    dflt = {"🤖 AI服务": "🇺🇸 美国", "📺 YouTube": "🇯🇵 日本", "🔍 Google服务": "🚀 节点选择",
+            "🎬 流媒体": "🚀 节点选择", "🎮 游戏平台": "🚀 节点选择", "🐙 GitHub": "🚀 节点选择",
+            "📱 社交媒体": "🇯🇵 日本", "💰 支付平台": "🇺🇸 美国", "₿ 加密货币": "🇺🇸 美国",
+            "⏩ 测速": "🚀 节点选择"}
+    def want(name):
+        return dflt.get(name, name + "·顺位")
     bad = []
     ini_files = ["loon/Loon.conf", "surge/Surge.conf",
                  "shadowrocket/Shadowrocket.conf", "surfboard/Surfboard.conf"]
@@ -1045,7 +1130,9 @@ def check_default_chain():
             if len(main) != 1 or len(chain) != 1:
                 bad.append(f"{path} {name} 主组/顺位组应各 1、实 {len(main)}/{len(chain)}")
                 continue
-            if not main[0].split("= select,", 1)[1].startswith(name + "·顺位,"):
+            if not main[0].split("= select,", 1)[1].startswith(want(name) + "," + name + "·顺位,") and name in dflt:
+                bad.append(f"{path} {name} 默认应走{want(name)}、顺位第二")
+            elif name not in dflt and not main[0].split("= select,", 1)[1].startswith(name + "·顺位,"):
                 bad.append(f"{path} {name} 默认应走{name}·顺位")
             if "🇭🇰 香港" not in main[0] or "🇹🇼 台湾" not in main[0]:
                 bad.append(f"{path} {name} 手动选项应保留港台")
@@ -1063,8 +1150,8 @@ def check_default_chain():
         if len(main) != 1 or len(chain) != 1:
             bad.append(f"quantumultx {name} 主组/顺位组应各 1、实 {len(main)}/{len(chain)}")
             continue
-        if name + "·顺位" not in main[0].split(",", 2)[1]:
-            bad.append(f"quantumultx {name} 默认应走{name}·顺位")
+        if want(name) not in main[0].split(",", 2)[1]:
+            bad.append(f"quantumultx {name} 默认应走{want(name)}")
         if "🇭🇰 香港" in chain[0] or "🇹🇼 台湾" in chain[0]:
             bad.append(f"quantumultx {name}·顺位链不应含港台")
     for path in ("mihomo/mihomo-universal.yaml", "mihomo/mihomo-mrs.yaml",
@@ -1076,16 +1163,16 @@ def check_default_chain():
             if len(main) != 1 or len(chain) != 1:
                 bad.append(f"{path} {name} 主组/顺位组应各 1、实 {len(main)}/{len(chain)}")
                 continue
-            if f'proxies: ["{name}·顺位"' not in main[0]:
-                bad.append(f"{path} {name} 默认应走{name}·顺位")
+            if f'proxies: ["{want(name)}"' not in main[0]:
+                bad.append(f"{path} {name} 默认应走{want(name)}")
             if '"🇭🇰 香港"' in chain[0] or '"🇹🇼 台湾"' in chain[0]:
                 bad.append(f"{path} {name}·顺位链不应含港台")
     oc = read_work("openclash/openclash-rules-module.yaml") or ""
     for name in biz:
         m = re.search(r"^- name: " + re.escape(name) + r"\n  type: select\n  proxies:\n  - (.+)$",
                       oc, re.M)
-        if not m or m.group(1).strip() != name + "·顺位":
-            bad.append(f"openclash {name} 默认应走{name}·顺位")
+        if not m or m.group(1).strip() != want(name):
+            bad.append(f"openclash {name} 默认应走{want(name)}")
         m = re.search(r"^- name: " + re.escape(name) + r"·顺位\n  type: fallback\n  proxies:\n((?:  - .+\n)+)",
                       oc, re.M)
         if not m or "🇭🇰 香港" in m.group(1) or "🇹🇼 台湾" in m.group(1):
@@ -1098,8 +1185,8 @@ def check_default_chain():
         obs = {o.get("tag"): o for o in doc.get("outbounds", [])}
         for name in biz:
             o = obs.get(name) or {}
-            if o.get("default") != name + "·顺位":
-                bad.append(f"{path} {name} default 应{name}·顺位")
+            if o.get("default") != want(name):
+                bad.append(f"{path} {name} default 应{want(name)}")
             chain = (obs.get(name + "·顺位") or {}).get("outbounds", [])
             if "🇭🇰 香港" in chain or "🇹🇼 台湾" in chain:
                 bad.append(f"{path} {name}·顺位链不应含港台")
@@ -1114,7 +1201,7 @@ def check_default_chain():
     if bad:
         FAILURES.append("全部默认顺位对账失败：\n  - " + "\n  - ".join(bad[:40]))
     else:
-        print("全部默认顺位对账 OK：13 业务组默认顺位、顺位链无港台、手动保留港台")
+        print("分组默认对账 OK：10 组主用第一顺位第二、3 组默认顺位、顺位链无港台、手动保留港台")
 
 
 def check_auto_no_hktw():

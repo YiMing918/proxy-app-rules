@@ -1,5 +1,5 @@
 const Compatible_With_Bettbox = { ruleOptionsEnable: true };
-// ★ YM版本 2027-01-01 · 指纹 dc91218d（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
+// ★ YM版本 2027-01-02 · 指纹 558f01ba（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
 // Bettbox 覆写脚本 - 与 FlClash 版 v3.10 同一套规则的 Bettbox 专用版（含 v3.9 兜底口径：漏网之鱼默认压 🚀 节点选择）
 // v3.10: 修真机 JS Script Error: too many captures——地区正则捕获组
 //       全转非捕获组 (?:...), 美国组 267 组降到 0, QuickJS 可跑; 语义不变。
@@ -221,23 +221,24 @@ function main(config) {
   // 后面统一接 CHAIN_TAIL, 订阅里没有的地区在生成时自动跳过, 最后压自动选择。
   var CHAIN_TAIL = ["🇲🇾 马来西亚", "🇹🇭 泰国", "🇻🇳 越南", "🇮🇩 印尼", "🇵🇭 菲律宾", "🇮🇳 印度", "🇦🇺 澳大利亚", "🇨🇦 加拿大", "🇬🇧 英国", "🇩🇪 德国", "🇫🇷 法国", "🇳🇱 荷兰", "🇷🇺 俄罗斯", "🇹🇷 土耳其", "🇧🇷 巴西"];
   var chainDefs = {
-    "🤖 AI服务":   ["🇺🇸 美国", "🇸🇬 新加坡", "🇯🇵 日本", "🇰🇷 韩国"],
+    "🤖 AI服务":   ["🇺🇸 美国", "🇯🇵 日本", "🇸🇬 新加坡", "🇰🇷 韩国", "🇲🇾 马来西亚", "🇹🇭 泰国"],
     "📺 YouTube":   ["🇯🇵 日本", "🇸🇬 新加坡", "🇺🇸 美国", "🇰🇷 韩国"],
-    "🔍 Google服务":   ["🇸🇬 新加坡", "🇯🇵 日本", "🇺🇸 美国", "🇰🇷 韩国"],
+    "🔍 Google服务":   ["🇯🇵 日本", "🇸🇬 新加坡", "🇺🇸 美国", "🇰🇷 韩国"],
     "🔔 FCM推送":   ["🇸🇬 新加坡", "🇯🇵 日本", "🇺🇸 美国", "🇰🇷 韩国"],
     "✈️ Telegram":   ["🇸🇬 新加坡", "🇺🇸 美国", "🇯🇵 日本", "🇰🇷 韩国"],
     "🎬 流媒体":   ["🇯🇵 日本", "🇸🇬 新加坡", "🇺🇸 美国", "🇰🇷 韩国"],
     "🎮 游戏平台":   ["🇯🇵 日本", "🇸🇬 新加坡", "🇺🇸 美国", "🇰🇷 韩国"],
-    "🐙 GitHub":   ["🇺🇸 美国", "🇯🇵 日本", "🇸🇬 新加坡", "🇰🇷 韩国"],
-    "📱 社交媒体":   ["🇯🇵 日本", "🇺🇸 美国", "🇸🇬 新加坡", "🇰🇷 韩国"],
+    "🐙 GitHub":   ["🇯🇵 日本", "🇸🇬 新加坡", "🇺🇸 美国", "🇰🇷 韩国"],
+    "📱 社交媒体":   ["🇯🇵 日本", "🇸🇬 新加坡", "🇺🇸 美国", "🇰🇷 韩国"],
     "💰 支付平台":   ["🇺🇸 美国", "🇨🇦 加拿大", "🇬🇧 英国", "🇩🇪 德国"],
-    "₿ 加密货币":   ["🇺🇸 美国", "🇸🇬 新加坡", "🇯🇵 日本", "🇰🇷 韩国"],
-    "⏩ 测速":   ["🇸🇬 新加坡", "🇯🇵 日本", "🇺🇸 美国", "🇰🇷 韩国"],
+    "₿ 加密货币":   ["🇺🇸 美国", "🇨🇦 加拿大", "🇬🇧 英国", "🇩🇪 德国"],
+    "⏩ 测速":   [],
     "🐟 漏网之鱼":   ["🇸🇬 新加坡", "🇯🇵 日本", "🇺🇸 美国", "🇰🇷 韩国"]
   };
+  var NO_TAIL = {"🤖 AI服务":1,"📺 YouTube":1,"🔍 Google服务":1,"🎬 流媒体":1,"🎮 游戏平台":1,"🐙 GitHub":1,"📱 社交媒体":1,"💰 支付平台":1,"₿ 加密货币":1,"⏩ 测速":1}; // 2027-01-02 YM定顺位链全长写死不接长尾
   function chainGroup(svcName) {
     var members = [];
-    chainDefs[svcName].concat(svcName === "💰 支付平台" ? [] : CHAIN_TAIL).forEach(function (r) {
+    chainDefs[svcName].concat(NO_TAIL[svcName] ? [] : CHAIN_TAIL).forEach(function (r) {
       if ((r === MAIN || regionSelectors.indexOf(r) >= 0) && members.indexOf(r) < 0) members.push(r);
     });
     members.push(MAIN);
@@ -247,18 +248,18 @@ function main(config) {
     };
   }
   var serviceGroups = [
-    { name: "🤖 AI服务", proxies: svcOptions(["🇺🇸 美国"], "🤖 AI服务·顺位") },
-    { name: "📺 YouTube", proxies: svcOptions(["🇯🇵 日本", "🇭🇰 香港"], "📺 YouTube·顺位") },
-    { name: "🔍 Google服务", proxies: svcOptions(["🇭🇰 香港"], "🔍 Google服务·顺位") },
+    { name: "🤖 AI服务", proxies: svcOptions(["🇺🇸 美国"], "🤖 AI服务·顺位", "🇺🇸 美国") },
+    { name: "📺 YouTube", proxies: svcOptions(["🇯🇵 日本", "🇭🇰 香港"], "📺 YouTube·顺位", "🇯🇵 日本") },
+    { name: "🔍 Google服务", proxies: svcOptions(["🇭🇰 香港"], "🔍 Google服务·顺位", MAIN) },
     { name: "🔔 FCM推送", proxies: svcOptions([FALLBACK], "🔔 FCM推送·顺位") },
     { name: "✈️ Telegram", proxies: svcOptions(["🇸🇬 新加坡"], "✈️ Telegram·顺位") },
-    { name: "🎬 流媒体", proxies: svcOptions(["🇯🇵 日本", "🇸🇬 新加坡"], "🎬 流媒体·顺位") },
-    { name: "🎮 游戏平台", proxies: svcOptions(["🇯🇵 日本"], "🎮 游戏平台·顺位") },
-    { name: "🐙 GitHub", proxies: svcOptions([MAIN], "🐙 GitHub·顺位") },
-    { name: "📱 社交媒体", proxies: svcOptions(["🇯🇵 日本", "🇺🇸 美国"], "📱 社交媒体·顺位") },
-    { name: "💰 支付平台", proxies: svcOptions(["🇺🇸 美国"], "💰 支付平台·顺位") },
-    { name: "₿ 加密货币", proxies: svcOptions(["🇺🇸 美国"], "₿ 加密货币·顺位") },
-    { name: "⏩ 测速", proxies: svcOptions([MAIN, "DIRECT"], "⏩ 测速·顺位") },
+    { name: "🎬 流媒体", proxies: svcOptions(["🇯🇵 日本", "🇸🇬 新加坡"], "🎬 流媒体·顺位", MAIN) },
+    { name: "🎮 游戏平台", proxies: svcOptions(["🇯🇵 日本"], "🎮 游戏平台·顺位", MAIN) },
+    { name: "🐙 GitHub", proxies: svcOptions([MAIN], "🐙 GitHub·顺位", MAIN) },
+    { name: "📱 社交媒体", proxies: svcOptions(["🇯🇵 日本", "🇺🇸 美国"], "📱 社交媒体·顺位", "🇯🇵 日本") },
+    { name: "💰 支付平台", proxies: svcOptions(["🇺🇸 美国"], "💰 支付平台·顺位", "🇺🇸 美国") },
+    { name: "₿ 加密货币", proxies: svcOptions(["🇺🇸 美国"], "₿ 加密货币·顺位", "🇺🇸 美国") },
+    { name: "⏩ 测速", proxies: svcOptions([MAIN, "DIRECT"], "⏩ 测速·顺位", MAIN) },
     { name: "📺 哔哩哔哩", proxies: svcOptions(["DIRECT"]) },
     { name: "🍎 苹果服务", proxies: svcOptions(["DIRECT"]) },
     { name: "Ⓜ️ 微软服务", proxies: svcOptions(["DIRECT"]) },

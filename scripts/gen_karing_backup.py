@@ -11,7 +11,7 @@ G=[
  ("🎬 流媒体",["geosite:netflix","geosite:disney","geosite:hbo","geosite:spotify"],[CDN+"streaming.json"],("urltest","🇯🇵 日本自动")),
  ("📱 社交媒体",["geosite:twitter","geosite:facebook","geosite:instagram","geosite:tiktok"],[CDN+"social.json"],("urltest","🇯🇵 日本自动")),
  ("🎮 游戏平台",["geosite:steam"],[CDN+"games.json"],("urltest","🇯🇵 日本自动")),
- ("🐙 GitHub",["geosite:github"],[],("urltest","🇺🇸 美国自动")),
+ ("🐙 GitHub",["geosite:github"],[],("urltest","🇯🇵 日本自动")),
  ("💰 支付平台",["geosite:paypal"],[CDN+"payment.json"],("urltest","🇺🇸 美国自动")),
  ("₿ 加密货币",["geosite:category-cryptocurrency"],[CDN+"crypto.json"],("urltest","🇺🇸 美国自动")),
  ("⏩ 测速",[],[CDN+"speedtest.json"],("urltest","🇸🇬 新加坡自动")),

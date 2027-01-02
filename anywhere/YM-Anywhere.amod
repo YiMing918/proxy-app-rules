@@ -1,6 +1,6 @@
 name = YM 分流（Anywhere）
 description = 由 Shadowrocket 现行规则机械转换；国内直连靠 Country Bypass=中国，AI 等业务集导入后在 App 内手动指派节点（顺位/测速文件表达不了）。
-# ★ YM版本 2027-01-02 · 指纹 895ec84d（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
+# ★ YM版本 2027-01-02 · 指纹 6947f0b1（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
 
 [Routing]
 
@@ -24,7 +24,7 @@ routing = 1
 
 name = YM·📱 社交媒体
 routing = 0
-# 导入后指派：手动指派日本节点（顺位：日→美→新…无港台）
+# 导入后指派：手动指派日本节点（默认日本；顺位：日→新→美→韩，无港台）
 3, tiktokv
 2, tiktok.com
 2, tiktokcdn.com
@@ -263,7 +263,7 @@ routing = 1
 
 name = YM·🐙 GitHub
 routing = 0
-# 导入后指派：手动指派美国节点（顺位：美→日→新…无港台）
+# 导入后指派：手动指派节点选择（默认节点选择；顺位：日→新→美→韩，无港台）
 2, github.com
 2, githubusercontent.com
 2, githubassets.com
@@ -288,7 +288,7 @@ routing = 0
 
 name = YM·🤖 AI服务
 routing = 0
-# 导入后指派：手动指派美国节点（顺位：美→新→日→韩…无港台，文件表达不了）
+# 导入后指派：手动指派美国节点（默认美国；顺位：美→日→新→韩→马→泰，无港台，文件表达不了）
 2, 302.ai
 2, firefly.adobe.io
 2, api.inferera.com
@@ -635,7 +635,7 @@ routing = 0
 
 name = YM·🎬 流媒体
 routing = 0
-# 导入后指派：手动指派日本节点（顺位：日→新→美…无港台）
+# 导入后指派：手动指派节点选择（默认节点选择；顺位：日→新→美→韩，无港台）
 2, primevideo.com
 2, hulu.com
 2, twitch.tv
@@ -649,7 +649,7 @@ routing = 0
 
 name = YM·🎮 游戏平台
 routing = 0
-# 导入后指派：手动指派日本节点（顺位：日→新→美…无港台）
+# 导入后指派：手动指派节点选择（默认节点选择；顺位：日→新→美→韩，无港台）
 2, epicgames.com
 2, riotgames.com
 2, battle.net
@@ -661,7 +661,7 @@ routing = 0
 
 name = YM·₿ 加密货币
 routing = 0
-# 导入后指派：手动指派美国节点（顺位：美→新→日…无港台）
+# 导入后指派：手动指派美国节点（默认美国；顺位：美→加→英→德，无港台）
 2, bitget.com
 2, mexc.com
 2, htx.com
@@ -678,7 +678,7 @@ routing = 0
 
 name = YM·⏩ 测速
 routing = 0
-# 导入后指派：手动指派新加坡节点（顺位：新→日→美…无港台）
+# 导入后指派：手动指派节点选择（默认与顺位都只节点选择）
 2, fast.com
 2, ooklaserver.net
 2, speed.cloudflare.com
@@ -744,7 +744,7 @@ routing = 0
 
 name = YM·📺 YouTube
 routing = 0
-# 导入后指派：手动指派日本节点（顺位：日→新→美…无港台）
+# 导入后指派：手动指派日本节点（默认日本；顺位：日→新→美→韩，无港台）
 2, youtube.com
 2, youtu.be
 2, googlevideo.com

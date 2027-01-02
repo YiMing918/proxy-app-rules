@@ -1,7 +1,7 @@
 name = YM·🐙 GitHub
 routing = 0
-# ★ YM版本 2027-01-01 · 指纹 162c42c9（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
-# 导入后指派：手动指派美国节点（顺位：美→日→新…无港台）
+# ★ YM版本 2027-01-02 · 指纹 ba08acf8（日期=本文件内容最后更新日；与仓库 VERSIONS.md 同指纹=最新版）
+# 导入后指派：手动指派节点选择（默认节点选择；顺位：日→新→美→韩，无港台）
 2, github.com
 2, githubusercontent.com
 2, githubassets.com

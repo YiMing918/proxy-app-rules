@@ -844,7 +844,7 @@
    "file": "rulesets/social.arrs",
    "rules": 20,
    "seed_routing": 0,
-   "assignment": "手动指派日本节点（顺位：日→美→新…无港台）"
+   "assignment": "手动指派日本节点（默认日本；顺位：日→新→美→韩，无港台）"
   },
   "DIRECT": {
    "file": "rulesets/direct.arrs",
@@ -856,7 +856,7 @@
    "file": "rulesets/github.arrs",
    "rules": 4,
    "seed_routing": 0,
-   "assignment": "手动指派美国节点（顺位：美→日→新…无港台）"
+   "assignment": "手动指派节点选择（默认节点选择；顺位：日→新→美→韩，无港台）"
   },
   "💰 支付平台": {
    "file": "rulesets/payment.arrs",
@@ -868,7 +868,7 @@
    "file": "rulesets/ai.arrs",
    "rules": 333,
    "seed_routing": 0,
-   "assignment": "手动指派美国节点（顺位：美→新→日→韩…无港台，文件表达不了）"
+   "assignment": "手动指派美国节点（默认美国；顺位：美→日→新→韩→马→泰，无港台，文件表达不了）"
   },
   "🔔 FCM推送": {
    "file": "rulesets/fcm.arrs",
@@ -880,25 +880,25 @@
    "file": "rulesets/streaming.arrs",
    "rules": 8,
    "seed_routing": 0,
-   "assignment": "手动指派日本节点（顺位：日→新→美…无港台）"
+   "assignment": "手动指派节点选择（默认节点选择；顺位：日→新→美→韩，无港台）"
   },
   "🎮 游戏平台": {
    "file": "rulesets/games.arrs",
    "rules": 6,
    "seed_routing": 0,
-   "assignment": "手动指派日本节点（顺位：日→新→美…无港台）"
+   "assignment": "手动指派节点选择（默认节点选择；顺位：日→新→美→韩，无港台）"
   },
   "₿ 加密货币": {
    "file": "rulesets/crypto.arrs",
    "rules": 11,
    "seed_routing": 0,
-   "assignment": "手动指派美国节点（顺位：美→新→日…无港台）"
+   "assignment": "手动指派美国节点（默认美国；顺位：美→加→英→德，无港台）"
   },
   "⏩ 测速": {
    "file": "rulesets/speedtest.arrs",
    "rules": 5,
    "seed_routing": 0,
-   "assignment": "手动指派新加坡节点（顺位：新→日→美…无港台）"
+   "assignment": "手动指派节点选择（默认与顺位都只节点选择）"
   },
   "🖥️ 远控工具": {
    "file": "rulesets/remote.arrs",
@@ -916,7 +916,7 @@
    "file": "rulesets/youtube.arrs",
    "rules": 4,
    "seed_routing": 0,
-   "assignment": "手动指派日本节点（顺位：日→新→美…无港台）"
+   "assignment": "手动指派日本节点（默认日本；顺位：日→新→美→韩，无港台）"
   }
  },
  "totals": {
