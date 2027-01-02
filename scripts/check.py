@@ -115,7 +115,7 @@ def groups_conf_qx(text):
             in_section = s.lower() == "[policy]"
             continue
         if in_section and s and not s.startswith(("#", ";", "//")):
-            m = re.match(r"^(?:static|available|url-latency-benchmark|dest-hash|round-robin)\s*=\s*([^,]+)", s)
+            m = re.match(r"^(?:static|available|url-latency-benchmark|dest-hash|round-robin|ssid)\s*=\s*([^,]+)", s)
             if m:
                 groups.append(m.group(1).strip())
     return groups
@@ -1154,9 +1154,46 @@ def check_default_chain():
             bad.append(f"quantumultx {name} 默认应走{want(name)}")
         if "🇭🇰 香港" in chain[0] or "🇹🇼 台湾" in chain[0]:
             bad.append(f"quantumultx {name}·顺位链不应含港台")
+    # 策略引用合法性全量门禁（2027-01-02 真机：available 顺位链引用地区
+    # static 组报「该类型策略不可引用其它策略」拒启）。圈X 矩阵：只有
+    # static/ssid 可嵌套引用其它策略组；available/round-robin/
+    # url-latency-benchmark/dest-hash 只能套节点（显式节点名或
+    # server-tag-regex 筛选），候选里出现任一策略组名即非法。
+    # available/round-robin 显式候选须 >=2（单候选真机语法错误）。
+    _pol, _in_pol = {}, False
     for l in qx:
-        if l.startswith("available = ") and "server-tag-regex=" not in l and len([x for x in l.split(",") if x.strip()]) < 3:
-            bad.append(f"quantumultx available 单候选语法错误: {l[:60]}")
+        s = l.strip()
+        if s.startswith("["):
+            _in_pol = s.lower() == "[policy]"
+            continue
+        if not _in_pol or not s or s.startswith(("#", ";", "//")):
+            continue
+        m = re.match(r"^(static|available|url-latency-benchmark|dest-hash|"
+                     r"round-robin|ssid)\s*=\s*([^,]+)(?:,(.*))?$", s)
+        if not m:
+            bad.append(f"quantumultx [policy] 行无法解析: {s[:60]}")
+            continue
+        if m.group(2).strip() in _pol:
+            bad.append(f"quantumultx 策略组重名: {m.group(2).strip()}")
+        _pol[m.group(2).strip()] = (m.group(1), m.group(3) or "")
+    for _name, (_type, _rest) in _pol.items():
+        _head = re.split(r",\s*(?:server-tag-regex|resource-tag-regex|"
+                         r"img-url|check-interval|tolerance|alive-checking)=",
+                         _rest)[0]
+        _cands = [c.strip() for c in _head.split(",") if c.strip()]
+        if _type == "ssid":
+            _cands = [c.rsplit(":", 1)[-1].strip() for c in _cands]
+        if _type not in ("static", "ssid"):
+            for c in _cands:
+                if c in _pol:
+                    bad.append(f"quantumultx {_type} 组「{_name}」不可引用"
+                               f"策略组「{c}」（该类型只能套节点）")
+        if _type in ("available", "round-robin") and \
+                "server-tag-regex=" not in _rest and len(_cands) < 2:
+            bad.append(f"quantumultx {_type} 单候选语法错误: {_name}")
+        if _name.endswith("·顺位") and _type != "static":
+            bad.append(f"quantumultx 顺位组「{_name}」须为 static"
+                       f"（available 不可引用地区组），实为 {_type}")
     # host-wildcard 总量门禁（2027-01-02 真机：上游 adrules 379 条通配
     # 超圈X <100 上限拒启）：本地 + 自有瘦身版 adrules.list + ai.list
     # 已知 1 条，合计须 <=90 留余量；配置不许直引上游 adrules

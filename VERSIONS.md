@@ -70,7 +70,7 @@ JSON/ZIP 文件格式不能加注释（硬加字段会让 sing-box 等导入报�
 | modules/surge/YM-AdClean-Extended.sgmodule | 2027-01-01 | 6d015be2 | 文件头 |
 | modules/surge/YM-AdClean.sgmodule | 2027-01-01 | 6d015be2 | 文件头 |
 | openclash/openclash-rules-module.yaml | 2027-01-02 | 8a4d3a63 | 文件头 |
-| quantumultx/QuantumultX.conf | 2027-01-02 | b277ad4c | 文件头 |
+| quantumultx/QuantumultX.conf | 2027-01-02 | 4bed8f13 | 文件头 |
 | shadowrocket/Shadowrocket.conf | 2027-01-02 | ea5af7ed | 文件头 |
 | sing-box/nekobox-config.json | 2027-01-02 | 928d3a46 | 清单（JSON/ZIP不能加注释） |
 | sing-box/sing-box-config.json | 2027-01-02 | 89f3dac6 | 清单（JSON/ZIP不能加注释） |
